@@ -23,8 +23,14 @@ func TestComputeChartAtNormalizesOffset(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	canonical := ComputeChart(tianwen.StandardLocalTime(atZ, loc), 116.407526, ganzhi.Male)
-	offset := ComputeChart(tianwen.StandardLocalTime(atOffset, loc), 116.407526, ganzhi.Male)
+	canonical, err := ComputeChart(tianwen.StandardLocalTime(atZ, loc), 116.407526, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	offset, err := ComputeChart(tianwen.StandardLocalTime(atOffset, loc), 116.407526, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	if !reflect.DeepEqual(canonical, offset) {
 		t.Fatal("offset serialization changed bazi chart")
 	}

@@ -48,8 +48,8 @@ type ChuShengNianBaiXingView struct {
 	Palaces []NianXingView `json:"gong_wei" jsonschema:"九宫紫白星。"`
 }
 
-// BaZhaiMingGuaPanView is the domain-aggregated output of a Bazhai chart.
-type BaZhaiMingGuaPanView struct {
+// MingGuaPanView is the domain-aggregated output of a Bazhai chart.
+type MingGuaPanView struct {
 	MingGua         MingGuaXiangView        `json:"ming_gua" jsonschema:"命卦。"`
 	SiJiSiXiongFang SiJiSiXiongFangView     `json:"si_ji_si_xiong_fang" jsonschema:"四吉四凶方向。"`
 	YearStars       ChuShengNianBaiXingView `json:"chu_sheng_nian_xing" jsonschema:"出生年紫白飞星。"`
@@ -65,7 +65,7 @@ type MenZhuZaoView struct {
 }
 
 // View produces the domain-aggregated output from the computed chart.
-func (c Chart) View() BaZhaiMingGuaPanView {
+func (c Chart) View() MingGuaPanView {
 	stars := ChuShengNianBaiXingView{
 		Year: c.YearStars.Year, RuZhong: c.YearStars.RuZhong,
 	}
@@ -76,7 +76,7 @@ func (c Chart) View() BaZhaiMingGuaPanView {
 			Wuxing: p.Wuxing, RuZhong: p.RuZhong,
 		})
 	}
-	return BaZhaiMingGuaPanView{
+	return MingGuaPanView{
 		MingGua: MingGuaXiangView{
 			Gua: GuaXiangView{
 				Index: c.MingGua.Gua.Index, Name: c.MingGua.Gua.Name,

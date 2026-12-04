@@ -32,7 +32,10 @@ func TestDomainOracle_NayinShenSha(t *testing.T) {
 		t.Run(tc.ID, func(t *testing.T) {
 			chart := pillarsCoreFromStrings(t, tc.Pillars)
 			chart.Gender = ganzhi.Male
-			full := ComputeChartFromCore(chart)
+			full, err := ComputeChartFromCore(chart)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			pillars := [4][]ShenShaProjection{full.Nian.ShenSha, full.Yue.ShenSha, full.Ri.ShenSha, full.Shi.ShenSha}
 			got := map[string][]string{"学堂": {}, "词馆": {}}
 			for name := range got {

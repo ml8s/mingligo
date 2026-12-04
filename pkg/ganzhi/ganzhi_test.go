@@ -1944,11 +1944,12 @@ func TestGan_UnmarshalJSON_StringOnly(t *testing.T) {
 	for _, tt := range tests {
 		var g Gan
 		err := g.UnmarshalJSON([]byte(tt.input))
-		if tt.err && err == nil {
+		switch {
+		case tt.err && err == nil:
 			t.Errorf("UnmarshalJSON(%s) = nil, want error", tt.input)
-		} else if !tt.err && err != nil {
+		case !tt.err && err != nil:
 			t.Errorf("UnmarshalJSON(%s) = %v, want %d", tt.input, err, tt.want)
-		} else if !tt.err && g != tt.want {
+		case !tt.err && g != tt.want:
 			t.Errorf("UnmarshalJSON(%s) = %d, want %d", tt.input, g, tt.want)
 		}
 	}
@@ -1971,11 +1972,12 @@ func TestZhi_UnmarshalJSON_StringOnly(t *testing.T) {
 	for _, tt := range tests {
 		var z Zhi
 		err := z.UnmarshalJSON([]byte(tt.input))
-		if tt.err && err == nil {
+		switch {
+		case tt.err && err == nil:
 			t.Errorf("UnmarshalJSON(%s) = nil, want error", tt.input)
-		} else if !tt.err && err != nil {
+		case !tt.err && err != nil:
 			t.Errorf("UnmarshalJSON(%s) = %v, want %d", tt.input, err, tt.want)
-		} else if !tt.err && z != tt.want {
+		case !tt.err && z != tt.want:
 			t.Errorf("UnmarshalJSON(%s) = %d, want %d", tt.input, z, tt.want)
 		}
 	}
@@ -1998,11 +2000,12 @@ func TestWuxing_UnmarshalJSON_StringOnly(t *testing.T) {
 	for _, tt := range tests {
 		var w Wuxing
 		err := w.UnmarshalJSON([]byte(tt.input))
-		if tt.err && err == nil {
+		switch {
+		case tt.err && err == nil:
 			t.Errorf("UnmarshalJSON(%s) = nil, want error", tt.input)
-		} else if !tt.err && err != nil {
+		case !tt.err && err != nil:
 			t.Errorf("UnmarshalJSON(%s) = %v, want %d", tt.input, err, tt.want)
-		} else if !tt.err && w != tt.want {
+		case !tt.err && w != tt.want:
 			t.Errorf("UnmarshalJSON(%s) = %d, want %d", tt.input, w, tt.want)
 		}
 	}
@@ -2022,11 +2025,12 @@ func TestShiShen_UnmarshalJSON_StringOnly(t *testing.T) {
 	for _, tt := range tests {
 		var s ShiShen
 		err := s.UnmarshalJSON([]byte(tt.input))
-		if tt.err && err == nil {
+		switch {
+		case tt.err && err == nil:
 			t.Errorf("UnmarshalJSON(%s) = nil, want error", tt.input)
-		} else if !tt.err && err != nil {
+		case !tt.err && err != nil:
 			t.Errorf("UnmarshalJSON(%s) = %v, want %d", tt.input, err, tt.want)
-		} else if !tt.err && s != tt.want {
+		case !tt.err && s != tt.want:
 			t.Errorf("UnmarshalJSON(%s) = %d, want %d", tt.input, s, tt.want)
 		}
 	}

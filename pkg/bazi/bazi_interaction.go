@@ -67,22 +67,23 @@ func analyzeGanRelation(a, b ganzhi.Gan) GanRelation {
 	}
 
 	aElem, bElem := ganzhi.GanWuxing(a), ganzhi.GanWuxing(b)
-	if aElem == bElem {
+	switch {
+	case aElem == bElem:
 		r.Kind = relSame
 		r.Relation = fmt.Sprintf("%s%s同气", ganzhi.GanName(a), ganzhi.GanName(b))
-	} else if ganzhi.Sheng(aElem, bElem) {
+	case ganzhi.Sheng(aElem, bElem):
 		r.Kind = relSheng
 		r.Relation = fmt.Sprintf("%s生%s", ganzhi.GanName(a), ganzhi.GanName(b))
-	} else if ganzhi.Sheng(bElem, aElem) {
+	case ganzhi.Sheng(bElem, aElem):
 		r.Kind = relSheng
 		r.Relation = fmt.Sprintf("%s生%s", ganzhi.GanName(b), ganzhi.GanName(a))
-	} else if ganzhi.Ke(aElem, bElem) {
+	case ganzhi.Ke(aElem, bElem):
 		r.Kind = relKe
 		r.Relation = fmt.Sprintf("%s克%s", ganzhi.GanName(a), ganzhi.GanName(b))
-	} else if ganzhi.Ke(bElem, aElem) {
+	case ganzhi.Ke(bElem, aElem):
 		r.Kind = relKe
 		r.Relation = fmt.Sprintf("%s克%s", ganzhi.GanName(b), ganzhi.GanName(a))
-	} else {
+	default:
 		r.Kind = relNone
 		r.Relation = "无特殊关系"
 	}

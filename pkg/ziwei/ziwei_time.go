@@ -10,7 +10,6 @@ import (
 
 // LiuNianTime is the resolved lunar-year period for 流年. Start is the civil
 // date of 正月初一; End is the next lunar year's 正月初一 (exclusive).
-
 type LiuNianTime struct {
 	LunarYear   int          `json:"lunar_year"`
 	Start       tianwen.Date `json:"start"`
@@ -20,7 +19,6 @@ type LiuNianTime struct {
 
 // LiuYueTime is the resolved lunar-month period for 流月. It keeps the target
 // lunar date because the flow-month projection distinguishes month halves.
-
 type LiuYueTime struct {
 	Date        tianwen.Date      `json:"date"`
 	Lunar       tianwen.LunarDate `json:"lunar"`
@@ -31,7 +29,6 @@ type LiuYueTime struct {
 
 // LiuRiTime is the resolved lunar day for 流日. Date is the selector date for
 // the chosen basis; StandardDate is echoed projection.
-
 type LiuRiTime struct {
 	Standard     time.Time         `json:"-"`
 	Location     *time.Location    `json:"-"`
@@ -206,7 +203,6 @@ func lunarDayDateWith(p tianwen.LunarProjector, year, month, day int, leap bool)
 
 // LiuShiTime is the resolved hour-level time for 流时. Standard, Location and
 // Longitude are retained so the series can advance one 时辰 at a time.
-
 type LiuShiTime struct {
 	Standard     time.Time         `json:"-"`
 	Location     *time.Location    `json:"-"`

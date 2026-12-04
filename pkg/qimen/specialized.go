@@ -8,7 +8,6 @@ import (
 
 // SpecializedContext holds engine-owned facts for specialized readings.
 // Python may add fixed palace presentation metadata, but never reselect facts.
-
 type SpecializedContext struct {
 	GengGe      []GengGeFact      `json:"geng_ge"`
 	LostContext []LostContextFact `json:"lost_facts"`
@@ -16,6 +15,7 @@ type SpecializedContext struct {
 	Tianwang    []TianwangFact    `json:"tianwang_facts"`
 }
 
+// GengGeFact is one 击刑/入墓/庚格 finding at a pillar level.
 type GengGeFact struct {
 	Level    PillarLevel `json:"level"`
 	Gong     GongIndex   `json:"gong"`
@@ -23,12 +23,14 @@ type GengGeFact struct {
 	EarthGan ganzhi.Gan  `json:"earth_gan"`
 }
 
+// LostContextFact is one 失物 context fact (where/how the lost thing lies).
 type LostContextFact struct {
 	Gong      GongIndex `json:"gong"`
 	Door      string    `json:"men,omitempty"`
 	WangShuai string    `json:"wang_shuai,omitempty"`
 }
 
+// ThiefFact is one 六贼 context fact for a lost-things reading.
 type ThiefFact struct {
 	Role              string    `json:"role"`
 	Symbol            string    `json:"symbol"`
@@ -37,6 +39,7 @@ type ThiefFact struct {
 	LuckyPatternNames []string  `json:"lucky_ge_ju_names"`
 }
 
+// TianwangFact is one 天网四张 context fact.
 type TianwangFact struct {
 	Kind           string          `json:"kind"`
 	Gan            ganzhi.Gan      `json:"gan"`

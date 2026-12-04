@@ -7,12 +7,13 @@ import (
 )
 
 var (
+	// ErrCivilTimeGap marks civil wall times skipped by a DST transition.
 	ErrCivilTimeGap = errors.New("tianwen: civil date-time does not exist (DST gap)")
 )
 
-// ResolveCivilCandidates resolves a civil wall time in an IANA location.
+// SolarTerm is one astronomical solar-term boundary (冬至=270°).
 // DST folds return both candidates; DST gaps return ErrCivilTimeGap.
-// SolarTerm is one astronomical solar-term boundary.
+// SolarTerm is one astronomical solar-term boundary (冬至=270°).
 type SolarTerm struct {
 	Index int
 	Name  string

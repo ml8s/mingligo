@@ -18,9 +18,9 @@ func EncodeYongShen(s string) (YongShen, error) {
 }
 
 // YaoType classifies a single coin-toss result.
-
 type YaoType int
 
+// LaoYin..LaoYang enumerate the four line values (6-9) with coin sums.
 const (
 	LaoYin   YaoType = 6 // 老阴 ⚋→⚊ (6, 三个2 = 三背)
 	ShaoYang YaoType = 7 // 少阳 ⚊ (7, 两背一面)
@@ -28,13 +28,16 @@ const (
 	LaoYang  YaoType = 9 // 老阳 ⚊→⚋ (9, 三个3 = 三面)
 )
 
-func (y YaoType) IsYang() bool     { return y == ShaoYang || y == LaoYang }
+// IsYang reports whether the line is 少阳/老阳.
+func (y YaoType) IsYang() bool { return y == ShaoYang || y == LaoYang }
+
+// IsChanging reports whether the line is a moving line (老阳/老阴).
 func (y YaoType) IsChanging() bool { return y == LaoYang || y == LaoYin }
 
 // LiuQin is the 六亲 classification.
-
 type LiuQin int
 
+// QinFumu..QinZiSun enumerate the 六亲 relations in canonical order.
 const (
 	QinFumu    LiuQin = iota // 父母
 	QinXiongDi               // 兄弟
@@ -54,8 +57,10 @@ func decodeLiuQin(v LiuQin) string {
 	return "?"
 }
 
+// MarshalJSON decodes an LiuQin value into its display text for JSON.
 func (q LiuQin) MarshalJSON() ([]byte, error) { return json.Marshal(decodeLiuQin(q)) }
 
+// UnmarshalJSON parses a LiuQin from its display text; unknown names fail.
 func (q *LiuQin) UnmarshalJSON(data []byte) error {
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
@@ -71,9 +76,9 @@ func (q *LiuQin) UnmarshalJSON(data []byte) error {
 }
 
 // LiuShou is the 六兽.
-
 type LiuShou int
 
+// ShouQingLong..ShouGouChen enumerate the six 六兽 in day-gan order.
 const (
 	ShouQingLong LiuShou = iota
 	ShouZhuQue
@@ -94,8 +99,10 @@ func decodeLiuShou(v LiuShou) string {
 	return "?"
 }
 
+// MarshalJSON decodes an LiuShou value into its display text for JSON.
 func (l LiuShou) MarshalJSON() ([]byte, error) { return json.Marshal(decodeLiuShou(l)) }
 
+// UnmarshalJSON parses a LiuShou from its display text; unknown names fail.
 func (l *LiuShou) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -111,9 +118,9 @@ func (l *LiuShou) UnmarshalJSON(data []byte) error {
 }
 
 // MuKuSource 是入墓来源（日墓/动墓/化墓），域内符号双向映射。
-
 type MuKuSource uint8
 
+// MuKuDay and the siblings enumerate the 入墓 sources.
 const (
 	MuKuDay         MuKuSource = iota // day: 随鬼入日墓
 	MuKuMoving                        // moving: 随鬼入动墓
@@ -131,6 +138,7 @@ func decodeMuKuSource(v MuKuSource) string {
 	return ""
 }
 
+// MarshalJSON decodes an MuKuSource value into its display text for JSON.
 func (m MuKuSource) MarshalJSON() ([]byte, error) { return json.Marshal(decodeMuKuSource(m)) }
 
 func encodeMuKuSource(name string) MuKuSource {
@@ -143,9 +151,9 @@ func encodeMuKuSource(name string) MuKuSource {
 }
 
 // ShiYing 是爻的世应标记（世/应/无）。
-
 type ShiYing uint8
 
+// ShiYingNone, ShiYingShi, and ShiYingYing are the 世应 markers.
 const (
 	ShiYingNone ShiYing = iota
 	ShiYingShi          // 世
@@ -165,6 +173,7 @@ func decodeShiYing(v ShiYing) string {
 	}
 }
 
+// MarshalJSON decodes an ShiYing value into its display text for JSON.
 func (s ShiYing) MarshalJSON() ([]byte, error) { return json.Marshal(decodeShiYing(s)) }
 
 func encodeShiYing(name string) ShiYing {
@@ -212,9 +221,9 @@ func (g *guaIndex) UnmarshalJSON(data []byte) error {
 }
 
 // DayRelationType 是日建与爻的单一关系类型（冲/合/生/扶/克/平）。
-
 type DayRelationType uint8
 
+// DayChong and the siblings enumerate the day-branch relation kinds.
 const (
 	DayChong DayRelationType = iota // 冲
 	DayHe                           // 合
@@ -235,6 +244,7 @@ func decodeDayRelationType(v DayRelationType) string {
 	return ""
 }
 
+// MarshalJSON decodes an DayRelationType value into its display text for JSON.
 func (r DayRelationType) MarshalJSON() ([]byte, error) { return json.Marshal(decodeDayRelationType(r)) }
 
 func encodeDayRelationType(name string) DayRelationType {
@@ -247,9 +257,9 @@ func encodeDayRelationType(name string) DayRelationType {
 }
 
 // FeiFuRelation 是飞神与伏神的五行关系（飞伏域内符号，双向映射）。
-
 type FeiFuRelation uint8
 
+// FeiFuBiHe..FeiFuKeFu enumerate the 飞伏 five-element relations.
 const (
 	FeiFuBiHe    FeiFuRelation = iota // 飞伏比和
 	FeiFuShengFu                      // 飞来生伏
@@ -270,6 +280,7 @@ func decodeFeiFuRelation(v FeiFuRelation) string {
 	return ""
 }
 
+// MarshalJSON decodes an FeiFuRelation value into its display text for JSON.
 func (r FeiFuRelation) MarshalJSON() ([]byte, error) { return json.Marshal(decodeFeiFuRelation(r)) }
 
 func encodeFeiFuRelation(name string) FeiFuRelation {
@@ -282,9 +293,9 @@ func encodeFeiFuRelation(name string) FeiFuRelation {
 }
 
 // DongYaoRelationType 动爻与用神的关系类型（枚举，正交化）。
-
 type DongYaoRelationType string
 
+// RelationShengYong..RelationXieYong enumerate the moving-line relations.
 const (
 	RelationShengYong DongYaoRelationType = "生用"  // 动爻生用神
 	RelationKeYong    DongYaoRelationType = "克用"  // 动爻克用神
@@ -297,9 +308,9 @@ const (
 )
 
 // PatternType 特殊格局类型
-
 type PatternType string
 
+// PatternXunKong..LiangXian enumerate the special pattern types.
 const (
 	PatternXunKong    PatternType = "旬空"   // 旬空
 	PatternYuePo      PatternType = "月破"   // 月破
@@ -314,8 +325,10 @@ const (
 	PatternLiangXian  PatternType = "两现"   // 用神两现
 )
 
+// ForceRole marks a line's role in the 生扶克泄 chain.
 type ForceRole string
 
+// RoleYongShen and RoleYuanShen mark the 用神/原神 line roles.
 const (
 	RoleYongShen ForceRole = "用神"
 	RoleYuanShen ForceRole = "原神"
@@ -324,9 +337,9 @@ const (
 )
 
 // YongShen categorizes what the user is asking about.
-
 type YongShen int
 
+// YongFumu..YongZiSun categorize the question subject (用神类别).
 const (
 	YongFumu    YongShen = iota // 父母: 长辈、文书、房屋
 	YongXiongDi                 // 兄弟: 朋友、同事、竞争
@@ -346,7 +359,6 @@ func DecodeYongShen(v YongShen) string { return yongShenNames[v] }
 
 // TargetRole is the role a line plays for a branch-relation fact.
 // Its value is the stable code used in output.
-
 type TargetRole string
 
 const (
@@ -358,19 +370,17 @@ const (
 
 // LifeStage is one of the twelve life-cycle stages (长生十二宫).
 // Backed by ganzhi's ChangShengTable index; value is the display name.
-
 type LifeStage string
 
 // PatternSubType is the specific kind of a 格局 pattern. Its value IS the
 // stable display text; the set is closed by the compute* producers.
-
 type PatternSubType string
 
 // BranchRelationType is a zhi-zhi relation (六冲/六合/六害/自刑/成组刑).
-
 type BranchRelationType string
 
-func (v *MuKuSource) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a MuKuSource from its display text; unknown names fail.
+func (m *MuKuSource) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -379,11 +389,12 @@ func (v *MuKuSource) UnmarshalJSON(data []byte) error {
 	if decodeMuKuSource(decoded) != name {
 		return fmt.Errorf("unknown mu-ku source %q", name)
 	}
-	*v = decoded
+	*m = decoded
 	return nil
 }
 
-func (v *ShiYing) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a ShiYing from its display text; unknown names fail.
+func (s *ShiYing) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -392,11 +403,12 @@ func (v *ShiYing) UnmarshalJSON(data []byte) error {
 	if decodeShiYing(decoded) != name {
 		return fmt.Errorf("unknown shi-ying %q", name)
 	}
-	*v = decoded
+	*s = decoded
 	return nil
 }
 
-func (v *DayRelationType) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a DayRelationType from its display text; unknown names fail.
+func (r *DayRelationType) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -405,11 +417,12 @@ func (v *DayRelationType) UnmarshalJSON(data []byte) error {
 	if decodeDayRelationType(decoded) != name {
 		return fmt.Errorf("unknown day relation %q", name)
 	}
-	*v = decoded
+	*r = decoded
 	return nil
 }
 
-func (v *FeiFuRelation) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a FeiFuRelation from its display text; unknown names fail.
+func (r *FeiFuRelation) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -418,6 +431,6 @@ func (v *FeiFuRelation) UnmarshalJSON(data []byte) error {
 	if decodeFeiFuRelation(decoded) != name {
 		return fmt.Errorf("unknown fei-fu relation %q", name)
 	}
-	*v = decoded
+	*r = decoded
 	return nil
 }

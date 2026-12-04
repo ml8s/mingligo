@@ -10,13 +10,16 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// Huangli wire contracts are defined by internal/apicontract/huangli.
+// HuangliDaysInput is the request input of the huangli_days capability.
 type (
-	HuangliDaysInput  = huanglicontract.DaysInput
+	// HuangliDaysInput is the request input of the huangli_days capability.
+	HuangliDaysInput = huanglicontract.DaysInput
+	// HuangliDaysOutput is the wire output of the huangli_days capability.
 	HuangliDaysOutput = huanglicontract.DaysOutput
 )
 
 // HuangliDays returns almanac facts for consecutive dates.
+// HuangliDaysInput is the request input of the huanglidays capability.
 func HuangliDays(_ context.Context, input HuangliDaysInput) (HuangliDaysOutput, error) {
 	standard, loc, err := shared.ParseStandardTime(input.StandardTime)
 	if err != nil {

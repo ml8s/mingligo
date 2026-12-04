@@ -106,7 +106,11 @@ func computeChartForTest(t *testing.T, year, month, day, hour int, g ganzhi.Gend
 	t.Helper()
 	stgt := time.Time(time.Date(year, time.Month(month), day, hour, 0, 0, 0, time.FixedZone("", int(8*3600))))
 	st := tianwen.ApparentSolarFromCivil(time.Date(year, time.Month(month), day, hour, 0, 0, 0, time.FixedZone("", int(8*3600))), 116.4, 8)
-	return computeChartFromTimes(stgt, st, g)
+	chartVal, err := computeChartFromTimes(stgt, st, g)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	return chartVal
 }
 
 // ── bond 实五行 / 用神互见 / 配偶星（数据驱动 / 自洽校验）──
@@ -114,7 +118,16 @@ func TestComputeBond_ElementYongShenAndSpouseStar(t *testing.T) {
 	ca := computeChartForTest(t, 1984, 2, 15, 8, ganzhi.Male) // 甲子 丙寅 己卯 戊辰
 	cb := computeChartForTest(t, 1990, 6, 15, 12, ganzhi.Female)
 	bond := ComputeBond(ca.Core(), cb.Core())
-	aFc, bFc := ComputeChartFromCore(ca.Core()), ComputeChartFromCore(cb.Core())
+	aFcVal, err := ComputeChartFromCore(ca.Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	aFc := aFcVal
+	bFcVal, err := ComputeChartFromCore(cb.Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	bFc := bFcVal
 	aCount := convertWuxingCount(map[ganzhi.Wuxing]int(computeWuxingCounts(ca.ToBazi(), hiddenStemFacts(ca.ToBazi()))))
 	bCount := convertWuxingCount(map[ganzhi.Wuxing]int(computeWuxingCounts(cb.ToBazi(), hiddenStemFacts(cb.ToBazi()))))
 

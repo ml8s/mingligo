@@ -7,14 +7,12 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 // 信号/方法口径. Every chart fact has exactly one owning domain.
 
 // GanZhiView is a stem-branch pair used by 日辰/月建.
-
 type GanZhiView struct {
 	Gan string `json:"gan" jsonschema:"天干。"`
 	Zhi string `json:"zhi" jsonschema:"地支。"`
 }
 
 // BenGuaView groups the本卦 identity facts.
-
 type BenGuaView struct {
 	GuaMing    string  `json:"gua_ming" jsonschema:"本卦卦名。"`
 	BianGua    *string `json:"bian_gua,omitempty" jsonschema:"变卦。"`
@@ -23,7 +21,6 @@ type BenGuaView struct {
 }
 
 // RiChenYueJianView groups 日辰/月建/旬空 — the time-axis facts of the cast.
-
 type RiChenYueJianView struct {
 	RiChen  GanZhiView `json:"ri_chen" jsonschema:"日辰。"`
 	YueJian GanZhiView `json:"yue_jian" jsonschema:"月建。"`
@@ -31,7 +28,6 @@ type RiChenYueJianView struct {
 }
 
 // LineXiangView is the状态 of one line: 动/破/空/墓/生克.
-
 type LineXiangView struct {
 	Dong        bool     `json:"dong" jsonschema:"是否发动。"`
 	YuePo       bool     `json:"yue_po" jsonschema:"是否月破。"`
@@ -45,7 +41,6 @@ type LineXiangView struct {
 }
 
 // LineView is one whole line: 干支/六亲/旺衰/状态 together.
-
 type LineView struct {
 	YaoWei        int           `json:"yao_wei" jsonschema:"爻位。"`
 	YaoZhi        int           `json:"yao_zhi" jsonschema:"爻值。"`
@@ -61,12 +56,12 @@ type LineView struct {
 }
 
 // GeJuView groups 格局与三合结构 (格局域, no "_ceng" engineering layer suffix).
-
 type GeJuView struct {
 	Patterns        []PatternView        `json:"ge_ju_ming_xi,omitempty" jsonschema:"六爻格局。"`
 	SanHeCandidates []SanHeCandidateView `json:"san_he_candidates,omitempty" jsonschema:"三合结构候选。"`
 }
 
+// PatternView is one 格局 fact in the output view.
 type PatternView struct {
 	GeJuKind  string `json:"ge_ju_kind" jsonschema:"格局类型。"`
 	ZiLei     string `json:"zi_lei" jsonschema:"格局子类。"`
@@ -74,6 +69,7 @@ type PatternView struct {
 	ShiZhenGe bool   `json:"shi_zhen_ge" jsonschema:"是否真格局。"`
 }
 
+// FuShenItemView is one 伏神 fact in the output view.
 type FuShenItemView struct {
 	YaoWei int    `json:"yao_wei" jsonschema:"爻位。"`
 	LiuQin string `json:"liu_qin" jsonschema:"六亲。"`
@@ -82,12 +78,12 @@ type FuShenItemView struct {
 
 // ForceChainView keeps only facts not already published by YongShenView.
 // 用神名/爻位/伏藏 are the single responsibility of yong_shen itself.
-
 type ForceChainView struct {
 	YongWuxing string       `json:"yong_wuxing" jsonschema:"用神五行。"`
 	Entries    []ForceEntry `json:"entries" jsonschema:"生扶克泄链条。"`
 }
 
+// YongShenCandidateView is one 用神 candidate with its force chain.
 type YongShenCandidateView struct {
 	YaoWei    int      `json:"yao_wei" jsonschema:"爻位。"`
 	Zhi       string   `json:"zhi" jsonschema:"地支。"`
@@ -100,7 +96,6 @@ type YongShenCandidateView struct {
 
 // YongShenView is the single owner of every用神 fact: selected state, force
 // chain and auditable candidates all live under one命理域.
-
 type YongShenView struct {
 	GuaMing          string                  `json:"gua_ming" jsonschema:"用神名称。"`
 	YaoWei           int                     `json:"yao_wei" jsonschema:"爻位。"`
@@ -118,39 +113,38 @@ type YongShenView struct {
 }
 
 // FuShenView groups 伏神事实 (本宫全量伏神表).
-
 type FuShenView struct {
 	FuShenBiao []HiddenLine `json:"fu_shen_biao,omitempty" jsonschema:"本宫全量伏神表。"`
 }
 
+// ShiQiView groups the 应期 candidates (evidence, not verdicts).
 type ShiQiView struct {
 	Candidates []TimingCandidate `json:"candidates,omitempty" jsonschema:"应期候选（非定论）。"`
 }
 
+// DongYaoGuanXiView groups moving-line relations and transformations.
 type DongYaoGuanXiView struct {
 	Relations       []DongYaoRelation      `json:"guan_xi,omitempty" jsonschema:"动爻关系。"`
 	Transformations []MovingTransformation `json:"transformations,omitempty" jsonschema:"动变。"`
 }
 
+// ZhiGuanXiView groups the branch-relation facts of a line.
 type ZhiGuanXiView struct {
 	Relations  []BranchRelationFact `json:"guan_xi,omitempty" jsonschema:"地支关系。"`
 	DayClashes []DayClashFact       `json:"day_clashes,omitempty" jsonschema:"日冲事实。"`
 }
 
 // MaoDunXinHaoView groups 矛盾信号 (待解释层裁决).
-
 type MaoDunXinHaoView struct {
 	Signals []Conflict `json:"signals,omitempty" jsonschema:"矛盾信号（非吉凶裁决）。"`
 }
 
 // FangFaKouJingView isolates method metadata from chart facts.
-
 type FangFaKouJingView struct {
 	MuKuLiuPai TombSchool `json:"mu_ku_liu_pai" jsonschema:"墓库流派（方法口径）。"`
 }
 
 // GuaCiView groups 卦辞/爻辞.
-
 type GuaCiView struct {
 	GuaMing string   `json:"gua_ming" jsonschema:"卦名。"`
 	GuaCi   string   `json:"gua_ci" jsonschema:"卦辞文本。"`
@@ -159,7 +153,6 @@ type GuaCiView struct {
 
 // ChartView is the domain-aggregated, readable chart view. Every direct child
 // is one命理域 and every fact appears exactly once.
-
 type ChartView struct {
 	BenGua        BenGuaView        `json:"ben_gua" jsonschema:"本卦。"`
 	LiuYao        []LineView        `json:"liu_yao" jsonschema:"本卦六爻。"`
@@ -237,7 +230,6 @@ func yongShenView(v YongShenResult, c Chart) YongShenView {
 }
 
 // View returns the domain-aggregated, readable chart view.
-
 func (c Chart) View() ChartView {
 	view := ChartView{
 		BenGua: BenGuaView{
@@ -288,7 +280,6 @@ func (c Chart) View() ChartView {
 }
 
 // SanHeCandidateView maps the conclusion-scope code at the View boundary.
-
 type SanHeCandidateView struct {
 	Positions       []int        `json:"positions"`
 	Branches        []string     `json:"zhi"`

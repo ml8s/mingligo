@@ -34,7 +34,10 @@ func TestDomainOracle_GuanXi(t *testing.T) {
 	}
 	for _, tc := range doc.Cases {
 		t.Run(tc.ID, func(t *testing.T) {
-			full := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.Pillars))
+			full, err := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.Pillars))
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			gotSeen := map[relationKey]bool{}
 			got := make([]relationKey, 0, len(full.GuanXi))
 			for _, group := range full.GuanXi {

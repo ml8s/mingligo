@@ -28,7 +28,6 @@ func buildGuaTable() {
 }
 
 // MingGua is the 命卦 result.
-
 type MingGua struct {
 	Gua          gua       `json:"gua"`
 	Group        LifeGroup `json:"group"`
@@ -77,7 +76,6 @@ func computeMingGua(gender ganzhi.Gender, birthYear int) MingGua {
 }
 
 // Chart is the complete八宅合参 result.
-
 type Chart struct {
 	MingGua    MingGua          `json:"ming_gua"`
 	BaZhaiDirs baZhaiDirections `json:"ba_zhai_dirs"`

@@ -7,6 +7,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
+// MaxSeriesCount bounds the length of one flow-series request.
 const MaxSeriesCount = 50
 
 // ComputeLiuNianSeries computes a sequence of flow-year results.

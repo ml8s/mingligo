@@ -103,7 +103,10 @@ func main() {
   }
 
   birth := time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600))
-  chart := bazi.ComputeChart(birth, 116.407526, ganzhi.Male)
+  chart, err := bazi.ComputeChart(birth, 116.407526, ganzhi.Male)
+  if err != nil {
+    panic(err)
+  }
 
   data, err := json.MarshalIndent(chart, "", "  ")
   if err != nil {
@@ -193,15 +196,19 @@ The full provenance, license, fixture paths, tolerances, and known limits are in
 | Boundary | Responsibility |
 | --- | --- |
 | `pkg/*` | Domain calculations, embedded tables, and validation |
-| `examples/mingligo-api` | Official HTTP API adapter |
+| `examples/mingligo-api` | Reference HTTP adapter: one transport consumer of `pkg/*` |
 
 The library core never imports MCP SDKs, transport frameworks, product deployment,
-or judgment product code. HTTP transport is isolated in the API service. Agent-facing
+or judgment product code. HTTP transport is isolated in the reference adapter.
+Any transport (HTTP, MCP, gRPC, CLI) is an equal consumer of the same domain
+facts; the wire contract of one transport never changes the domain core. Agent-facing
 MCP aggregation belongs to Counsel, not MingliGo.
 
 ## Documentation
 
 - Documentation map: [`docs/README.md`](docs/README.md)
+- Compatibility policy: [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md)
+- Error & panic contract: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) §6
 - Time model: [`docs/TIME_MODEL.md`](docs/TIME_MODEL.md)
 - Domain packages: [`docs/domain/README.md`](docs/domain/README.md)
 - Domain overview in Chinese: [`docs/domain/README.zh-CN.md`](docs/domain/README.zh-CN.md)
@@ -213,9 +220,16 @@ MCP aggregation belongs to Counsel, not MingliGo.
 
 ```bash
 make test       # all Go tests
+make race       # all tests under the race detector
+make cover      # per-package coverage summary
+make bench      # benchmarks (bazi hot paths, tianwen)
 make check      # gofmt, lint, vet, and fact-core boundary checks
 make gate       # check + test + build
 ```
+
+CI runs the gate plus a dedicated race job and per-package coverage report on
+every pull request. A nightly workflow fuzzes the closed-symbol decode paths
+and captures benchmarks as artifacts for regression comparison.
 
 The primary tested calendar range is 1900–2100. Outside that range, callers
 should not assume historical calendar, timezone, or domain-table compatibility.

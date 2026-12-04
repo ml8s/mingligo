@@ -5,6 +5,7 @@ import "fmt"
 // Gender represents male or female, used in BaZi calculations.
 type Gender string
 
+// Male and Female are the canonical Gender wire values.
 const (
 	Male   Gender = "male"
 	Female Gender = "female"
@@ -13,6 +14,7 @@ const (
 // Gan is 天干 (heavenly gan). 1=甲 .. 10=癸.
 type Gan int
 
+// GanJia..Gui enumerate the ten heavenly gan (天干): 1=甲 .. 10=癸.
 const (
 	GanJia  Gan = 1  // 甲
 	GanYi   Gan = 2  // 乙
@@ -32,6 +34,7 @@ var ganYinYangBiao = [11]bool{false, true, false, true, false, true, false, true
 // Zhi is 地支 (earthly zhi). 1=子 .. 12=亥.
 type Zhi int
 
+// ZhiZi..Hai enumerate the twelve earthly zhi (地支): 1=子 .. 12=亥.
 const (
 	ZhiZi   Zhi = 1  // 子
 	ZhiChou Zhi = 2  // 丑
@@ -52,6 +55,7 @@ var zhiWuxingBiao = [13]Wuxing{0, WxShui, WxTu, WxMu, WxMu, WxTu, WxHuo, WxHuo, 
 // Wuxing is the five-phase element (五行). 1=木 2=火 3=土 4=金 5=水.
 type Wuxing int
 
+// WxMu..Shui enumerate the five phases (五行): 木 火 土 金 水.
 const (
 	WxMu   Wuxing = 1
 	WxHuo  Wuxing = 2
@@ -63,6 +67,7 @@ const (
 // YinYang distinguishes yin from yang.
 type YinYang bool
 
+// Yin and Yang are the YinYang truth values: 阴 / 阳.
 const (
 	Yin  YinYang = false
 	Yang YinYang = true
@@ -161,8 +166,8 @@ func SixtyToZhu(idx int) Zhu {
 }
 
 // XunKong returns the two 旬空（空亡）zhi for the 旬 that a day pillar belongs to.
-//
-// LuZhi returns the traditional Ten Stem Lu branch.
+
+// LuZhi returns the traditional Ten Stem Lu branch (禄) for a heavenly gan.
 func LuZhi(g Gan) Zhi {
 	switch g {
 	case GanJia:

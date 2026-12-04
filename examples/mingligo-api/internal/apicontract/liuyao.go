@@ -13,15 +13,23 @@ import (
 
 // Shared Liuyao request contracts are defined by internal/apicontract/liuyao.
 type (
-	LiuyaoCoinRoundsInput  = liuyaocontract.CoinRounds
-	LiuyaoYaoValuesInput   = liuyaocontract.YaoValues
+	// LiuyaoCoinRoundsInput is the request input of liuyao coin casting.
+	LiuyaoCoinRoundsInput = liuyaocontract.CoinRounds
+	// LiuyaoYaoValuesInput is the request input of liuyao value casting.
+	LiuyaoYaoValuesInput = liuyaocontract.YaoValues
+	// LiuyaoQiguaOriginInput selects the 起卦 origin mode.
 	LiuyaoQiguaOriginInput = liuyaocontract.QiguaOrigin
-	LiuyaoFocus            = liuyaocontract.Focus
-	LiuyaoQiguaContext     = liuyaocontract.QiguaContext
-	LiuyaoQiguaInput       = liuyaocontract.QiguaInput
-	LiuyaoChartInput       = liuyaocontract.ChartInput
+	// LiuyaoFocus is the 用神 focus of a liuyao request.
+	LiuyaoFocus = liuyaocontract.Focus
+	// LiuyaoQiguaContext records where/how a casting happened.
+	LiuyaoQiguaContext = liuyaocontract.QiguaContext
+	// LiuyaoQiguaInput is the request input of the liuyao_qigua capability.
+	LiuyaoQiguaInput = liuyaocontract.QiguaInput
+	// LiuyaoChartInput is the request input of the liuyao_chart capability.
+	LiuyaoChartInput = liuyaocontract.ChartInput
 )
 
+// ChartResult is the wire output of one liuyao chart capability.
 type ChartResult = liuyaocontract.ChartResult
 
 // liuyaoResolveFocus only validates the wire shape and delegates the命理

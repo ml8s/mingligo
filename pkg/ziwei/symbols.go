@@ -7,11 +7,10 @@ import (
 
 // ShenSha is a ziwei-domain symbol for an adjective star (杂曜/神煞).
 // Every value has a stable display name and a reverse mapping.
-
 type ShenSha int
 
+// 年支系
 const (
-	// 年支系
 	ssHuaGai   ShenSha = iota // 华盖
 	ssXianChi                 // 咸池
 	ssGuChen                  // 孤辰
@@ -79,6 +78,7 @@ func decodeShenSha(v ShenSha) string {
 	return ""
 }
 
+// MarshalJSON decodes a ShenSha into its display name for JSON.
 func (s ShenSha) MarshalJSON() ([]byte, error) { return []byte(`"` + decodeShenSha(s) + `"`), nil }
 
 func encodeShenSha(name string) (ShenSha, bool) {
@@ -92,7 +92,6 @@ func encodeShenSha(name string) (ShenSha, bool) {
 
 // FlowStarKind is the period-independent kind of a flow star (禄/羊/陀/…),
 // defined once in the ziwei domain with a stable rank for display ordering.
-
 type FlowStarKind int
 
 const (
@@ -121,9 +120,9 @@ func encodeFlowStarKind(name string) (FlowStarKind, bool) {
 }
 
 // Brightness level: 0=庙 1=旺 2=利 3=平 4=陷.
-
 type Brightness int
 
+// Miao..Xian enumerate the brightness stages (庙旺得利平陷) in decay order.
 const (
 	Miao Brightness = iota
 	Wang
@@ -141,7 +140,6 @@ var brightnessNames = [7]string{"庙", "旺", "得", "利", "平", "陷", "不"}
 func decodeBrightness(v Brightness) string { return brightnessNames[v] }
 
 // GongIndex identifies one of 12 palaces (0=命宫 … 11=父母).
-
 type GongIndex int
 
 // decodeGongIndex decodes a GongIndex symbol into its display text (authoritative mapping).
@@ -153,10 +151,12 @@ func decodeGongIndex(v GongIndex) string {
 	return gongLabels[v]
 }
 
+// MarshalJSON decodes a GongIndex into its palace name for JSON.
 func (p GongIndex) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeGongIndex(p))
 }
 
+// UnmarshalJSON parses a GongIndex from its palace name; unknown names fail.
 func (p *GongIndex) UnmarshalJSON(data []byte) error {
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
@@ -172,11 +172,11 @@ func (p *GongIndex) UnmarshalJSON(data []byte) error {
 }
 
 // StarIndex enumerates all stars (main + minor).
-
 type StarIndex int
 
 // 14 main stars.
 
+// ZiWei..PoJun enumerate the fourteen major stars (主星) in canonical order.
 const (
 	ZiWei     StarIndex = iota // 0  紫微
 	TianJi                     // 1  天机
@@ -196,6 +196,7 @@ const (
 
 // Minor stars (0.6).
 
+// LuCun and the following block enumerate the auxiliary stars (辅佐煞曜).
 const (
 	LuCun StarIndex = iota + 14
 	TianKui
@@ -237,10 +238,12 @@ func decodeStarIndex(v StarIndex) string {
 	return starNames[v]
 }
 
+// MarshalJSON decodes a StarIndex into its star name for JSON.
 func (s StarIndex) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeStarIndex(s))
 }
 
+// UnmarshalJSON parses a StarIndex from its star name; unknown names fail.
 func (s *StarIndex) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -250,7 +253,6 @@ func (s *StarIndex) UnmarshalJSON(data []byte) error {
 }
 
 // MarshalText 使 StarIndex 作为 map key 时序列化为星名（Go json 的 map key 只认 TextMarshaler）。
-
 func (s StarIndex) MarshalText() ([]byte, error) {
 	name, ok := starNames[s]
 	if !ok {
@@ -260,7 +262,6 @@ func (s StarIndex) MarshalText() ([]byte, error) {
 }
 
 // UnmarshalText 使 StarIndex 作为 map key 时可从星名反序列化。
-
 func (s *StarIndex) UnmarshalText(b []byte) error {
 	return s.fromName(string(b))
 }
@@ -276,9 +277,9 @@ func (s *StarIndex) fromName(name string) error {
 }
 
 // JuShu is the five-element bureau number (2/3/4/5/6).
-
 type JuShu int
 
+// JuWater..JuEarth enumerate the five 五行局 (water=2 .. earth=6).
 const (
 	JuWater JuShu = 2 // 水二局
 	JuWood  JuShu = 3
@@ -301,10 +302,12 @@ func decodeJuShu(v JuShu) string {
 	return juShuCodes[v]
 }
 
+// MarshalJSON decodes a JuShu into its 局 name for JSON.
 func (j JuShu) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeJuShu(j))
 }
 
+// UnmarshalJSON parses a JuShu from its 局 name; unknown names fail.
 func (j *JuShu) UnmarshalJSON(data []byte) error {
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
@@ -342,9 +345,9 @@ var juShuNames = map[JuShu]string{
 func juShuName(j JuShu) string { return juShuNames[j] }
 
 // SiHua is one of the four transformations.
-
 type SiHua string
 
+// HuaLu..HuaJi enumerate the four transformations (四化) display texts.
 const (
 	HuaLu   SiHua = "禄"
 	HuaQuan SiHua = "权"
@@ -354,12 +357,12 @@ const (
 
 // FlowStar is a flow-period star symbol: a stable kind plus its display name.
 // It keeps the 命理 kind symbolic while carrying the period-prefixed text.
-
 type FlowStar struct {
 	Kind FlowStarKind
 	Name string
 }
 
+// MarshalJSON emits the period-prefixed display name of the flow star.
 func (f FlowStar) MarshalJSON() ([]byte, error) {
 	return []byte(`"` + f.Name + `"`), nil
 }
@@ -400,14 +403,20 @@ func flowStarOf(sid StarIndex, name string) FlowStar {
 // ChangShengStage, BoShiStage, JiangQianStage, SuiQianStage are the four
 // twelve-stage cycles attached to palaces. Values are the stable display names.
 
+// ChangShengStage is the 长生十二神 stage display name.
 type ChangShengStage string
+
+// BoShiStage is the 博士十二神 stage display name.
 type BoShiStage string
+
+// JiangQianStage is the 将前十二神 stage display name.
 type JiangQianStage string
+
+// SuiQianStage is the 岁前十二神 stage display name.
 type SuiQianStage string
 
 // BrightnessGroup is the 亮度分组 of a star: a coarse classification of its
 // Brightness used by factor matching. Its value IS the stable display text.
-
 type BrightnessGroup string
 
 const (
@@ -431,7 +440,6 @@ func brightnessGroupOf(b Brightness) BrightnessGroup {
 
 // MajorStarState is a palace's 主星配置: whether it has no major star, exactly
 // one, or multiple. Its value IS the stable display text.
-
 type MajorStarState string
 
 const (
@@ -440,6 +448,7 @@ const (
 	majorStarMulti  MajorStarState = "多主星"
 )
 
+// MarshalJSON decodes an Brightness value into its display text for JSON.
 func (b Brightness) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeBrightness(b))
 }
@@ -455,7 +464,8 @@ func encodeBrightness(s string) (Brightness, bool) {
 	return Miao, false
 }
 
-func (v *ShenSha) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a ShenSha from its display text; unknown names fail.
+func (s *ShenSha) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -464,11 +474,12 @@ func (v *ShenSha) UnmarshalJSON(data []byte) error {
 	if !ok || decodeShenSha(decoded) != name {
 		return fmt.Errorf("unknown ziwei shensha %q", name)
 	}
-	*v = decoded
+	*s = decoded
 	return nil
 }
 
-func (v *Brightness) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a Brightness from its display text; unknown names fail.
+func (b *Brightness) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -477,10 +488,11 @@ func (v *Brightness) UnmarshalJSON(data []byte) error {
 	if !ok || decodeBrightness(decoded) != name {
 		return fmt.Errorf("unknown brightness %q", name)
 	}
-	*v = decoded
+	*b = decoded
 	return nil
 }
 
+// UnmarshalJSON parses a FlowStar from its display text; unknown names fail.
 func (f *FlowStar) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {

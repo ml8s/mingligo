@@ -56,19 +56,21 @@ func computeDongYaoRelations(p Chart, yongShenType YongShen) []DongYaoRelation {
 			rel.Relations = append(rel.Relations, item)
 		}
 
-		if ganzhi.Sheng(dWuxing, yWuxing) {
+		switch {
+		case ganzhi.Sheng(dWuxing, yWuxing):
 			appendRelation(RelationShengYong)
-		} else if ganzhi.Ke(dWuxing, yWuxing) {
+		case ganzhi.Ke(dWuxing, yWuxing):
 			appendRelation(RelationKeYong)
-		} else if dWuxing == yWuxing {
+		case dWuxing == yWuxing:
 			appendRelation(RelationBiHe)
 		}
 		if yongZhi > 0 && ganzhi.IsLiuChong(dLine.Zhi, yongZhi) {
 			appendRelation(RelationChongYong)
 		}
-		if ganzhi.Sheng(dWuxing, yuanWuxing) {
+		switch {
+		case ganzhi.Sheng(dWuxing, yuanWuxing):
 			appendRelation(RelationShengYuan)
-		} else if ganzhi.Ke(dWuxing, yuanWuxing) {
+		case ganzhi.Ke(dWuxing, yuanWuxing):
 			appendRelation(RelationKeYuan)
 		}
 		if ganzhi.Sheng(dWuxing, jiWuxing) {

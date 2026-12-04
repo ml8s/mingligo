@@ -133,7 +133,9 @@ func TestBuiltin_Municipality(t *testing.T) {
 func TestBuiltin_DataIntegrity(t *testing.T) {
 	// 校验内嵌数据完整性：条目数、经纬度合法、region 非空
 
-	geoOnce.Do(loadGeo)
+	if err := ensureGeo(); err != nil {
+		t.Fatalf("load geo: %v", err)
+	}
 	if len(geo.Counties) < 2800 {
 		t.Errorf("counties = %d, want >= 2800", len(geo.Counties))
 	}
@@ -317,7 +319,9 @@ func TestResolveCandidates_LimitAndDedup(t *testing.T) {
 }
 
 func TestBuiltinChinaRecordsHaveTimezones(t *testing.T) {
-	geoOnce.Do(loadGeo)
+	if err := ensureGeo(); err != nil {
+		t.Fatalf("load geo: %v", err)
+	}
 	for _, table := range [][]geoRecord{geo.Counties, geo.Cities} {
 		for _, record := range table {
 			if record.TZ != "Asia/Shanghai" {

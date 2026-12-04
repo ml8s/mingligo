@@ -1,8 +1,6 @@
 package ziwei
 
 import (
-	"fmt"
-
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -47,16 +45,13 @@ func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart
 
 // ComputeChart is the standard-time entry for new callers. The default lunar
 // basis is the local astronomical calendar, which aligns each locality.
-
 func ComputeChart(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
 ) (Chart, error) {
-	if longitude < -180 || longitude > 180 {
-		return Chart{}, fmt.Errorf(
-			"longitude must be within [-180,180], got %v", longitude,
-		)
+	if err := tianwen.CheckLongitude(longitude); err != nil {
+		return Chart{}, err
 	}
 	return computeChartWithBasis(standard, longitude, gender, tianwen.LunarBasisLocalAstronomical)
 }

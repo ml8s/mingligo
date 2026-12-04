@@ -19,7 +19,6 @@ func hongLuanPos(zhi Zhi) int {
 // LiuYueJie locates the flow lunar month: the observer's standard clock and
 // civil selection date, the lunar date, the month boundary, and the calendar
 // interval that disambiguates leap months. Values are human-readable.
-
 type LiuYueJie struct {
 	StandardTime    string            `json:"standard_time"`
 	StartDate       string            `json:"start_date"`
@@ -31,6 +30,7 @@ type LiuYueJie struct {
 	FlowMonth       LunarMonth        `json:"liu_yue_choice"`
 }
 
+// LiuYue is one flow-month result with its selector and lunar period.
 type LiuYue struct {
 	MingGong   GongIndex            `json:"ming_gong"`
 	LiuMingZhi Zhi                  `json:"liu_ming_zhi"`
@@ -42,12 +42,12 @@ type LiuYue struct {
 }
 
 // FlowMonthPeriod separates calendar truth from the Ziwei flow-month choice.
-
 type FlowMonthPeriod struct {
 	CalendarPeriod LunarMonthPeriod `json:"calendar_period"`
 	FlowMonth      LunarMonth       `json:"flow_month"`
 }
 
+// LunarMonthPeriod is the lunar month window of a flow month.
 type LunarMonthPeriod struct {
 	Year     int    `json:"year"`
 	Month    int    `json:"month"`
@@ -57,6 +57,7 @@ type LunarMonthPeriod struct {
 	DayEnd   int    `json:"day_end"`
 }
 
+// LunarMonth is the lunar month label facts of a flow month.
 type LunarMonth struct {
 	Year  int  `json:"year"`
 	Month int  `json:"month"`
@@ -223,13 +224,13 @@ func liuMinorShort(prefix string) map[StarIndex]string {
 
 // LiuRiJie locates the flow day: the observer's standard clock and civil date,
 // plus the lunar date. Values are human-readable.
-
 type LiuRiJie struct {
 	StandardTime string            `json:"standard_time"`
 	StandardDate string            `json:"standard_date"`
 	Lunar        tianwen.LunarDate `json:"lunar"`
 }
 
+// LiuRi is one flow-day result with its selector facts.
 type LiuRi struct {
 	MingGong   GongIndex            `json:"ming_gong"`
 	LiuMingZhi Zhi                  `json:"liu_ming_zhi"`
@@ -318,7 +319,6 @@ func computeLiuRiWith(ctx FlowContext, target tianwen.LunarDate, p tianwen.Lunar
 
 // LiuShiChen locates the flow hour: the observer's standard clock and civil
 // date, the lunar date, and the true-solar 时辰. Values are human-readable.
-
 type LiuShiChen struct {
 	StandardTime string            `json:"standard_time"`
 	StandardDate string            `json:"standard_date"`
@@ -326,6 +326,7 @@ type LiuShiChen struct {
 	Shichen      string            `json:"shichen"`
 }
 
+// LiuShi is one flow-hour result with its 时辰 facts.
 type LiuShi struct {
 	MingGong   GongIndex            `json:"ming_gong"`
 	LiuMingZhi Zhi                  `json:"liu_ming_zhi"`

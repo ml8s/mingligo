@@ -787,7 +787,7 @@ func loadCatalog() error {
 	}
 
 	defaultMethod := Method{Scope: defaultScope, School: defaultSchool, Dingju: defaultDingju}
-	if _, err := validateMethodFields(defaultMethod.Scope, defaultMethod.School, defaultMethod.Dingju, "", "", 0, 0); err != nil {
+	if _, err := validateMethodFieldsInner(defaultMethod.Scope, defaultMethod.School, defaultMethod.Dingju, "", "", 0, 0); err != nil {
 		return fmt.Errorf("load catalog: invalid default method: %w", err)
 	}
 	if table.MonthDingju.Direction != "retreat" || !table.MonthDingju.YinDun || !table.YearDingju.YinDun {

@@ -10,7 +10,6 @@ import (
 // LunarReference assigns astronomical instants to civil dates for the Chinese
 // lunisolar calendar. It is the only timezone-bearing layer in the calendar:
 // new moons, solar terms, and winter solstices stay absolute instants.
-
 type LunarReference struct {
 	id  string
 	loc *time.Location
@@ -137,7 +136,6 @@ func (r *LunarReference) leapMonthK(currentYearMonth11K, nextYearMonth11K float6
 
 // SolarDateToLunar converts a civil solar date to the Chinese lunar date. The
 // date is taken as given; month/leap boundaries follow this reference.
-
 func (r *LunarReference) SolarDateToLunar(date Date) LunarDate {
 	gDayJD := r.dateToJD(date)
 	targetK := math.Round(r.approximateK(date))
@@ -191,7 +189,6 @@ func (r *LunarReference) SolarDateToLunar(date Date) LunarDate {
 
 // DateFromLunar converts a Chinese lunar date to the civil date assigned
 // by this reference.
-
 func (r *LunarReference) DateFromLunar(ld LunarDate) (Date, error) {
 	targetK, ok := r.findLunarMonthInLunarYear(ld.Year, ld.Month, ld.Leap)
 	if !ok {

@@ -12,7 +12,7 @@ func TestBanHe_19810826(t *testing.T) {
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiZi},
 		Shi:  ganzhi.Zhu{Gan: ganzhi.GanJi, Zhi: ganzhi.ZhiChou},
 	}
-	chart := canonicalChart(bz, ganzhi.Male, 1981)
+	chart := canonicalChart(t, bz, ganzhi.Male, 1981)
 	detection := detectRelations(chart.ToBazi())
 
 	// Oracle detects: 酉丑半合金局 (year+hour), 申子半合水局 (month+day)
@@ -59,7 +59,7 @@ func TestBanHe_RequiresMiddleBranch(t *testing.T) {
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiSi},
 		Shi:  ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiWei},
 	}
-	detection := detectRelations(canonicalChart(bz, ganzhi.Male, 2000).ToBazi())
+	detection := detectRelations(canonicalChart(t, bz, ganzhi.Male, 2000).ToBazi())
 	for _, partial := range detection.SanHePartial {
 		if zhiSliceEqual(partial.Branches, []ganzhi.Zhi{ganzhi.ZhiSi, ganzhi.ZhiChou}) || zhiSliceEqual(partial.Branches, []ganzhi.Zhi{ganzhi.ZhiZi, ganzhi.ZhiChen}) {
 			t.Fatalf("missing-middle pair %v must not be 半合; got %#v", partial.Branches, detection.SanHePartial)

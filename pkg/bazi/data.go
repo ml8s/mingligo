@@ -577,15 +577,26 @@ func loadShensha() error {
 		yinChaYangCuo[ganzhi.SixtyCycleIndex(gan, zhi)] = struct{}{}
 	}
 
+	springAutumn, err := parseZhis(data.TongZi.Season["spring_autumn"])
+	if err != nil {
+		return fmt.Errorf("tong_zi season spring_autumn: %w", err)
+	}
+	summerWinter, err := parseZhis(data.TongZi.Season["summer_winter"])
+	if err != nil {
+		return fmt.Errorf("tong_zi season summer_winter: %w", err)
+	}
 	tongZiSeason = map[int][]ganzhi.Zhi{
-		0: parseZhis(data.TongZi.Season["spring_autumn"]),
-		1: parseZhis(data.TongZi.Season["summer_winter"]),
-		2: parseZhis(data.TongZi.Season["spring_autumn"]),
-		3: parseZhis(data.TongZi.Season["summer_winter"]),
+		0: springAutumn,
+		1: summerWinter,
+		2: springAutumn,
+		3: summerWinter,
 	}
 	tongZiNayin = make(map[ganzhi.Wuxing][]ganzhi.Zhi)
 	for elements, branches := range data.TongZi.Nayin {
-		zhis := parseZhis(branches)
+		zhis, err := parseZhis(branches)
+		if err != nil {
+			return fmt.Errorf("tong_zi nayin branches: %w", err)
+		}
 		for _, r := range elements {
 			element, err := ganzhi.EncodeWuxing(string(r))
 			if err != nil {
@@ -632,16 +643,16 @@ func parseGans(values []string) ([]ganzhi.Gan, error) {
 	return out, nil
 }
 
-func parseZhis(values []string) []ganzhi.Zhi {
+func parseZhis(values []string) ([]ganzhi.Zhi, error) {
 	out := make([]ganzhi.Zhi, 0, len(values))
 	for _, value := range values {
 		zhi, err := ganzhi.EncodeZhi(value)
 		if err != nil {
-			panic(fmt.Sprintf("bazi: parse zhi %q: %v", value, err))
+			return nil, fmt.Errorf("bazi: parse zhi %q: %w", value, err)
 		}
 		out = append(out, zhi)
 	}
-	return out
+	return out, nil
 }
 
 func loadRideRigui() error {

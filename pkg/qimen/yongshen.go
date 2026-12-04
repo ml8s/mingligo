@@ -9,7 +9,6 @@ import (
 )
 
 // YongShenSymbol 表示一个奇门事象用神符号（门/星/神/干）。
-
 type YongShenSymbol struct {
 	Door   *DoorIndex   `json:"men,omitempty"`  // 事象门
 	Star   *StarIndex   `json:"xing,omitempty"` // 事象星
@@ -60,7 +59,6 @@ func parseGan(s string) (ganzhi.Gan, bool) {
 }
 
 // SymbolResult 单个用神符号的落宫状态。
-
 type SymbolResult struct {
 	Symbol         string       `json:"symbol"`
 	Palace         GongIndex    `json:"gong"`
@@ -72,7 +70,6 @@ type SymbolResult struct {
 // YongShenResult 奇门用神领域对象（用神符号组合落宫状态 + 年命干）。
 // 奇门用神是问事符号体系，与八字用神候选（扶抑/调候）及格局证据（ge_ju）完全无关。
 // 求测人定位（日干/时干落宫、生克）由排盘固有字段提供，见 Chart 顶层字段。
-
 type YongShenResult struct {
 	NianGanPalace    *GongIndex     `json:"nian_gan_gong,omitempty"` // 年命干落宫（需 birth_date；甲遁看六仪遁宫）
 	NianGanGongFacts []GanGongFact  `json:"nian_gan_gong_facts,omitempty"`

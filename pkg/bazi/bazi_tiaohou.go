@@ -5,7 +5,6 @@ import (
 )
 
 // TiaoHou is the internal 穷通宝鉴 climate-adjustment result.
-
 type TiaoHou struct {
 	Season             string
 	PrimaryWuxing      string

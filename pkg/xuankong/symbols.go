@@ -1,9 +1,9 @@
 package xuankong
 
 // Yuan is the closed set of the three 60-year 元 of 三元九运.
-
 type Yuan string
 
+// YuanShang, YuanZhong, and YuanXia are the three 元 display texts.
 const (
 	YuanShang Yuan = "上元"
 	YuanZhong Yuan = "中元"
@@ -11,9 +11,9 @@ const (
 )
 
 // YunName is the closed set of the nine 20-year 运 names.
-
 type YunName string
 
+// Yun1..Yun9 enumerate the nine 20-year 运 names.
 const (
 	Yun1 YunName = "一运"
 	Yun2 YunName = "二运"
@@ -30,9 +30,9 @@ var yunNames = [...]YunName{"", Yun1, Yun2, Yun3, Yun4, Yun5, Yun6, Yun7, Yun8, 
 
 // RecitationLayer names a 伏吟/反吟 finding on one flying-star layer (or the
 // whole chart). The value is the stable display text.
-
 type RecitationLayer string
 
+// RecitationPeriodFuYin..RecitationAllFuYin enumerate the 伏吟 layers.
 const (
 	RecitationPeriodFuYin    RecitationLayer = "运盘伏吟"
 	RecitationMountainFuYin  RecitationLayer = "山星伏吟"

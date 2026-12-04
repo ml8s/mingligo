@@ -111,7 +111,10 @@ func TestBaziMultiOracleGolden_AllTermBoundaries(t *testing.T) {
 			if i%2 == 1 {
 				gender = ganzhi.Female
 			}
-			chart := computeChartFromTimes(time.Time(birth), time.Time(birth), gender)
+			chart, err := computeChartFromTimes(time.Time(birth), time.Time(birth), gender)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 
 			got := fmt.Sprintf(
 				"%s%s %s%s %s%s %s%s",

@@ -7,11 +7,13 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
+// RelatedSymbol is one palace symbol related to the 用神.
 type RelatedSymbol struct {
 	Symbol string `json:"symbol"`
 	Role   string `json:"role"`
 }
 
+// YingQiCandidate is one 应期 rule hit with its related symbols.
 type YingQiCandidate struct {
 	Type      YingQiRuleType  `json:"ying_qi_kind"`
 	Mechanism string          `json:"mechanism"`
@@ -21,12 +23,14 @@ type YingQiCandidate struct {
 	Dates     []YingQiDate    `json:"dates"`
 }
 
+// YingQiDate is one trigger date with its match kind.
 type YingQiDate struct {
 	Date   string          `json:"trigger_date"`
 	Branch string          `json:"zhi"`
 	Match  YingQiMatchKind `json:"match"`
 }
 
+// YingQi groups all 应期 rule candidates (evidence, not verdicts).
 type YingQi struct {
 	Candidates []YingQiCandidate `json:"candidates"`
 }

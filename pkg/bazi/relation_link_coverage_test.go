@@ -16,7 +16,10 @@ func TestRelationLinksPointToCanonicalGuanXi(t *testing.T) {
 		{"辛巳", "癸酉", "甲卯", "庚辰"},
 	}
 	for _, pillars := range cases {
-		chart := ComputeChartFromCore(pillarsCoreFromStrings(t, pillars))
+		chart, err := ComputeChartFromCore(pillarsCoreFromStrings(t, pillars))
+		if err != nil {
+			t.Fatalf("compute chart: %v", err)
+		}
 		ids := make(map[string]bool, len(chart.GuanXi))
 		for _, fact := range chart.GuanXi {
 			ids[fact.ID] = true

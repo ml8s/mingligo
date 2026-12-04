@@ -1,10 +1,16 @@
 package shared
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 	"time"
 )
+
+// ErrInvalidInput marks request values rejected by the wire-contract mapping
+// stage (malformed standard time, disallowed timezones, unknown places).
+// The HTTP server classifies it as a client error via errors.Is.
+var ErrInvalidInput = errors.New("invalid request input")
 
 // MaxSeriesCount is the unified upper bound for batch time-series queries.
 const MaxSeriesCount = 50
@@ -32,13 +38,15 @@ type NatalSubject struct {
 func ParseStandardTime(value StandardTime) (time.Time, *time.Location, error) {
 	if strings.HasSuffix(string(value), "-00:00") {
 		return time.Time{}, nil, fmt.Errorf(
-			"standard_time must use a known RFC3339 offset; -00:00 means unknown offset",
+			"%w: standard_time must use a known RFC3339 offset; -00:00 means unknown offset",
+			ErrInvalidInput,
 		)
 	}
 	at, err := time.Parse(time.RFC3339Nano, string(value))
 	if err != nil {
 		return time.Time{}, nil, fmt.Errorf(
-			"standard_time must be RFC3339 with a known offset, got %q: %w", value, err,
+			"%w: standard_time must be RFC3339 with a known offset, got %q: %v",
+			ErrInvalidInput, value, err,
 		)
 	}
 	return at, at.Location(), nil

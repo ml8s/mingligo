@@ -1,4 +1,4 @@
-// Package API contract owns shared ganzhi wire schema constraints.
+// Package ganzhi owns the shared ganzhi wire schema constraints for the HTTP contract.
 package ganzhi
 
 import (

@@ -8,6 +8,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
+// JieQiLongitudes lists the 24 solar-term longitudes in JieQi order (0=立春).
 var JieQiLongitudes = [24]float64{315, 330, 345, 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300}
 
 var solarTermLongitudes = func() [12]float64 {
@@ -99,7 +100,7 @@ func julianDay(year, month, day int) float64 {
 
 // julianDayHMS returns the Julian Day with hour/minute/second precision.
 
-func julianDayHMS(year, month, day, hour, min, sec int) float64 {
+func julianDayHMS(year, month, day, hour, minute, sec int) float64 {
 	if month <= 2 {
 		year--
 		month += 12
@@ -108,7 +109,7 @@ func julianDayHMS(year, month, day, hour, min, sec int) float64 {
 	jd := float64(int(365.25*float64(year+4716)) + int(30.6001*float64(month+1)) + day + (2 - A + A/4) - 1524)
 	// 加时刻（UTC 当天的时分秒转小数天，减 0.5 对齐儒略日中午起算）
 
-	jd += (float64(hour)-12)/24.0 + float64(min)/1440.0 + float64(sec)/86400.0
+	jd += (float64(hour)-12)/24.0 + float64(minute)/1440.0 + float64(sec)/86400.0
 	return jd
 }
 

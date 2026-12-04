@@ -6,6 +6,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
 )
 
 // loadTimezone loads an explicit IANA timezone. Fixed offsets, Local, and bare
@@ -16,7 +18,7 @@ func loadTimezone(value string) (*time.Location, error) {
 	}
 
 	if strings.EqualFold(value, "Local") {
-		return nil, fmt.Errorf("timezone %q is not allowed", value)
+		return nil, fmt.Errorf("%w: timezone %q is not allowed", shared.ErrInvalidInput, value)
 	}
 
 	if cached, ok := timezoneCache.get(value); ok {
@@ -24,7 +26,7 @@ func loadTimezone(value string) (*time.Location, error) {
 	}
 	loc, err := time.LoadLocation(value)
 	if err != nil {
-		return nil, fmt.Errorf("invalid timezone %q: %w", value, err)
+		return nil, fmt.Errorf("%w: invalid timezone %q: %v", shared.ErrInvalidInput, value, err)
 	}
 	timezoneCache.put(value, loc)
 

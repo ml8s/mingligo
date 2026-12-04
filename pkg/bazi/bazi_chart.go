@@ -6,6 +6,7 @@ import (
 
 // --- per-pillar data ---
 
+// HiddenStemProjection is one hidden stem with its 主气/中气/余气 roles.
 type HiddenStemProjection struct {
 	Main  ganzhi.Gan  `json:"main"`
 	Mid   *ganzhi.Gan `json:"mid"`
@@ -30,6 +31,7 @@ type Pillar struct {
 	SelfHeName     string               `json:"self_he_name"`
 }
 
+// TenGodProjection is a hidden stem's ten-god reading relative to the day master.
 type TenGodProjection struct {
 	ShiShen ganzhi.ShiShen `json:"shi_shen"`
 	Name    string         `json:"name"`
@@ -109,6 +111,7 @@ type ShenShaSchool struct {
 	Policy        string   `json:"policy"`
 }
 
+// ToBazi reduces the chart to its four pillars.
 func (c Chart) ToBazi() ganzhi.Bazi {
 	return ganzhi.Bazi{
 		Nian: c.Nian.Zhu,
@@ -117,6 +120,8 @@ func (c Chart) ToBazi() ganzhi.Bazi {
 		Shi:  c.Shi.Zhu,
 	}
 }
+
+// NaYinArray returns the four pillars' NaYin names in pillar order.
 func (c Chart) NaYinArray() [4]string {
 	return [4]string{c.Nian.NaYin, c.Yue.NaYin, c.Ri.NaYin, c.Shi.NaYin}
 }

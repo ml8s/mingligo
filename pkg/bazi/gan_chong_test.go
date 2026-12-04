@@ -60,7 +60,10 @@ func TestGanChong_ClassicPairsAndPositions(t *testing.T) {
 
 func TestGanChong_GuanXiDistinguishTightPairs(t *testing.T) {
 	chart := pillarsCoreFromStrings(t, []string{"甲子", "丙寅", "庚午", "壬申"})
-	full := ComputeChartFromCore(chart)
+	full, err := ComputeChartFromCore(chart)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	type relationKey struct {
 		Kind  string
 		Group string

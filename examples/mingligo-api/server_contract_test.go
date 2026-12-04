@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func newTestServer(t *testing.T) *httptest.Server {
+func newTestHandler(t *testing.T) http.Handler {
 	t.Helper()
 	t.Setenv("BASE_PATH", "/mingligo/api")
 	server, basePath, err := newServer([]byte(`{"openapi":"3.1.0","paths":{}}`))
@@ -18,12 +18,11 @@ func newTestServer(t *testing.T) *httptest.Server {
 	if basePath != "/mingligo/api" {
 		t.Fatalf("base path = %q", basePath)
 	}
-	return httptest.NewServer(server)
+	return server
 }
 
 func TestAPIContractErrors(t *testing.T) {
-	srv := newTestServer(t)
-	defer srv.Close()
+	handler := newTestHandler(t)
 
 	tests := []struct {
 		name         string
@@ -61,18 +60,14 @@ func TestAPIContractErrors(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			req, err := http.NewRequest(tt.method, srv.URL+tt.path, bytes.NewReader([]byte(tt.body)))
-			if err != nil {
-				t.Fatal(err)
-			}
+			req := httptest.NewRequest(tt.method, tt.path, bytes.NewReader([]byte(tt.body)))
 			if tt.contentType != "" {
 				req.Header.Set("Content-Type", tt.contentType)
 			}
 			req.Header.Set("X-Request-Id", "test-request-id")
-			resp, err := http.DefaultClient.Do(req)
-			if err != nil {
-				t.Fatal(err)
-			}
+			rec := httptest.NewRecorder()
+			handler.ServeHTTP(rec, req)
+			resp := rec.Result()
 			defer func() { _ = resp.Body.Close() }()
 			if resp.StatusCode != tt.wantStatus {
 				t.Fatalf("status = %d, want %d", resp.StatusCode, tt.wantStatus)
@@ -106,13 +101,14 @@ func TestAPIContractErrors(t *testing.T) {
 }
 
 func TestSuccessfulResponseContract(t *testing.T) {
-	srv := newTestServer(t)
-	defer srv.Close()
+	handler := newTestHandler(t)
 
-	resp, err := http.Post(srv.URL+"/mingligo/api/time_now", "application/json", bytes.NewReader([]byte(`{"timezone":"Asia/Shanghai"}`)))
-	if err != nil {
-		t.Fatal(err)
-	}
+	req := httptest.NewRequest(http.MethodPost, "/mingligo/api/time_now",
+		bytes.NewReader([]byte(`{"timezone":"Asia/Shanghai"}`)))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	resp := rec.Result()
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("status = %d", resp.StatusCode)
@@ -130,13 +126,12 @@ func TestSuccessfulResponseContract(t *testing.T) {
 }
 
 func TestSecurityHeaders(t *testing.T) {
-	srv := newTestServer(t)
-	defer srv.Close()
+	handler := newTestHandler(t)
 
-	resp, err := http.Get(srv.URL + "/healthz")
-	if err != nil {
-		t.Fatal(err)
-	}
+	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	resp := rec.Result()
 	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("status = %d", resp.StatusCode)

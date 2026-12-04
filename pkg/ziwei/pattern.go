@@ -1,5 +1,6 @@
 package ziwei
 
+// Pattern is one named 紫微格局 matched on a chart.
 type Pattern struct {
 	Name string `json:"name"`
 }

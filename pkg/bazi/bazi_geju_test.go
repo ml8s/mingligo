@@ -262,7 +262,10 @@ func TestGeJu_RealCharts(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			stgt := time.Time(tt.birthTime)
 			st := tianwen.ApparentSolarFromCivil(tt.birthTime, 116.4, 8)
-			chart := computeChartFromTimes(stgt, st, tt.gender)
+			chart, err := computeChartFromTimes(stgt, st, tt.gender)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			geJu := chart.GeJu
 			if string(geJu.Pattern) != tt.wantPattern {
 				t.Errorf("Pattern = %q, want %q\n  note: %s", geJu.Pattern, tt.wantPattern, tt.note)

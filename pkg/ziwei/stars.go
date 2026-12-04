@@ -25,7 +25,7 @@ func findZiwei(ju JuShu, lunarDay int) int {
 
 // anXingIdxToPalace converts iztro 寅=0 index to Mingli gong index.
 func anXingIdxToPalace(anXingIdx int, mingZhi Zhi) GongIndex {
-	anXingIdx = anXingIdx % 12
+	anXingIdx %= 12
 	if anXingIdx < 0 {
 		anXingIdx += 12
 	}

@@ -9,13 +9,16 @@ import (
 	"github.com/ml8s/mingligo/pkg/qimen"
 )
 
-// Qimen wire contracts are defined by internal/apicontract/qimen.
+// QimenChartInput is the request input of the qimen_chart capability.
 type (
-	QimenChartInput  = qimencontract.ChartInput
+	// QimenChartInput is the request input of the qimen_chart capability.
+	QimenChartInput = qimencontract.ChartInput
+	// QimenChartOutput is the wire output of the qimen_chart capability.
 	QimenChartOutput = qimencontract.ChartOutput
 )
 
 // QimenChart computes a qimen chart for an explicitly selected method.
+// QimenChartInput is the request input of the qimenchart capability.
 func QimenChart(_ context.Context, input QimenChartInput) (QimenChartOutput, error) {
 	at, _, err := shared.ParseStandardTime(input.StandardTime)
 	if err != nil {

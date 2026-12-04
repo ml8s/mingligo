@@ -67,6 +67,7 @@ func IsZhiHe(a, b Zhi) bool {
 
 // IsTripleHe returns true if the two zhi belong to the same 三合 group.
 // IsTripleHui returns true if the two zhi belong to the same 三会 group.
+
 // ChongZhi returns the zhi that forms a 六冲 pair with z (子↔午, 丑↔未, ...).
 func ChongZhi(z Zhi) Zhi {
 	return Zhi((int(z)+5)%12 + 1)

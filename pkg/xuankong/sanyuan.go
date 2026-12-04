@@ -10,7 +10,6 @@ const baseYear = 1864 // 上元一运起始年
 const periodLength = 20
 
 // SanYuanYun holds the 三元九运 classification for a given year.
-
 type SanYuanYun struct {
 	Year         int     `json:"year"`
 	Yuan         Yuan    `json:"yuan"`       // 上元/中元/下元

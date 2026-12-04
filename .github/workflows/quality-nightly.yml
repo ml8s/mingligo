@@ -1,0 +1,77 @@
+name: Quality nightly
+
+# Nightly deep-quality runs: Go fuzzing over the closed-symbol decode paths
+# and lunar projections, plus benchmark capture for regression comparison.
+# Bench artifacts are compared with benchstat between runs of interest; the
+# workflow keeps them visible without gating on machine-dependent timings.
+on:
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-nightly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fuzz:
+    name: Fuzz closed-symbol decode paths
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Fuzz each target for a bounded time
+        run: |
+          set -euo pipefail
+          targets=(
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseGender$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseGan$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseZhi$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseWuxing$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzNayinWuxing$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseShiShen$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzShiShenUnmarshalJSON$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseYinYang$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzWuxingUnmarshalJSON$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzGanUnmarshalJSON$'"
+            "./pkg/ganzhi -run '^$' -fuzz '^FuzzZhiUnmarshalJSON$'"
+            "./pkg/liuyao -run '^$' -fuzz '^FuzzShakeCoins$'"
+            "./pkg/tianwen -run '^$' -fuzz '^FuzzLunarDateAt$'"
+          )
+          for t in "${targets[@]}"; do
+            echo "::group::fuzz $t"
+            go test "$t" -fuzztime=60s
+            echo "::endgroup::"
+          done
+
+  bench:
+    name: Capture benchmarks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+      - name: Run benchmarks
+        run: |
+          go test -bench=. -benchmem -benchtime=2s -run='^$' ./pkg/bazi/... ./pkg/tianwen/... \
+            | tee bench.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bench-${{ github.sha }}
+          path: bench.txt
+          if-no-files-found: error
+          retention-days: 90

@@ -18,21 +18,18 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// computeChartFromTimes is the internal chart primitive for already-projected times.
-// (年/月柱) and true-solar time (日/时柱).
-func computeChartFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) Chart {
-	if err := Load(); err != nil {
-		panic(fmt.Errorf("bazi: data tables are not available: %w", err))
-	}
-	return ComputeChartFromCore(computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender))
-}
-
 // ComputeChart is the standard-time entry for new callers.
 func ComputeChart(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
-) Chart {
+) (Chart, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return Chart{}, err
+	}
+	if err := tianwen.CheckLongitude(longitude); err != nil {
+		return Chart{}, err
+	}
 	solar := tianwen.ApparentSolarFromStandard(standard, longitude)
 	return computeChartFromTimes(standard, solar, gender)
 }
@@ -42,18 +39,32 @@ func ComputeCore(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
-) Core {
+) (Core, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return Core{}, err
+	}
+	if err := tianwen.CheckLongitude(longitude); err != nil {
+		return Core{}, err
+	}
 	solar := tianwen.ApparentSolarFromStandard(standard, longitude)
 	return computeCoreFromTimes(standard, solar, gender)
 }
 
 // computeCoreFromTimes is the internal core primitive for already-projected times.
-func computeCoreFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) Core {
-	return computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender)
+func computeCoreFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) (Core, error) {
+	if err := Load(); err != nil {
+		return Core{}, err
+	}
+	return computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender), nil
 }
 
-// ComputeChartFromCore fills the complete chart from a narrow natal core.
-func ComputeChartFromCore(core Core) Chart {
+// ComputeChartFromCore fills the complete chart from a narrow natal core. It
+// loads the embedded tables first, so callers never observe silently empty
+// 神煞 / 规则 tables regardless of load order.
+func ComputeChartFromCore(core Core) (Chart, error) {
+	if err := Load(); err != nil {
+		return Chart{}, err
+	}
 	bz := core.ToBazi()
 	analysis := analyzePillars(bz, core.Gender)
 	chart := assembleChart(core, bz, analysis)
@@ -63,7 +74,7 @@ func ComputeChartFromCore(core Core) Chart {
 	chart = withYongshenEvidence(chart, core, analysis)
 	chart = withDerivedFacts(chart)
 	chart.ZiShiRule = "晚子时(23:00-24:00)日柱不变、时柱按次日日干起（lunar 约定）"
-	return chart
+	return chart, nil
 }
 
 // applyChartExtra derives the supplementary 三元 / 胎元 / 命宫 / 纳音 projections.
@@ -103,6 +114,12 @@ func withDerivedFacts(chart Chart) Chart {
 	chart.SpousePalaceState = spousePalaceState(chart)
 	chart.DayBranchType = dayBranchType(chart)
 	return chart
+}
+
+// computeChartFromTimes is the internal chart primitive for already-projected times.
+// (年/月柱) and true-solar time (日/时柱).
+func computeChartFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) (Chart, error) {
+	return ComputeChartFromCore(computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender))
 }
 
 func withDaYunRoots(chart Chart, bz ganzhi.Bazi) Chart {

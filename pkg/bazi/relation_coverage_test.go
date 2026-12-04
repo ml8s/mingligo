@@ -23,7 +23,10 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			chart := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.pillars))
+			chart, err := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.pillars))
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			detection := detectRelations(chart.ToBazi())
 			byID := make(map[string]NatalRelationFact, len(chart.GuanXi))
 			for _, fact := range chart.GuanXi {

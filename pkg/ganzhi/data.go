@@ -32,9 +32,10 @@ var lifeStagesJSON []byte
 var renYuanJSON []byte
 
 // NayinTable maps sexagenary index (1-60) to nayin name.
-
 var NayinTable map[int]string
 
+// GanHes, ZhiHes, TripleHeList, TripleHuiList, ChongPairs, XingGroups, and
+// HaiPairs hold the relation tables loaded from the embedded JSON files.
 var (
 	GanHes        []GanHe
 	ZhiHes        []ZhiHe
@@ -46,7 +47,6 @@ var (
 )
 
 // CangGan holds the hidden (藏干) gan for a zhi.
-
 type CangGan struct {
 	Main  *Gan
 	Mid   *Gan
@@ -54,28 +54,23 @@ type CangGan struct {
 }
 
 // Slice returns the three hidden gan as a [3]*Gan for indexed access.
-
 func (h CangGan) Slice() [3]*Gan {
 	return [3]*Gan{h.Main, h.Mid, h.Minor}
 }
 
 // CangGanTable maps zhi to its hidden gan.
-
 var CangGanTable map[Zhi]CangGan
 
 // ChangShengTable maps gan to the 12 zhi positions for 十二长生.
-
 var ChangShengTable map[Gan][]Zhi
 
 // StageNamesZH is the Chinese names for the 12 life stages.
-
 var StageNamesZH = [12]string{
 	"长生", "沐浴", "冠带", "临官", "帝旺",
 	"衰", "病", "死", "墓", "绝", "胎", "养",
 }
 
 // RenYuanSiLingFenYe is one phase in the 人元司令分野 table.
-
 type RenYuanSiLingFenYe struct {
 	Gan     Gan    `json:"gan"`
 	GanName string `json:"gan_name"`
@@ -87,40 +82,34 @@ type RenYuanSiLingFenYe struct {
 var renYuanTable map[Zhi][]RenYuanSiLingFenYe
 
 // GanHe describes a 天干五合 pair and its resulting element.
-
 type GanHe struct {
 	A, B   Gan
 	Result Wuxing
 }
 
 // ZhiHe describes a 地支六合 pair and its resulting element.
-
 type ZhiHe struct {
 	A, B   Zhi
 	Result Wuxing
 }
 
-// BranchPair describes a pair of zhi (used for 六冲, 六害, 暗合, 破).
-
+// ZhiPair describes a pair of zhi (used for 六冲, 六害, 暗合, 破).
 type ZhiPair struct {
 	A, B Zhi
 }
 
 // GanPair describes a pair of gan (used for 天干相冲).
-
 type GanPair struct {
 	A, B Gan
 }
 
 // SanHeHui describes a triple-zhi configuration (三合 or 三会).
-
 type SanHeHui struct {
 	Zhi     []Zhi
 	Element Wuxing
 }
 
 // Xing describes a 相刑 group.
-
 type Xing struct {
 	Type XingKind
 	Zhi  []Zhi
@@ -158,28 +147,28 @@ func Load() error {
 	return loadErr
 }
 
-func parseGan(s string) Gan {
+func parseGan(s string) (Gan, error) {
 	g, err := EncodeGan(s)
 	if err != nil {
-		panic(fmt.Sprintf("ganzhi: embedded data has invalid gan %q: %v", s, err))
+		return 0, fmt.Errorf("ganzhi: embedded data has invalid gan %q: %w", s, err)
 	}
-	return g
+	return g, nil
 }
 
-func parseZhi(s string) Zhi {
+func parseZhi(s string) (Zhi, error) {
 	z, err := EncodeZhi(s)
 	if err != nil {
-		panic(fmt.Sprintf("ganzhi: embedded data has invalid zhi %q: %v", s, err))
+		return 0, fmt.Errorf("ganzhi: embedded data has invalid zhi %q: %w", s, err)
 	}
-	return z
+	return z, nil
 }
 
-func parseWuxing(s string) Wuxing {
+func parseWuxing(s string) (Wuxing, error) {
 	w, err := EncodeWuxing(s)
 	if err != nil {
-		panic(fmt.Sprintf("ganzhi: embedded data has invalid wuxing %q: %v", s, err))
+		return 0, fmt.Errorf("ganzhi: embedded data has invalid wuxing %q: %w", s, err)
 	}
-	return w
+	return w, nil
 }
 
 func loadHeHua() error {
@@ -204,25 +193,65 @@ func loadHeHua() error {
 	}
 	GanHes = make([]GanHe, len(cfg.GanHeCfg.Pairs))
 	for i, p := range cfg.GanHeCfg.Pairs {
-		GanHes[i] = GanHe{A: parseGan(p[0]), B: parseGan(p[1]), Result: parseWuxing(p[2])}
+		a, err := parseGan(p[0])
+		if err != nil {
+			return err
+		}
+		b, err := parseGan(p[1])
+		if err != nil {
+			return err
+		}
+		result, err := parseWuxing(p[2])
+		if err != nil {
+			return err
+		}
+		GanHes[i] = GanHe{A: a, B: b, Result: result}
 	}
 	ZhiHes = make([]ZhiHe, len(cfg.ZhiHeCfg.Pairs))
 	for i, p := range cfg.ZhiHeCfg.Pairs {
-		ZhiHes[i] = ZhiHe{A: parseZhi(p[0]), B: parseZhi(p[1]), Result: parseWuxing(p[2])}
+		a, err := parseZhi(p[0])
+		if err != nil {
+			return err
+		}
+		b, err := parseZhi(p[1])
+		if err != nil {
+			return err
+		}
+		result, err := parseWuxing(p[2])
+		if err != nil {
+			return err
+		}
+		ZhiHes[i] = ZhiHe{A: a, B: b, Result: result}
 	}
 	for _, th := range cfg.TripleHe {
 		zhi := make([]Zhi, len(th.Zhi))
 		for i, s := range th.Zhi {
-			zhi[i] = parseZhi(s)
+			z, err := parseZhi(s)
+			if err != nil {
+				return err
+			}
+			zhi[i] = z
 		}
-		TripleHeList = append(TripleHeList, SanHeHui{Zhi: zhi, Element: parseWuxing(th.Element)})
+		element, err := parseWuxing(th.Element)
+		if err != nil {
+			return err
+		}
+		TripleHeList = append(TripleHeList, SanHeHui{Zhi: zhi, Element: element})
 	}
 	for _, th := range cfg.TripleHui {
 		zhi := make([]Zhi, len(th.Zhi))
 		for i, s := range th.Zhi {
-			zhi[i] = parseZhi(s)
+			z, err := parseZhi(s)
+			if err != nil {
+				return err
+			}
+			zhi[i] = z
 		}
-		TripleHuiList = append(TripleHuiList, SanHeHui{Zhi: zhi, Element: parseWuxing(th.Element)})
+		element, err := parseWuxing(th.Element)
+		if err != nil {
+			return err
+		}
+		TripleHuiList = append(TripleHuiList, SanHeHui{Zhi: zhi, Element: element})
 	}
 	return nil
 }
@@ -245,12 +274,24 @@ func loadChongXingHai() error {
 	}
 	ChongPairs = make([]ZhiPair, len(cfg.Chong.Pairs))
 	for i, p := range cfg.Chong.Pairs {
-		ChongPairs[i] = ZhiPair{A: parseZhi(p[0]), B: parseZhi(p[1])}
+		a, err := parseZhi(p[0])
+		if err != nil {
+			return err
+		}
+		b, err := parseZhi(p[1])
+		if err != nil {
+			return err
+		}
+		ChongPairs[i] = ZhiPair{A: a, B: b}
 	}
 	for _, x := range cfg.Xing {
 		zhi := make([]Zhi, len(x.Zhi))
 		for i, s := range x.Zhi {
-			zhi[i] = parseZhi(s)
+			z, err := parseZhi(s)
+			if err != nil {
+				return err
+			}
+			zhi[i] = z
 		}
 		xingKind, ok := encodeXingKind(x.Type)
 		if !ok {
@@ -260,7 +301,15 @@ func loadChongXingHai() error {
 	}
 	HaiPairs = make([]ZhiPair, len(cfg.Hai.Pairs))
 	for i, p := range cfg.Hai.Pairs {
-		HaiPairs[i] = ZhiPair{A: parseZhi(p[0]), B: parseZhi(p[1])}
+		a, err := parseZhi(p[0])
+		if err != nil {
+			return err
+		}
+		b, err := parseZhi(p[1])
+		if err != nil {
+			return err
+		}
+		HaiPairs[i] = ZhiPair{A: a, B: b}
 	}
 	return nil
 }
@@ -331,15 +380,27 @@ func loadCangGan() error {
 	}
 	CangGanTable = make(map[Zhi]CangGan, len(cfg.Zhi))
 	for k, v := range cfg.Zhi {
-		z := parseZhi(k)
-		mainGan := parseGan(v.Main)
+		z, err := parseZhi(k)
+		if err != nil {
+			return err
+		}
+		mainGan, err := parseGan(v.Main)
+		if err != nil {
+			return err
+		}
 		hs := CangGan{Main: &mainGan}
 		if v.Mid != nil {
-			mg := parseGan(*v.Mid)
+			mg, err := parseGan(*v.Mid)
+			if err != nil {
+				return err
+			}
 			hs.Mid = &mg
 		}
 		if v.Minor != nil {
-			mg := parseGan(*v.Minor)
+			mg, err := parseGan(*v.Minor)
+			if err != nil {
+				return err
+			}
 			hs.Minor = &mg
 		}
 		CangGanTable[z] = hs
@@ -358,10 +419,17 @@ func loadLifeStages() error {
 	}
 	ChangShengTable = make(map[Gan][]Zhi, len(cfg.Gan))
 	for k, v := range cfg.Gan {
-		g := parseGan(k)
+		g, err := parseGan(k)
+		if err != nil {
+			return err
+		}
 		stages := make([]Zhi, len(v.Stages))
 		for i, s := range v.Stages {
-			stages[i] = parseZhi(s)
+			z, err := parseZhi(s)
+			if err != nil {
+				return err
+			}
+			stages[i] = z
 		}
 		ChangShengTable[g] = stages
 	}
@@ -390,10 +458,16 @@ func loadRenYuan() error {
 	}
 	renYuanTable = make(map[Zhi][]RenYuanSiLingFenYe, len(cfg.Months))
 	for k, v := range cfg.Months {
-		z := parseZhi(k)
+		z, err := parseZhi(k)
+		if err != nil {
+			return err
+		}
 		phases := make([]RenYuanSiLingFenYe, len(v))
 		for i, p := range v {
-			g := parseGan(p.Gan)
+			g, err := parseGan(p.Gan)
+			if err != nil {
+				return err
+			}
 			phases[i] = RenYuanSiLingFenYe{Gan: g, GanName: GanName(g), Days: p.Days}
 		}
 		renYuanTable[z] = phases

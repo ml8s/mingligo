@@ -7,7 +7,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/ziwei"
 )
 
-// SchemaOptions returns all constraints used by Ziwei wire contracts and views.
+// Add registers all constraints used by Ziwei wire contracts and views.
 func Add(options *jsonschema.ForOptions) {
 	ganzhicontract.Add(options)
 	schema.Add[ziwei.SiHua](options, schema.Enum("禄", "权", "科", "忌"))

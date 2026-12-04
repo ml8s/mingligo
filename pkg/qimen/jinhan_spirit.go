@@ -8,9 +8,9 @@ import (
 // JinhanSpirit is one of the twelve day spirits of the Jinhan Yu Jing school.
 // It is a distinct symbol set: these spirits are not the八神/九神 of the other
 // qimen schools.
-
 type JinhanSpirit int
 
+// JinhanDiYao..enumerate the Golden Mirror twelve spirits (金函十二神).
 const (
 	JinhanDiYao    JinhanSpirit = 1 + iota // 地钥
 	JinhanLiuZe                            // 六贼
@@ -63,10 +63,12 @@ func encodeJinhanSpirit(name string) (JinhanSpirit, error) {
 	return 0, fmt.Errorf("unknown jinhan day spirit: %q", name)
 }
 
+// MarshalJSON decodes an JinhanSpirit value into its display text for JSON.
 func (s JinhanSpirit) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeJinhanSpiritKey(s))
 }
 
+// UnmarshalJSON parses a JinhanSpirit from its display text; unknown names fail.
 func (s *JinhanSpirit) UnmarshalJSON(data []byte) error {
 	var key string
 	if err := json.Unmarshal(data, &key); err != nil {

@@ -9,7 +9,6 @@ import (
 )
 
 // Chart bundles a complete奇门盘 with all analysis layers.
-
 type Chart struct {
 	Method           ChartMethod        `json:"method"`
 	Board            Board              `json:"pan"`
@@ -39,7 +38,6 @@ type Chart struct {
 
 // StemPalace is the canonical view of one stem's placement: the primary
 // heaven-first palace, all heaven/earth occurrences, and seasonal state.
-
 type StemPalace struct {
 	Palace    GongIndex     `json:"gong"`
 	Facts     []GanGongFact `json:"facts"`
@@ -49,12 +47,12 @@ type StemPalace struct {
 // GanGongFact records every palace layer occupied by a stem. The primary
 // primary palace keeps the heaven-first rule; facts preserve
 // the earth-stem palace that the single value previously discarded.
-
 type GanGongFact struct {
 	Palace GongIndex `json:"gong"`
 	Layer  string    `json:"layer"` // heaven / earth
 }
 
+// RiShiRelation compares the day-gan palace against the hour-gan palace.
 type RiShiRelation struct {
 	Zhu      string `json:"zhu"`
 	Ke       string `json:"ke"`
@@ -62,6 +60,7 @@ type RiShiRelation struct {
 	Name     string `json:"name"`
 }
 
+// AffectedSymbol marks a symbol targeted by an interaction.
 type AffectedSymbol struct {
 	Symbol string     `json:"symbol"`
 	Role   string     `json:"role"`
@@ -70,7 +69,6 @@ type AffectedSymbol struct {
 }
 
 // GongWangShuai 表示宫位五行在当前月令下的旺相休囚死状态。
-
 type GongWangShuai struct {
 	Gong      GongIndex        `json:"gong"`
 	Wuxing    ganzhi.Wuxing    `json:"wuxing"`
@@ -317,15 +315,16 @@ func analyzeRiShiRelation(dayPalace, hourPalace GongIndex) RiShiRelation {
 	if dayPalace > 0 && hourPalace > 0 {
 		dayElement := palaceWuxing(dayPalace)
 		hourElement := palaceWuxing(hourPalace)
-		if dayElement == hourElement {
+		switch {
+		case dayElement == hourElement:
 			relation = wrSame
-		} else if ganzhi.Sheng(dayElement, hourElement) {
+		case ganzhi.Sheng(dayElement, hourElement):
 			relation = wrRiGeneratesShi
-		} else if ganzhi.Sheng(hourElement, dayElement) {
+		case ganzhi.Sheng(hourElement, dayElement):
 			relation = wrShiGeneratesRi
-		} else if ganzhi.Ke(dayElement, hourElement) {
+		case ganzhi.Ke(dayElement, hourElement):
 			relation = wrRiControlsShi
-		} else {
+		default:
 			relation = wrShiControlsRi
 		}
 	}

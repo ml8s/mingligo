@@ -6,7 +6,6 @@ import (
 
 // PillarAnalysis holds the structural projections derived directly from the
 // four pillars. It is a concrete Bazi-domain value, not a generic fact bag.
-
 type PillarAnalysis struct {
 	HiddenStems [4]HiddenStemProjection
 	TenGods     [4][]TenGodProjection

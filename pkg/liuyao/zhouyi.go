@@ -9,7 +9,6 @@ import (
 // ── 周易卦爻辞 (卦名、卦辞、爻辞) ──
 
 // GuaCi holds the 周易 text for one hexagram.
-
 type GuaCi struct {
 	Name  string    `json:"name"`
 	GuaCi string    `json:"gua_ci"`

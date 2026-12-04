@@ -17,6 +17,7 @@ type Core struct {
 	BirthYear int
 }
 
+// ToBazi reduces the natal core to its four pillars.
 func (core Core) ToBazi() ganzhi.Bazi {
 	return ganzhi.Bazi{
 		Nian: core.Pillars[0],
@@ -39,7 +40,7 @@ func (c Chart) Core() Core {
 	}
 }
 
-func computeCore(gt time.Time, st time.Time, bz ganzhi.Bazi, gender ganzhi.Gender) Core {
+func computeCore(gt time.Time, _ time.Time, bz ganzhi.Bazi, gender ganzhi.Gender) Core {
 	return Core{
 		Pillars:   bz.Slice(),
 		NaYin:     computeNaYin(bz),

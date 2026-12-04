@@ -108,7 +108,7 @@ func huangDaoForDay(yueZhi, riZhuZhi ganzhi.Zhi) huangDaoStar {
 }
 
 // ShiChenFortune computes the hour-by-hour fortune for a given day.
-func computeShiChen(riZhi, yueZhi ganzhi.Zhi, dayJianChu JianChu) []ShiChenFortune {
+func computeShiChen(_ ganzhi.Zhi, yueZhi ganzhi.Zhi, dayJianChu JianChu) []ShiChenFortune {
 	zhiNames := [12]string{"子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}
 	timeRanges := [12]string{
 		"23:00-01:00", "01:00-03:00", "03:00-05:00", "05:00-07:00",

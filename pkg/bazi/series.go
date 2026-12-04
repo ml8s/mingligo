@@ -5,6 +5,7 @@ import (
 	"time"
 )
 
+// MaxSeriesCount bounds the length of one flow-series request.
 const MaxSeriesCount = 50
 
 // ComputeLiuNianSeries computes a sequence of flow-year results.

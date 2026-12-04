@@ -7,7 +7,6 @@ import (
 
 // JinhanChartMethod projects the closed method and the domain rules that are
 // specific to the Golden Mirror daily chart.
-
 type JinhanChartMethod struct {
 	Scope        Scope        `json:"scope"`
 	School       School       `json:"school"`
@@ -26,7 +25,6 @@ type JinhanChartMethod struct {
 
 // JinhanPalace is one Golden Mirror palace. It deliberately does not reuse the
 // standard three-odd/six-instrument palace fields.
-
 type JinhanPalace struct {
 	Gong       PalaceIdentity `json:"gong"`
 	Xing       string         `json:"xing"`
@@ -36,7 +34,6 @@ type JinhanPalace struct {
 
 // JinhanDaySpirit maps one branch to the twelve-spirit table selected by the
 // current day stem.
-
 type JinhanDaySpirit struct {
 	Zhi        ganzhi.Zhi   `json:"zhi"`
 	Shen       string       `json:"shen"`
@@ -44,7 +41,6 @@ type JinhanDaySpirit struct {
 }
 
 // JinhanBoard is the complete Golden Mirror daily plate.
-
 type JinhanBoard struct {
 	YinDun     bool                `json:"yin_dun"`
 	RiGan      ganzhi.Gan          `json:"ri_gan"`
@@ -54,7 +50,6 @@ type JinhanBoard struct {
 }
 
 // JinhanChart is the public result of qimen.chart for school=jinhan_yujing.
-
 type JinhanChart struct {
 	Method JinhanChartMethod `json:"method"`
 	Board  JinhanBoard       `json:"pan"`

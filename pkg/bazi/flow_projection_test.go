@@ -25,8 +25,14 @@ func TestFlowProjectionsNormalizeOffset(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	chartZ := ComputeChart(tianwen.StandardLocalTime(atZ, loc), 116.407526, ganzhi.Male)
-	chartOffset := ComputeChart(tianwen.StandardLocalTime(atOffset, loc), 116.407526, ganzhi.Male)
+	chartZ, err := ComputeChart(tianwen.StandardLocalTime(atZ, loc), 116.407526, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	chartOffset, err := ComputeChart(tianwen.StandardLocalTime(atOffset, loc), 116.407526, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	if !reflect.DeepEqual(chartZ, chartOffset) {
 		t.Fatal("offset serialization changed chart")
 	}

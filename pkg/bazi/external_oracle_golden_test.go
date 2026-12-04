@@ -70,7 +70,10 @@ func TestExternalOracle_8CharUniApp_TrueSolarChart(t *testing.T) {
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiZi},
 		Shi:  ganzhi.Zhu{Gan: ganzhi.GanJi, Zhi: ganzhi.ZhiChou},
 	}
-	full := ComputeChartFromCore(externalCanonicalChart(bz, ganzhi.Male, 1981).Core())
+	full, err := ComputeChartFromCore(externalCanonicalChart(t, bz, ganzhi.Male, 1981).Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	pillars := [4]Pillar{full.Nian, full.Yue, full.Ri, full.Shi}
 	if got := ganzhiZhuLabel(full.TaiXi); got != tc.Oracle.TaiXi {
 		t.Fatalf("tai_xi = %s, want %s", got, tc.Oracle.TaiXi)
@@ -91,7 +94,10 @@ func TestExternalOracle_8CharUniApp_DaYunStart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	chart := computeChartFromTimes(time.Time(birth), time.Time(birth), ganzhi.Male)
+	chart, err := computeChartFromTimes(time.Time(birth), time.Time(birth), ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	dy := chart.DaYun
 	if dy == nil || len(dy.Steps) == 0 {
 		t.Fatal("dayun is empty")
@@ -127,7 +133,10 @@ func TestExternalOracle_8CharUniApp_FullDetailsAndShensha(t *testing.T) {
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiZi},
 		Shi:  ganzhi.Zhu{Gan: ganzhi.GanJi, Zhi: ganzhi.ZhiChou},
 	}
-	full := ComputeChartFromCore(externalCanonicalChart(bz, ganzhi.Male, 1981).Core())
+	full, err := ComputeChartFromCore(externalCanonicalChart(t, bz, ganzhi.Male, 1981).Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	pillars := [4]Pillar{full.Nian, full.Yue, full.Ri, full.Shi}
 
 	for i, pillar := range pillars {
@@ -190,14 +199,18 @@ func includesOracleShensha(got, oracle []string) bool {
 	return true
 }
 
-func externalCanonicalChart(bz ganzhi.Bazi, gender ganzhi.Gender, birthYear int) Chart {
+func externalCanonicalChart(t testing.TB, bz ganzhi.Bazi, gender ganzhi.Gender, birthYear int) Chart {
 	core := Core{
 		Pillars:   bz.Slice(),
 		NaYin:     computeNaYin(bz),
 		Gender:    gender,
 		BirthYear: birthYear,
 	}
-	return ComputeChartFromCore(core)
+	chartVal, err := ComputeChartFromCore(core)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	return chartVal
 }
 
 func hiddenLabels(h HiddenStemProjection) []string {

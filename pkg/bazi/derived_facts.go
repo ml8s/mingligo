@@ -9,7 +9,6 @@ import (
 
 // LuRoot records a visible stem whose traditional Lu branch appears in one of
 // the four palaces. Hidden stems are not promoted to Lu roots.
-
 type LuRoot struct {
 	ShiShen string     `json:"shi_shen"`
 	Gan     ganzhi.Gan `json:"gan"`
@@ -17,7 +16,6 @@ type LuRoot struct {
 }
 
 // NatalRelationMember locates one stem or branch participant in its palace.
-
 type NatalRelationMember struct {
 	Pillar PillarIndex `json:"zhu"`
 	Gan    ganzhi.Gan  `json:"gan,omitempty"`
@@ -27,7 +25,6 @@ type NatalRelationMember struct {
 // NatalRelationFact is the canonical natal relation projection. Group is the
 // stable match key; members carry palace-resolved evidence. Name-like text is
 // presentation and is intentionally not part of the domain fact.
-
 type NatalRelationFact struct {
 	ID        string                `json:"id"`
 	Kind      NatalRelationKind     `json:"relation_kind"`
@@ -41,7 +38,6 @@ type NatalRelationFact struct {
 // TenGodState aggregates all visible and hidden occurrences of one ten god.
 // Rooted, timely and strength follow the underlying element; transparent and
 // hidden describe this specific ten god.
-
 type TenGodState struct {
 	ShiShen     string `json:"shi_shen"`
 	Wuxing      string `json:"wuxing"`
@@ -56,7 +52,6 @@ type TenGodState struct {
 // ElementState records engine-owned seasonal, rooted and control facts for one
 // element. Combined strength is strong when timely, or transparent and rooted;
 // weak only when untimely, not transparent and rootless.
-
 type ElementState struct {
 	Wuxing             string   `json:"wuxing"`
 	Season             string   `json:"season"`
@@ -248,7 +243,6 @@ func computeLuRoots(c Chart) []LuRoot {
 
 // ChartConclusions are the small set of natal conclusions used to fill the
 // published GuanSha, CaiKu, and GeJu transparency fields.
-
 type ChartConclusions struct {
 	PatternGodTransparent bool
 	OfficerKillingCleaned bool

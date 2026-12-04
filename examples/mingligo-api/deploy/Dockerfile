@@ -1,6 +1,9 @@
 FROM golang:1.26.11-alpine@sha256:ae52b5bc6ed045a9ed26ab03dc19327a802a9cc9aa8b27ed57f5c6b60579b0bb AS build
 WORKDIR /src
-ARG GOPROXY=https://goproxy.cn,direct
+# Default upstream Go module proxy. Regional mirrors stay opt-in via
+# --build-arg (e.g. GOPROXY=https://goproxy.cn,direct) so the official image
+# build carries no regional infrastructure assumptions.
+ARG GOPROXY=https://proxy.golang.org,direct
 ENV GOPROXY=${GOPROXY}
 ARG GIT_SHA=unknown
 ARG COMMIT=unknown
@@ -14,7 +17,9 @@ RUN CGO_ENABLED=0 GOOS="${TARGETOS}" GOARCH="${TARGETARCH}" \
     go build -ldflags "-X main.BuildID=${GIT_SHA}" -o /out/mingligo-api ./examples/mingligo-api
 
 FROM alpine:3.21@sha256:48b0309ca019d89d40f670aa1bc06e426dc0931948452e8491e3d65087abc07d AS certs
-ARG APK_MIRROR=https://mirrors.tuna.tsinghua.edu.cn
+# Default upstream Alpine mirror; regional mirrors stay opt-in the same way
+# (e.g. APK_MIRROR=https://mirrors.tuna.tsinghua.edu.cn).
+ARG APK_MIRROR=https://dl-cdn.alpinelinux.org
 RUN sed -i "s#https://dl-cdn.alpinelinux.org#${APK_MIRROR}#g" /etc/apk/repositories \
  && apk add --no-cache ca-certificates
 RUN adduser -D -u 1000 mingligo

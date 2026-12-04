@@ -12,8 +12,11 @@ func TestFullWalkthrough_19810826(t *testing.T) {
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiZi},
 		Shi:  ganzhi.Zhu{Gan: ganzhi.GanJi, Zhi: ganzhi.ZhiChou},
 	}
-	chart := canonicalChart(bz, ganzhi.Male, 1981)
-	full := ComputeChartFromCore(chart.Core())
+	chart := canonicalChart(t, bz, ganzhi.Male, 1981)
+	full, err := ComputeChartFromCore(chart.Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	detection := detectRelations(chart.ToBazi())
 
 	t.Run("TaiYuan", func(t *testing.T) {

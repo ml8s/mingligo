@@ -24,11 +24,13 @@ func palaceIndex(name string) GongIndex {
 	return GongIndex(0)
 }
 
+// LiuQiView groups the flow-period selector facts into one view.
 type LiuQiView struct {
 	Gan Gan `json:"gan" jsonschema:"流期天干。"`
 	Zhi Zhi `json:"zhi" jsonschema:"流期地支。"`
 }
 
+// LiuNianOutputView is the wire output of the flow-year capability.
 type LiuNianOutputView struct {
 	MingGong   GongIndex                `json:"ming_gong" jsonschema:"命宫。"`
 	LiuMingZhi Zhi                      `json:"liu_ming_zhi" jsonschema:"流命所在地支（与 is_liu_ming 宫一致）。"`
@@ -38,6 +40,7 @@ type LiuNianOutputView struct {
 	NianJie    LiuNianResolvedView      `json:"nian_jie" jsonschema:"流年农历年界。"`
 }
 
+// LiuNianResolvedView pairs the resolved flow-year facts with its selector.
 type LiuNianResolvedView struct {
 	LiuNianStandardTime string `json:"standard_time" jsonschema:"流年选择器时区标准时间（无 DST）。"`
 	LiuNianStartDate    string `json:"start_date" jsonschema:"按选定农历基准取的流年选择日期。"`
@@ -47,12 +50,14 @@ type LiuNianResolvedView struct {
 	BoundaryDay         bool   `json:"boundary_day" jsonschema:"输入日期是否为正月初一边界日（归入新年）。"`
 }
 
+// FlowTransformationView is one 四化 fact inside a flow period.
 type FlowTransformationView struct {
 	Star   StarIndex `json:"xing" jsonschema:"被化的本命星。"`
 	Hua    SiHua     `json:"hua" jsonschema:"化禄/化权/化科/化忌。"`
 	Palace GongIndex `json:"gong" jsonschema:"四化落宫：本命宫序坐标（与本命盘 GongWei 对应，非流盘宫名）。"`
 }
 
+// FlowPalaceView is one palace fact inside a flow period.
 type FlowPalaceView struct {
 	Zhi       Zhi       `json:"zhi" jsonschema:"地支。"`
 	Gan       Gan       `json:"gan" jsonschema:"宫干（五虎遁）。"`
@@ -61,6 +66,7 @@ type FlowPalaceView struct {
 	IsLiuMing bool      `json:"is_liu_ming" jsonschema:"是否流盘命宫。"`
 }
 
+// LunarDateView is the lunar date label of a flow period.
 type LunarDateView struct {
 	Year  int  `json:"year" jsonschema:"农历年。"`
 	Month int  `json:"month" jsonschema:"农历月。"`
@@ -68,6 +74,7 @@ type LunarDateView struct {
 	Leap  bool `json:"leap" jsonschema:"是否闰月。"`
 }
 
+// YueJieView is the lunar-month boundary of a flow month.
 type YueJieView struct {
 	LiuYueStandardTime string                                 `json:"standard_time" jsonschema:"流月选择器时区标准时间（无 DST）。"`
 	LiuYueStartDate    string                                 `json:"start_date" jsonschema:"按选定农历基准取的流月选择日期。"`
@@ -79,6 +86,7 @@ type YueJieView struct {
 	FlowMonth          LiuYueResolvedPeriodFlowMonthView      `json:"liu_yue_choice" jsonschema:"流月农历年月。"`
 }
 
+// LiuYueOutputView is the wire output of the flow-month capability.
 type LiuYueOutputView struct {
 	YueJie     YueJieView               `json:"yue_jie" jsonschema:"流月农历月界与月令。"`
 	MingGong   GongIndex                `json:"ming_gong" jsonschema:"命宫。"`
@@ -88,6 +96,8 @@ type LiuYueOutputView struct {
 	GongWei    []FlowPalaceView         `json:"gong_wei" jsonschema:"流月十二宫盘。"`
 }
 
+// LiuYueResolvedPeriodCalendarPeriodView is the calendar-period half of a
+// resolved flow month.
 type LiuYueResolvedPeriodCalendarPeriodView struct {
 	Year     int    `json:"year" jsonschema:"年。"`
 	Month    int    `json:"month" jsonschema:"月。"`
@@ -97,18 +107,22 @@ type LiuYueResolvedPeriodCalendarPeriodView struct {
 	DayEnd   int    `json:"day_end" jsonschema:"流月日段结束农历日序。"`
 }
 
+// LiuYueResolvedPeriodFlowMonthView is the flow-month half of a resolved
+// flow month.
 type LiuYueResolvedPeriodFlowMonthView struct {
 	Year  int  `json:"year" jsonschema:"年。"`
 	Month int  `json:"month" jsonschema:"月。"`
 	Leap  bool `json:"leap" jsonschema:"是否闰月。"`
 }
 
+// LiuRiJieView locates the flow day in standard civil dates.
 type LiuRiJieView struct {
 	LiuRiStandardTime string        `json:"standard_time" jsonschema:"流日选择器时区标准时间（无 DST）。"`
 	LiuRiStandardDate string        `json:"standard_date" jsonschema:"流日选择器的时区标准日（无 DST）。"`
 	Lunar             LunarDateView `json:"lunar" jsonschema:"该日期对应的农历日期。"`
 }
 
+// LiuRiOutputView is the wire output of the flow-day capability.
 type LiuRiOutputView struct {
 	RiJie      LiuRiJieView             `json:"ri_jie" jsonschema:"流日日界。"`
 	MingGong   GongIndex                `json:"ming_gong" jsonschema:"命宫。"`
@@ -118,6 +132,7 @@ type LiuRiOutputView struct {
 	GongWei    []FlowPalaceView         `json:"gong_wei" jsonschema:"流日十二宫盘。"`
 }
 
+// LiuShiChenView is one flow-hour 时辰 fact.
 type LiuShiChenView struct {
 	LiuShiStandardTime string        `json:"standard_time" jsonschema:"流时选择器时区标准时间（无 DST）。"`
 	LiuShiStandardDate string        `json:"standard_date" jsonschema:"流时选择器的时区标准日（无 DST）。"`
@@ -125,6 +140,7 @@ type LiuShiChenView struct {
 	Shichen            Zhi           `json:"shichen" jsonschema:"真太阳时时辰；流时干支按当日日柱起五鼠遁（iztro 口径，晚子时不换日干），与八字 HourPillar 的晚子时次日口径不同。"`
 }
 
+// LiuShiOutputView is the wire output of the flow-hour capability.
 type LiuShiOutputView struct {
 	MingGong   GongIndex                `json:"ming_gong" jsonschema:"命宫。"`
 	LiuMingZhi Zhi                      `json:"liu_ming_zhi" jsonschema:"流命所在地支（与 is_liu_ming 宫一致）。"`
@@ -204,6 +220,7 @@ func shiChenView(v LiuShiChen) LiuShiChenView {
 	}
 }
 
+// View projects the flow-year result onto its output view.
 func (v LiuNian) View() LiuNianOutputView {
 	return LiuNianOutputView{
 		MingGong: v.MingGong, LiuMingZhi: v.LiuMingZhi,
@@ -213,6 +230,7 @@ func (v LiuNian) View() LiuNianOutputView {
 	}
 }
 
+// View projects the flow-month result onto its output view.
 func (v LiuYue) View() LiuYueOutputView {
 	return LiuYueOutputView{
 		MingGong: v.MingGong, LiuMingZhi: v.LiuMingZhi,
@@ -222,6 +240,7 @@ func (v LiuYue) View() LiuYueOutputView {
 	}
 }
 
+// View projects the flow-day result onto its output view.
 func (v LiuRi) View() LiuRiOutputView {
 	return LiuRiOutputView{
 		MingGong: v.MingGong, LiuMingZhi: v.LiuMingZhi,
@@ -231,6 +250,7 @@ func (v LiuRi) View() LiuRiOutputView {
 	}
 }
 
+// View projects the flow-hour result onto its output view.
 func (v LiuShi) View() LiuShiOutputView {
 	return LiuShiOutputView{
 		MingGong: v.MingGong, LiuMingZhi: v.LiuMingZhi,

@@ -41,7 +41,11 @@ func TestGongJia_ClassicOnly(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			chart := pillarsCoreFromStrings(t, tt.pillars)
-			got := ComputeChartFromCore(chart).GongJia
+			chartVal, err := ComputeChartFromCore(chart)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
+			got := chartVal.GongJia
 			if len(got) != len(tt.want) {
 				t.Fatalf("gong = %#v, want %#v", got, tt.want)
 			}

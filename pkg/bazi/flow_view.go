@@ -19,6 +19,7 @@ func encodeZhi(value string) ganzhi.Zhi {
 	return zhi
 }
 
+// LiuNianResolvedView locates the flow year in the observer's standard frame.
 type LiuNianResolvedView struct {
 	LiuNianStandardTime string `json:"standard_time" jsonschema:"流年选择器时区标准时间（无 DST）。"`
 	LiuNianStartDate    string `json:"start_date" jsonschema:"按当地标准日取的流年选择日期。"`
@@ -29,27 +30,30 @@ type LiuNianResolvedView struct {
 }
 
 // LiuNianShenShaName is the closed 神煞 name set used by flow series output.
-
 type LiuNianShenShaName string
 
+// SeriesShenshaItemView is one 神煞 fact inside a flow-series output.
 type SeriesShenshaItemView struct {
 	Name        LiuNianShenShaName `json:"name" jsonschema:"名称。"`
 	Category    string             `json:"category" jsonschema:"类别。"`
 	Description *string            `json:"description,omitempty" jsonschema:"神煞取象说明。"`
 }
 
+// LiuNianFuyinFanyinItemView is one 伏吟/反吟 finding against a natal pillar.
 type LiuNianFuyinFanyinItemView struct {
 	Explanation *string `json:"relation_explanation" jsonschema:"关系解释。"`
 	NatalIndex  *int    `json:"natal_index" jsonschema:"命局四柱索引：0 年、1 月、2 日、3 时。"`
 	Kind        *string `json:"relation_kind" jsonschema:"类型。"`
 }
 
+// LiuNianDayunInteractionsItemView aggregates 流年↔大运 stem/branch interactions.
 type LiuNianDayunInteractionsItemView struct {
 	GanRels  []LiuNianDayunInteractionsItemGanRelsItemView `json:"gan_rels" jsonschema:"天干关系列表。"`
 	ZhuLabel *string                                       `json:"zhu_label" jsonschema:"参照柱（命局/大运）标签。"`
 	ZhiRels  []LiuNianDayunInteractionsItemZhiRelsItemView `json:"zhi_rels" jsonschema:"地支关系列表。"`
 }
 
+// LiuNianDayunInteractionsItemGanRelsItemView is one stem pair relation.
 type LiuNianDayunInteractionsItemGanRelsItemView struct {
 	GanA     *ganzhi.Gan `json:"gan_a" jsonschema:"甲干。"`
 	GanB     *ganzhi.Gan `json:"gan_b" jsonschema:"乙干。"`
@@ -57,6 +61,7 @@ type LiuNianDayunInteractionsItemGanRelsItemView struct {
 	Kind     *string     `json:"relation_kind" jsonschema:"类型。"`
 }
 
+// LiuNianDayunInteractionsItemZhiRelsItemView is one branch pair relation.
 type LiuNianDayunInteractionsItemZhiRelsItemView struct {
 	Explanation *string     `json:"relation_explanation" jsonschema:"关系解释。"`
 	Kind        *string     `json:"relation_kind" jsonschema:"类型。"`
@@ -64,12 +69,14 @@ type LiuNianDayunInteractionsItemZhiRelsItemView struct {
 	ZhiB        *ganzhi.Zhi `json:"zhi_b" jsonschema:"乙支。"`
 }
 
+// LiuNianNatalInteractionsItemView aggregates 流年↔命局 interactions.
 type LiuNianNatalInteractionsItemView struct {
 	GanRels  []SeriesGanRelationItemView `json:"gan_rels" jsonschema:"天干关系列表。"`
 	ZhuLabel *string                     `json:"zhu_label" jsonschema:"参照柱（命局/大运）标签。"`
 	ZhiRels  []SeriesZhiRelationItemView `json:"zhi_rels" jsonschema:"地支关系列表。"`
 }
 
+// SeriesGanRelationItemView is one stem relation against the natal chart.
 type SeriesGanRelationItemView struct {
 	GanA     *string     `json:"gan_a" jsonschema:"甲干。"`
 	GanB     *ganzhi.Gan `json:"gan_b" jsonschema:"乙干。"`
@@ -77,6 +84,7 @@ type SeriesGanRelationItemView struct {
 	Kind     *string     `json:"relation_kind" jsonschema:"类型。"`
 }
 
+// SeriesZhiRelationItemView is one branch relation against the natal chart.
 type SeriesZhiRelationItemView struct {
 	Explanation *string     `json:"relation_explanation" jsonschema:"关系解释。"`
 	Kind        *string     `json:"relation_kind" jsonschema:"类型。"`
@@ -84,6 +92,7 @@ type SeriesZhiRelationItemView struct {
 	ZhiB        *ganzhi.Zhi `json:"zhi_b" jsonschema:"乙支。"`
 }
 
+// LiuYueJieQiView locates the flow month between solar-term instants.
 type LiuYueJieQiView struct {
 	LiuYueStandardTime string `json:"standard_time" jsonschema:"流月选择器时区标准时间（无 DST）。"`
 	LiuYueStartDate    string `json:"start_date" jsonschema:"按当地标准日取的流月选择日期。"`
@@ -92,6 +101,7 @@ type LiuYueJieQiView struct {
 	BoundaryDay        bool   `json:"boundary_day" jsonschema:"输入日期是否为节边界日（归入新月）。"`
 }
 
+// LiuRiJieView locates the flow day on the standard civil date.
 type LiuRiJieView struct {
 	LiuRiStandardTime string `json:"standard_time" jsonschema:"流日选择器时区标准时间（无 DST）。"`
 	LiuRiStandardDate string `json:"standard_date" jsonschema:"流日选择器的时区标准日（无 DST）。"`
@@ -99,25 +109,27 @@ type LiuRiJieView struct {
 
 // ZhuInteractionView is the two-layer (gan+zhi) interaction with one reference
 // pillar; shared by flow-day/flow-hour upper-layer facts.
-
 type ZhuInteractionView struct {
 	ZhuLabel string                      `json:"zhu_label" jsonschema:"参照柱标签。"`
 	GanRels  []SeriesGanRelationItemView `json:"gan_rels" jsonschema:"天干关系。"`
 	ZhiRels  []SeriesZhiRelationItemView `json:"zhi_rels" jsonschema:"地支关系。"`
 }
 
+// LiuShiChenView locates the flow hour on its standard instant.
 type LiuShiChenView struct {
 	LiuShiStandardTime string     `json:"standard_time" jsonschema:"流时选择器时区标准时间（无 DST）。"`
 	LiuShiStandardDate string     `json:"standard_date" jsonschema:"流时选择器的时区标准日（无 DST）。"`
 	Shichen            ganzhi.Zhi `json:"shichen" jsonschema:"真太阳时时辰。"`
 }
 
+// XiaoYunItemView is one 小运 set for a virtual age range.
 type XiaoYunItemView struct {
 	LiuPai string                    `json:"liu_pai" jsonschema:"小运流派。"`
 	QiFa   string                    `json:"qi_fa" jsonschema:"起法依据。"`
 	Zhus   []XiaoYunItemZhusItemView `json:"zhus" jsonschema:"该学派小运柱列表。"`
 }
 
+// XiaoYunItemZhusItemView is one pillar inside a 小运 set.
 type XiaoYunItemZhusItemView struct {
 	Age     int             `json:"age" jsonschema:"虚岁。"`
 	Gan     ganzhi.Gan      `json:"gan" jsonschema:"天干。"`
@@ -127,7 +139,6 @@ type XiaoYunItemZhusItemView struct {
 }
 
 // LiuQiView groups 流期干支 facts (干/支/五行/纳音/十神).
-
 type LiuQiView struct {
 	Gan       *ganzhi.Gan    `json:"gan,omitempty" jsonschema:"流期天干。"`
 	Zhi       *ganzhi.Zhi    `json:"zhi,omitempty" jsonschema:"流期地支。"`
@@ -137,7 +148,6 @@ type LiuQiView struct {
 }
 
 // RiZhuZuoYongView groups 流期对日主的生扶克制 (命理事实).
-
 type RiZhuZuoYongView struct {
 	Sheng int `json:"sheng" jsonschema:"流期是否生扶日主：0/1。"`
 	Ke    int `json:"ke" jsonschema:"流期是否克制/耗泄日主：0/1。"`
@@ -145,7 +155,6 @@ type RiZhuZuoYongView struct {
 
 // FlowGuanXiView groups 流期与命局/大运/流年/流日的干支关系. All four flow
 // layers publish the same four keys, so one consumer path works across them.
-
 type FlowGuanXiView struct {
 	MingJuGuanXi  *[]ZhuInteractionView `json:"ming_ju_guan_xi,omitempty" jsonschema:"与命局的干支关系。"`
 	DaYunGuanXi   *[]ZhuInteractionView `json:"da_yun_guan_xi,omitempty" jsonschema:"与大运的干支关系。"`
@@ -154,7 +163,6 @@ type FlowGuanXiView struct {
 }
 
 // GongLiView groups 公历定位 (日历坐标), not命理边界.
-
 type GongLiView struct {
 	Year      int    `json:"nian,omitempty" jsonschema:"流期公历年。"`
 	Month     int    `json:"yue,omitempty" jsonschema:"流期公历月。"`
@@ -163,7 +171,6 @@ type GongLiView struct {
 }
 
 // JieXianView groups 命理边界 (立春年界/节气月界/干支日界/真太阳时辰).
-
 type JieXianView struct {
 	NianJie *LiuNianResolvedView `json:"nian_jie,omitempty" jsonschema:"立春年界。"`
 	JieQi   *LiuYueJieQiView     `json:"jie_qi,omitempty" jsonschema:"节气月界。"`
@@ -172,7 +179,6 @@ type JieXianView struct {
 }
 
 // LiuNianOutputView aggregates 流年 by命理子域.
-
 type LiuNianOutputView struct {
 	LiuQi        LiuQiView                     `json:"liu_qi" jsonschema:"流年干支。"`
 	RiZhuZuoYong RiZhuZuoYongView              `json:"ri_zhu_zuo_yong" jsonschema:"生扶克制日主。"`
@@ -184,7 +190,6 @@ type LiuNianOutputView struct {
 }
 
 // LiuYueOutputView aggregates 流月 by命理子域.
-
 type LiuYueOutputView struct {
 	LiuQi        LiuQiView                `json:"liu_qi" jsonschema:"流月干支。"`
 	RiZhuZuoYong RiZhuZuoYongView         `json:"ri_zhu_zuo_yong" jsonschema:"生扶克制日主。"`
@@ -195,7 +200,6 @@ type LiuYueOutputView struct {
 }
 
 // LiuRiOutputView aggregates 流日 by命理子域.
-
 type LiuRiOutputView struct {
 	LiuQi        LiuQiView                `json:"liu_qi" jsonschema:"流日干支。"`
 	RiZhuZuoYong RiZhuZuoYongView         `json:"ri_zhu_zuo_yong" jsonschema:"生扶克制日主。"`
@@ -206,7 +210,6 @@ type LiuRiOutputView struct {
 }
 
 // LiuShiOutputView aggregates 流时 by命理子域.
-
 type LiuShiOutputView struct {
 	LiuQi        LiuQiView        `json:"liu_qi" jsonschema:"流时干支。"`
 	RiZhuZuoYong RiZhuZuoYongView `json:"ri_zhu_zuo_yong" jsonschema:"生扶克制日主。"`
@@ -415,7 +418,6 @@ func zuoYongView(sheng, ke int) RiZhuZuoYongView {
 }
 
 // View aggregates 流年 by命理子域.
-
 func (v LiuNian) View() LiuNianOutputView {
 	return LiuNianOutputView{
 		LiuQi:        liuQiView(v.NianGan, v.NianZhi, v.NianGanWuxing, v.LiuNianNaYin, encodeShiShenName(v.ShiShen)),
@@ -429,7 +431,6 @@ func (v LiuNian) View() LiuNianOutputView {
 }
 
 // View aggregates 流月 by命理子域.
-
 func (v LiuYue) View() LiuYueOutputView {
 	var ganRels *[]SeriesGanRelationItemView
 	if v.GanRels != nil {
@@ -462,7 +463,6 @@ func (v LiuYue) View() LiuYueOutputView {
 }
 
 // View aggregates 流日 by命理子域.
-
 func (v LiuRi) View() LiuRiOutputView {
 	var ganRels *[]SeriesGanRelationItemView
 	if v.GanRels != nil {
@@ -495,7 +495,6 @@ func (v LiuRi) View() LiuRiOutputView {
 }
 
 // View aggregates 流时 by命理子域.
-
 func (v LiuShi) View() LiuShiOutputView {
 	var ganRels *[]SeriesGanRelationItemView
 	if v.GanRels != nil {
@@ -527,6 +526,7 @@ func (v LiuShi) View() LiuShiOutputView {
 	}
 }
 
+// View projects the XiaoYunSet onto its domain output view.
 func (v XiaoYunSet) View() XiaoYunItemView {
 	view := XiaoYunItemView{
 		LiuPai: displayFromBazi(xiaoYunLiuPaiDisplay, v.Method), QiFa: v.Basis,

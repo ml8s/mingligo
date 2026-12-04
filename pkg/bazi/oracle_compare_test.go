@@ -15,8 +15,11 @@ func TestOracleComparison_19810826(t *testing.T) {
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiZi},
 		Shi:  ganzhi.Zhu{Gan: ganzhi.GanJi, Zhi: ganzhi.ZhiChou},
 	}
-	chart := canonicalChart(bz, ganzhi.Male, 1981)
-	full := ComputeChartFromCore(chart.Core())
+	chart := canonicalChart(t, bz, ganzhi.Male, 1981)
+	full, err := ComputeChartFromCore(chart.Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	detection := detectRelations(chart.ToBazi())
 	pillars := [4]Pillar{full.Nian, full.Yue, full.Ri, full.Shi}
 
@@ -130,12 +133,16 @@ func TestOracleComparison_19810826(t *testing.T) {
 	t.Logf("summary:\n%s", out)
 }
 
-func canonicalChart(bz ganzhi.Bazi, gender ganzhi.Gender, year int) Chart {
+func canonicalChart(t testing.TB, bz ganzhi.Bazi, gender ganzhi.Gender, year int) Chart {
 	core := Core{
 		Pillars:   bz.Slice(),
 		NaYin:     computeNaYin(bz),
 		Gender:    gender,
 		BirthYear: year,
 	}
-	return ComputeChartFromCore(core)
+	chartVal, err := ComputeChartFromCore(core)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	return chartVal
 }

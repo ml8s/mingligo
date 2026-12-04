@@ -16,7 +16,7 @@ unexport GOROOT
 GOROOT := $(shell env -u GOROOT go env GOROOT)
 export GOROOT
 
-.PHONY: help build contract test vet fmt fmt-check lint security-go check gate docs-lint image-api smoke-api boundary
+.PHONY: help build contract test vet fmt fmt-check lint security-go race cover bench check gate docs-lint image-api smoke-api boundary
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-20s %s\n", $$1, $$2}'
@@ -30,6 +30,15 @@ contract: ## Regenerate and verify the OpenAPI contract
 
 test: ## Run all tests
 	$(GO) test -count=1 ./...
+
+race: ## Run all tests with the race detector
+	$(GO) test -race -count=1 ./...
+
+cover: ## Run all tests with coverage summary
+	$(GO) test -cover -count=1 ./...
+
+bench: ## Run all benchmarks
+	$(GO) test -bench=. -benchmem -run='^$$' ./pkg/...
 
 boundary: ## Reject fact-core transport dependencies and MCP SDK imports
 	@$(GO) test ./pkg -run TestFactCoreDoesNotImportAdapters -count=1

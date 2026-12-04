@@ -29,7 +29,10 @@ func TestDomainOracle_LuRoots(t *testing.T) {
 	for _, tc := range doc.Cases {
 		t.Run(tc.ID, func(t *testing.T) {
 			chart := pillarsCoreFromStrings(t, tc.Pillars)
-			full := ComputeChartFromCore(chart)
+			full, err := ComputeChartFromCore(chart)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			got := make([]LuRoot, 0, len(full.LuRoots))
 			for _, root := range full.LuRoots {
 				got = append(got, LuRoot{ShiShen: root.ShiShen, Gan: root.Gan, Zhi: root.Zhi})

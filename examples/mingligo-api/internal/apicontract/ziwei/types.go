@@ -23,25 +23,33 @@ type BondInput struct {
 	B BondSide `json:"b" jsonschema:"乙方：已归一化的出生主体。"`
 }
 
-// Atomic flow-series inputs use the shared canonical natal input groups.
+// LiunianInput, LiuyueInput, LiuriInput, and LiushiInput reuse the shared
+// canonical natal input groups for atomic flow-series inputs.
 type (
+	// LiunianInput is the request input of the ziwei_liunian capability.
 	LiunianInput = natalcontract.SubjectSeriesInput
-	LiuyueInput  = natalcontract.SubjectSeriesInput
-	LiuriInput   = natalcontract.SubjectSeriesInput
-	LiushiInput  = natalcontract.LocatedSubjectSeriesInput
+	// LiuyueInput is the request input of the ziwei_liuyue capability.
+	LiuyueInput = natalcontract.SubjectSeriesInput
+	// LiuriInput is the request input of the ziwei_liuri capability.
+	LiuriInput = natalcontract.SubjectSeriesInput
+	// LiushiInput is the request input of the ziwei_liushi capability.
+	LiushiInput = natalcontract.LocatedSubjectSeriesInput
 )
 
-// Atomic flow-series outputs publish one domain-owned root each.
+// LiunianOutput and the sibling outputs publish one domain-owned root each.
 type (
 	LiunianOutput struct {
 		LiuNian []ziwei.LiuNianOutputView `json:"liu_nian"`
 	}
+	// LiuyueOutput is the wire output of the ziwei_liuyue capability.
 	LiuyueOutput struct {
 		LiuYue []ziwei.LiuYueOutputView `json:"liu_yue"`
 	}
+	// LiuriOutput is the wire output of the ziwei_liuri capability.
 	LiuriOutput struct {
 		LiuRi []ziwei.LiuRiOutputView `json:"liu_ri"`
 	}
+	// LiushiOutput is the wire output of the ziwei_liushi capability.
 	LiushiOutput struct {
 		LiuShi []ziwei.LiuShiOutputView `json:"liu_shi"`
 	}

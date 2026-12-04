@@ -11,7 +11,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
-// BaziChartInput consumes a resolved natal subject. The chart domain derives
+// BaziChart returns the canonical, domain-aggregated natal chart view.
 // year/month from solar-term events and day/hour from LAST + 子时.
 // BaziChartCompute returns the canonical, domain-aggregated natal chart view.
 func BaziChart(_ context.Context, input bazicontract.ChartInput) (bazi.ChartView, error) {
@@ -31,7 +31,11 @@ func baziChart(subject shared.NatalSubject) (bazi.Chart, error) {
 	if err != nil {
 		return bazi.Chart{}, fmt.Errorf("subject.gender: %w", err)
 	}
-	return bazi.ComputeChart(at, float64(subject.Longitude), gender), nil
+	chart, err := bazi.ComputeChart(at, float64(subject.Longitude), gender)
+	if err != nil {
+		return bazi.Chart{}, fmt.Errorf("bazi.chart: %w", err)
+	}
+	return chart, nil
 }
 
 func baziCore(subject shared.NatalSubject) (bazi.Core, error) {
@@ -43,7 +47,11 @@ func baziCore(subject shared.NatalSubject) (bazi.Core, error) {
 	if err != nil {
 		return bazi.Core{}, fmt.Errorf("subject.gender: %w", err)
 	}
-	return bazi.ComputeCore(at, float64(subject.Longitude), gender), nil
+	core, err := bazi.ComputeCore(at, float64(subject.Longitude), gender)
+	if err != nil {
+		return bazi.Core{}, fmt.Errorf("bazi.core: %w", err)
+	}
+	return core, nil
 }
 
 // ── typed handlers for the remaining bazi tools ──

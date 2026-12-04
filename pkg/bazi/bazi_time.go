@@ -10,7 +10,6 @@ import (
 
 // LiuRiTime is the resolved day-level time for 流日: a civil date and its
 // day pillar. Computation consumes this value; it must not re-derive the date.
-
 type LiuRiTime struct {
 	Standard     time.Time      `json:"-"`
 	Location     *time.Location `json:"-"`
@@ -85,7 +84,6 @@ func nextLiuRiTime(t LiuRiTime) (LiuRiTime, error) {
 
 // LiuNianTime is the resolved year-level time for 流年. Start is the 立春
 // civil date of the year; End is the next 立春 date (exclusive).
-
 type LiuNianTime struct {
 	Standard     time.Time      `json:"-"`
 	Location     *time.Location `json:"-"`
@@ -123,7 +121,6 @@ func resolveLiuNianTimeForDate(date tianwen.Date) (LiuNianTime, error) {
 
 // LiuYueTime is the resolved month-level time for 流月. JieqiMonth is 1=寅 ..
 // 12=丑; Start is the 节 civil date and End is the next 节 date (exclusive).
-
 type LiuYueTime struct {
 	Standard     time.Time      `json:"-"`
 	Location     *time.Location `json:"-"`
@@ -220,7 +217,6 @@ func nextLiuYueTime(t LiuYueTime, loc *time.Location) (LiuYueTime, error) {
 
 // LiuShiTime is the resolved hour-level time for 流时. Standard, Location and
 // Longitude are retained so the series can advance one hour at a time.
-
 type LiuShiTime struct {
 	Standard     time.Time      `json:"-"`
 	Location     *time.Location `json:"-"`

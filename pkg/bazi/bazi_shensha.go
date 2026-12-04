@@ -7,7 +7,6 @@ import (
 )
 
 // ShenShaProjection describes a single shensha hit on a pillar.
-
 type ShenShaProjection struct {
 	Name        ShenShaName     `json:"name"`
 	Category    ShenShaCategory `json:"category"`

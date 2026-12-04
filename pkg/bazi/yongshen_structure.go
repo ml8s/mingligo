@@ -9,7 +9,6 @@ import (
 
 // StemOccurrence records one exact stem occurrence in a palace. For a visible
 // stem source is "gan"; for a hidden stem it is main_qi / mid_qi / minor_qi.
-
 type StemOccurrence struct {
 	Pillar PillarIndex  `json:"zhu"`
 	Branch ganzhi.Zhi   `json:"zhi"`
@@ -18,7 +17,6 @@ type StemOccurrence struct {
 }
 
 // ElementStructure is an atomic element projection used by the fuYi, TiaoHou, and GeJu projections. It never asserts final pattern success or failure.
-
 type ElementStructure struct {
 	Wuxing             ganzhi.Wuxing    `json:"wuxing"`
 	TransparentPillars []PillarIndex    `json:"transparent_pillars"`
@@ -30,7 +28,6 @@ type ElementStructure struct {
 
 // RelationLink points to one canonical guan_xi occurrence and records why the
 // calling evidence projection selected it.
-
 type RelationLink struct {
 	ID      string   `json:"id"`
 	Targets []string `json:"targets"`
@@ -39,7 +36,6 @@ type RelationLink struct {
 // TargetedRelationEvidence is an internal targeted projection used while building links.
 // Targets are supplied by the calling evidence projection (for example
 // pattern/controller/generator).
-
 type TargetedRelationEvidence struct {
 	Kind     NatalRelationKind
 	Group    string
@@ -52,7 +48,6 @@ type TargetedRelationEvidence struct {
 // GeJuStructure records the month-command element, its controller and its
 // generator. These are structural inputs only; classical success, failure and
 // rescue conclusions remain outside this candidate model.
-
 type GeJuStructure struct {
 	Pattern     ElementStructure `json:"ge_ju_shen"`
 	Controller  ElementStructure `json:"controller"`
@@ -62,7 +57,6 @@ type GeJuStructure struct {
 
 // FuYiBasis exposes the actual inputs of the qualitative strength lookup and
 // the day-master-relevant relation projection.
-
 type FuYiBasis struct {
 	RiGanGen      string           `json:"ri_gan_gen"`
 	YinBiShuLiang int              `json:"yin_bi_shu_liang"`
@@ -72,7 +66,6 @@ type FuYiBasis struct {
 
 // TiaoHouAvailability records whether an exact tabulated stem is visible,
 // hidden, or absent, and which branch relations touch its containing palace.
-
 type TiaoHouAvailability struct {
 	Stem        string           `json:"gan"`
 	Transparent bool             `json:"transparent"`
@@ -91,7 +84,7 @@ func buildGeJuStructure(
 		Controller: buildElementStructure(bz, controller, nil),
 		Generator:  buildElementStructure(bz, generator, nil),
 		GuanXiLinks: relationLinks(buildTargetedRelationEvidence(relations,
-			func(pillar PillarIndex, gan ganzhi.Gan) []string {
+			func(_ PillarIndex, gan ganzhi.Gan) []string {
 				return elementTargets(ganzhi.GanWuxing(gan), map[ganzhi.Wuxing]string{
 					patternElem: "pattern",
 					controller:  "controller",

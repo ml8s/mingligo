@@ -7,7 +7,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/bazi"
 )
 
-// SchemaOptions returns all constraints used by Bazi wire contracts and views.
+// Add registers the ganzhi wire constraints used by bazi inputs and views.
 func Add(options *jsonschema.ForOptions) {
 	ganzhicontract.Add(options)
 	schema.Add[bazi.LiuNianShenShaName](options, schema.Enum(

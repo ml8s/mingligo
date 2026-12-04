@@ -94,6 +94,17 @@ jobs:
       - name: Push API image
         run: docker push "$MINGLIGO_API_IMAGE"
 
+      - name: Generate image SBOM
+        env:
+          SYFT_VERSION: 1.18.1
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL "https://github.com/anchore/syft/releases/download/v${SYFT_VERSION}/syft_${SYFT_VERSION}_linux_amd64.tar.gz" \
+            -o /tmp/syft.tgz
+          tar -xzf /tmp/syft.tgz -C "$HOME/.local/bin" syft
+          "$HOME/.local/bin/syft" "$MINGLIGO_API_IMAGE" -o spdx-json > mingligo-api-sbom.json
+
       - name: Capture approved artifact manifest
         run: |
           set -euo pipefail
@@ -111,5 +122,12 @@ jobs:
         with:
           name: mingligo-artifact-${{ github.sha }}
           path: mingligo-artifact.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mingligo-api-sbom-${{ github.sha }}
+          path: mingligo-api-sbom.json
           if-no-files-found: error
           retention-days: 30

@@ -6,11 +6,15 @@ import (
 
 // Type aliases from ganzhi.
 type (
-	Gan    = ganzhi.Gan
-	Zhi    = ganzhi.Zhi
+	// Gan is the heavenly-stem symbol.
+	Gan = ganzhi.Gan
+	// Zhi is the earthly-branch symbol.
+	Zhi = ganzhi.Zhi
+	// Wuxing is the five-phase symbol.
 	Wuxing = ganzhi.Wuxing
 )
 
+// Male and Female alias the canonical ganzhi.Gender wire values.
 const (
 	Male   = ganzhi.Male
 	Female = ganzhi.Female
@@ -33,7 +37,7 @@ func juShuFromWuxing(w Wuxing) JuShu {
 	return 0
 }
 
-// gong holds all computed data for one gong.
+// Gong is one of the twelve palaces with its star assignments.
 type Gong struct {
 	Index          GongIndex       `json:"-"`
 	Name           string          `json:"ming"`

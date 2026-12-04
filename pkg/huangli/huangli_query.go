@@ -8,8 +8,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// Day is the huangli query result for one day.
-
+// ShiChenFortune is the per-时辰 黄道/建除 fact inside a day query result.
 type ShiChenFortune struct {
 	Zhi              string  `json:"zhi"`
 	Time             string  `json:"clock_range"` // e.g. "23:00-01:00"
@@ -18,6 +17,7 @@ type ShiChenFortune struct {
 	HuangDaoSuitable bool    `json:"huang_dao_suitable"`
 }
 
+// Day is the huangli query result for one day.
 type Day struct {
 	Date        string           `json:"date"`
 	RiZhu       riZhuInfo        `json:"ri_zhu"`

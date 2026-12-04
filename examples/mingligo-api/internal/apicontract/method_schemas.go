@@ -15,6 +15,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/ziwei"
 )
 
+// MethodSchema pairs one method with its resolved input/output validators.
 type MethodSchema struct {
 	Name   string          `json:"name"`
 	Input  json.RawMessage `json:"input"`
@@ -64,7 +65,7 @@ var methodSchemaRegistry = []struct {
 		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.XiaoyunInputSchema() },
 		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.XiaoyunOutputSchema() },
 	}},
-	{"bazhai_chart", schemaPair{inSchema[BazhaiChartInput], outSchema[bazhai.BaZhaiMingGuaPanView]}},
+	{"bazhai_chart", schemaPair{inSchema[BazhaiChartInput], outSchema[bazhai.MingGuaPanView]}},
 	{"bazhai_layout", schemaPair{inSchema[BazhaiLayoutInput], outSchema[bazhai.MenZhuZaoView]}},
 	{"xuankong_chart", schemaPair{inSchema[XuankongChartInput], outSchema[xuankong.ChartView]}},
 	{"xuankong_liunian", schemaPair{inSchema[XuankongLiunianInput], outSchema[XuankongLiuNianSeries]}},
@@ -94,6 +95,7 @@ var methodSchemaRegistry = []struct {
 	}},
 }
 
+// MethodSchemas resolves the validator pair for every capability method.
 func MethodSchemas() ([]MethodSchema, error) {
 	opts, err := cachedSchemaOptions()
 	if err != nil {
@@ -114,6 +116,7 @@ func MethodSchemas() ([]MethodSchema, error) {
 	return out, nil
 }
 
+// MethodNames returns the canonical capability method list.
 func MethodNames() []string {
 	out := make([]string, 0, len(methodSchemaRegistry))
 	for _, m := range methodSchemaRegistry {

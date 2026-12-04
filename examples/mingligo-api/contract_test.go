@@ -145,8 +145,8 @@ func TestAllRoutesHTTPContract(t *testing.T) {
 	if basePath != "/mingligo/api" {
 		t.Fatalf("base path = %q", basePath)
 	}
-	srv := httptest.NewServer(server)
-	defer srv.Close()
+	// newServer already returns the security/recovery-wrapped handler.
+	handler := server
 
 	dir := filepath.Join("testdata", "wire_inputs")
 	entries, err := os.ReadDir(dir)
@@ -168,14 +168,14 @@ func TestAllRoutesHTTPContract(t *testing.T) {
 	}
 	// liuyao_chart consumes the qigua event produced above.
 	for name, in := range inline {
-		body, code := callHTTP(t, srv, name, json.RawMessage(in))
+		body, code := callHTTP(t, handler, name, json.RawMessage(in))
 		if code != http.StatusOK {
 			t.Fatalf("%s inline: status %d body %s", name, code, body)
 		}
 		covered[name] = true
 	}
 	// liuyao_chart consumes the qigua event produced by liuyao_qigua (chained).
-	qiguaOut, code := callHTTP(t, srv, "liuyao_qigua", json.RawMessage(inline["liuyao_qigua"]))
+	qiguaOut, code := callHTTP(t, handler, "liuyao_qigua", json.RawMessage(inline["liuyao_qigua"]))
 	if code != http.StatusOK {
 		t.Fatalf("qigua chain: status %d", code)
 	}
@@ -186,7 +186,7 @@ func TestAllRoutesHTTPContract(t *testing.T) {
 		t.Fatal(err)
 	}
 	chartIn, _ := json.Marshal(map[string]any{"qi_gua": qg.QiGua})
-	body, code := callHTTP(t, srv, "liuyao_chart", chartIn)
+	body, code := callHTTP(t, handler, "liuyao_chart", chartIn)
 	if code != http.StatusOK {
 		t.Fatalf("liuyao_chart chain: status %d body %s", code, body)
 	}
@@ -210,14 +210,14 @@ func TestAllRoutesHTTPContract(t *testing.T) {
 		if err := json.Unmarshal(raw, &f); err != nil {
 			t.Fatal(err)
 		}
-		body, code := callHTTP(t, srv, method, f.Input)
+		body, code := callHTTP(t, handler, method, f.Input)
 		if code != http.StatusOK {
 			t.Fatalf("%s (%s): status %d body %s", method, e.Name(), code, body)
 		}
 		if len(body) == 0 || string(body) == "null" {
 			t.Fatalf("%s: empty output", method)
 		}
-		body2, code2 := callHTTP(t, srv, method, f.Input)
+		body2, code2 := callHTTP(t, handler, method, f.Input)
 		if code2 != http.StatusOK || !bytes.Equal(body, body2) {
 			t.Errorf("%s: non-deterministic output", method)
 		}
@@ -231,14 +231,11 @@ func TestAllRoutesHTTPContract(t *testing.T) {
 	}
 }
 
-func callHTTP(t *testing.T, srv *httptest.Server, method string, input json.RawMessage) ([]byte, int) {
+func callHTTP(t *testing.T, handler http.Handler, method string, input json.RawMessage) ([]byte, int) {
 	t.Helper()
-	resp, err := http.Post(srv.URL+"/mingligo/api/"+method, "application/json", bytes.NewReader(input))
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer func() { _ = resp.Body.Close() }()
-	var buf bytes.Buffer
-	_, _ = buf.ReadFrom(resp.Body)
-	return buf.Bytes(), resp.StatusCode
+	req := httptest.NewRequest(http.MethodPost, "/mingligo/api/"+method, bytes.NewReader(input))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	handler.ServeHTTP(rec, req)
+	return rec.Body.Bytes(), rec.Code
 }

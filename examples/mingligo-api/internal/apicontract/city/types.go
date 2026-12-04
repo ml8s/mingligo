@@ -1,16 +1,16 @@
 // Package city owns city lookup wire contracts for the MingliGo HTTP API.
 package city
 
-// CityName is a user-entered place name.
-type CityName string
+// Name is a user-entered place name.
+type Name string
 
 // LevelName is the administrative level of a candidate.
 type LevelName string
 
 // Input requests candidates for one place name.
 type Input struct {
-	City   CityName `json:"city" jsonschema:"城市名称（中英文均可）；同名区县请用省/市限定（如 北京朝阳区）。"`
-	Locale string   `json:"locale,omitempty" jsonschema:"可选显示语言：zh-Hans、zh-Hant 或 en；省略时返回内置表原文。"`
+	City   Name   `json:"city" jsonschema:"城市名称（中英文均可）；同名区县请用省/市限定（如 北京朝阳区）。"`
+	Locale string `json:"locale,omitempty" jsonschema:"可选显示语言：zh-Hans、zh-Hant 或 en；省略时返回内置表原文。"`
 }
 
 // LongitudeRangeOutput is the east-west extent of the recorded place.

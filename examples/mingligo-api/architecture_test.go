@@ -1,3 +1,4 @@
+// Architecture tests for the mingligo-api main package.
 package main
 
 import (

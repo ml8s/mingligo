@@ -9,7 +9,7 @@ import (
 
 // chartFromGanZhi builds a full Chart from explicit 4 pillars + dummy time.
 // DaYun data is meaningless but geju calculation doesn't use it.
-func chartFromGanZhi(nianGan, nianZhi, yueGan, yueZhi, riGan, riZhi, shiGan, shiZhi int, g ganzhi.Gender) Chart {
+func chartFromGanZhi(t testing.TB, nianGan, nianZhi, yueGan, yueZhi, riGan, riZhi, shiGan, shiZhi int, g ganzhi.Gender) Chart {
 	bz := ganzhi.Bazi{
 		Nian: ganzhi.Zhu{Gan: ganzhi.Gan(nianGan), Zhi: ganzhi.Zhi(nianZhi)},
 		Yue:  ganzhi.Zhu{Gan: ganzhi.Gan(yueGan), Zhi: ganzhi.Zhi(yueZhi)},
@@ -18,7 +18,11 @@ func chartFromGanZhi(nianGan, nianZhi, yueGan, yueZhi, riGan, riZhi, shiGan, shi
 	}
 	when := time.Date(2000, 1, 1, 12, 0, 0, 0, time.UTC)
 	st := time.Time(when)
-	return ComputeChartFromCore(computeCore(time.Time(when), st, bz, g))
+	chartVal, err := ComputeChartFromCore(computeCore(time.Time(when), st, bz, g))
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	return chartVal
 }
 
 // ── 透干法格局测试 ──────────────────────────────────────────────
@@ -200,7 +204,7 @@ func TestGeJu_TouTou_AllPatterns(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			c := chartFromGanZhi(
+			c := chartFromGanZhi(t,
 				tt.nianGan, tt.nianZhi,
 				tt.yueGan, tt.yueZhi,
 				tt.riGan, tt.riZhi,

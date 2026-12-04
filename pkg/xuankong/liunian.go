@@ -56,12 +56,8 @@ func liuNianAt(standard time.Time, loc *time.Location, chart *Chart) (LiuNianRes
 	return result, ly.End.In(loc), nil
 }
 
-// LiuNianResult is the 流年飞星 result for a year, optionally overlaid on a
-// 宅盘 (chart). 全部为确定性计算：流年飞星盘来自共享 fengshui 实现，
-// house_overlay 把每个流年星落宫对照宅盘该宫三星；不预设星曜固有吉凶。
 // LiuNianJie locates the flow year: the observer's standard clock and the
 // 立春 year boundary. Values are human-readable.
-
 type LiuNianJie struct {
 	StandardTime string `json:"standard_time"`
 	LichunYear   int    `json:"lichun_year"`
@@ -70,6 +66,9 @@ type LiuNianJie struct {
 	BoundaryDay  bool   `json:"boundary_day"`
 }
 
+// LiuNianResult is the 流年飞星 result for a year, optionally overlaid on a
+// 宅盘 (chart). 全部为确定性计算：流年飞星盘来自共享 fengshui 实现，
+// house_overlay 把每个流年星落宫对照宅盘该宫三星；不预设星曜固有吉凶。
 type LiuNianResult struct {
 	Year         int                         `json:"year"`
 	RuZhong      string                      `json:"ru_zhong"`
@@ -79,7 +78,6 @@ type LiuNianResult struct {
 }
 
 // HouseOverlay highlights a 流年凶星落宫 and the 宅盘 stars in that palace.
-
 type HouseOverlay struct {
 	GongNum     int    `json:"gong_num"`
 	Star        string `json:"xing"`       // 流年星名（如 五黄廉贞）

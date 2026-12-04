@@ -8,7 +8,6 @@ import (
 // JieqiMonthWindow is the solar-term month (节气月) containing a civil date.
 // A month starts at a 节 (立春, 惊蛰, ...) and ends at the next 节. Start is
 // inclusive and End is exclusive. Index is 0=寅 .. 11=丑.
-
 type JieqiMonthWindow struct {
 	Index        int
 	Start        Date

@@ -9,6 +9,7 @@ import (
 
 // ── 门主灶判断 ──
 
+// LayoutResult is the 门主灶 judgment for one dwelling.
 type LayoutResult struct {
 	Group   LifeGroup     `json:"group"` // 东四命/西四命
 	MingGua string        `json:"ming_gua"`

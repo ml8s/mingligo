@@ -30,7 +30,10 @@ func TestDomainOracle_TenGodAndElementStates(t *testing.T) {
 	}
 	for _, tc := range doc.Cases {
 		t.Run(tc.ID, func(t *testing.T) {
-			full := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.Pillars))
+			full, err := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.Pillars))
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			tenGods := map[string]map[string]any{}
 			for _, state := range full.TenGodStates {
 				tenGods[state.ShiShen] = map[string]any{
@@ -111,7 +114,10 @@ func TestDomainOracle_DaYunRootStates(t *testing.T) {
 				t.Fatal(err)
 			}
 			chart.DaYun = &DaYun{Steps: []DaYunStep{{Gan: gan, Zhi: zhi}}}
-			full := ComputeChartFromCore(chart)
+			full, err := ComputeChartFromCore(chart)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			step := full.DaYun.Steps[0]
 			if step.Rooted == nil || *step.Rooted != tc.ExpectedRooted {
 				t.Errorf("rooted = %v, want %v", step.Rooted, tc.ExpectedRooted)

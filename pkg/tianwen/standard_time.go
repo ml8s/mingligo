@@ -29,7 +29,6 @@ func standardOffsetSeconds(at time.Time, loc *time.Location) int {
 
 // StandardLocalTime projects an instant to the zone's standard local time
 // (the instant with DST removed). It is the 命理 local clock.
-
 func StandardLocalTime(at time.Time, loc *time.Location) time.Time {
 	if loc == nil {
 		loc = time.UTC
@@ -38,7 +37,8 @@ func StandardLocalTime(at time.Time, loc *time.Location) time.Time {
 }
 
 // StandardDate returns the standard local civil date of an instant.
-
+//
+// StandardDate is the single civil-date projection shared by every domain.
 func StandardDate(at time.Time, loc *time.Location) Date {
 	return DateOf(StandardLocalTime(at, loc))
 }

@@ -4,9 +4,9 @@ import "fmt"
 
 // JianChu is the closed set of the twelve 建除 day gods. The symbol value is
 // its stable display text, so it crosses the output boundary unchanged.
-
 type JianChu string
 
+// JianChuJian..Hai enumerate the twelve 建除 gods in day order.
 const (
 	JianChuJian  JianChu = "建"
 	JianChuChu   JianChu = "除"

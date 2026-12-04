@@ -11,12 +11,14 @@ type TianPanSymbol struct {
 	Star StarIndex  `json:"xing"`
 }
 
+// PalaceIdentity is a palace's name and optional inner/outer ring index.
 type PalaceIdentity struct {
 	Name      string `json:"name"`
 	Luoshu    int    `json:"luoshu"`
 	RingIndex *int   `json:"ring_index,omitempty"`
 }
 
+// BranchPalace maps one earthly branch to its palace position.
 type BranchPalace struct {
 	Branch ganzhi.Zhi `json:"zhi"`
 	Gong   GongIndex  `json:"gong"`
@@ -38,7 +40,7 @@ type Gong struct {
 	Spirit       SpiritIndex     `json:"-"`
 }
 
-// board is the complete 奇门遁甲排盘。
+// Board is the complete 奇门遁甲排盘 (rotating, flying, or Golden Mirror).
 type Board struct {
 	GongWei        [9]Gong         `json:"gong_wei"`
 	Jushu          int             `json:"jushu"`
@@ -82,6 +84,7 @@ type juShu struct {
 	Quarter     *quarterInfo
 }
 
+// TianQinRule is one 天禽星 lodging rule variant.
 type TianQinRule struct {
 	Star                  string `json:"xing"`
 	HomeGong              string `json:"home_gong"`
@@ -91,6 +94,7 @@ type TianQinRule struct {
 	LodgingRule           string `json:"lodging_rule"`
 }
 
+// ChartMethod is the resolved method description attached to a chart.
 type ChartMethod struct {
 	Scope            string        `json:"scope"`
 	School           string        `json:"school"`
@@ -116,6 +120,7 @@ type ChartMethod struct {
 	Quarter          *ChartQuarter `json:"quarter,omitempty"`
 }
 
+// PillarInfo is one duty-pillar level (年/月/日/时) description.
 type PillarInfo struct {
 	Name  string `json:"name"`
 	Gan   string `json:"gan"`

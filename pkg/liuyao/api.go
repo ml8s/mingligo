@@ -22,8 +22,6 @@
 package liuyao
 
 import (
-	"fmt"
-
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/tianwen"
@@ -56,10 +54,8 @@ func ComputeChart(
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return Chart{}, err
 	}
-	if longitude < -180 || longitude > 180 {
-		return Chart{}, fmt.Errorf(
-			"longitude must be within [-180,180], got %v", longitude,
-		)
+	if err := tianwen.CheckLongitude(longitude); err != nil {
+		return Chart{}, err
 	}
 	solar := tianwen.ApparentSolarFromStandard(standard, longitude)
 	return computeChartFromTimes(standard, solar, yongShen, yaos), nil

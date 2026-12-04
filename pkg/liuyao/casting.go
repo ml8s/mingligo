@@ -2,13 +2,21 @@ package liuyao
 
 import (
 	"crypto/rand"
+	"errors"
 	"fmt"
 	"math/big"
 )
 
-// CoinRound is one cast of three coins. Coins keeps the normalized symbols in
-// the order supplied by the caller; only their sum drives Yin/Yang.
+// ErrInvalidCasting marks casting receipts that do not describe a valid
+// six-line throw. Callers classify it with errors.Is as a client input error.
+var ErrInvalidCasting = errors.New("invalid casting")
 
+// invalidCastingf builds a client-class casting error carrying ErrInvalidCasting.
+func invalidCastingf(format string, args ...any) error {
+	return fmt.Errorf("%w: %s", ErrInvalidCasting, fmt.Sprintf(format, args...))
+}
+
+// CoinRound is one cast of three coins. Coins keeps the normalized symbols in
 type CoinRound struct {
 	Position int        `json:"position"`
 	Coins    []CoinFace `json:"coins"`
@@ -18,7 +26,6 @@ type CoinRound struct {
 }
 
 // Casting is the complete source-fact input to one divination.
-
 type Casting struct {
 	Mode           CastMode        `json:"mode"`
 	Order          OrderName       `json:"order"`
@@ -32,8 +39,10 @@ type Casting struct {
 // canonical bottom-up yao order. They are domain enums, not adapter strings.
 type CastMode string
 
+// OrderName is the canonical bottom-up yao order marker.
 type OrderName string
 
+// CastModeCoins and CastModeYaos are the two casting origins.
 const (
 	CastModeCoins CastMode = "coins"
 	CastModeYaos  CastMode = "yaos"
@@ -42,13 +51,15 @@ const (
 )
 
 // CoinFace is a physical coin outcome; CoinScore is its fixed counting value.
-
 type CoinFace string
+
+// CoinScore is a coin face's fixed counting value (正=3, 反=2).
 type CoinScore int
 
 // YaoLabel is the closed display label for a completed line value.
 type YaoLabel string
 
+// YaoLabelLaoYin..LaoYang are the four line display labels.
 const (
 	YaoLabelLaoYin   YaoLabel = "老阴"
 	YaoLabelShaoYang YaoLabel = "少阳"
@@ -56,6 +67,7 @@ const (
 	YaoLabelLaoYang  YaoLabel = "老阳"
 )
 
+// CoinFaceHeads and CoinFaceTails are the physical coin outcomes.
 const (
 	CoinFaceHeads  CoinFace  = "正"
 	CoinFaceTails  CoinFace  = "反"
@@ -64,7 +76,6 @@ const (
 )
 
 // CoinConvention records the counting convention as an auditable casting fact.
-
 type CoinConvention struct {
 	Heads CoinScore `json:"正"`
 	Tails CoinScore `json:"反"`
@@ -81,7 +92,7 @@ func coinValue(symbol CoinFace) (CoinScore, error) {
 	case CoinFaceTails:
 		return CoinTailsScore, nil
 	default:
-		return 0, fmt.Errorf("invalid coin %q: must be 正 or 反", string(symbol))
+		return 0, invalidCastingf("invalid coin %q: must be 正 or 反", string(symbol))
 	}
 }
 
@@ -105,7 +116,7 @@ func yaoLabel(v YaoType) YaoLabel {
 // NewCoinsCasting creates a casting receipt from six three-coin rounds.
 func NewCoinsCasting(rounds [][]CoinFace) (Casting, error) {
 	if len(rounds) != 6 {
-		return Casting{}, fmt.Errorf("coins requires exactly 6 rounds, got %d", len(rounds))
+		return Casting{}, fmt.Errorf("%w: coins requires exactly 6 rounds, got %d", ErrInvalidCasting, len(rounds))
 	}
 	receipt := Casting{
 		Mode:           CastModeCoins,
@@ -115,14 +126,14 @@ func NewCoinsCasting(rounds [][]CoinFace) (Casting, error) {
 	values := [6]YaoType{}
 	for i, coins := range rounds {
 		if len(coins) != 3 {
-			return Casting{}, fmt.Errorf("round %d requires exactly 3 coins, got %d", i+1, len(coins))
+			return Casting{}, fmt.Errorf("%w: round %d requires exactly 3 coins, got %d", ErrInvalidCasting, i+1, len(coins))
 		}
 		var sum CoinScore
 		normalized := make([]CoinFace, 3)
 		for j, coin := range coins {
 			value, err := coinValue(coin)
 			if err != nil {
-				return Casting{}, fmt.Errorf("round %d coin %d: %w", i+1, j+1, err)
+				return Casting{}, fmt.Errorf("%w: round %d coin %d: %w", ErrInvalidCasting, i+1, j+1, err)
 			}
 			sum += value
 			normalized[j] = coin
@@ -160,14 +171,12 @@ func NewValuesCasting(values [6]int) (Casting, error) {
 }
 
 // Validate ensures a decoded casting describes exactly one set of six lines.
-// It recomputes moving lines and rejects internally inconsistent source facts.
-
 func (c Casting) Validate() error {
 	if c.Mode != CastModeCoins && c.Mode != CastModeYaos {
-		return fmt.Errorf("unsupported casting mode %q", c.Mode)
+		return invalidCastingf("unsupported casting mode %q", c.Mode)
 	}
 	if c.Order != OrderBottomUp {
-		return fmt.Errorf("casting order must be bottom_up")
+		return invalidCastingf("casting order must be bottom_up")
 	}
 	yts, err := validateValues(c.Yaos)
 	if err != nil {
@@ -175,30 +184,30 @@ func (c Casting) Validate() error {
 	}
 	expected := dongYao(yts)
 	if len(c.DongYao) != len(expected) {
-		return fmt.Errorf("casting dong_yao mismatch: got %v, want %v", c.DongYao, expected)
+		return invalidCastingf("casting dong_yao mismatch: got %v, want %v", c.DongYao, expected)
 	}
 	for i, pos := range expected {
 		if c.DongYao[i] != pos {
-			return fmt.Errorf("casting dong_yao mismatch: got %v, want %v", c.DongYao, expected)
+			return invalidCastingf("casting dong_yao mismatch: got %v, want %v", c.DongYao, expected)
 		}
 	}
 	switch c.Mode {
 	case "coins":
 		if len(c.Rounds) != 6 {
-			return fmt.Errorf("coins casting requires exactly 6 rounds, got %d", len(c.Rounds))
+			return invalidCastingf("coins casting requires exactly 6 rounds, got %d", len(c.Rounds))
 		}
 		if c.CoinConvention == nil || *c.CoinConvention != (CoinConvention{
 			Heads: CoinHeadsScore,
 			Tails: CoinTailsScore,
 		}) {
-			return fmt.Errorf("casting coin convention mismatch")
+			return invalidCastingf("casting coin convention mismatch")
 		}
 		for i, round := range c.Rounds {
 			if round.Position != i+1 {
-				return fmt.Errorf("casting round position mismatch: got %d, want %d", round.Position, i+1)
+				return invalidCastingf("casting round position mismatch: got %d, want %d", round.Position, i+1)
 			}
 			if len(round.Coins) != 3 {
-				return fmt.Errorf("casting round %d requires exactly 3 coins, got %d", i+1, len(round.Coins))
+				return invalidCastingf("casting round %d requires exactly 3 coins, got %d", i+1, len(round.Coins))
 			}
 			var sum CoinScore
 			for _, coin := range round.Coins {
@@ -209,15 +218,15 @@ func (c Casting) Validate() error {
 				sum += value
 			}
 			if round.Value != YaoType(sum) || yts[i] != YaoType(sum) {
-				return fmt.Errorf("casting round %d conflicts with yaos", i+1)
+				return invalidCastingf("casting round %d conflicts with yaos", i+1)
 			}
 			if round.Label != yaoLabel(yts[i]) || round.Changing != yts[i].IsChanging() {
-				return fmt.Errorf("casting round %d fact mismatch", i+1)
+				return invalidCastingf("casting round %d fact mismatch", i+1)
 			}
 		}
 	case "yaos":
 		if len(c.Rounds) != 0 || c.CoinConvention != nil {
-			return fmt.Errorf("yaos casting must not contain coin rounds")
+			return invalidCastingf("yaos casting must not contain coin rounds")
 		}
 	}
 	return nil
@@ -227,7 +236,7 @@ func validateValues(values [6]int) ([6]YaoType, error) {
 	var out [6]YaoType
 	for i, value := range values {
 		if value < 6 || value > 9 {
-			return out, fmt.Errorf("yao[%d] = %d, must be 6-9", i, value)
+			return out, invalidCastingf("yao[%d] = %d, must be 6-9", i, value)
 		}
 		out[i] = YaoType(value)
 	}

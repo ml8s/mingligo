@@ -69,6 +69,7 @@ type ResolveResult struct {
 	Candidates []ResolveCandidate
 }
 
+// ResolveForm selects the wall-clock input shape of a resolve request.
 type ResolveForm int
 
 const (
@@ -230,7 +231,7 @@ func resolveLocation(name string) (*time.Location, error) {
 	return loc, nil
 }
 
-func resolveBaseDate(in ResolveInput, form ResolveForm) (int, time.Month, int, error) {
+func resolveBaseDate(in ResolveInput, _ ResolveForm) (int, time.Month, int, error) {
 	calendar := strings.TrimSpace(in.Calendar)
 	if calendar == "" {
 		return 0, 0, 0, fmt.Errorf("calendar is required for wall-clock forms")
@@ -339,7 +340,7 @@ func buildPrecisionWindow(in ResolveInput, form ResolveForm, year int, month tim
 	}
 }
 
-func resolveAnchor(in ResolveInput, form ResolveForm, base Window) time.Time {
+func resolveAnchor(_ ResolveInput, form ResolveForm, base Window) time.Time {
 	if form == formTime {
 		return base.Start
 	}

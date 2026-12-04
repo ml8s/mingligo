@@ -3,7 +3,6 @@ package liuyao
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // Pattern 特殊格局
-
 type Pattern struct {
 	Type     PatternType    `json:"ge_ju_kind"` // 格局类型
 	SubType  PatternSubType `json:"sub_type"`   // 子类型（如真空/假空）
@@ -260,7 +259,7 @@ func computeJinTui(p Chart, yongShen YongShen) []Pattern {
 
 // computeChongHe 计算六冲/六合
 
-func computeChongHe(p Chart, yongShen YongShen) []Pattern {
+func computeChongHe(p Chart, _ YongShen) []Pattern {
 	var patterns []Pattern
 
 	// 检查卦体六冲
@@ -327,7 +326,7 @@ func computeChongHe(p Chart, yongShen YongShen) []Pattern {
 // “反吟有冲有克”“伏吟……忧郁呻吟”区分二类：反吟取动爻变支六冲，
 // 伏吟取动爻变支同支。静爻保留本支，不构成动变反伏。
 
-func computeFanFuYin(p Chart, yongShen YongShen) []Pattern {
+func computeFanFuYin(p Chart, _ YongShen) []Pattern {
 	var patterns []Pattern
 
 	if len(p.BianLines) > 0 {
@@ -438,7 +437,7 @@ func computeSuiGuiRuMu(p Chart, yongShen YongShen) []Pattern {
 
 // computeDuFaDuJing 计算独发/独静
 
-func computeDuFaDuJing(p Chart, yongShen YongShen) []Pattern {
+func computeDuFaDuJing(p Chart, _ YongShen) []Pattern {
 	var patterns []Pattern
 
 	dongCount := len(p.DongYao)

@@ -123,11 +123,13 @@ type spouseStarCross struct {
 	B spouseStarFact `json:"b"`
 }
 
+// ShenshaMutual records a 神煞's mutual appearance between the two charts.
 type ShenshaMutual struct {
 	AToB bool `json:"a_to_b"`
 	BToA bool `json:"b_to_a"`
 }
 
+// ShenshaCross groups all mutually-checked 神煞 facts.
 type ShenshaCross struct {
 	TianYi   ShenshaMutual `json:"tian_yi"`
 	Lu       ShenshaMutual `json:"lu"`
@@ -142,7 +144,6 @@ type ShenshaCross struct {
 // Bond holds natal pair facts only. Dynamic DaYun and LiuYun timing remain in
 // each person's own chart and yearly tools; this type does not synthesize a
 // compatibility rhythm or rating.
-
 type Bond struct {
 	DayMaster    dayMasterCross    `json:"ri_zhu"`
 	SpousePalace spousePalaceCross `json:"pei_ou_gong"`

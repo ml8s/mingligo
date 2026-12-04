@@ -72,6 +72,8 @@ func displayStringList(m map[string]string, codes []string) []string {
 
 // View-boundary types for domain structs carrying machine codes. Same json
 // keys; only code-valued fields are mapped to 命理 display terms.
+
+// TenGodProjectionView is a hidden stem's ten-god fact at the view boundary.
 type TenGodProjectionView struct {
 	ShiShen ganzhi.ShiShen `json:"shi_shen"`
 	Name    string         `json:"name"`
@@ -79,6 +81,7 @@ type TenGodProjectionView struct {
 	Gan     ganzhi.Gan     `json:"gan"`
 }
 
+// PillarView is one pillar with its display-mapped projections.
 type PillarView struct {
 	ganzhi.Zhu
 	DayMasterTrend string                 `json:"ri_zhu_trend"`
@@ -114,6 +117,7 @@ func pillarView(p Pillar) PillarView {
 	return v
 }
 
+// TenGodStateView is one ten god's strength state in display terms.
 type TenGodStateView struct {
 	ShiShen     string `json:"shi_shen"`
 	Wuxing      string `json:"wuxing"`
@@ -125,6 +129,7 @@ type TenGodStateView struct {
 	Strength    string `json:"strength"`
 }
 
+// ElementStateView is one element's season/strength state in display terms.
 type ElementStateView struct {
 	Wuxing             string   `json:"wuxing"`
 	Season             string   `json:"season"`
@@ -172,6 +177,7 @@ func elementStateViews(src []ElementState) []ElementStateView {
 	return out
 }
 
+// NatalRelationFactView is one natal relation fact in display terms.
 type NatalRelationFactView struct {
 	ID        string                `json:"id"`
 	Kind      NatalRelationKind     `json:"relation_kind"`
@@ -197,11 +203,13 @@ func natalRelationFactViews(src []NatalRelationFact) []NatalRelationFactView {
 	return out
 }
 
+// RelationLinkView links one relation fact to the pillars it involves.
 type RelationLinkView struct {
 	ID      string   `json:"id"`
 	Targets []string `json:"targets"`
 }
 
+// FuYiBasisView is the 扶抑 evidence basis in display terms.
 type FuYiBasisView struct {
 	RiGanGen      string               `json:"ri_gan_gen"`
 	YinBiShuLiang int                  `json:"yin_bi_shu_liang"`
@@ -246,6 +254,7 @@ func fuYiBasisView(b FuYiBasis) FuYiBasisView {
 	}
 }
 
+// ElementStructureView is one 格局-side element structure.
 type ElementStructureView struct {
 	Wuxing             ganzhi.Wuxing        `json:"wuxing"`
 	TransparentPillars []PillarIndex        `json:"transparent_pillars"`
@@ -255,6 +264,7 @@ type ElementStructureView struct {
 	Strength           string               `json:"strength"`
 }
 
+// GeJuStructureView is the 格局 structure: pattern, controller, generator.
 type GeJuStructureView struct {
 	Pattern     ElementStructureView `json:"ge_ju_shen"`
 	Controller  ElementStructureView `json:"controller"`
@@ -262,6 +272,7 @@ type GeJuStructureView struct {
 	GuanXiLinks []RelationLinkView   `json:"guan_xi_links"`
 }
 
+// GeJuResultView is the aggregated 格局 verdict with its evidence.
 type GeJuResultView struct {
 	Pattern          GeJuKind          `json:"ge_ju"`
 	GeShenTou        bool              `json:"ge_shen_tou"`
@@ -301,6 +312,7 @@ func geJuResultView(g GeJuResult) GeJuResultView {
 	}
 }
 
+// ShenShaSchoolView publishes the 神煞 dual-reference school policy.
 type ShenShaSchoolView struct {
 	DualReference []string `json:"dual_reference"`
 	Policy        string   `json:"policy"`
@@ -313,6 +325,7 @@ func shenShaSchoolView(s ShenShaSchool) ShenShaSchoolView {
 	}
 }
 
+// DaYunRootRefView is one root source of a 大运 step.
 type DaYunRootRefView struct {
 	Source string `json:"source"`
 	Pillar string `json:"zhu,omitempty"`
@@ -320,6 +333,7 @@ type DaYunRootRefView struct {
 	Branch string `json:"zhi"`
 }
 
+// DaYunStepView is one 大运 step with its rootedness evidence.
 type DaYunStepView struct {
 	Gan       ganzhi.Gan         `json:"gan"`
 	Zhi       ganzhi.Zhi         `json:"zhi"`
@@ -334,6 +348,7 @@ type DaYunStepView struct {
 	RootRefs  []DaYunRootRefView `json:"root_refs,omitempty"`
 }
 
+// DaYunView is the whole 大运 sequence with its起运 facts.
 type DaYunView struct {
 	StartDate       string          `json:"start_date"`
 	StartYearAfter  int             `json:"start_year_after"`

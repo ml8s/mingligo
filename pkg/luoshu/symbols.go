@@ -4,6 +4,7 @@ package luoshu
 // stable display text. Shared by bazhai / xuankong / qimen via luoshu.
 type Trigram string
 
+// TrigramQian..Kun enumerate the eight 后天八卦 trigrams.
 const (
 	TrigramQian Trigram = "乾"
 	TrigramDui  Trigram = "兑"

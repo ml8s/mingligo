@@ -10,7 +10,6 @@ import (
 
 // RelationPosition is the engine-owned strength hint for a paired relation:
 // adjacent pairs are tight combinations, others are candidates.
-
 type RelationPosition uint8
 
 const (
@@ -33,7 +32,6 @@ func decodeRelationPosition(p RelationPosition) string {
 }
 
 // SanQiKind identifies the 三奇贵人 pattern kind (a bazi-domain symbol).
-
 type SanQiKind uint8
 
 const (
@@ -44,7 +42,6 @@ const (
 )
 
 // Code returns the short type code (天上/地下/人中) of a SanQiKind.
-
 func (k SanQiKind) Code() string {
 	switch k {
 	case sanQiTianShang:
@@ -79,7 +76,6 @@ func decodeSanQiKind(k SanQiKind) string {
 // conversion happens only via Encode (inbound) / Decode (outbound).
 
 // StrengthLevel is the qualitative day-master strength verdict.
-
 type StrengthLevel uint8
 
 const (
@@ -108,7 +104,6 @@ func encodeStrengthLevel(name string) (StrengthLevel, bool) {
 }
 
 // RootKind is the day-master root classification (also used as a rule-table key).
-
 type RootKind uint8
 
 const (
@@ -142,7 +137,6 @@ func encodeRootKind(name string) (RootKind, bool) {
 }
 
 // RelationKind is the five-element relation of a yong-ji rule ("克我者" etc).
-
 type RelationKind uint8
 
 const (
@@ -165,7 +159,6 @@ func encodeRelationKind(name string) (RelationKind, bool) {
 }
 
 // YongXiJiKind selects a five-element relative to the day master in 从格 rules.
-
 type YongXiJiKind uint8
 
 const (
@@ -192,7 +185,6 @@ func encodeYongXiJiKind(name string) (YongXiJiKind, bool) {
 }
 
 // PillarIndex identifies one of the four pillars (年/月/日/时).
-
 type PillarIndex uint8
 
 const (
@@ -205,10 +197,13 @@ const (
 var pillarCodes = [...]string{"nian", "yue", "ri", "shi"}
 
 func decodePillarIndex(p PillarIndex) string { return pillarCodes[p] }
+
+// MarshalJSON decodes an PillarIndex value into its display text for JSON.
 func (p PillarIndex) MarshalJSON() ([]byte, error) {
 	return []byte(`"` + decodePillarIndex(p) + `"`), nil
 }
 
+// UnmarshalJSON parses a PillarIndex from its display text; unknown names fail.
 func (p *PillarIndex) UnmarshalJSON(data []byte) error {
 	name := strings.Trim(string(data), `"`)
 	idx, ok := encodePillarIndex(name)
@@ -229,6 +224,7 @@ func encodePillarIndex(code string) (PillarIndex, bool) {
 
 // RelationKind is a relation fact kind (六合/六冲/三合/...).
 
+// NatalRelationKind is the machine kind of a natal relation fact.
 type NatalRelationKind uint8
 
 const (
@@ -255,6 +251,8 @@ var relationKindCodes = [...]string{
 }
 
 func decodeNatalRelationKind(r NatalRelationKind) string { return relationKindCodes[r] }
+
+// MarshalJSON decodes an NatalRelationKind value into its display text for JSON.
 func (r NatalRelationKind) MarshalJSON() ([]byte, error) {
 	return []byte(`"` + decodeNatalRelationKind(r) + `"`), nil
 }
@@ -269,7 +267,6 @@ func encodeNatalRelationKind(code string) (NatalRelationKind, bool) {
 
 // GeJuKind is one of the 格局 (正官格/七杀格/...). Its value IS the stable
 // display text, so it formats and serializes as text without Decode.
-
 type GeJuKind string
 
 const (
@@ -296,7 +293,6 @@ func encodeGeJuKind(name string) (GeJuKind, bool) {
 }
 
 // CongGeKind is one of the 从格 variants. Its value IS the stable text.
-
 type CongGeKind string
 
 const (
@@ -321,9 +317,9 @@ func encodeCongGeKind(name string) (CongGeKind, bool) {
 
 // CandidateWuxing is a 扶抑候选五行 symbol. Its value IS the output text;
 // the closed set is 木/火/土/金/水 plus the explicit absence marker 无候选.
-
 type CandidateWuxing string
 
+// NoCandidateWuxing marks an empty 候选五行 (display text 无候选).
 const (
 	NoCandidateWuxing CandidateWuxing = "无候选"
 	candidateNone                     = NoCandidateWuxing
@@ -353,11 +349,9 @@ func candidateFromWuxing(w ganzhi.Wuxing) CandidateWuxing {
 
 // TenGodSource is where a ten-god occurrence comes from: 透干/本气/中气/余气.
 // The output-only patternSource (main_qi_not_transparent) stays a plain string.
-
 type TenGodSource string
 
 // TripleRelationKind is a 三合/三会/半合 relation kind.
-
 type TripleRelationKind string
 
 const (
@@ -379,12 +373,10 @@ func (k TripleRelationKind) suffix() string {
 
 // GanZhiRelationKind is the kind of a 干/支 interaction (相同/相生/相克/...).
 // Its value IS the display text.
-
 type GanZhiRelationKind string
 
 // PalaceState is the 夫妻宫 (day branch) relation state: which kind of
 // guan-xi relation the day branch participates in. Its value IS the stable text.
-
 type PalaceState string
 
 const (
@@ -396,7 +388,6 @@ const (
 )
 
 // BranchImageKind is the 日支取象 classification. Its value IS the stable text.
-
 type BranchImageKind string
 
 const (
@@ -407,9 +398,9 @@ const (
 )
 
 // ShenShaCategory is the closed 吉/凶/中性 classification of a 神煞.
-
 type ShenShaCategory string
 
+// ShenShaCategoryJi..ZhongXing enumerate the 神煞 吉凶 categories.
 const (
 	ShenShaCategoryJi        ShenShaCategory = "吉"
 	ShenShaCategoryXiong     ShenShaCategory = "凶"
@@ -417,7 +408,6 @@ const (
 )
 
 // ShenShaName is a closed-set symbol for a 神煞 name. Its value IS the stable display text.
-
 type ShenShaName string
 
 const (
@@ -515,7 +505,8 @@ func encodeShenShaName(s string) (ShenShaName, bool) {
 	return "", false
 }
 
-func (v *NatalRelationKind) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a NatalRelationKind from its display text; unknown names fail.
+func (r *NatalRelationKind) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -524,6 +515,6 @@ func (v *NatalRelationKind) UnmarshalJSON(data []byte) error {
 	if !ok || decodeNatalRelationKind(decoded) != name {
 		return fmt.Errorf("unknown natal relation kind %q", name)
 	}
-	*v = decoded
+	*r = decoded
 	return nil
 }

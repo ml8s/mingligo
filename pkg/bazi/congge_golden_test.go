@@ -60,7 +60,7 @@ func TestCongGe_AllRules(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			c := canonicalChart(ganzhi.Bazi{
+			c := canonicalChart(t, ganzhi.Bazi{
 				Nian: ganzhi.Zhu{Gan: ganzhi.Gan(tt.nianGan), Zhi: ganzhi.Zhi(tt.nianZ)},
 				Yue:  ganzhi.Zhu{Gan: ganzhi.Gan(tt.yueGan), Zhi: ganzhi.Zhi(tt.yueZ)},
 				Ri:   ganzhi.Zhu{Gan: ganzhi.Gan(tt.riGan), Zhi: ganzhi.Zhi(tt.riZ)},
@@ -97,7 +97,7 @@ func TestCongGe_AllRules(t *testing.T) {
 func TestCongGe_NotTriggered_NormalChart(t *testing.T) {
 	// 甲木申月: 甲克土当令→囚, but 庚(七杀)透干 → guan_sha_tou_gan>0
 	// So 从旺格 should NOT trigger
-	gengShen := canonicalChart(ganzhi.Bazi{
+	gengShen := canonicalChart(t, ganzhi.Bazi{
 		Nian: ganzhi.Zhu{Gan: ganzhi.GanRen, Zhi: ganzhi.ZhiZi},
 		Yue:  ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiShen},
 		Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},

@@ -3,6 +3,7 @@
 package qimen
 
 import (
+	"errors"
 	"fmt"
 	"time"
 
@@ -10,8 +11,11 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// Method is a closed Qimen method combination.
+// ErrUnknownMethod marks method inputs outside the closed scope × school ×
+// 定局 catalog. Callers classify it with errors.Is as a client input error.
+var ErrUnknownMethod = errors.New("unknown qimen method")
 
+// Method is a closed Qimen method combination.
 type Method struct {
 	Scope        Scope
 	School       School
@@ -33,6 +37,18 @@ func encodeMethod(scope, school, dingjuMethod, quarterRule string) (Method, erro
 // lives only in EncodeMethodWithOptions at the input boundary.
 
 func validateMethodFields(scope Scope, school School, dingju DingjuMethod, quarter QuarterRule, baseDingju DingjuMethod, dunSource DunSource, hourBoundary HourBoundary) (Method, error) {
+	method, err := validateMethodFieldsInner(
+		scope, school, dingju, quarter, baseDingju, dunSource, hourBoundary,
+	)
+	if err != nil {
+		return Method{}, fmt.Errorf("%w: %s", ErrUnknownMethod, err.Error())
+	}
+	return method, nil
+}
+
+// validateMethodFieldsInner is the raw catalog validation used by Load-time
+// integrity checks, which want unclassified build errors.
+func validateMethodFieldsInner(scope Scope, school School, dingju DingjuMethod, quarter QuarterRule, baseDingju DingjuMethod, dunSource DunSource, hourBoundary HourBoundary) (Method, error) {
 	scopeEntry, ok := scopeMethods[scope]
 	if !ok {
 		return Method{}, fmt.Errorf("unknown scope %q", scope)
@@ -94,16 +110,17 @@ func validateMethodFields(scope Scope, school School, dingju DingjuMethod, quart
 		if baseDingju != "" || dunSource != 0 || hourBoundary != 0 {
 			return Method{}, fmt.Errorf("scope %q does not support Kejia options", scope)
 		}
-		if scopeEntry.allowsNoDingjuSchool(school) {
+		switch {
+		case scopeEntry.allowsNoDingjuSchool(school):
 			if dingju != "" {
 				return Method{}, fmt.Errorf("school %q must omit dingju_method", school)
 			}
 			result.Dingju = DingjuNone
-		} else if len(scopeEntry.DingjuMethods) == 0 {
+		case len(scopeEntry.DingjuMethods) == 0:
 			if dingju != "" {
 				return Method{}, fmt.Errorf("scope %q does not support dingju_method", scope)
 			}
-		} else {
+		default:
 			if err := validateDingju(dingju); err != nil {
 				return Method{}, err
 			}
@@ -128,7 +145,7 @@ func validateQuarterRule(r QuarterRule) error {
 	case QuarterTenMinuteSanYuan, QuarterTwelveMinuteTenDivision:
 		return nil
 	default:
-		return fmt.Errorf("unknown quarter rule %q", r)
+		return fmt.Errorf("%w: unknown quarter rule %q", ErrUnknownMethod, r)
 	}
 }
 
@@ -137,7 +154,7 @@ func validateDingju(d DingjuMethod) error {
 	case DingjuChaiBu, DingjuZhiRun, DingjuMaoShan, DingjuNone:
 		return nil
 	default:
-		return fmt.Errorf("unknown dingju method %q", d)
+		return fmt.Errorf("%w: unknown dingju method %q", ErrUnknownMethod, d)
 	}
 }
 
@@ -180,7 +197,7 @@ func encodeMethodWithOptions(
 		var ok bool
 		parsedDun, ok = encodeDunSource(dunSource)
 		if !ok {
-			return Method{}, fmt.Errorf("unknown dun source %q", dunSource)
+			return Method{}, fmt.Errorf("%w: unknown dun source %q", ErrUnknownMethod, dunSource)
 		}
 	}
 	var parsedBoundary HourBoundary
@@ -188,7 +205,7 @@ func encodeMethodWithOptions(
 		var ok bool
 		parsedBoundary, ok = encodeHourBoundary(hourBoundary)
 		if !ok {
-			return Method{}, fmt.Errorf("unknown hour boundary %q", hourBoundary)
+			return Method{}, fmt.Errorf("%w: unknown hour boundary %q", ErrUnknownMethod, hourBoundary)
 		}
 	}
 	return validateMethodFields(
@@ -230,6 +247,8 @@ func resolveMethod(scope, school, dingjuMethod, quarterRule string) (Method, err
 	return encodeMethod(scope, school, dingjuMethod, "")
 }
 
+// ResolveMethodWithOptions validates the raw option strings against the
+// closed scope × school × 定局 catalog and fills catalog defaults.
 func ResolveMethodWithOptions(
 	scope, school, dingjuMethod, quarterRule, baseDingjuMethod, dunSource, hourBoundary string,
 ) (Method, error) {
@@ -258,7 +277,7 @@ func ResolveMethodWithOptions(
 		var ok bool
 		dun, ok = encodeDunSource(dunSource)
 		if !ok {
-			return Method{}, fmt.Errorf("unknown dun source %q", dunSource)
+			return Method{}, fmt.Errorf("%w: unknown dun source %q", ErrUnknownMethod, dunSource)
 		}
 	}
 	var boundary HourBoundary
@@ -266,7 +285,7 @@ func ResolveMethodWithOptions(
 		var ok bool
 		boundary, ok = encodeHourBoundary(hourBoundary)
 		if !ok {
-			return Method{}, fmt.Errorf("unknown hour boundary %q", hourBoundary)
+			return Method{}, fmt.Errorf("%w: unknown hour boundary %q", ErrUnknownMethod, hourBoundary)
 		}
 	}
 	return validateMethodFields(

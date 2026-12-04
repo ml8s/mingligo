@@ -1,11 +1,13 @@
 package ziwei
 
+// Bond is the cross-chart palace-pair facts for two紫微 charts.
 type Bond struct {
 	MingGong BondPalacePair `json:"ming_gong"`
 	FuQiGong BondPalacePair `json:"fu_qi_gong"`
 	ZiNvGong BondPalacePair `json:"zi_nv_gong"`
 }
 
+// BondPalacePair holds the same palace from both charts plus their relation.
 type BondPalacePair struct {
 	A      BondPalaceFacts `json:"a"`
 	B      BondPalaceFacts `json:"b"`

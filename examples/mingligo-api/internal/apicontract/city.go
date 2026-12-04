@@ -5,21 +5,28 @@ import (
 	"fmt"
 
 	citycontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/city"
+	shared "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
 	"github.com/ml8s/mingligo/pkg/city"
 )
 
-// City wire contracts are defined by internal/apicontract/city.
+// CityInfoInput is the request input of the city_info capability.
 type (
-	CityInfoInput            = citycontract.Input
-	CityLevelName            = citycontract.LevelName
+	// CityInfoInput is the request input of the city_info capability.
+	CityInfoInput = citycontract.Input
+	// CityLevelName is the administrative level label of a candidate.
+	CityLevelName = citycontract.LevelName
+	// CityLongitudeRangeOutput is the east-west extent of a place.
 	CityLongitudeRangeOutput = citycontract.LongitudeRangeOutput
-	CityCandidateOutput      = citycontract.CandidateOutput
-	CityInfoOutput           = citycontract.Output
+	// CityCandidateOutput is one place candidate.
+	CityCandidateOutput = citycontract.CandidateOutput
+	// CityInfoOutput is the wire output of the city_info capability.
+	CityInfoOutput = citycontract.Output
 )
 
 // CityInfo resolves a place name against the embedded table and returns city
 // info candidates. It never calls external geocoding: empty results mean the
 // place is not in the table.
+// CityInfoInput is the request input of the cityinfo capability.
 func CityInfo(ctx context.Context, input CityInfoInput) (CityInfoOutput, error) {
 	candidates, err := city.ResolveCandidates(ctx, string(input.City))
 	if err != nil {
@@ -27,7 +34,8 @@ func CityInfo(ctx context.Context, input CityInfoInput) (CityInfoOutput, error) 
 	}
 	if len(candidates) == 0 {
 		return CityInfoOutput{}, fmt.Errorf(
-			"city: 未找到 %q；请尝试附近大城市，或直接提供经纬度和 IANA 时区", input.City)
+			"%w: city: 未找到 %q；请尝试附近大城市，或直接提供经纬度和 IANA 时区",
+			shared.ErrInvalidInput, input.City)
 	}
 	out := CityInfoOutput{Candidates: make([]CityCandidateOutput, 0, len(candidates))}
 	for _, candidate := range candidates {

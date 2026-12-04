@@ -1,3 +1,5 @@
+// Package apicontract owns the MingliGo HTTP API wire contracts: one
+// projection of the domain core's facts per capability.
 package apicontract
 
 import (
@@ -11,30 +13,36 @@ import (
 	"github.com/ml8s/mingligo/pkg/luoshu"
 )
 
-// Bazhai wire contracts are defined by internal/apicontract/bazhai.
+// BazhaiSubjectInput is the shared natal subject of the bazhai capabilities.
 type (
+	// BazhaiSubjectInput is the shared natal subject of the bazhai capabilities.
 	BazhaiSubjectInput = bazhaicontract.SubjectInput
-	BazhaiChartInput   = bazhaicontract.ChartInput
-	BazhaiLayoutInput  = bazhaicontract.LayoutInput
-	EightGuaName       = bazhaicontract.EightGuaName
+	// BazhaiChartInput is the request input of the bazhai_chart capability.
+	BazhaiChartInput = bazhaicontract.ChartInput
+	// BazhaiLayoutInput is the request input of the bazhai_layout capability.
+	BazhaiLayoutInput = bazhaicontract.LayoutInput
+	// EightGuaName is the 八卦 name wire type.
+	EightGuaName = bazhaicontract.EightGuaName
 )
 
-func BazhaiChart(_ context.Context, input BazhaiChartInput) (bazhai.BaZhaiMingGuaPanView, error) {
+// BazhaiChart returns the domain-aggregated Bazhai chart view.
+func BazhaiChart(_ context.Context, input BazhaiChartInput) (bazhai.MingGuaPanView, error) {
 	standard, _, err := shared.ParseStandardTime(input.Subject.StandardTime)
 	if err != nil {
-		return bazhai.BaZhaiMingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
+		return bazhai.MingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}
 	gender, err := ganzhi.EncodeGender(string(input.Subject.Gender))
 	if err != nil {
-		return bazhai.BaZhaiMingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
+		return bazhai.MingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}
 	chart, err := bazhai.ComputeChart(standard, gender)
 	if err != nil {
-		return bazhai.BaZhaiMingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
+		return bazhai.MingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}
 	return chart.View(), nil
 }
 
+// BazhaiLayout returns the 门主灶 judgment view for one dwelling.
 func BazhaiLayout(_ context.Context, input BazhaiLayoutInput) (bazhai.MenZhuZaoView, error) {
 	mingGua, ok1 := luoshu.EncodeTrigram(string(input.MingGua))
 	doorGua, ok2 := luoshu.EncodeTrigram(string(input.DoorGua))

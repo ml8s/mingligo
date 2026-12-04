@@ -3,6 +3,7 @@ package xuankong
 // Domain-owned output view of the xuankong.liunian series. jsonschema tags
 // are inert metadata read only when a consumer reflects the type for its schema.
 
+// LiuNianJieView is the 立春 year selector in the flow-year output view.
 type LiuNianJieView struct {
 	StandardTime string `json:"standard_time" jsonschema:"流年选择器时区标准时间（无 DST）。"`
 	LichunYear   int    `json:"lichun_year" jsonschema:"该瞬间所在的立春年。"`
@@ -11,6 +12,7 @@ type LiuNianJieView struct {
 	BoundaryDay  bool   `json:"boundary_day" jsonschema:"输入瞬间的当地日期是否为立春边界日。"`
 }
 
+// AnnualStarView is one palace's flying star in the domain output view.
 type AnnualStarView struct {
 	GongNum  int    `json:"gong_shu" jsonschema:"洛书宫数。"`
 	Xing     int    `json:"xing" jsonschema:"紫白星数。"`
@@ -19,12 +21,14 @@ type AnnualStarView struct {
 	RuZhong  bool   `json:"ru_zhong" jsonschema:"是否入中。"`
 }
 
+// HouseOverlayView is a house-overlay fact in the domain output view.
 type HouseOverlayView struct {
 	GongNum     int    `json:"gong_shu" jsonschema:"洛书宫数。"`
 	Star        string `json:"xing" jsonschema:"流年星名。"`
 	PalaceStars string `json:"gong_stars" jsonschema:"宅盘该宫运星/山星/向星。"`
 }
 
+// LiuNianOutputView is the wire output of the xuankong flow-year capability.
 type LiuNianOutputView struct {
 	Year               int                `json:"nian" jsonschema:"立春年份。"`
 	RuZhong            string             `json:"ru_zhong" jsonschema:"入中紫白星。"`
@@ -33,6 +37,7 @@ type LiuNianOutputView struct {
 	NianJie            LiuNianJieView     `json:"nian_jie" jsonschema:"玄空流年立春年界。"`
 }
 
+// View projects the LiuNianResult onto the domain output view.
 func (v LiuNianResult) View() LiuNianOutputView {
 	view := LiuNianOutputView{
 		Year: v.Year, RuZhong: v.RuZhong,

@@ -96,6 +96,8 @@ func displayFrom(m map[string]string, code string) string {
 
 // View-boundary types for domain structs that carry machine codes. Each keeps
 // the same json keys; only code-valued fields are mapped to 命理 display terms.
+
+// GongProfileView is a palace's profile in the view contract.
 type GongProfileView struct {
 	Gong      GongIndex `json:"gong"`
 	Name      string    `json:"name"`
@@ -105,12 +107,14 @@ type GongProfileView struct {
 	Domain    string    `json:"domain"`
 }
 
+// GongRelationView is one palace-to-palace 五行 relation.
 type GongRelationView struct {
 	From     GongIndex `json:"from"`
 	To       GongIndex `json:"to"`
 	Relation string    `json:"relation"`
 }
 
+// XingGongWuXingView pairs a star with its lodging palace and element.
 type XingGongWuXingView struct {
 	Star             StarIndex `json:"xing"`
 	Gong             GongIndex `json:"gong"`
@@ -119,11 +123,13 @@ type XingGongWuXingView struct {
 	TraditionalLabel string    `json:"traditional_label"`
 }
 
+// GanGongFactView is one heavenly-stem palace fact on a given layer.
 type GanGongFactView struct {
 	Palace GongIndex `json:"gong"`
 	Layer  string    `json:"layer"`
 }
 
+// RiShiRelationView is the day-gan versus hour-gan palace comparison.
 type RiShiRelationView struct {
 	Zhu      string `json:"zhu"`
 	Ke       string `json:"ke"`
@@ -131,6 +137,7 @@ type RiShiRelationView struct {
 	Name     string `json:"name"`
 }
 
+// AffectedSymbolView marks a symbol targeted by an interaction.
 type AffectedSymbolView struct {
 	Symbol string     `json:"symbol"`
 	Role   string     `json:"role"`
@@ -138,6 +145,7 @@ type AffectedSymbolView struct {
 	Gong   GongIndex  `json:"gong"`
 }
 
+// PatternView is one 格局 pattern finding in the view contract.
 type PatternView struct {
 	Kind        string      `json:"kind,omitempty"`
 	Name        string      `json:"name"`
@@ -235,12 +243,14 @@ func patternViews(src []Pattern) []PatternView {
 	return out
 }
 
+// StemPalaceView groups the stem facts of one palace on one layer.
 type StemPalaceView struct {
 	Palace    GongIndex         `json:"gong"`
 	Facts     []GanGongFactView `json:"facts"`
 	WangShuai GongWangShuai     `json:"wang_shuai"`
 }
 
+// YingQiCandidateView is one 应期 rule hit in the view contract.
 type YingQiCandidateView struct {
 	Type      string              `json:"ying_qi_kind"`
 	Mechanism string              `json:"mechanism"`
@@ -250,21 +260,25 @@ type YingQiCandidateView struct {
 	Dates     []YingQiDateView    `json:"dates"`
 }
 
+// RelatedSymbolView is one palace symbol related to the 用神.
 type RelatedSymbolView struct {
 	Symbol string `json:"symbol"`
 	Role   string `json:"role"`
 }
 
+// YingQiDateView is one trigger date with its branch and match kind.
 type YingQiDateView struct {
 	Date   string `json:"trigger_date"`
 	Branch string `json:"zhi"`
 	Match  string `json:"match"`
 }
 
+// YingQiView groups all 应期 candidates (evidence, not verdicts).
 type YingQiView struct {
 	Candidates []YingQiCandidateView `json:"candidates"`
 }
 
+// GengGeFactView is one 庚格 finding in the view contract.
 type GengGeFactView struct {
 	Level    string     `json:"level"`
 	Gong     GongIndex  `json:"gong"`
@@ -272,6 +286,7 @@ type GengGeFactView struct {
 	EarthGan ganzhi.Gan `json:"earth_gan"`
 }
 
+// TianwangFactView is one 天网 fact in the view contract.
 type TianwangFactView struct {
 	Kind           string     `json:"kind"`
 	Gan            ganzhi.Gan `json:"gan"`
@@ -280,6 +295,7 @@ type TianwangFactView struct {
 	RelationToHour string     `json:"relation_to_hour"`
 }
 
+// SpecializedContextView aggregates the specialized-context findings.
 type SpecializedContextView struct {
 	GengGe      []GengGeFactView   `json:"geng_ge"`
 	LostContext []LostContextFact  `json:"lost_facts"`
@@ -287,6 +303,7 @@ type SpecializedContextView struct {
 	Tianwang    []TianwangFactView `json:"tianwang_facts"`
 }
 
+// YongShenResultView is the 用神 resolution result in the view contract.
 type YongShenResultView struct {
 	NianGanPalace    *GongIndex        `json:"nian_gan_gong,omitempty"`
 	NianGanGongFacts []GanGongFactView `json:"nian_gan_gong_facts,omitempty"`

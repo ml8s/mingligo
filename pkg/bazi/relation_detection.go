@@ -8,7 +8,6 @@ import (
 
 // RelationDetection holds complete relation detection evidence for a Bazi
 // chart: 合冲刑害破暗合 are detector-owned facts before canonical projection.
-
 type RelationDetection struct {
 	GanHe        []GanHeDetection
 	GanChong     []GanChongDetection
@@ -25,7 +24,6 @@ type RelationDetection struct {
 
 // GanHeDetection describes a 天干五合 pair. Adjacency is an engine-owned fact;
 // non-adjacent pairs remain candidates and must not be promoted to tight combinations.
-
 type GanHeDetection struct {
 	GanA      ganzhi.Gan
 	GanB      ganzhi.Gan
@@ -38,7 +36,6 @@ type GanHeDetection struct {
 
 // GanChongDetection describes a paired gan relationship (天干相冲). Position is an
 // engine-owned strength hint: tight pairs are adjacent, others are candidates.
-
 type GanChongDetection struct {
 	GanA     ganzhi.Gan
 	GanB     ganzhi.Gan
@@ -49,7 +46,6 @@ type GanChongDetection struct {
 
 // ZhiPairDetection describes a paired zhi relationship (六合/六冲/六害/相刑/六破/暗合)
 // between two pillars.
-
 type ZhiPairDetection struct {
 	ZhiA    ganzhi.Zhi
 	ZhiB    ganzhi.Zhi
@@ -59,7 +55,6 @@ type ZhiPairDetection struct {
 }
 
 // TripleRelationDetection describes a complete 三合局/三会方 or a 半合局 candidate.
-
 type TripleRelationDetection struct {
 	Kind     TripleRelationKind
 	Name     string

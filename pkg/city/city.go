@@ -63,11 +63,12 @@ type geoDB struct {
 }
 
 var (
-	geoOnce  sync.Once
-	geo      geoDB
-	geoIndex map[string][]geoRecord
-	records  []indexedRecord
-	index    map[string]map[int]struct{}
+	geoOnce    sync.Once
+	geoLoadErr error
+	geo        geoDB
+	geoIndex   map[string][]geoRecord
+	records    []indexedRecord
+	index      map[string]map[int]struct{}
 )
 
 type indexedRecord struct {
@@ -76,9 +77,9 @@ type indexedRecord struct {
 	identity   string
 }
 
-func loadGeo() {
+func loadGeo() error {
 	if err := json.Unmarshal(citiesData, &geo); err != nil {
-		panic("city: load embedded data: " + err.Error())
+		return fmt.Errorf("city: load embedded data: %w", err)
 	}
 	geoIndex = make(map[string][]geoRecord, len(geo.Counties)+len(geo.Cities)+len(geo.World))
 	// cities 与 counties 在少数地级市上存在完全相同的记录（同名同省同坐标），
@@ -117,6 +118,14 @@ func loadGeo() {
 			candidates[id] = struct{}{}
 		}
 	}
+	return nil
+}
+
+// ensureGeo lazily loads the embedded table exactly once and reports load
+// failures instead of crashing the caller.
+func ensureGeo() error {
+	geoOnce.Do(func() { geoLoadErr = loadGeo() })
+	return geoLoadErr
 }
 
 // regionSuffixes are administrative-division suffixes stripped for fuzzy match.
@@ -128,6 +137,7 @@ var regionSuffixes = []string{"市", "区", "县", "旗", "盟", "州"}
 // 先尝试“省/市 + 名称”复合形式（如“北京朝阳区”“南京鼓楼区”），无法消歧时
 // fail-closed 列出候选，绝不静默返回某一个同名地点的坐标。
 // 后缀回退（name+后缀、去后缀同名）同样按记录消歧。
+
 // ResolveCandidates returns the ranked built-in matches for query instead of
 // failing on ambiguity. It never calls external geocoding: empty results mean
 // the place is not in the embedded table.
@@ -136,7 +146,9 @@ var regionSuffixes = []string{"市", "区", "县", "旗", "盟", "州"}
 // suffix-equivalent (长沙 → 长沙市/长沙县), name prefix, name substring; within
 // one class prefectures rank before counties and world cities.
 func ResolveCandidates(_ context.Context, query string) ([]Candidate, error) {
-	geoOnce.Do(loadGeo)
+	if err := ensureGeo(); err != nil {
+		return nil, err
+	}
 	query = strings.TrimSpace(query)
 	if query == "" {
 		return []Candidate{}, nil

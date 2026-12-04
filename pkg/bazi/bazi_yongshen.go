@@ -8,6 +8,8 @@ import (
 
 // Candidate closures replace nullable domain facts with explicit states.
 
+// NoSecondaryWuxing and NoSelfHeName are the 无候选 display texts of the
+// 调候 and 自合 tables.
 const (
 	NoSecondaryWuxing = "无辅调候"
 	NoSelfHeName      = "无自合"
@@ -15,7 +17,6 @@ const (
 
 // FuYiResult is the fuYi (扶抑) yongshen analysis based on day-master strength.
 // Pattern is non-empty when a special pattern is detected (e.g. 从旺格、从杀格).
-
 type FuYiResult struct {
 	WuxingCount map[string]int    `json:"wuxing_count"`
 	WangShuai   map[string]string `json:"wang_shuai"`
@@ -29,7 +30,6 @@ type FuYiResult struct {
 }
 
 // TiaoHouResult is the TiaoHou (调候) yongshen analysis based on climate.
-
 type TiaoHouResult struct {
 	PrimaryWuxing      string               `json:"primary_wuxing"`
 	SecondaryWuxing    string               `json:"secondary_wuxing"`
@@ -44,7 +44,6 @@ type TiaoHouResult struct {
 // 辅调候 candidate. An absent secondary is itself a meaningful 调候 fact
 // (checked and found none), so the output keeps the field present with null
 // facts instead of omitting it.
-
 func (r TiaoHouResult) MarshalJSON() ([]byte, error) {
 	type plain TiaoHouResult
 	if r.Secondary != nil {
@@ -62,7 +61,6 @@ func (r TiaoHouResult) MarshalJSON() ([]byte, error) {
 // GeJuResult is the GeJu (格局) structural candidate based on the month
 // command. It deliberately does not emit yong/xi/ji: pattern success,
 // rescue, and final favorable elements require whole-chart review.
-
 type GeJuResult struct {
 	Pattern GeJuKind `json:"ge_ju"`
 	// GeShenTou is the pattern-god transparency conclusion.
@@ -79,13 +77,11 @@ type GeJuResult struct {
 }
 
 // GuanSha is the officer/killing mixture conclusion.
-
 type GuanSha struct {
 	QuQing bool `json:"qu_qing"`
 }
 
 // CaiKu is the wealth-tomb conclusion.
-
 type CaiKu struct {
 	Xian     bool `json:"xian"`
 	XingRuKu bool `json:"xing_ru_ku"`
@@ -109,6 +105,7 @@ func computeYongShenEvidenceFromAnalysis(
 
 // computeWangShuaiMap returns the 旺相休囚死 for all five elements.
 
+// SeasonStrength is the per-element strength labels under the current season.
 type SeasonStrength map[string]string
 
 func seasonStrengthOf(yueZhi ganzhi.Zhi) SeasonStrength {

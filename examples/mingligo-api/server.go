@@ -1,3 +1,4 @@
+// mingligo-api serves the reference HTTP adapter over the MingliGo domain core.
 package main
 
 import (
@@ -20,9 +21,14 @@ import (
 	"time"
 
 	"github.com/google/jsonschema-go/jsonschema"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+	"github.com/ml8s/mingligo/pkg/liuyao"
+	"github.com/ml8s/mingligo/pkg/qimen"
 	"github.com/ml8s/mingligo/pkg/tables"
+	"github.com/ml8s/mingligo/pkg/tianwen"
 
 	"github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract"
+	"github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
 )
 
 // route binds one MCP-equivalent method name to a typed pure handler.
@@ -208,9 +214,13 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 			}
 			out, err := rt.handler(req.Context(), raw)
 			if err != nil {
-				writeProblem(w, req.URL.Path, http.StatusUnprocessableEntity,
-					"urn:mingligo:problem:invalid-input",
-					err.Error(), requestID(req))
+				if isClientInputError(err) {
+					writeProblem(w, req.URL.Path, http.StatusUnprocessableEntity,
+						"urn:mingligo:problem:invalid-input",
+						err.Error(), requestID(req))
+					return
+				}
+				writeInternalProblem(w, req, fmt.Errorf("%s: %w", rt.method, err))
 				return
 			}
 			body, err := json.Marshal(out)
@@ -260,6 +270,21 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 func hasJSONContentType(value string) bool {
 	mediaType, _, err := mime.ParseMediaType(value)
 	return err == nil && mediaType == "application/json"
+}
+
+// isClientInputError reports whether err is a deterministic function of the
+// request input: out-of-range time or longitude, unknown closed symbols,
+// invalid dates, castings, or method combinations. The domain core only
+// returns input-derived errors; anything outside this sentinel set is an
+// internal invariant failure and is reported as 500 without leaking internals.
+func isClientInputError(err error) bool {
+	return errors.Is(err, tianwen.ErrUnsupportedTime) ||
+		errors.Is(err, tianwen.ErrInvalidLongitude) ||
+		errors.Is(err, tianwen.ErrInvalidDate) ||
+		errors.Is(err, shared.ErrInvalidInput) ||
+		errors.Is(err, ganzhi.ErrUnknownSymbol) ||
+		errors.Is(err, liuyao.ErrInvalidCasting) ||
+		errors.Is(err, qimen.ErrUnknownMethod)
 }
 
 func requestID(req *http.Request) string {
@@ -328,7 +353,7 @@ func securityHeaders(next http.Handler) http.Handler {
 
 // recoverInternal ensures an adapter panic becomes a sanitized Problem Details
 // response rather than a dropped connection.
-func recoverInternal(basePath string, next http.Handler) http.Handler {
+func recoverInternal(_ string, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
 		id := requestID(req)
 		req.Header.Set("X-Request-Id", id)
@@ -343,29 +368,21 @@ func recoverInternal(basePath string, next http.Handler) http.Handler {
 }
 
 func main() {
-	healthcheck := len(os.Args) == 2 && os.Args[1] == "-healthcheck"
-	if healthcheck {
-		addr := os.Getenv("ADDR")
-		if addr == "" {
-			addr = ":18082"
-		}
-		url := "http://127.0.0.1:" + strings.TrimPrefix(addr, ":") + "/healthz"
-		resp, err := http.Get(url)
-		if err != nil {
-			slog.Error("health check failed", "error", err)
-			os.Exit(1)
-		}
-		defer func() { _ = resp.Body.Close() }()
-		if resp.StatusCode != http.StatusOK {
-			slog.Error("health check failed", "status", resp.Status)
-			os.Exit(1)
-		}
-		return
+	if err := run(); err != nil {
+		os.Exit(1)
+	}
+}
+
+// run executes the server lifecycle and returns the failure the process exits
+// with, keeping os.Exit out of defer scope.
+func run() error {
+	if len(os.Args) == 2 && os.Args[1] == "-healthcheck" {
+		return runHealthcheck()
 	}
 	openapi, err := loadOpenAPI()
 	if err != nil {
 		slog.Error("read openapi.json (run gen_openapi first)", "error", err)
-		os.Exit(1)
+		return err
 	}
 	addr := os.Getenv("ADDR")
 	if addr == "" {
@@ -374,7 +391,7 @@ func main() {
 	server, basePath, err := newServer(bytes.Clone(openapi))
 	if err != nil {
 		slog.Error("start domain api", "error", err)
-		os.Exit(1)
+		return err
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
@@ -401,9 +418,9 @@ func main() {
 	case err := <-serverErr:
 		if !errors.Is(err, http.ErrServerClosed) {
 			slog.Error("domain api stopped unexpectedly", "error", err)
-			os.Exit(1)
+			return err
 		}
-		return
+		return nil
 	}
 
 	slog.Info("domain api shutting down")
@@ -411,12 +428,34 @@ func main() {
 	defer cancel()
 	if err := httpServer.Shutdown(shutdownCtx); err != nil {
 		slog.Error("domain api shutdown", "error", err)
-		os.Exit(1)
+		return err
 	}
 	if err := <-serverErr; err != nil && !errors.Is(err, http.ErrServerClosed) {
 		slog.Error("domain api listener", "error", err)
-		os.Exit(1)
+		return err
 	}
+	return nil
+}
+
+// runHealthcheck performs the container health probe against the local listener.
+func runHealthcheck() error {
+	addr := os.Getenv("ADDR")
+	if addr == "" {
+		addr = ":18082"
+	}
+	url := "http://127.0.0.1:" + strings.TrimPrefix(addr, ":") + "/healthz"
+	resp, err := http.Get(url)
+	if err != nil {
+		slog.Error("health check failed", "error", err)
+		return err
+	}
+	status := resp.StatusCode
+	_ = resp.Body.Close()
+	if status != http.StatusOK {
+		slog.Error("health check failed", "status", resp.Status)
+		return fmt.Errorf("health check failed with status %s", resp.Status)
+	}
+	return nil
 }
 
 func loadOpenAPI() ([]byte, error) {

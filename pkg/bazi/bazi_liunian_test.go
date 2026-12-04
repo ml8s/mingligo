@@ -20,7 +20,10 @@ func TestLiuNian_DaYunInteraction(t *testing.T) {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 
 	if chart.DaYun == nil {
 		t.Fatal("DaYun is nil")
@@ -139,7 +142,10 @@ func TestLiuNian_DaYunInteraction_NegativeIndex(t *testing.T) {
 		time.Date(2023, 6, 15, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 
 	if chart.DaYun == nil {
 		t.Fatal("DaYun is nil")
@@ -166,7 +172,10 @@ func TestLiuNian_ShenSha(t *testing.T) {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 
 	liuNianTime5, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
@@ -228,7 +237,10 @@ func TestLiuNian_FuYinFanYin_Exists(t *testing.T) {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 
 	// 甲子日 → 2044 甲子年 should have 伏吟 on 日柱
 	liuNianTime7, err := resolveLiuNianTimeForDate(tianwen.NewDate(2044, 6, 15))
@@ -253,7 +265,10 @@ func TestLiuNian_FuYinFanYin_Nil(t *testing.T) {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 
 	liuNianTime8, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
@@ -279,7 +294,10 @@ func TestLiuNian_YearFields(t *testing.T) {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 
 	liuNianTime9, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {

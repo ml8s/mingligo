@@ -38,7 +38,10 @@ func TestCongGe_LookupRules(t *testing.T) {
 			}
 			stgt := time.Time(bt)
 			st := tianwen.ApparentSolarFromCivil(bt, 116.4, 8)
-			chart := computeChartFromTimes(stgt, st, tt.gender)
+			chart, err := computeChartFromTimes(stgt, st, tt.gender)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			pat, _, _, _ := lookupCongGe(chart.ToBazi())
 			if tt.wantPattern != "" && string(pat) != tt.wantPattern {
 				t.Errorf("chart: %s%s %s%s %s%s %s%s | pattern=%q, want=%q",

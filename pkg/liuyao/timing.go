@@ -14,6 +14,7 @@ type candidateKey struct {
 	branch   ganzhi.Zhi
 }
 
+// TimingCandidate is one 应期 candidate with its mechanism and window.
 type TimingCandidate struct {
 	dedup         candidateKey
 	ID            string   `json:"id"`

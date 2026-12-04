@@ -16,7 +16,7 @@ var updateBaziSnapshot = os.Getenv("UPDATE_BAZI_SNAPSHOT") == "1"
 func TestBaziChartFullSnapshot(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			chart := computeChart(g)
+			chart := computeChart(t, g)
 			got, err := json.MarshalIndent(chart, "", "  ")
 			if err != nil {
 				t.Fatalf("marshal: %v", err)

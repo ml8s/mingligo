@@ -28,8 +28,15 @@ func TestStructureSplitFieldRelocation(t *testing.T) {
 	}
 
 	standard, _ := time.Parse(time.RFC3339, "1990-05-20T03:49:00Z")
-	c := ComputeCore(standard, 116.4, ganzhi.Male)
-	v := ComputeChartFromCore(c).View()
+	c, err := ComputeCore(standard, 116.4, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute core: %v", err)
+	}
+	chartVal, err := ComputeChartFromCore(c)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	v := chartVal.View()
 	gotRaw, _ := json.Marshal(v)
 	var got map[string]any
 	if err := json.Unmarshal(gotRaw, &got); err != nil {

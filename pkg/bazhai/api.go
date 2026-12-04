@@ -32,7 +32,6 @@ func computeChartForYear(gender ganzhi.Gender, birthYear int) Chart {
 // ComputeChart derives the 立春 year from a standard time and
 // computes the 八宅 chart. The 立春 boundary is an absolute instant, so the
 // observer's timezone does not change the year.
-
 func ComputeChart(standard time.Time, gender ganzhi.Gender) (Chart, error) {
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return Chart{}, err

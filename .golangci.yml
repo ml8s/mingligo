@@ -5,6 +5,38 @@ formatters:
   enable:
     - gofmt
 linters:
+  enable:
+    # revive: 公共导出面即库契约——每个导出符号必须带以自身名称开头的契约句
+    - revive
+    # gocritic: 补充 staticcheck 之外的正确性与可读性检查
+    - gocritic
   settings:
     errcheck:
       check-blank: false
+    revive:
+      # 显式枚举 revive 规则集：导出符号 doc-comment（exported /
+      # package-comments）由 gate 机器强制，与零 panic 契约同级。
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: dot-imports
+        - name: exported
+        - name: empty-block
+        - name: error-naming
+        - name: error-return
+        - name: error-strings
+        - name: errorf
+        - name: increment-decrement
+        - name: indent-error-flow
+        - name: package-comments
+        - name: range
+        - name: receiver-naming
+        - name: redefines-builtin-id
+        - name: superfluous-else
+        - name: time-naming
+        - name: unexported-return
+        - name: unreachable-code
+        - name: unused-parameter
+        - name: var-declaration
+        - name: var-naming

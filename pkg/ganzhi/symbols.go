@@ -2,8 +2,13 @@ package ganzhi
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 )
+
+// ErrUnknownSymbol marks text that does not decode into a closed ganzhi
+// symbol. Callers classify it with errors.Is as a client input error.
+var ErrUnknownSymbol = errors.New("unknown ganzhi symbol")
 
 // -- Symbol → Text -----------------------------------------------------------
 
@@ -64,7 +69,7 @@ func EncodeGan(s string) (Gan, error) {
 			return Gan(i), nil
 		}
 	}
-	return 0, fmt.Errorf("unknown gan: %q", s)
+	return 0, fmt.Errorf("%w: unknown gan: %q", ErrUnknownSymbol, s)
 }
 
 // EncodeZhi converts a Chinese zhi name (e.g. "子") to a Zhi value.
@@ -76,7 +81,7 @@ func EncodeZhi(s string) (Zhi, error) {
 			return Zhi(i), nil
 		}
 	}
-	return 0, fmt.Errorf("unknown zhi: %q", s)
+	return 0, fmt.Errorf("%w: unknown zhi: %q", ErrUnknownSymbol, s)
 }
 
 // EncodeWuxing converts a Chinese or English element name to a Wuxing value.
@@ -95,11 +100,10 @@ func EncodeWuxing(s string) (Wuxing, error) {
 	case "水", "water":
 		return WxShui, nil
 	}
-	return 0, fmt.Errorf("unknown wuxing: %q", s)
+	return 0, fmt.Errorf("%w: unknown wuxing: %q", ErrUnknownSymbol, s)
 }
 
 // EncodeGender converts a string to a Gender value.
-
 func EncodeGender(s string) (Gender, error) {
 	switch s {
 	case "male", "男":
@@ -107,17 +111,18 @@ func EncodeGender(s string) (Gender, error) {
 	case "female", "女":
 		return Female, nil
 	}
-	return "", fmt.Errorf("unknown gender: %q", s)
+	return "", fmt.Errorf("%w: unknown gender: %q", ErrUnknownSymbol, s)
 }
 
 // -- WangShuai (五行旺衰) ------------------------------------------------------
 
 // WangShuai classifies the five-phase prosperity state.
-
 type WangShuai int
 
+// WSNone marks an aggregated-away (未聚合) prosperity stage.
 const WSNone WangShuai = -1 // 空/未聚合
 
+// WSWang..Si are the five prosperity stages (旺相休囚死) in canonical order.
 const (
 	WSWang  WangShuai = iota // 旺
 	WSXiang                  // 相
@@ -138,6 +143,7 @@ func DecodeWangShuai(ws WangShuai) string {
 	return ""
 }
 
+// MarshalJSON decodes WangShuai into its display name for JSON.
 func (ws WangShuai) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeWangShuai(ws)) }
 
 // EncodeWangShuai parses a strength stage from its Chinese name.
@@ -153,6 +159,7 @@ func EncodeWangShuai(s string) (WangShuai, error) {
 	return WSNone, fmt.Errorf("wang_shuai: unknown %q", s)
 }
 
+// UnmarshalJSON parses a strength stage from its Chinese display name.
 func (ws *WangShuai) UnmarshalJSON(data []byte) error {
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
@@ -189,10 +196,19 @@ func WangShuaiOf(elem Wuxing, yueZhi Zhi) WangShuai {
 
 // -- JSON --------------------------------------------------------------------
 
-func (g Gan) MarshalJSON() ([]byte, error)    { return json.Marshal(DecodeGan(g)) }
-func (z Zhi) MarshalJSON() ([]byte, error)    { return json.Marshal(DecodeZhi(z)) }
+// The MarshalJSON methods decode closed symbols into their display names so
+// JSON carries text, never raw enum values.
+
+// MarshalJSON decodes a Gan into its Chinese name for JSON.
+func (g Gan) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeGan(g)) }
+
+// MarshalJSON decodes a Zhi into its Chinese name for JSON.
+func (z Zhi) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeZhi(z)) }
+
+// MarshalJSON decodes a Wuxing into its Chinese name for JSON.
 func (w Wuxing) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeWuxing(w)) }
 
+// UnmarshalJSON parses a Wuxing from its Chinese name; unknown names fail.
 func (w *Wuxing) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -206,6 +222,7 @@ func (w *Wuxing) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// UnmarshalJSON parses a Gan from its Chinese name; unknown names fail.
 func (g *Gan) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -223,6 +240,7 @@ func (g *Gan) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// UnmarshalJSON parses a Zhi from its Chinese name; unknown names fail.
 func (z *Zhi) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -273,9 +291,10 @@ func ZhiSeasonLabel(z Zhi) string { s, ok := zhiSeason(z); return zhiLabel(s, ok
 // -- ShiShen (十神) ----------------------------------------------------------
 
 // ShiShen classifies the ten-god relationship (十神).
-
 type ShiShen int
 
+// ShiShenBiJian..ZhengYin enumerate the ten ten-god (十神) relations
+// in canonical order.
 const (
 	ShiShenBiJian    ShiShen = iota // 比肩
 	ShiShenJieCai                   // 劫财
@@ -294,6 +313,7 @@ var shiShenNamesZH = [10]string{
 	"正财", "七杀", "正官", "偏印", "正印",
 }
 
+// String decodes a ShiShen into its Chinese display name.
 func (tg ShiShen) String() string { return DecodeShiShen(tg) }
 
 // DecodeShiShen returns the Chinese name of a ten-god.
@@ -304,10 +324,12 @@ func DecodeShiShen(tg ShiShen) string {
 	return ""
 }
 
+// MarshalJSON decodes a ShiShen into its Chinese name for JSON.
 func (tg ShiShen) MarshalJSON() ([]byte, error) {
 	return json.Marshal(DecodeShiShen(tg))
 }
 
+// UnmarshalJSON parses a ShiShen from its Chinese name; unknown names fail.
 func (tg *ShiShen) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -335,9 +357,10 @@ func EncodeShiShen(s string) (ShiShen, error) {
 
 // XingKind is the 相刑 group type: 无礼/无恩/恃势/自刑.
 // Defined in ganzhi (the domain that owns 地支 relations).
-
 type XingKind uint8
 
+// XingKindZi is the only exported 相刑 kind (自刑); the other kinds stay
+// package-internal.
 const (
 	xingUnknown XingKind = iota
 	xingWuLi             // wuli 无礼之刑

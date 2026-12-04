@@ -43,7 +43,6 @@ func zhiIdxToAnXingIdx(zhiIdx int) int {
 
 // FlowPalace is one gong of a flow chart (流年/流月/流日/流时盘),
 // expressed in earth-zhi coordinates.
-
 type FlowPalace struct {
 	Zhi    Zhi        `json:"zhi"`         // 地支
 	Gan    Gan        `json:"gan"`         // 宫干（五虎遁，流期干遁出）
@@ -84,7 +83,6 @@ func buildFlowPalaces(liuPanIdx int, flowGan Gan, starByAnXingIdx map[int][]Flow
 
 // FlowTransformation is one complete flow-period transformation: the
 // transformed natal star, its Hua, and the natal palace where it lands.
-
 type FlowTransformation struct {
 	Star   StarIndex `json:"xing"`
 	Hua    SiHua     `json:"hua"`

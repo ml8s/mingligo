@@ -42,7 +42,10 @@ func TestDomainOracle_GenderShenSha(t *testing.T) {
 			default:
 				t.Fatalf("gender = %q", tc.Gender)
 			}
-			full := ComputeChartFromCore(chart)
+			full, err := ComputeChartFromCore(chart)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			got := map[string][]string{}
 			pillars := [4][]ShenShaProjection{full.Nian.ShenSha, full.Yue.ShenSha, full.Ri.ShenSha, full.Shi.ShenSha}
 			for name := range tc.Expected {

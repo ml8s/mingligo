@@ -24,7 +24,6 @@ type xuanKongStar struct {
 }
 
 // Chart is the complete 玄空飞星排盘 for a given坐向 and 运.
-
 type Chart struct {
 	Yun            SanYuanYun        `json:"yun"`
 	SitMountain    int               `json:"zuo_shan"`   // 0-23,坐山 index
@@ -39,7 +38,6 @@ type Chart struct {
 }
 
 // FourSituation records the classical situation name and its four position facts.
-
 type FourSituation struct {
 	Name               string `json:"name"`
 	SitMountainTimely  bool   `json:"sit_mountain_timely"`
@@ -164,7 +162,7 @@ func flyStars(centerNum int, forward bool) [9]fengshui.FlyingStar {
 // mountainPalace returns which palace (1-9) a given 24-mountain index belongs to.
 
 func mountainPalace(idx int) int {
-	idx = idx % 24
+	idx %= 24
 	switch {
 	case idx <= 1 || idx == 23:
 		return 1 // 坎(子癸壬)

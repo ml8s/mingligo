@@ -54,7 +54,10 @@ func TestLiuNian_Golden(t *testing.T) {
 			if gc.Gender == "female" {
 				g = ganzhi.Female
 			}
-			chart := computeChartFromTimes(time.Time(when), st, g)
+			chart, err := computeChartFromTimes(time.Time(when), st, g)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 
 			liuNianTime1, err := resolveLiuNianTimeForDate(tianwen.NewDate(gc.Year, 6, 15))
 			if err != nil {

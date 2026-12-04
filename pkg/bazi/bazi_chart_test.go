@@ -23,14 +23,22 @@ type chartSnapshot struct {
 	Gender ganzhi.Gender
 }
 
-func computeChart(g chartSnapshot) Chart {
+func computeChart(t testing.TB, g chartSnapshot) Chart {
 	stgt := time.Time(time.Date(g.Year, time.Month(g.Month), g.Day, g.Hour, g.Minute, 0, 0,
 		time.FixedZone("", int(g.TZ*3600))))
 	st := tianwen.ApparentSolarFromCivil(
 		time.Date(g.Year, time.Month(g.Month), g.Day, g.Hour, g.Minute, 0, 0,
 			time.FixedZone("", int(g.TZ*3600))),
 		g.Lon, g.TZ)
-	return ComputeChartFromCore(computeChartFromTimes(stgt, st, g.Gender).Core())
+	base, err := computeChartFromTimes(stgt, st, g.Gender)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	chartVal, err := ComputeChartFromCore(base.Core())
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	return chartVal
 }
 
 var goldenCharts = []chartSnapshot{
@@ -46,7 +54,7 @@ var goldenCharts = []chartSnapshot{
 func TestGoldenChart_Pillars(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			cr := computeChart(g)
+			cr := computeChart(t, g)
 
 			pillars := []struct {
 				name string
@@ -80,7 +88,7 @@ func TestGoldenChart_Pillars(t *testing.T) {
 func TestGoldenChart_JSONSnapshot(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			cr := computeChart(g)
+			cr := computeChart(t, g)
 
 			b, err := json.MarshalIndent(&cr, "", "  ")
 			if err != nil {
@@ -107,7 +115,7 @@ func TestGoldenChart_JSONSnapshot(t *testing.T) {
 func TestGoldenChart_CangGan(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			cr := computeChart(g)
+			cr := computeChart(t, g)
 			names := [4]string{"nian", "yue", "ri", "shi"}
 			pillars := [4]HiddenStemProjection{cr.Nian.CangGan, cr.Yue.CangGan, cr.Ri.CangGan, cr.Shi.CangGan}
 			for i, pillar := range pillars {
@@ -124,7 +132,7 @@ func TestGoldenChart_CangGan(t *testing.T) {
 func TestGoldenChart_NaYin(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			cr := computeChart(g)
+			cr := computeChart(t, g)
 
 			if cr.Nian.NaYin == "" {
 				t.Error("Nian.NaYin is empty")
@@ -156,7 +164,7 @@ func TestGoldenChart_NaYin(t *testing.T) {
 func TestGoldenChart_ShenSha(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			cr := computeChart(g)
+			cr := computeChart(t, g)
 
 			validCats := map[ShenShaCategory]bool{"吉": true, "凶": true, "中性": true}
 			pillars := []struct {
@@ -191,7 +199,7 @@ func TestGoldenChart_ShenSha(t *testing.T) {
 func TestGoldenChart_ShiShens(t *testing.T) {
 	for _, g := range goldenCharts {
 		t.Run(g.Name, func(t *testing.T) {
-			cr := computeChart(g)
+			cr := computeChart(t, g)
 
 			pillars := [4]Pillar{cr.Nian, cr.Yue, cr.Ri, cr.Shi}
 			names := [4]string{"nian", "yue", "ri", "shi"}

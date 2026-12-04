@@ -3,7 +3,6 @@ package qimen
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // XingInteraction holds star-gong interaction data.
-
 type XingInteraction struct {
 	Star       string `json:"xing"`
 	Gong       string `json:"gong"`
@@ -37,7 +36,6 @@ func xingInteractionName(star StarIndex, gong GongIndex) string {
 }
 
 // XingGongWuXing represents 五行关系 of a star in a gong.
-
 type XingGongWuXing struct {
 	Star             StarIndex `json:"xing"`
 	Gong             GongIndex `json:"gong"`

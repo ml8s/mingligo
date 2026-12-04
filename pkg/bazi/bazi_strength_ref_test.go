@@ -35,7 +35,10 @@ func TestFuYi_Strength_Reference(t *testing.T) {
 			birth := time.Date(tt.year, time.Month(tt.month), tt.day, tt.hour, 0, 0, 0, loc)
 			stgt := time.Time(birth)
 			st := tianwen.ApparentSolarFromCivil(birth, tt.longitude, tt.timezone)
-			chart := computeChartFromTimes(stgt, st, tt.gender)
+			chart, err := computeChartFromTimes(stgt, st, tt.gender)
+			if err != nil {
+				t.Fatalf("compute chart: %v", err)
+			}
 			fuYi := chart.FuYi
 			if fuYi.Strength != tt.expectStrength {
 				t.Errorf("Strength=%q, want=%q (%s%s %s%s %s%s %s%s)",
@@ -54,7 +57,10 @@ func TestRegress_YinBi_ExcludesSelf(t *testing.T) {
 	birth := time.Date(1981, 8, 26, 0, 15, 0, 0, loc)
 	stgt := time.Time(birth)
 	st := tianwen.ApparentSolarFromCivil(birth, 130.7, 8)
-	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
+	chart, err := computeChartFromTimes(stgt, st, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	yinBi := countYinBi(chart.ToBazi())
 	if yinBi >= 2 {
 		t.Errorf("印比=%d(含日主)! 应=1, 日主不计入帮身", yinBi)

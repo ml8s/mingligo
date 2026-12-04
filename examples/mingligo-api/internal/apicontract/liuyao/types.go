@@ -8,6 +8,7 @@ import (
 // QiguaMode is the caller-selected source of a new casting.
 type QiguaMode string
 
+// QiguaModeAuto, QiguaModeCoins, and QiguaModeYaos select the casting origin.
 const (
 	QiguaModeAuto  QiguaMode = "auto"
 	QiguaModeCoins QiguaMode = "coins"

@@ -8,7 +8,6 @@ import (
 )
 
 // JieQiNames are the 24 solar-term names in JieQiLongitudes order (0=立春).
-
 var JieQiNames = [24]string{
 	"立春", "雨水", "惊蛰", "春分", "清明", "谷雨",
 	"立夏", "小满", "芒种", "夏至", "小暑", "大暑",
@@ -18,23 +17,20 @@ var JieQiNames = [24]string{
 
 // Window is a half-open civil instant window [Start, End). A degenerate window
 // (End <= Start) represents an exact instant.
-
 type Window struct {
 	Start time.Time
 	End   time.Time
 }
 
 // IsPoint reports whether the window is degenerate (exact instant).
-
 func (w Window) IsPoint() bool { return !w.End.After(w.Start) }
 
 // BoundaryKind identifies a calendar boundary that can split a time window.
-
 type BoundaryKind string
 
+// BoundaryDay is the civil midnight of the selected lunar reference. It
+// changes the lunar date (and therefore 紫微 day-based stars).
 const (
-	// BoundaryDay is the civil midnight of the selected lunar reference. It
-	// changes the lunar date (and therefore 紫微 day-based stars).
 	BoundaryDay BoundaryKind = "day"
 	// BoundarySolarDay is the midnight of the true-solar reading. It changes the
 	// 八字/六爻 day pillar (which is derived from the solar date).
@@ -53,7 +49,6 @@ const (
 )
 
 // Boundary is a calendar boundary instant.
-
 type Boundary struct {
 	Kind  BoundaryKind // 边界类型
 	At    time.Time    // 边界瞬时
@@ -61,7 +56,6 @@ type Boundary struct {
 }
 
 // BoundaryOptions carries the location inputs needed by solar-frame boundaries.
-
 type BoundaryOptions struct {
 	Longitude  float64        // 出生地经度
 	Timezone   *time.Location // 输入时区（真太阳时换算与展示）；nil → CST
@@ -99,7 +93,6 @@ func (o BoundaryOptions) dayLocation() *time.Location {
 
 // AllBoundaryKinds is the union watched by subject_candidates: every boundary any
 // system cares about (see doc comment on each kind).
-
 var AllBoundaryKinds = []BoundaryKind{
 	BoundaryDay, BoundarySolarDay, BoundaryShichen, BoundarySolarTerm, BoundaryLunarYear,
 }

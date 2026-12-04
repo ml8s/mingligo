@@ -8,9 +8,9 @@ import (
 // JieQi is the canonical solar-term symbol, indexed from 冬至(0) through
 // 大雪(23) — the same order as AllSolarTerms and qimen's canonical index.
 // It is defined once here in tianwen (the time domain) and shared globally.
-
 type JieQi int
 
+// JQDongZhi is the first term (冬至); the block enumerates all 24 in order.
 const (
 	JQDongZhi     JieQi = iota // 冬至 0  (270°)
 	JQXiaoHan                  // 小寒 1  (285°)
@@ -56,6 +56,7 @@ func DecodeJieQi(j JieQi) string {
 	return ""
 }
 
+// Longitude returns the solar longitude of the term (multiple of 15°).
 func (j JieQi) Longitude() float64 {
 	return JieQiLongitudes[(int(j)+21)%24]
 }
@@ -85,11 +86,10 @@ func EncodeJieQi(name string) (JieQi, bool) {
 
 // LunarBasis selects the date frame used to project an instant into the
 // Chinese lunisolar calendar.
-
 type LunarBasis string
 
+// LunarBasisOfficial uses the Beijing civil date and the UTC+8 calendar.
 const (
-	// LunarBasisOfficial uses the Beijing civil date and the UTC+8 calendar.
 	LunarBasisOfficial LunarBasis = "official"
 	// LunarBasisLocalLabel uses the caller's local date label with the UTC+8
 	// calendar table. This is the ziwei-compatible school convention.

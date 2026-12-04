@@ -2,9 +2,11 @@ package ziwei
 
 // Star categories are stable domain classifications. They replace the former
 // factor-only palace_facts projection.
+
 // StarLei is a stable star-category symbol.
 type StarLei string
 
+// StarLeiZhuXing is the 主星 category; FuXing and LiuJi follow.
 const (
 	StarLeiZhuXing StarLei = "主星"
 	StarLeiFuXing          = "辅星"

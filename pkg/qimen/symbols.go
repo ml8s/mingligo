@@ -55,7 +55,6 @@ func encodeSpiritIndex(s string) (SpiritIndex, error) {
 // WuxingRelation is a qimen-domain symbol for a five-element relation between
 // two members (a star and a gong, or 日 and 时). The relation key is stable and
 // has a reverse mapping to its catalog identifier.
-
 type WuxingRelation uint8
 
 const (
@@ -97,9 +96,9 @@ func encodeWuxingRelation(name string) (WuxingRelation, bool) {
 
 // Yuan is the qimen-domain symbol for the upper/middle/lower 元 of a
 // solar-term or fu-tou cycle.
-
 type Yuan uint8
 
+// YuanShang..YuanXia enumerate the three 60-year 元.
 const (
 	YuanShang Yuan = iota // 上元
 	YuanZhong             // 中元
@@ -127,7 +126,6 @@ func encodeYuan(name string) (Yuan, bool) {
 }
 
 // ZhiRunState is the qimen-domain symbol for the 置闰 state of a dingju.
-
 type ZhiRunState uint8
 
 const (
@@ -150,6 +148,7 @@ func decodeZhiRunState(v ZhiRunState) string {
 	return ""
 }
 
+// Key returns the stable wire key of the 置闰 state.
 func (s ZhiRunState) Key() string {
 	if int(s) < len(zhiRunStateNamesByKey) {
 		return zhiRunStateNamesByKey[s]
@@ -168,7 +167,6 @@ func encodeZhiRunState(key string) (ZhiRunState, bool) {
 
 // DunSource is the qimen-domain symbol for how 遁阴阳 is selected in the
 // twelve-minute quarter method.
-
 type DunSource uint8
 
 const (
@@ -187,6 +185,7 @@ func decodeDunSource(v DunSource) string {
 	return ""
 }
 
+// MarshalJSON decodes an DunSource value into its display text for JSON.
 func (d DunSource) MarshalJSON() ([]byte, error) { return json.Marshal(decodeDunSource(d)) }
 
 func encodeDunSource(name string) (DunSource, bool) {
@@ -200,7 +199,6 @@ func encodeDunSource(name string) (DunSource, bool) {
 
 // HourBoundary is the qimen-domain symbol for the hour-start boundary used by
 // the twelve-minute quarter method.
-
 type HourBoundary uint8
 
 const (
@@ -219,6 +217,7 @@ func decodeHourBoundary(v HourBoundary) string {
 	return ""
 }
 
+// MarshalJSON decodes an HourBoundary value into its display text for JSON.
 func (h HourBoundary) MarshalJSON() ([]byte, error) { return json.Marshal(decodeHourBoundary(h)) }
 
 func encodeHourBoundary(name string) (HourBoundary, bool) {
@@ -231,9 +230,9 @@ func encodeHourBoundary(name string) (HourBoundary, bool) {
 }
 
 // DingjuMethod selects a stable method for determining the Qimen ju (局数).
-
 type DingjuMethod string
 
+// DingjuChaiBu..DingjuMaoShan enumerate the 定局 methods.
 const (
 	DingjuChaiBu  DingjuMethod = "chaibu"
 	DingjuZhiRun  DingjuMethod = "zhirun"
@@ -249,7 +248,8 @@ func encodeDingjuMethod(value string) (DingjuMethod, error) {
 		return DingjuMethod(value), nil
 	default:
 		return "", fmt.Errorf(
-			"unknown dingju method %q: must be chaibu, zhirun, maoshan or none", value,
+			"%w: unknown dingju method %q: must be chaibu, zhirun, maoshan or none",
+			ErrUnknownMethod, value,
 		)
 	}
 }
@@ -259,9 +259,9 @@ func encodeDingjuMethod(value string) (DingjuMethod, error) {
 func decodeDingjuMethod(v DingjuMethod) string { return string(v) }
 
 // QuarterRule selects a named Kejia time-division rule.
-
 type QuarterRule string
 
+// QuarterTenMinuteSanYuan..TwelveMinuteTenDivision name the Kejia rules.
 const (
 	QuarterTenMinuteSanYuan        QuarterRule = "ten_minute_sanyuan"
 	QuarterTwelveMinuteTenDivision QuarterRule = "twelve_minute_ten_division"
@@ -275,7 +275,8 @@ func encodeQuarterRule(value string) (QuarterRule, error) {
 		return QuarterRule(value), nil
 	default:
 		return "", fmt.Errorf(
-			"unknown quarter rule %q: must be ten_minute_sanyuan or twelve_minute_ten_division", value,
+			"%w: unknown quarter rule %q: must be ten_minute_sanyuan or twelve_minute_ten_division",
+			ErrUnknownMethod, value,
 		)
 	}
 }
@@ -285,9 +286,9 @@ func encodeQuarterRule(value string) (QuarterRule, error) {
 func decodeQuarterRule(v QuarterRule) string { return string(v) }
 
 // Scope selects the chart's time layer and duty pillar.
-
 type Scope string
 
+// ScopeHour..ScopeYear enumerate the five time scopes.
 const (
 	ScopeHour    Scope = "hour"
 	ScopeDay     Scope = "day"
@@ -303,7 +304,8 @@ func encodeScope(value string) (Scope, error) {
 	case ScopeHour, ScopeDay, ScopeQuarter, ScopeMonth, ScopeYear:
 		return Scope(value), nil
 	default:
-		return "", fmt.Errorf("unknown scope %q: must be hour, day, quarter, month or year", value)
+		return "", fmt.Errorf("%w: unknown scope %q: must be hour, day, quarter, month or year",
+			ErrUnknownMethod, value)
 	}
 }
 
@@ -312,9 +314,9 @@ func encodeScope(value string) (Scope, error) {
 func decodeScope(v Scope) string { return string(v) }
 
 // School selects a plate geometry and its spirit convention.
-
 type School string
 
+// SchoolZhuanPan..JinhanYuJing enumerate the four plate schools.
 const (
 	SchoolZhuanPan     School = "zhuanpan"
 	SchoolLuoShuFeiPan School = "luoshu_feipan"
@@ -329,7 +331,10 @@ func encodeSchool(value string) (School, error) {
 	case SchoolZhuanPan, SchoolLuoShuFeiPan, SchoolMingFaFeiPan, SchoolJinhanYuJing:
 		return School(value), nil
 	default:
-		return "", fmt.Errorf("unknown school %q: must be zhuanpan, luoshu_feipan, mingfa_feipan or jinhan_yujing", value)
+		return "", fmt.Errorf(
+			"%w: unknown school %q: must be zhuanpan, luoshu_feipan, mingfa_feipan or jinhan_yujing",
+			ErrUnknownMethod, value,
+		)
 	}
 }
 
@@ -339,9 +344,9 @@ func decodeSchool(v School) string { return string(v) }
 
 // GongIndex is a 洛书九宫 index:
 // 1=坎, 2=坤, 3=震, 4=巽, 5=中, 6=乾, 7=兑, 8=艮, 9=离.
-
 type GongIndex int
 
+// GongKan..GongLi enumerate the nine palaces in Luoshu order.
 const (
 	GongKan GongIndex = 1 + iota
 	GongKun
@@ -365,10 +370,12 @@ func decodeGongIndex(v GongIndex) string {
 	return "?"
 }
 
+// MarshalJSON decodes an GongIndex value into its display text for JSON.
 func (p GongIndex) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeGongIndex(p))
 }
 
+// UnmarshalJSON parses a GongIndex from its display text; unknown names fail.
 func (p *GongIndex) UnmarshalJSON(data []byte) error {
 	var s string
 	if err := json.Unmarshal(data, &s); err != nil {
@@ -383,9 +390,9 @@ func (p *GongIndex) UnmarshalJSON(data []byte) error {
 }
 
 // StarIndex represents one of the 九星 (nine stars).
-
 type StarIndex int
 
+// StarTianPeng..enumerate the nine stars in canonical order.
 const (
 	StarTianPeng StarIndex = 1 + iota
 	StarTianRui
@@ -409,10 +416,12 @@ func decodeStarIndex(v StarIndex) string {
 	return "?"
 }
 
+// MarshalJSON decodes an StarIndex value into its display text for JSON.
 func (s StarIndex) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeStarIndex(s))
 }
 
+// UnmarshalJSON parses a StarIndex from its display text; unknown names fail.
 func (s *StarIndex) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -427,9 +436,9 @@ func (s *StarIndex) UnmarshalJSON(data []byte) error {
 }
 
 // DoorIndex represents the eight doors and the Ming Fa center door.
-
 type DoorIndex int
 
+// DoorXiu..enumerate the eight doors in canonical order.
 const (
 	DoorXiu DoorIndex = 1 + iota
 	DoorSheng
@@ -453,10 +462,12 @@ func decodeDoorIndex(v DoorIndex) string {
 	return "?"
 }
 
+// MarshalJSON decodes an DoorIndex value into its display text for JSON.
 func (d DoorIndex) MarshalJSON() ([]byte, error) {
 	return json.Marshal(decodeDoorIndex(d))
 }
 
+// UnmarshalJSON parses a DoorIndex from its display text; unknown names fail.
 func (d *DoorIndex) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -471,9 +482,9 @@ func (d *DoorIndex) UnmarshalJSON(data []byte) error {
 }
 
 // SpiritIndex represents the rotate-plate 八神 and the fly-plate ninth spirit.
-
 type SpiritIndex int
 
+// SpiritZhiFu..enumerate the eight spirits in canonical order.
 const (
 	SpiritZhiFu SpiritIndex = 1 + iota
 	SpiritTengShe
@@ -505,6 +516,7 @@ func decodeSpiritKey(s SpiritIndex) string {
 
 // YangSpiritNames returns the spirit name for 阳遁.
 
+// YangName returns the spirit name under 阳遁 order.
 func (s SpiritIndex) YangName() string {
 	if s >= 1 && int(s) < len(spiritYangNames) {
 		if spiritYangNames[s] != "" {
@@ -518,7 +530,6 @@ func (s SpiritIndex) YangName() string {
 }
 
 // YinName returns the spirit name for 阴遁.
-
 func (s SpiritIndex) YinName() string {
 	if s >= 1 && int(s) < len(spiritYinNames) {
 		if spiritYinNames[s] != "" {
@@ -532,7 +543,6 @@ func (s SpiritIndex) YinName() string {
 }
 
 // UnmarshalJSON accepts a spirit name (值符/螣蛇/…).
-
 func (s *SpiritIndex) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
@@ -548,7 +558,6 @@ func (s *SpiritIndex) UnmarshalJSON(data []byte) error {
 
 // DutyStarPosition is the qimen-domain symbol for a duty star's required
 // position relative to its home palace.
-
 type DutyStarPosition uint8
 
 const (
@@ -569,7 +578,6 @@ func encodeDutyStarPosition(name string) (DutyStarPosition, bool) {
 }
 
 // PillarLevel is the qimen-domain symbol for a four-pillar level.
-
 type PillarLevel uint8
 
 const (
@@ -590,6 +598,7 @@ func decodePillarLevel(v PillarLevel) string {
 	return ""
 }
 
+// MarshalJSON decodes an PillarLevel value into its display text for JSON.
 func (l PillarLevel) MarshalJSON() ([]byte, error) { return json.Marshal(decodePillarLevel(l)) }
 
 func encodePillarLevel(name string) (PillarLevel, bool) {
@@ -604,7 +613,6 @@ func encodePillarLevel(name string) (PillarLevel, bool) {
 // ElementRelation is the five-element relation between two elements (same /
 // generates / controls / generated_by / controlled_by). Its value is the
 // stable output code. Shared by hour-palace facts and palace-pair relations.
-
 type ElementRelation string
 
 const (
@@ -616,19 +624,15 @@ const (
 )
 
 // LeadPillarKind selects which pillar leads a chart.
-
 type LeadPillarKind string
 
 // MethodSourceKind selects how the ju (局) is determined.
-
 type MethodSourceKind string
 
 // FeatureKind is an optional catalog feature.
-
 type FeatureKind string
 
 // DayBoundaryKind selects the day-boundary convention.
-
 type DayBoundaryKind string
 
 const (
@@ -639,9 +643,9 @@ func decodeMethodSourceKind(m MethodSourceKind) string { return string(m) }
 func decodeDayBoundaryKind(d DayBoundaryKind) string   { return string(d) }
 
 // YingQiRuleType selects a 应期 date-match rule.
-
 type YingQiRuleType string
 
+// YingQiRuleMaXing..enumerate the 应期 rule kinds.
 const (
 	YingQiRuleMaXing   YingQiRuleType = "ma_xing"
 	YingQiRuleKongWang YingQiRuleType = "kong_wang"
@@ -650,7 +654,6 @@ const (
 )
 
 // YingQiMatchKind selects same/opposite branch matching.
-
 type YingQiMatchKind string
 
 const (
@@ -658,7 +661,8 @@ const (
 	yingQiMatchOpposite YingQiMatchKind = "opposite"
 )
 
-func (v *DunSource) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a DunSource from its display text; unknown names fail.
+func (d *DunSource) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -667,11 +671,12 @@ func (v *DunSource) UnmarshalJSON(data []byte) error {
 	if !ok || decodeDunSource(decoded) != name {
 		return fmt.Errorf("unknown dun source %q", name)
 	}
-	*v = decoded
+	*d = decoded
 	return nil
 }
 
-func (v *HourBoundary) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a HourBoundary from its display text; unknown names fail.
+func (h *HourBoundary) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -680,11 +685,12 @@ func (v *HourBoundary) UnmarshalJSON(data []byte) error {
 	if !ok || decodeHourBoundary(decoded) != name {
 		return fmt.Errorf("unknown hour boundary %q", name)
 	}
-	*v = decoded
+	*h = decoded
 	return nil
 }
 
-func (v *PillarLevel) UnmarshalJSON(data []byte) error {
+// UnmarshalJSON parses a PillarLevel from its display text; unknown names fail.
+func (l *PillarLevel) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
@@ -693,6 +699,6 @@ func (v *PillarLevel) UnmarshalJSON(data []byte) error {
 	if !ok || decodePillarLevel(decoded) != name {
 		return fmt.Errorf("unknown pillar level %q", name)
 	}
-	*v = decoded
+	*l = decoded
 	return nil
 }

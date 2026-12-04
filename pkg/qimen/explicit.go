@@ -1,7 +1,6 @@
 package qimen
 
 import (
-	"fmt"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/tianwen"
@@ -11,10 +10,8 @@ func civilSolar(standard time.Time, longitude float64) (time.Time, time.Time, er
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return time.Time{}, time.Time{}, err
 	}
-	if longitude < -180 || longitude > 180 {
-		return time.Time{}, time.Time{}, fmt.Errorf(
-			"longitude must be within [-180,180], got %v", longitude,
-		)
+	if err := tianwen.CheckLongitude(longitude); err != nil {
+		return time.Time{}, time.Time{}, err
 	}
 	solar := tianwen.ApparentSolarFromStandard(standard, longitude)
 	return standard, solar, nil

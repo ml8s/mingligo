@@ -193,8 +193,14 @@ func TestComputeChartAtUsesStandardTimeAndLast(t *testing.T) {
 	at := time.Date(2024, 7, 1, 4, 30, 0, 0, time.UTC)
 	standard := tianwen.StandardLocalTime(at, ny)
 	last := tianwen.ApparentSolarFromStandard(standard, -74)
-	want := computeChartFromTimes(standard, last, ganzhi.Male)
-	got := ComputeChart(standard, -74, ganzhi.Male)
+	want, err := computeChartFromTimes(standard, last, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
+	got, err := ComputeChart(standard, -74, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute chart: %v", err)
+	}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("ComputeChart differs from standard/LAST composition")
 	}

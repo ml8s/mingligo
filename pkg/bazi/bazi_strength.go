@@ -174,7 +174,7 @@ func loadCongGeRules() error {
 
 // classifyRoot determines the root type for the day master.
 
-func classifyRoot(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi, cangGan [4]HiddenStemProjection) RootKind {
+func classifyRoot(riYuan ganzhi.Gan, _ ganzhi.Zhi, cangGan [4]HiddenStemProjection) RootKind {
 	dmElem := ganzhi.GanWuxing(riYuan)
 
 	monthCG := cangGan[1]
@@ -224,7 +224,6 @@ func classifySeason(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi) ganzhi.WangShuai {
 }
 
 // DayMasterStrength is the qualitative strength verdict used by 扶抑 and 从格.
-
 type DayMasterStrength struct {
 	RootType   RootKind
 	Season     ganzhi.WangShuai
@@ -248,11 +247,9 @@ func analyzeDayMasterStrength(
 }
 
 // WuxingCounts are transparent and hidden-branch element counts.
-
 type WuxingCounts map[ganzhi.Wuxing]int
 
 // StringCount projects the typed counts into the published wire shape.
-
 func (counts WuxingCounts) StringCount() map[string]int {
 	stringCount := make(map[string]int, len(counts))
 	for element, count := range counts {
@@ -388,7 +385,7 @@ func countGan(bz ganzhi.Bazi) ganCounts {
 	return sc
 }
 
-func matchRoot(ruleRoot, actualRoot RootKind, rootDetail []RootKind) bool {
+func matchRoot(ruleRoot, actualRoot RootKind, _ []RootKind) bool {
 	switch ruleRoot {
 	case rootAny:
 		return true

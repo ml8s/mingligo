@@ -1,3 +1,6 @@
+// Package ziwei computes 紫微斗数 charts: star placement, palace facts,
+// four transformations, flow layers, and cross-chart bonds, entirely on a
+// closed symbol space with encode/decode at the text boundary.
 package ziwei
 
 type adjStarResult map[ShenSha]int

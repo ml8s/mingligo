@@ -7,7 +7,6 @@ import (
 )
 
 // DayRelation describes 日建与爻的关系.
-
 type DayRelation struct {
 	Relations []DayRelationType `json:"relations"` // 冲/合/生/扶/克/平；冲合可与其他关系并存
 }

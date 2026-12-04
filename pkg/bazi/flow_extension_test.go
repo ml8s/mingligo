@@ -17,7 +17,11 @@ func flowP1Core(t *testing.T) Core {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return ComputeCore(standard, 116.4, ganzhi.Male)
+	coreVal, err := ComputeCore(standard, 116.4, ganzhi.Male)
+	if err != nil {
+		t.Fatalf("compute core: %v", err)
+	}
+	return coreVal
 }
 
 func flowP1TestResults(t *testing.T) (*LiuRi, *LiuShi) {
