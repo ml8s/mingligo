@@ -18,6 +18,7 @@ type LichunYear struct {
 // LichunYearOf returns the 立春 year containing date. The 立春 boundary date
 // belongs to the new year.
 
+// LichunYearOf returns the 立春 year containing a civil date.
 func LichunYearOf(date Date) (LichunYear, error) {
 	if err := date.Validate(); err != nil {
 		return LichunYear{}, err

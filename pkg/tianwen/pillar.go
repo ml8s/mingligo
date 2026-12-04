@@ -8,6 +8,7 @@ import (
 // RiZhu computes the day pillar for a given date using the Julian Day method.
 // 1900-01-01 = 甲戌 (0-based index=10).
 
+// RiZhu computes the day pillar for a given instant using the Julian Day method.
 func RiZhu(gt time.Time) ganzhi.Zhu {
 	t := gt
 	year, month, day := t.Date()
@@ -26,6 +27,7 @@ func RiZhu(gt time.Time) ganzhi.Zhu {
 // based on (year-1). Uses the precise 立春 moment, not just the calendar day,
 // so births on 立春 day before the exact moment are still the previous year.
 
+// NianZhu computes the year pillar for a given instant, accounting for 立春 boundary.
 func NianZhu(gt time.Time) ganzhi.Zhu {
 	t := gt
 	year, _, _ := t.Date()
@@ -47,6 +49,7 @@ func NianZhu(gt time.Time) ganzhi.Zhu {
 // YueZhuFromYearGan computes the month pillar from the year gan and the
 // solar-term month index (0=寅 .. 11=丑).
 
+// YueZhuFromYearGan computes the month pillar from the year stem and month branch.
 func YueZhuFromYearGan(yearGan ganzhi.Gan, monthIndex int) ganzhi.Zhu {
 	monthNum := monthIndex + 1
 	zhi := ganzhi.Zhi((monthIndex+2)%12 + 1)
@@ -59,6 +62,7 @@ func YueZhuFromYearGan(yearGan ganzhi.Gan, monthIndex int) ganzhi.Zhu {
 
 // YueZhu computes the month pillar from the given time, deriving the year gan via NianZhu internally.
 
+// YueZhu computes the month pillar for a given instant.
 func YueZhu(gt time.Time) ganzhi.Zhu {
 	t := gt.UTC()
 	jz := jianYue(time.Time(t))
@@ -70,6 +74,7 @@ func YueZhu(gt time.Time) ganzhi.Zhu {
 // ShiZhu computes the hour pillar from solar time.
 // ShichenOf returns the hour branch of a true-solar moment.
 
+// ShichenOf derives the 时辰 branch from a solar time instant.
 func ShichenOf(st time.Time) ganzhi.Zhi {
 	return shichenFromApparentSolarMinutes(apparentSolarMinutes(st))
 }
@@ -81,6 +86,7 @@ func ShichenOf(st time.Time) ganzhi.Zhi {
 //     与经度无关；
 //   - 日柱/时柱按真太阳时判定——子时换日与时辰均以真太阳时为准。
 
+// ComputeBazi computes year/month pillars from civil time and day/hour pillars from solar time.
 func ComputeBazi(gt time.Time, st time.Time) ganzhi.Bazi {
 	civil := gt
 	solar := st

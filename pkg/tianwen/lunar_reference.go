@@ -22,6 +22,7 @@ var shanghaiLunarReference = &LunarReference{id: "UTC+8", loc: cstLocation}
 // dates are UTC+8 civil dates. The fixed zone is deliberate; Asia/Shanghai
 // would introduce historical DST and diverge from the official table.
 
+// ShanghaiLunarReference returns the Shanghai UTC+8 lunar reference.
 func ShanghaiLunarReference() *LunarReference {
 	return shanghaiLunarReference
 }
@@ -29,6 +30,7 @@ func ShanghaiLunarReference() *LunarReference {
 // NewLunarReference returns a reference that assigns each astronomical event
 // to the civil date in loc. A nil loc falls back to the official UTC+8 frame.
 
+// NewLunarReference returns a lunar reference for the given location.
 func NewLunarReference(loc *time.Location) *LunarReference {
 	if loc == nil {
 		return ShanghaiLunarReference()

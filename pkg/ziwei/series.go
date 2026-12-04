@@ -9,6 +9,7 @@ import (
 
 const MaxSeriesCount = 50
 
+// ComputeLiuNianSeries computes a sequence of flow-year results.
 func ComputeLiuNianSeries(ctx FlowContext, at time.Time, loc *time.Location, count int) ([]LiuNian, error) {
 	if err := tianwen.CheckSupportedTime(at); err != nil {
 		return nil, err
@@ -40,6 +41,7 @@ func ComputeLiuNianSeries(ctx FlowContext, at time.Time, loc *time.Location, cou
 	return items, nil
 }
 
+// ComputeLiuYueSeries computes a sequence of flow-month results.
 func ComputeLiuYueSeries(ctx FlowContext, at time.Time, loc *time.Location, count int) ([]LiuYue, error) {
 	if err := tianwen.CheckSupportedTime(at); err != nil {
 		return nil, err
@@ -71,6 +73,7 @@ func ComputeLiuYueSeries(ctx FlowContext, at time.Time, loc *time.Location, coun
 	return items, nil
 }
 
+// ComputeLiuRiSeries computes a sequence of flow-day results.
 func ComputeLiuRiSeries(ctx FlowContext, at time.Time, loc *time.Location, count int) ([]LiuRi, error) {
 	if err := tianwen.CheckSupportedTime(at); err != nil {
 		return nil, err
@@ -102,6 +105,7 @@ func ComputeLiuRiSeries(ctx FlowContext, at time.Time, loc *time.Location, count
 	return items, nil
 }
 
+// ComputeLiuShiSeries computes a sequence of flow-hour results.
 func ComputeLiuShiSeries(ctx FlowContext, at time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
 	if err := tianwen.CheckSupportedTime(at); err != nil {
 		return nil, err

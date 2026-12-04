@@ -154,6 +154,7 @@ type Bond struct {
 	ShenshaCross ShenshaCross      `json:"shen_sha_cross"`
 }
 
+// ComputeBond compares two cores and returns a typed compatibility result.
 func ComputeBond(aCore, bCore Core) Bond {
 	return computeBondFromFacts(
 		aCore,

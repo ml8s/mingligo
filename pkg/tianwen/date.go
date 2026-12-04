@@ -19,12 +19,14 @@ type Date struct {
 // NewDate returns the civil date identified by year/month/day. Callers
 // that accept untrusted input must call Validate.
 
+// NewDate creates a civil Date from year, month, and day.
 func NewDate(year, month, day int) Date {
 	return Date{Year: year, Month: month, Day: day}
 }
 
 // DateOf returns the calendar date of t in t's location.
 
+// DateOf extracts the civil date from a time.Time.
 func DateOf(t time.Time) Date {
 	year, month, day := t.Date()
 	return Date{Year: year, Month: int(month), Day: day}
@@ -47,6 +49,7 @@ func (d Date) TimeIn(loc *time.Location) time.Time {
 // Solar terms are absolute instants; the date-level projection uses the
 // China Standard Time civil date.
 
+// SolarTermDate returns the civil date of a solar-term instant.
 func SolarTermDate(year int, longitude float64) Date {
 	return DateOf(SolarTermTime(year, longitude).In(cstLocation))
 }

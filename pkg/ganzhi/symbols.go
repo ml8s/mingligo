@@ -9,26 +9,32 @@ import (
 
 // GanName returns the Chinese character for a heavenly gan (e.g. "甲").
 
+// DecodeGan returns the Chinese name of a heavenly stem.
 func DecodeGan(g Gan) string { return ganNames[g] }
 
 func (g Gan) String() string { return DecodeGan(g) }
 
+// GanName returns the Chinese name of a heavenly stem.
 func GanName(g Gan) string { return DecodeGan(g) }
 
 // ZhiName returns the Chinese character for an earthly zhi (e.g. "子").
 
+// DecodeZhi returns the Chinese name of an earthly branch.
 func DecodeZhi(z Zhi) string { return zhiNames[z] }
 
 func (z Zhi) String() string { return DecodeZhi(z) }
 
+// ZhiName returns the Chinese name of an earthly branch.
 func ZhiName(z Zhi) string { return DecodeZhi(z) }
 
 // ZhiAnimal returns the zodiac animal for an earthly zhi (e.g. "鼠" for 子).
 
+// ZhiAnimal returns the zodiac animal for an earthly branch.
 func ZhiAnimal(z Zhi) string { return zhiAnimals[z] }
 
 func (w Wuxing) String() string { return DecodeWuxing(w) }
 
+// DecodeWuxing returns the Chinese name of a 五行 element.
 func DecodeWuxing(w Wuxing) string {
 	switch w {
 	case WxMu:
@@ -51,6 +57,7 @@ func (g Gender) String() string { return string(g) }
 
 // EncodeGan converts a Chinese gan name (e.g. "甲") to a Gan value.
 
+// EncodeGan parses a heavenly stem from its Chinese name.
 func EncodeGan(s string) (Gan, error) {
 	for i := 1; i <= 10; i++ {
 		if ganNames[i] == s {
@@ -62,6 +69,7 @@ func EncodeGan(s string) (Gan, error) {
 
 // EncodeZhi converts a Chinese zhi name (e.g. "子") to a Zhi value.
 
+// EncodeZhi parses an earthly branch from its Chinese name.
 func EncodeZhi(s string) (Zhi, error) {
 	for i := 1; i <= 12; i++ {
 		if zhiNames[i] == s {
@@ -73,6 +81,7 @@ func EncodeZhi(s string) (Zhi, error) {
 
 // EncodeWuxing converts a Chinese or English element name to a Wuxing value.
 
+// EncodeWuxing parses a 五行 element from its Chinese name.
 func EncodeWuxing(s string) (Wuxing, error) {
 	switch s {
 	case "木", "wood":
@@ -121,6 +130,7 @@ var wangShuaiNames = [5]string{"旺", "相", "休", "囚", "死"}
 
 func (ws WangShuai) String() string { return DecodeWangShuai(ws) }
 
+// DecodeWangShuai returns the Chinese name of a strength stage.
 func DecodeWangShuai(ws WangShuai) string {
 	if ws >= 0 && int(ws) < len(wangShuaiNames) {
 		return wangShuaiNames[ws]
@@ -130,6 +140,7 @@ func DecodeWangShuai(ws WangShuai) string {
 
 func (ws WangShuai) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeWangShuai(ws)) }
 
+// EncodeWangShuai parses a strength stage from its Chinese name.
 func EncodeWangShuai(s string) (WangShuai, error) {
 	for i, n := range wangShuaiNames {
 		if n == s {
@@ -155,6 +166,7 @@ func (ws *WangShuai) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+// WangShuaiOf determines the 旺相休囚死 stage for an element and month branch.
 func WangShuaiOf(elem Wuxing, yueZhi Zhi) WangShuai {
 	if yueZhi < 1 || yueZhi > 12 {
 		return -1
@@ -255,6 +267,7 @@ func zhiSeason(z Zhi) (string, bool) {
 
 // ZhiSeasonLabel returns the season label ("春"/"夏"/"秋"/"冬") for a zhi.
 
+// ZhiSeasonLabel returns the season label for an earthly branch.
 func ZhiSeasonLabel(z Zhi) string { s, ok := zhiSeason(z); return zhiLabel(s, ok) }
 
 // -- ShiShen (十神) ----------------------------------------------------------
@@ -283,6 +296,7 @@ var shiShenNamesZH = [10]string{
 
 func (tg ShiShen) String() string { return DecodeShiShen(tg) }
 
+// DecodeShiShen returns the Chinese name of a ten-god.
 func DecodeShiShen(tg ShiShen) string {
 	if tg >= 0 && int(tg) < len(shiShenNamesZH) {
 		return shiShenNamesZH[tg]
@@ -309,6 +323,7 @@ func (tg *ShiShen) UnmarshalJSON(data []byte) error {
 
 // EncodeShiShen converts a Chinese ten-god name to a ShiShen value.
 
+// EncodeShiShen parses a ten-god from its Chinese name.
 func EncodeShiShen(s string) (ShiShen, error) {
 	for i, name := range shiShenNamesZH {
 		if name == s {
@@ -334,6 +349,7 @@ const (
 var xingKindCodes = [...]string{"", "wuli", "wuen", "shishi", "zi"}
 var xingKindNames = [...]string{"", "无礼之刑", "无恩之刑", "恃势之刑", "自刑"}
 
+// DecodeXingKind returns the Chinese name of a 刑 type.
 func DecodeXingKind(x XingKind) string { return xingKindNames[x] }
 
 func encodeXingKind(code string) (XingKind, bool) {

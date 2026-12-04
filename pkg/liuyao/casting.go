@@ -102,6 +102,7 @@ func yaoLabel(v YaoType) YaoLabel {
 
 // NewCoinsCasting normalizes six three-coin rounds, bottom line first.
 
+// NewCoinsCasting creates a casting receipt from six three-coin rounds.
 func NewCoinsCasting(rounds [][]CoinFace) (Casting, error) {
 	if len(rounds) != 6 {
 		return Casting{}, fmt.Errorf("coins requires exactly 6 rounds, got %d", len(rounds))
@@ -143,6 +144,7 @@ func NewCoinsCasting(rounds [][]CoinFace) (Casting, error) {
 
 // NewValuesCasting records user-supplied 6/7/8/9 line values.
 
+// NewValuesCasting creates a casting receipt from six normalized yao values.
 func NewValuesCasting(values [6]int) (Casting, error) {
 	yts, err := validateValues(values)
 	if err != nil {
@@ -260,6 +262,7 @@ func secureCoins() ([]CoinFace, error) {
 
 // SecureQigua casts six rounds using crypto/rand.
 
+// SecureQigua creates a casting receipt using crypto/rand.
 func SecureQigua() (Casting, error) {
 	rounds := make([][]CoinFace, 6)
 	for i := range rounds {

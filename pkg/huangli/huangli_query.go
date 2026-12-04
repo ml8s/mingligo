@@ -51,6 +51,7 @@ func renYuanName(ry renYuanSiLing) string {
 
 // QueryDate returns huangli info for a single civil date.
 
+// QueryDate returns one-day 黄历 facts for a civil date string.
 func QueryDate(date tianwen.Date, event ...string) (Day, error) {
 	if err := tianwen.CheckSupportedTime(date.Time()); err != nil {
 		return Day{}, err

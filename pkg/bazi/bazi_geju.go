@@ -12,6 +12,7 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 //   - 余气透干 → 用该干十神定格局
 //   - 都不透 → 月令本气虚格
 
+// GeJu computes the 格局 (month-order structure) evidence for a natal chart.
 func GeJu(
 	bz ganzhi.Bazi,
 	analysis PillarAnalysis,

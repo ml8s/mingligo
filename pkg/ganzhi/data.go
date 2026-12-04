@@ -135,6 +135,7 @@ var (
 // main (or a test's TestMain) before using the package. It does not call
 // os.Exit: the caller decides how to report a failure.
 
+// Load loads and validates the embedded data tables.
 func Load() error {
 	loadOnce.Do(func() {
 		for _, load := range []struct {
@@ -281,6 +282,7 @@ func loadNayin() error {
 
 // NayinLabel returns the NaYin name for a gan-zhi combination.
 
+// NayinLabel returns the 纳音 name for a stem/branch pair.
 func NayinLabel(s Gan, b Zhi) string {
 	idx := SixtyCycleIndex(s, b)
 	if idx < 60 && NayinTable != nil {
@@ -293,6 +295,7 @@ func NayinLabel(s Gan, b Zhi) string {
 
 // NayinWuxing extracts the five-element from a nayin name by its last character.
 
+// NayinWuxing returns the 五行 element for a stem/branch pair's 纳音.
 func NayinWuxing(nayin string) Wuxing {
 	rs := []rune(nayin)
 	if len(rs) == 0 {
@@ -308,6 +311,7 @@ func NayinWuxing(nayin string) Wuxing {
 // NayinWuxingOf returns the nayin five-element directly from a gan-zhi pair,
 // keeping callers on the typed Wuxing symbol without a name roundtrip.
 
+// NayinWuxingOf returns the 纳音 五行 for a 60-cycle index.
 func NayinWuxingOf(s Gan, b Zhi) Wuxing {
 	return NayinWuxing(NayinLabel(s, b))
 }
@@ -366,6 +370,7 @@ func loadLifeStages() error {
 
 // CangGanForZhi returns the hidden gan (藏干) for a zhi.
 
+// CangGanForZhi returns the hidden stems for an earthly branch.
 func CangGanForZhi(b Zhi) CangGan {
 	if hs, ok := CangGanTable[b]; ok {
 		return hs
@@ -398,6 +403,7 @@ func loadRenYuan() error {
 
 // RenYuanSiLingFenYeForZhi returns the 人元司令分野 phases for a month zhi.
 
+// RenYuanSiLingFenYeForZhi returns the 人元司令分野 phases for a month branch.
 func RenYuanSiLingFenYeForZhi(zhi Zhi) []RenYuanSiLingFenYe {
 	if phases, ok := renYuanTable[zhi]; ok {
 		return phases

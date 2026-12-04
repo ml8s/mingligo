@@ -38,6 +38,7 @@ var (
 
 // Load parses the embedded 24-mountain table (idempotent, fail-closed).
 
+// Load loads and validates the embedded data tables.
 func Load() error {
 	mountains24Once.Do(func() {
 		var rows []struct {

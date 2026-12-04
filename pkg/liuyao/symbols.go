@@ -7,6 +7,7 @@ import (
 
 // EncodeYongShen converts a Chinese yongshen name to a YongShen value.
 
+// EncodeYongShen parses a yong-shen symbol from its Chinese name.
 func EncodeYongShen(s string) (YongShen, error) {
 	for i, name := range yongShenNames {
 		if name == s {
@@ -340,6 +341,7 @@ var yongShenNames = [7]string{"父母", "兄弟", "官鬼", "妻财", "子孙", 
 
 // DecodeYongShen decodes a YongShen symbol into its display text.
 
+// DecodeYongShen returns the Chinese name of a yong-shen symbol.
 func DecodeYongShen(v YongShen) string { return yongShenNames[v] }
 
 // TargetRole is the role a line plays for a branch-relation fact.

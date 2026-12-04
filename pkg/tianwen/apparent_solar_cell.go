@@ -9,6 +9,7 @@ import (
 // day after standard. LAST days are not exactly 24 standard hours long because
 // EOT changes between successive solar midnights.
 
+// NextApparentSolarDay advances one apparent-solar day from the given instant.
 func NextApparentSolarDay(standard time.Time, longitude float64) (time.Time, error) {
 	return nextApparentSolarCell(standard, longitude, BoundarySolarDay, 50*time.Hour)
 }
@@ -16,6 +17,7 @@ func NextApparentSolarDay(standard time.Time, longitude float64) (time.Time, err
 // NextApparentSolarShichen returns a representative instant in the shichen after
 // standard. LAST shichen are close to, but not exactly, two standard hours long.
 
+// NextApparentSolarShichen advances one apparent-solar 时辰 from the given instant.
 func NextApparentSolarShichen(standard time.Time, longitude float64) (time.Time, error) {
 	return nextApparentSolarCell(standard, longitude, BoundaryShichen, 5*time.Hour)
 }

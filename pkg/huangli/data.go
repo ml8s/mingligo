@@ -31,6 +31,7 @@ var (
 
 // Load parses the embedded huangli tables. Idempotent; call from main/TestMain.
 
+// Load loads and validates the embedded data tables.
 func Load() error {
 	loadOnce.Do(func() {
 		if err := ganzhi.Load(); err != nil {

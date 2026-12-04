@@ -19,6 +19,7 @@ type YongShenSymbol struct {
 
 // EncodeYongShen 解析单个用神符号（门/星/神/干名）。
 
+// EncodeYongShen parses a yong-shen symbol from its Chinese name.
 func EncodeYongShen(s string) (YongShenSymbol, error) {
 	if d, ok := parseDoor(s); ok {
 		return YongShenSymbol{Door: &d}, nil

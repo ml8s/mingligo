@@ -15,6 +15,7 @@ type LunarProjector struct {
 
 // NewLunarProjector builds a projector. A nil location falls back to UTC+8.
 
+// NewLunarProjector builds a lunar projection under the specified basis and location.
 func NewLunarProjector(basis LunarBasis, loc *time.Location) (LunarProjector, error) {
 	parsed, err := encodeLunarBasis(string(basis))
 	if err != nil {
@@ -34,6 +35,7 @@ func NewLunarProjector(basis LunarBasis, loc *time.Location) (LunarProjector, er
 // civil date label. It is the fallback for date-based callers without an
 // explicit basis.
 
+// LocalLabelProjector builds a projector using the local-label lunar basis.
 func LocalLabelProjector() LunarProjector {
 	return LunarProjector{
 		basis: LunarBasisLocalLabel,

@@ -171,6 +171,7 @@ func (c *solarTermCache) put(key solarTermKey, t time.Time) {
 
 var solarTerms = &solarTermCache{entries: make(map[solarTermKey]time.Time)}
 
+// SolarTermTime returns the cached instant the sun reaches the target longitude in the given year.
 func SolarTermTime(year int, targetLon float64) time.Time {
 	key := solarTermKey{year: year, lon: targetLon}
 	if cached, ok := solarTerms.get(key); ok {
@@ -215,6 +216,7 @@ func computeSolarTermTime(year int, targetLon float64) time.Time {
 // AllSolarTerms returns all 24 solar term times for the given year, ordered
 // from冬至(0) through大雪(23).
 
+// AllSolarTerms returns the solar-term instants for the given year.
 func AllSolarTerms(year int) [24]time.Time {
 	// 24 节气顺序：从 year-1 冬至 到 year 大雪。
 	// 冬至(270°)在 year-1 12月，小寒(285°)在 year 1月，其余在 year 年内。

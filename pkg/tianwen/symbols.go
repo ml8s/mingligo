@@ -48,6 +48,7 @@ var jieQiNamesFromDongZhi = [24]string{
 
 func (j JieQi) String() string { return DecodeJieQi(j) }
 
+// DecodeJieQi returns the Chinese name of a solar term.
 func DecodeJieQi(j JieQi) string {
 	if int(j) >= 0 && int(j) < len(jieQiNamesFromDongZhi) {
 		return jieQiNamesFromDongZhi[j]
@@ -62,6 +63,7 @@ func (j JieQi) Longitude() float64 {
 // JieQiOfLongitude maps a solar longitude (multiple of 15°) to its canonical
 // JieQi (冬至=0). Returns ok=false for invalid longitudes.
 
+// JieQiOfLongitude returns the solar-term index for a target longitude.
 func JieQiOfLongitude(longitude float64) (JieQi, bool) {
 	if longitude < 0 || longitude >= 360 || math.Mod(longitude, 15) != 0 {
 		return 0, false
@@ -71,6 +73,7 @@ func JieQiOfLongitude(longitude float64) (JieQi, bool) {
 
 // EncodeJieQi maps a Chinese solar-term name back to its canonical symbol.
 
+// EncodeJieQi parses a solar-term symbol from its Chinese name.
 func EncodeJieQi(name string) (JieQi, bool) {
 	for i, n := range jieQiNamesFromDongZhi {
 		if n == name {

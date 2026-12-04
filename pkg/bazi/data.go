@@ -45,6 +45,7 @@ type tiaohouEntry struct {
 
 var lookupTiaohou map[tiaohouKey]tiaohouEntry
 
+// Load loads and validates the embedded data tables.
 func Load() error {
 	loadOnce.Do(func() {
 		if err := ganzhi.Load(); err != nil {
