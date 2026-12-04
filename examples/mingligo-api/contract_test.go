@@ -112,8 +112,8 @@ func compact(b json.RawMessage) []byte {
 	return out
 }
 
-func TestAllOutputSchemasResolveForValidation(t *testing.T) {
-	validators, err := newOutputValidators()
+func TestAllMethodSchemasResolveForValidation(t *testing.T) {
+	validators, err := newMethodValidators()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,10 +122,11 @@ func TestAllOutputSchemasResolveForValidation(t *testing.T) {
 		t.Fatalf("validator count = %d, want %d", len(validators), len(names))
 	}
 	for _, name := range names {
-		if validators[name] == nil {
-			t.Errorf("%s has no resolved output validator", name)
+		validator := validators[name]
+		if validator.input == nil || validator.output == nil {
+			t.Errorf("%s has no resolved input/output validator", name)
 		}
-		if err := validateOutput(validators, name, []byte(`{"__unexpected__":true}`)); err == nil {
+		if err := validateSchema(validator.output, name, "output", []byte(`{"__unexpected__":true}`)); err == nil {
 			t.Errorf("%s accepted an output outside its contract", name)
 		}
 	}

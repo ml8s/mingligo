@@ -42,6 +42,21 @@ func TestAPIContractErrors(t *testing.T) {
 		{name: "wrong content type", method: "POST", path: "/mingligo/api/time_now", contentType: "text/plain", body: "{}", wantStatus: 415, wantType: "urn:mingligo:problem:unsupported-media-type"},
 		{name: "invalid json", method: "POST", path: "/mingligo/api/time_now", contentType: "application/json", body: "{", wantStatus: 400, wantType: "urn:mingligo:problem:invalid-json"},
 		{name: "invalid input", method: "POST", path: "/mingligo/api/time_now", contentType: "application/json", body: "{}", wantStatus: 422, wantType: "urn:mingligo:problem:invalid-input"},
+		{name: "unknown input field", method: "POST", path: "/mingligo/api/bazi_chart", contentType: "application/json",
+			body:       `{"subject":{"standard_time":"1984-02-02T12:00:00+08:00","longitude":116.4,"gender":"male"},"unknown":true}`,
+			wantStatus: 422,
+			wantType:   "urn:mingligo:problem:invalid-input",
+		},
+		{name: "longitude outside contract", method: "POST", path: "/mingligo/api/bazi_chart", contentType: "application/json",
+			body:       `{"subject":{"standard_time":"1984-02-02T12:00:00+08:00","longitude":999,"gender":"male"}}`,
+			wantStatus: 422,
+			wantType:   "urn:mingligo:problem:invalid-input",
+		},
+		{name: "count outside contract", method: "POST", path: "/mingligo/api/bazi_liunian", contentType: "application/json",
+			body:       `{"subject":{"standard_time":"1984-02-02T12:00:00+08:00","longitude":116.4,"gender":"male"},"standard_time":"1984-02-02T12:00:00+08:00","count":51}`,
+			wantStatus: 422,
+			wantType:   "urn:mingligo:problem:invalid-input",
+		},
 	}
 
 	for _, tt := range tests {
@@ -111,5 +126,29 @@ func TestSuccessfulResponseContract(t *testing.T) {
 	}
 	if got["local_standard_time"] == "" {
 		t.Fatalf("missing domain view field: %+v", got)
+	}
+}
+
+func TestSecurityHeaders(t *testing.T) {
+	srv := newTestServer(t)
+	defer srv.Close()
+
+	resp, err := http.Get(srv.URL + "/healthz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status = %d", resp.StatusCode)
+	}
+	assertions := map[string]string{
+		"Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+		"X-Content-Type-Options":  "nosniff",
+		"X-Frame-Options":         "DENY",
+	}
+	for name, want := range assertions {
+		if got := resp.Header.Get(name); got != want {
+			t.Fatalf("%s = %q, want %q", name, got, want)
+		}
 	}
 }

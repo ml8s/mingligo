@@ -6,14 +6,18 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
-	"log"
+	"log/slog"
 	"mime"
 	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"strings"
 	"sync"
+	"syscall"
+	"time"
 
 	"github.com/google/jsonschema-go/jsonschema"
 	"github.com/ml8s/mingligo/pkg/tables"
@@ -82,40 +86,59 @@ func ensureTables() error {
 	return tablesErr
 }
 
-// outputValidators resolves every published response schema once. Runtime
-// validation turns a handler/type drift into an HTTP 500 instead of silently
-// publishing a contract-breaking View.
-func newOutputValidators() (map[string]*jsonschema.Resolved, error) {
+// methodValidators owns both directions of one published method contract.
+type methodValidators struct {
+	input  *jsonschema.Resolved
+	output *jsonschema.Resolved
+}
+
+// newMethodValidators resolves every published input and response schema once.
+// Input validation enforces the public wire contract before typed decoding;
+// output validation turns a handler/type drift into an HTTP 500 instead of
+// silently publishing a contract-breaking View.
+func newMethodValidators() (map[string]methodValidators, error) {
 	methods, err := apicontract.MethodSchemas()
 	if err != nil {
 		return nil, err
 	}
-	validators := make(map[string]*jsonschema.Resolved, len(methods))
+	validators := make(map[string]methodValidators, len(methods))
 	for _, method := range methods {
-		var schema jsonschema.Schema
-		if err := json.Unmarshal(method.Output, &schema); err != nil {
-			return nil, fmt.Errorf("decode %s output schema: %w", method.Name, err)
-		}
-		resolved, err := schema.Resolve(nil)
+		input, err := resolveSchema(method.Input, method.Name, "input")
 		if err != nil {
-			return nil, fmt.Errorf("resolve %s output schema: %w", method.Name, err)
+			return nil, err
 		}
-		validators[method.Name] = resolved
+		output, err := resolveSchema(method.Output, method.Name, "output")
+		if err != nil {
+			return nil, err
+		}
+		validators[method.Name] = methodValidators{input: input, output: output}
 	}
 	return validators, nil
 }
 
-func validateOutput(validators map[string]*jsonschema.Resolved, method string, body []byte) error {
-	resolved, ok := validators[method]
-	if !ok {
-		return fmt.Errorf("output schema missing for %s", method)
+func resolveSchema(raw json.RawMessage, method, direction string) (*jsonschema.Resolved, error) {
+	var schema jsonschema.Schema
+	if err := json.Unmarshal(raw, &schema); err != nil {
+		return nil, fmt.Errorf("decode %s %s schema: %w", method, direction, err)
 	}
+	resolved, err := schema.Resolve(nil)
+	if err != nil {
+		return nil, fmt.Errorf("resolve %s %s schema: %w", method, direction, err)
+	}
+	return resolved, nil
+}
+
+func validateSchema(
+	resolved *jsonschema.Resolved,
+	method, direction string,
+	body []byte,
+) error {
 	var instance any
 	if err := json.Unmarshal(body, &instance); err != nil {
-		return fmt.Errorf("decode %s output: %w", method, err)
+		return fmt.Errorf("decode %s %s: %w", method, direction, err)
 	}
 	if err := resolved.Validate(instance); err != nil {
-		return fmt.Errorf("validate %s output: %w", method, err)
+		return fmt.Errorf("validate %s %s: %w", method, direction, err)
 	}
 	return nil
 }
@@ -146,7 +169,7 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 	if err := ensureTables(); err != nil {
 		return nil, basePath, fmt.Errorf("load domain tables: %w", err)
 	}
-	validators, err := newOutputValidators()
+	validators, err := newMethodValidators()
 	if err != nil {
 		return nil, basePath, fmt.Errorf("load output schemas: %w", err)
 	}
@@ -172,6 +195,17 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 					"request body is not valid JSON", requestID(req))
 				return
 			}
+			validator, ok := validators[rt.method]
+			if !ok {
+				writeInternalProblem(w, req, fmt.Errorf("input schema missing for %s", rt.method))
+				return
+			}
+			if err := validateSchema(validator.input, rt.method, "input", raw); err != nil {
+				writeProblem(w, req.URL.Path, http.StatusUnprocessableEntity,
+					"urn:mingligo:problem:invalid-input",
+					err.Error(), requestID(req))
+				return
+			}
 			out, err := rt.handler(req.Context(), raw)
 			if err != nil {
 				writeProblem(w, req.URL.Path, http.StatusUnprocessableEntity,
@@ -184,7 +218,7 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 				writeInternalProblem(w, req, fmt.Errorf("marshal %s output: %w", rt.method, err))
 				return
 			}
-			if err := validateOutput(validators, rt.method, body); err != nil {
+			if err := validateSchema(validator.output, rt.method, "output", body); err != nil {
 				writeInternalProblem(w, req, fmt.Errorf("validate %s output: %w", rt.method, err))
 				return
 			}
@@ -220,7 +254,7 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 				"urn:mingligo:problem:not-found", "not found", requestID(req))
 		}
 	})
-	return recoverInternal(basePath, mux), basePath, nil
+	return securityHeaders(recoverInternal(basePath, mux)), basePath, nil
 }
 
 func hasJSONContentType(value string) bool {
@@ -252,7 +286,11 @@ func writeProblem(w http.ResponseWriter, instance string, status int, kind, deta
 }
 
 func writeInternalProblem(w http.ResponseWriter, req *http.Request, err error) {
-	log.Printf("request_id=%s path=%s internal_error=%v", requestID(req), req.URL.Path, err)
+	slog.ErrorContext(req.Context(), "domain api internal error",
+		"request_id", requestID(req),
+		"path", req.URL.Path,
+		"error", err,
+	)
 	writeProblem(w, req.URL.Path, http.StatusInternalServerError,
 		"urn:mingligo:problem:internal-error", "internal error", requestID(req))
 }
@@ -274,6 +312,18 @@ func problemTitle(kind string) string {
 	default:
 		return "Request failed"
 	}
+}
+
+// securityHeaders keeps JSON responses out of browsing contexts. TLS/HSTS
+// policy remains owned by the edge so it is configured once for public ingress.
+func securityHeaders(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		header := w.Header()
+		header.Set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+		header.Set("X-Content-Type-Options", "nosniff")
+		header.Set("X-Frame-Options", "DENY")
+		next.ServeHTTP(w, req)
+	})
 }
 
 // recoverInternal ensures an adapter panic becomes a sanitized Problem Details
@@ -302,17 +352,20 @@ func main() {
 		url := "http://127.0.0.1:" + strings.TrimPrefix(addr, ":") + "/healthz"
 		resp, err := http.Get(url)
 		if err != nil {
-			log.Fatal(err)
+			slog.Error("health check failed", "error", err)
+			os.Exit(1)
 		}
 		defer func() { _ = resp.Body.Close() }()
 		if resp.StatusCode != http.StatusOK {
-			log.Fatalf("health endpoint returned %s", resp.Status)
+			slog.Error("health check failed", "status", resp.Status)
+			os.Exit(1)
 		}
 		return
 	}
 	openapi, err := loadOpenAPI()
 	if err != nil {
-		log.Fatalf("read openapi.json (run gen_openapi first): %v", err)
+		slog.Error("read openapi.json (run gen_openapi first)", "error", err)
+		os.Exit(1)
 	}
 	addr := os.Getenv("ADDR")
 	if addr == "" {
@@ -320,11 +373,49 @@ func main() {
 	}
 	server, basePath, err := newServer(bytes.Clone(openapi))
 	if err != nil {
-		log.Fatal(err)
+		slog.Error("start domain api", "error", err)
+		os.Exit(1)
 	}
-	log.Printf("mingligo-api listening on %s%s (%d routes)", addr, basePath, len(routes()))
-	if err := http.ListenAndServe(addr, server); err != nil {
-		log.Fatal(err)
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	defer stop()
+	httpServer := &http.Server{
+		Addr:              addr,
+		Handler:           server,
+		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
+		WriteTimeout:      60 * time.Second,
+		IdleTimeout:       120 * time.Second,
+	}
+	slog.Info("mingligo-api listening",
+		"addr", addr,
+		"base_path", basePath,
+		"routes", len(routes()),
+	)
+	serverErr := make(chan error, 1)
+	go func() {
+		serverErr <- httpServer.ListenAndServe()
+	}()
+
+	select {
+	case <-ctx.Done():
+	case err := <-serverErr:
+		if !errors.Is(err, http.ErrServerClosed) {
+			slog.Error("domain api stopped unexpectedly", "error", err)
+			os.Exit(1)
+		}
+		return
+	}
+
+	slog.Info("domain api shutting down")
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if err := httpServer.Shutdown(shutdownCtx); err != nil {
+		slog.Error("domain api shutdown", "error", err)
+		os.Exit(1)
+	}
+	if err := <-serverErr; err != nil && !errors.Is(err, http.ErrServerClosed) {
+		slog.Error("domain api listener", "error", err)
+		os.Exit(1)
 	}
 }
 
