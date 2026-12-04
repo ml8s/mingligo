@@ -10,8 +10,8 @@ import (
 const MaxSeriesCount = 50
 
 // ComputeLiuNianSeries computes a sequence of flow-year results.
-func ComputeLiuNianSeries(ctx FlowContext, at time.Time, loc *time.Location, count int) ([]LiuNian, error) {
-	if err := tianwen.CheckSupportedTime(at); err != nil {
+func ComputeLiuNianSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]LiuNian, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
@@ -22,13 +22,14 @@ func ComputeLiuNianSeries(ctx FlowContext, at time.Time, loc *time.Location, cou
 		return nil, err
 	}
 	items := make([]LiuNian, 0, count)
+	cursor := standard
 	for range count {
-		item, err := computeLiuNian(ctx, at, loc)
+		item, err := computeLiuNian(ctx, cursor, loc)
 		if err != nil {
 			return nil, err
 		}
 		items = append(items, item)
-		resolved, err := resolveLiuNianTimeForDate(p, p.SelectorDate(at))
+		resolved, err := resolveLiuNianTimeForDate(p, p.SelectorDate(cursor))
 		if err != nil {
 			return nil, err
 		}
@@ -36,14 +37,14 @@ func ComputeLiuNianSeries(ctx FlowContext, at time.Time, loc *time.Location, cou
 		if err != nil {
 			return nil, err
 		}
-		at = p.SelectorInstant(next.Start)
+		cursor = p.SelectorInstant(next.Start)
 	}
 	return items, nil
 }
 
 // ComputeLiuYueSeries computes a sequence of flow-month results.
-func ComputeLiuYueSeries(ctx FlowContext, at time.Time, loc *time.Location, count int) ([]LiuYue, error) {
-	if err := tianwen.CheckSupportedTime(at); err != nil {
+func ComputeLiuYueSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]LiuYue, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
@@ -54,13 +55,14 @@ func ComputeLiuYueSeries(ctx FlowContext, at time.Time, loc *time.Location, coun
 		return nil, err
 	}
 	items := make([]LiuYue, 0, count)
+	cursor := standard
 	for range count {
-		item, err := computeLiuYue(ctx, at, loc)
+		item, err := computeLiuYue(ctx, cursor, loc)
 		if err != nil {
 			return nil, err
 		}
 		items = append(items, item)
-		resolved, err := resolveLiuYueTimeForDate(p, p.SelectorDate(at))
+		resolved, err := resolveLiuYueTimeForDate(p, p.SelectorDate(cursor))
 		if err != nil {
 			return nil, err
 		}
@@ -68,22 +70,23 @@ func ComputeLiuYueSeries(ctx FlowContext, at time.Time, loc *time.Location, coun
 		if err != nil {
 			return nil, err
 		}
-		at = p.SelectorInstant(next.Date)
+		cursor = p.SelectorInstant(next.Date)
 	}
 	return items, nil
 }
 
 // ComputeLiuRiSeries computes a sequence of flow-day results.
-func ComputeLiuRiSeries(ctx FlowContext, at time.Time, loc *time.Location, count int) ([]LiuRi, error) {
-	if err := tianwen.CheckSupportedTime(at); err != nil {
+func ComputeLiuRiSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]LiuRi, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
 		return nil, err
 	}
 	items := make([]LiuRi, 0, count)
+	cursor := standard
 	for range count {
-		item, err := computeLiuRi(ctx, at, loc)
+		item, err := computeLiuRi(ctx, cursor, loc)
 		if err != nil {
 			return nil, err
 		}
@@ -92,7 +95,7 @@ func ComputeLiuRiSeries(ctx FlowContext, at time.Time, loc *time.Location, count
 		if err != nil {
 			return nil, err
 		}
-		resolved, err := resolveLiuRiTime(p, at, loc)
+		resolved, err := resolveLiuRiTime(p, cursor, loc)
 		if err != nil {
 			return nil, err
 		}
@@ -100,22 +103,23 @@ func ComputeLiuRiSeries(ctx FlowContext, at time.Time, loc *time.Location, count
 		if err != nil {
 			return nil, err
 		}
-		at = next.Standard.In(loc)
+		cursor = next.Standard.In(loc)
 	}
 	return items, nil
 }
 
 // ComputeLiuShiSeries computes a sequence of flow-hour results.
-func ComputeLiuShiSeries(ctx FlowContext, at time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
-	if err := tianwen.CheckSupportedTime(at); err != nil {
+func ComputeLiuShiSeries(ctx FlowContext, standard time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
 		return nil, err
 	}
 	items := make([]LiuShi, 0, count)
+	cursor := standard
 	for range count {
-		item, err := computeLiuShi(ctx, at, loc, longitude)
+		item, err := computeLiuShi(ctx, cursor, loc, longitude)
 		if err != nil {
 			return nil, err
 		}
@@ -124,7 +128,7 @@ func ComputeLiuShiSeries(ctx FlowContext, at time.Time, loc *time.Location, long
 		if err != nil {
 			return nil, err
 		}
-		resolved, err := resolveLiuShiTime(p, at, loc, longitude)
+		resolved, err := resolveLiuShiTime(p, cursor, loc, longitude)
 		if err != nil {
 			return nil, err
 		}
@@ -132,7 +136,7 @@ func ComputeLiuShiSeries(ctx FlowContext, at time.Time, loc *time.Location, long
 		if err != nil {
 			return nil, err
 		}
-		at = next.Standard.In(loc)
+		cursor = next.Standard.In(loc)
 	}
 	return items, nil
 }

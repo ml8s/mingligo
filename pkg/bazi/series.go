@@ -8,12 +8,12 @@ import (
 const MaxSeriesCount = 50
 
 // ComputeLiuNianSeries computes a sequence of flow-year results.
-func ComputeLiuNianSeries(core Core, at time.Time, loc *time.Location, count int) ([]LiuNian, error) {
+func ComputeLiuNianSeries(core Core, standard time.Time, loc *time.Location, count int) ([]LiuNian, error) {
 	if err := validateSeriesCount(count); err != nil {
 		return nil, err
 	}
 	items := make([]LiuNian, 0, count)
-	resolved, err := resolveLiuNianTime(at, loc)
+	resolved, err := resolveLiuNianTime(standard, loc)
 	if err != nil {
 		return nil, err
 	}
@@ -33,12 +33,12 @@ func ComputeLiuNianSeries(core Core, at time.Time, loc *time.Location, count int
 }
 
 // ComputeLiuYueSeries computes a sequence of flow-month results.
-func ComputeLiuYueSeries(core Core, at time.Time, loc *time.Location, count int) ([]LiuYue, error) {
+func ComputeLiuYueSeries(core Core, standard time.Time, loc *time.Location, count int) ([]LiuYue, error) {
 	if err := validateSeriesCount(count); err != nil {
 		return nil, err
 	}
 	items := make([]LiuYue, 0, count)
-	resolved, err := resolveLiuYueTime(at, loc)
+	resolved, err := resolveLiuYueTime(standard, loc)
 	if err != nil {
 		return nil, err
 	}
@@ -58,12 +58,12 @@ func ComputeLiuYueSeries(core Core, at time.Time, loc *time.Location, count int)
 }
 
 // ComputeLiuRiSeries computes a sequence of flow-day results.
-func ComputeLiuRiSeries(core Core, at time.Time, loc *time.Location, longitude float64, count int) ([]LiuRi, error) {
+func ComputeLiuRiSeries(core Core, standard time.Time, loc *time.Location, longitude float64, count int) ([]LiuRi, error) {
 	if err := validateSeriesCount(count); err != nil {
 		return nil, err
 	}
 	items := make([]LiuRi, 0, count)
-	resolved, err := resolveLiuRiTime(at, loc, longitude)
+	resolved, err := resolveLiuRiTime(standard, loc, longitude)
 	if err != nil {
 		return nil, err
 	}
@@ -83,12 +83,12 @@ func ComputeLiuRiSeries(core Core, at time.Time, loc *time.Location, longitude f
 }
 
 // ComputeLiuShiSeries computes a sequence of flow-hour results.
-func ComputeLiuShiSeries(core Core, at time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
+func ComputeLiuShiSeries(core Core, standard time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
 	if err := validateSeriesCount(count); err != nil {
 		return nil, err
 	}
 	items := make([]LiuShi, 0, count)
-	resolved, err := resolveLiuShiTime(at, loc, longitude)
+	resolved, err := resolveLiuShiTime(standard, loc, longitude)
 	if err != nil {
 		return nil, err
 	}

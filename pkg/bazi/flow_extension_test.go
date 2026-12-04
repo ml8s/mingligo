@@ -25,15 +25,15 @@ func flowP1TestResults(t *testing.T) (*LiuRi, *LiuShi) {
 	core := flowP1Core(t)
 	standard, _ := time.Parse(time.RFC3339, "2024-06-15T12:00:00+08:00")
 	loc, _ := time.LoadLocation("Asia/Shanghai")
-	ri, err := ComputeLiuRiAt(core, standard, loc, 116.4)
+	riItems, err := ComputeLiuRiSeries(core, standard, loc, 116.4, 1)
 	if err != nil {
 		t.Fatal(err)
 	}
-	shi, err := ComputeLiuShiAt(core, standard, loc, 116.4)
+	shiItems, err := ComputeLiuShiSeries(core, standard, loc, 116.4, 1)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return ri, shi
+	return &riItems[0], &shiItems[0]
 }
 
 // TestFlowP1LegacyFieldsUnchanged is the differential-invariance gate: every
@@ -179,15 +179,15 @@ func TestFlowP3LegacyVsNew(t *testing.T) {
 	core := flowP1Core(t)
 	standard, _ := time.Parse(time.RFC3339, "2024-06-15T12:00:00+08:00")
 	loc, _ := time.LoadLocation("Asia/Shanghai")
-	yue, err := ComputeLiuYueAt(core, standard, loc)
+	yueItems, err := ComputeLiuYueSeries(core, standard, loc, 1)
 	if err != nil {
 		t.Fatal(err)
 	}
-	shi, err := ComputeLiuShiAt(core, standard, loc, 116.4)
+	shiItems, err := ComputeLiuShiSeries(core, standard, loc, 116.4, 1)
 	if err != nil {
 		t.Fatal(err)
 	}
-	gotRaw, _ := json.Marshal(map[string]any{"yue": yue, "shi": shi})
+	gotRaw, _ := json.Marshal(map[string]any{"yue": yueItems[0], "shi": shiItems[0]})
 	var got map[string]map[string]any
 	if err := json.Unmarshal(gotRaw, &got); err != nil {
 		t.Fatal(err)
@@ -220,8 +220,10 @@ func TestFlowP3InteractionOracle(t *testing.T) {
 	core := flowP1Core(t)
 	standard, _ := time.Parse(time.RFC3339, "2024-06-15T12:00:00+08:00")
 	loc, _ := time.LoadLocation("Asia/Shanghai")
-	yue, _ := ComputeLiuYueAt(core, standard, loc)
-	shi, _ := ComputeLiuShiAt(core, standard, loc, 116.4)
+	yueItems, _ := ComputeLiuYueSeries(core, standard, loc, 1)
+	shiItems, _ := ComputeLiuShiSeries(core, standard, loc, 116.4, 1)
+	yue := yueItems[0]
+	shi := shiItems[0]
 	for name, inter := range map[string]zhuInteraction{
 		"yue.da_yun": yue.DaYunInteraction, "yue.liu_nian": yue.LiuNianInteraction,
 		"shi.da_yun": shi.DaYunInteraction, "shi.liu_nian": shi.LiuNianInteraction,
