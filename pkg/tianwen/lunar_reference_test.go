@@ -254,7 +254,7 @@ func TestLunarReferenceFixedUTC8MatchesOfficial(t *testing.T) {
 		time.Date(2025, 7, 25, 0, 0, 0, 0, fixedLoc),
 		time.Date(2026, 12, 21, 12, 0, 0, 0, fixedLoc),
 	} {
-		if got, want := projector.LunarAt(at), lunarDateAtForTest(ShanghaiLunarReference(), at); got != want {
+		if got, want := projector.Lunar(at), lunarDateAtForTest(ShanghaiLunarReference(), at); got != want {
 			t.Fatalf("%s: local_astronomical fixed UTC+8 = %+v, official = %+v", at, got, want)
 		}
 	}

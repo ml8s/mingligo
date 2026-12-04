@@ -8,6 +8,7 @@ import (
 // JinhanSpirit is one of the twelve day spirits of the Jinhan Yu Jing school.
 // It is a distinct symbol set: these spirits are not the八神/九神 of the other
 // qimen schools.
+
 type JinhanSpirit int
 
 const (
@@ -34,7 +35,8 @@ var jinhanSpiritKeys = [13]string{
 }
 
 // DecodeJinhanSpirit returns the display name of a Jinhan day spirit.
-func DecodeJinhanSpirit(s JinhanSpirit) string {
+
+func decodeJinhanSpirit(s JinhanSpirit) string {
 	if s >= 1 && s <= 12 {
 		return jinhanSpiritNames[s]
 	}
@@ -42,7 +44,8 @@ func DecodeJinhanSpirit(s JinhanSpirit) string {
 }
 
 // DecodeJinhanSpiritKey returns the stable key of a Jinhan day spirit.
-func DecodeJinhanSpiritKey(s JinhanSpirit) string {
+
+func decodeJinhanSpiritKey(s JinhanSpirit) string {
 	if s >= 1 && s <= 12 {
 		return jinhanSpiritKeys[s]
 	}
@@ -50,7 +53,8 @@ func DecodeJinhanSpiritKey(s JinhanSpirit) string {
 }
 
 // EncodeJinhanSpirit converts a display name to its JinhanSpirit symbol.
-func EncodeJinhanSpirit(name string) (JinhanSpirit, error) {
+
+func encodeJinhanSpirit(name string) (JinhanSpirit, error) {
 	for s := JinhanSpirit(1); s <= 12; s++ {
 		if jinhanSpiritNames[s] == name {
 			return s, nil
@@ -60,7 +64,7 @@ func EncodeJinhanSpirit(name string) (JinhanSpirit, error) {
 }
 
 func (s JinhanSpirit) MarshalJSON() ([]byte, error) {
-	return json.Marshal(DecodeJinhanSpiritKey(s))
+	return json.Marshal(decodeJinhanSpiritKey(s))
 }
 
 func (s *JinhanSpirit) UnmarshalJSON(data []byte) error {

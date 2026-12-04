@@ -7,20 +7,25 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// ComputeLiuNianAt computes the flow year directly from a standard time. It
+// computeLiuNian computes the flow year directly from a standard time. It
 // builds the lunar projector and resolves the lunar-year boundary internally,
 // then fills the NianJie location facts from the same standard time.
-func ComputeLiuNianAt(ctx FlowContext, standard time.Time, loc *time.Location) (LiuNian, error) {
+
+// computeLiuNian computes the flow year directly from a standard time. It
+func computeLiuNian(ctx FlowContext, standard time.Time, loc *time.Location) (LiuNian, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return LiuNian{}, err
+	}
 	p, err := tianwen.NewLunarProjector(tianwen.LunarBasisLocalAstronomical, loc)
 	if err != nil {
 		return LiuNian{}, err
 	}
 	date := p.SelectorDate(standard)
-	resolved, err := ResolveLiuNianTimeWith(p, date)
+	resolved, err := resolveLiuNianTimeForDate(p, date)
 	if err != nil {
 		return LiuNian{}, err
 	}
-	result := ComputeLiuNian(ctx, resolved.LunarYear)
+	result := ComputeLiuNianForYear(ctx, resolved.LunarYear)
 	result.NianJie = LiuNianJie{
 		StandardTime:   standard.In(loc).Format(time.RFC3339Nano),
 		StartDate:      date.String(),
@@ -34,6 +39,7 @@ func ComputeLiuNianAt(ctx FlowContext, standard time.Time, loc *time.Location) (
 
 // yearGanZhi returns the nian gan-zhi (年干支) for a lunar year number.
 // e.g., yearGanZhi(2026) = 丙午. The formula uses (year-4)%10/%12 from the 1984 甲子 anchor.
+
 func yearGanZhi(year int) (Gan, Zhi) {
 	g := Gan(((year-4)%10+10)%10 + 1)
 	z := Zhi(((year-4)%12+12)%12 + 1)
@@ -41,6 +47,7 @@ func yearGanZhi(year int) (Gan, Zhi) {
 }
 
 // liuNianSiHua computes the annual four transformations.
+
 func liuNianSiHua(liuNian int) siHuaResult {
 	liuGan, _ := yearGanZhi(liuNian)
 	return computeSiHua(liuGan)
@@ -48,6 +55,7 @@ func liuNianSiHua(liuNian int) siHuaResult {
 
 // liuNianMinors computes the annual minor stars (流耀) as Zhi (earth zhi).
 // 10 颗流耀：流魁/流钺/流昌/流曲/流禄/流羊/流陀/流马/流鸾/流喜（iztro yearly 流耀）。
+
 func liuNianMinors(yearZhu ganzhi.Zhu, _ Zhi) map[StarIndex]Zhi {
 	// zhiIdx(0-11) → Zhi(1-12)，输出地支名
 	toZhi := func(zhiIdx int) Zhi { return Zhi((zhiIdx%12+12)%12 + 1) }
@@ -67,17 +75,21 @@ func liuNianMinors(yearZhu ganzhi.Zhu, _ Zhi) map[StarIndex]Zhi {
 	}
 }
 
-// ComputeLiuNian assembles the full annual analysis.
-func ComputeLiuNian(ctx FlowContext, liuNian int) LiuNian {
+// computeLiuNian assembles the full annual analysis.
+
+// ComputeLiuNianForYear assembles the full annual analysis.
+func ComputeLiuNianForYear(ctx FlowContext, liuNian int) LiuNian {
 	siHua := liuNianSiHua(liuNian)
 	transformations := newFlowTransformations(siHua, ctx.SiHuaPalaces)
 	liuYearGan, liuYearZhi := yearGanZhi(liuNian)
 	minorStars := liuNianMinors(ganzhi.Zhu{Gan: liuYearGan, Zhi: liuYearZhi}, ctx.ShiZhi)
 
 	// 流年命宫 = 流年支所在本命宫（四层统一纯函数）
+
 	flowMing := flowMingGongIndex(ctx.MingGongZhi, liuYearZhi)
 
 	// 流年盘：流耀地支 → 安星索引（iztro 简称：流魁/流钺/流昌/流曲/流禄/流羊/流陀/流马/流鸾/流喜）
+
 	flowShort := map[StarIndex]string{
 		TianKui: "流魁", TianYue: "流钺", WenChang: "流昌", WenQu: "流曲",
 		LuCun: "流禄", QingYang: "流羊", TuoLuo: "流陀", TianMa: "流马",

@@ -3,6 +3,7 @@ package qimen
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // XingInteraction holds star-gong interaction data.
+
 type XingInteraction struct {
 	Star       string `json:"xing"`
 	Gong       string `json:"gong"`
@@ -12,6 +13,7 @@ type XingInteraction struct {
 }
 
 // computeXingInteractions returns star-gong 克应 for each gong.
+
 func computeXingInteractions(board Board) []XingInteraction {
 	result := []XingInteraction{}
 	for i := 0; i < 9; i++ {
@@ -35,6 +37,7 @@ func xingInteractionName(star StarIndex, gong GongIndex) string {
 }
 
 // XingGongWuXing represents 五行关系 of a star in a gong.
+
 type XingGongWuXing struct {
 	Star             StarIndex `json:"xing"`
 	Gong             GongIndex `json:"gong"`
@@ -44,6 +47,7 @@ type XingGongWuXing struct {
 }
 
 // computeXingGongWuXing computes the 五行关系 for each star in the board.
+
 func computeXingGongWuXing(board Board) []XingGongWuXing {
 	result := []XingGongWuXing{}
 	for i, p := range board.GongWei {
@@ -51,7 +55,7 @@ func computeXingGongWuXing(board Board) []XingGongWuXing {
 			relation := xingGongRelation(item.Star, GongIndex(i+1))
 			result = append(result, XingGongWuXing{
 				Star: item.Star, Gong: GongIndex(i + 1),
-				Relation: DecodeWuxingRelation(relation), RelationName: wuxingRelations[relation].Name,
+				Relation: decodeWuxingRelation(relation), RelationName: wuxingRelations[relation].Name,
 				TraditionalLabel: wuxingRelations[relation].TraditionalLabel,
 			})
 		}
@@ -60,6 +64,7 @@ func computeXingGongWuXing(board Board) []XingGongWuXing {
 }
 
 // starWuxing returns the element of a star.
+
 func starWuxing(s StarIndex) ganzhi.Wuxing {
 	if s >= 1 && int(s) <= len(starWuxingTable) {
 		return starWuxingTable[int(s)-1]

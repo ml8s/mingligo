@@ -11,7 +11,7 @@ type DongYaoRelation struct {
 
 // computeDongYaoRelations 计算每个动爻与用神的关系（8 种枚举）。
 // 原神 = 生用神五行的五行；忌神 = 克用神五行的五行。
-func computeDongYaoRelations(p *Chart, yongShenType YongShen) []DongYaoRelation {
+func computeDongYaoRelations(p Chart, yongShenType YongShen) []DongYaoRelation {
 	yongPos := p.findYongShen(yongShenType)
 	var yWuxing ganzhi.Wuxing
 	var yongZhi ganzhi.Zhi

@@ -11,9 +11,9 @@ import (
 
 func TestResolveLiuRiTimeMatchesAlmanac(t *testing.T) {
 	date := tianwen.NewDate(2026, 6, 4)
-	got, err := ResolveLiuRiTime(date)
+	got, err := resolveLiuRiTimeForDate(date)
 	if err != nil {
-		t.Fatalf("ResolveLiuRiTime: %v", err)
+		t.Fatalf("resolveLiuRiTimeForDate: %v", err)
 	}
 	want := tianwen.RiZhu(date.Time())
 	if got.RiGan != want.Gan || got.RiZhi != want.Zhi {
@@ -27,17 +27,17 @@ func TestResolveLiuRiTimeMatchesAlmanac(t *testing.T) {
 }
 
 func TestResolveLiuRiTimeRejectsInvalidDate(t *testing.T) {
-	if _, err := ResolveLiuRiTime(tianwen.NewDate(2026, 2, 30)); err == nil {
+	if _, err := resolveLiuRiTimeForDate(tianwen.NewDate(2026, 2, 30)); err == nil {
 		t.Fatal("expected invalid date error")
 	}
 }
 
 func TestNextLiuRiTimeAdvancesOneCivilDay(t *testing.T) {
-	current, err := ResolveLiuRiTime(tianwen.NewDate(2026, 6, 30))
+	current, err := resolveLiuRiTimeForDate(tianwen.NewDate(2026, 6, 30))
 	if err != nil {
 		t.Fatal(err)
 	}
-	next, err := NextLiuRiTime(current)
+	next, err := nextLiuRiTime(current)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -56,11 +56,11 @@ func TestNextLiuRiTimeAtAdvancesOneApparentSolarDay(t *testing.T) {
 	// At longitude 18 this selector is just after LAST midnight. The next LAST
 	// midnight is more than 24 standard hours away because EOT changes.
 	at := time.Date(2024, 1, 1, 22, 52, 0, 0, time.UTC)
-	current, err := ResolveLiuRiTimeAt(at, time.UTC, 18)
+	current, err := resolveLiuRiTime(at, time.UTC, 18)
 	if err != nil {
 		t.Fatal(err)
 	}
-	next, err := NextLiuRiTime(current)
+	next, err := nextLiuRiTime(current)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -81,7 +81,7 @@ func TestNextLiuRiTimeAtAdvancesOneApparentSolarDay(t *testing.T) {
 func TestResolveLiuNianTimeLichunBoundary(t *testing.T) {
 	lichun := tianwen.SolarTermDate(2026, 315)
 
-	before, err := ResolveLiuNianTime(lichun.AddDays(-1))
+	before, err := resolveLiuNianTimeForDate(lichun.AddDays(-1))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -89,7 +89,7 @@ func TestResolveLiuNianTimeLichunBoundary(t *testing.T) {
 		t.Fatalf("day before 立春 = %+v, want 2025 without boundary", before)
 	}
 
-	boundary, err := ResolveLiuNianTime(lichun)
+	boundary, err := resolveLiuNianTimeForDate(lichun)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +100,7 @@ func TestResolveLiuNianTimeLichunBoundary(t *testing.T) {
 		t.Fatalf("start = %s, want %s", boundary.Start, lichun)
 	}
 
-	after, err := ResolveLiuNianTime(lichun.AddDays(1))
+	after, err := resolveLiuNianTimeForDate(lichun.AddDays(1))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func TestResolveLiuNianTimeAtUsesExactLichun(t *testing.T) {
 	}
 	lichun := tianwen.SolarTermTime(2024, 315)
 
-	before, err := ResolveLiuNianTimeAt(lichun.Add(-time.Second), loc)
+	before, err := resolveLiuNianTime(lichun.Add(-time.Second), loc)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -124,7 +124,7 @@ func TestResolveLiuNianTimeAtUsesExactLichun(t *testing.T) {
 		t.Fatalf("before 立春 year = %d, want 2023", before.LichunYear)
 	}
 
-	after, err := ResolveLiuNianTimeAt(lichun, loc)
+	after, err := resolveLiuNianTime(lichun, loc)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -143,11 +143,11 @@ func TestResolveLiuYueTimeAtUsesExactJie(t *testing.T) {
 	}
 	jingzhe := tianwen.SolarTermTime(2024, 345)
 
-	before, err := ResolveLiuYueTimeAt(jingzhe.Add(-time.Second), loc)
+	before, err := resolveLiuYueTime(jingzhe.Add(-time.Second), loc)
 	if err != nil {
 		t.Fatal(err)
 	}
-	after, err := ResolveLiuYueTimeAt(jingzhe, loc)
+	after, err := resolveLiuYueTime(jingzhe, loc)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -166,11 +166,11 @@ func TestResolveLiuRiTimeAtUsesStandardDateAcrossDST(t *testing.T) {
 	}
 	// 00:30 EDT is 23:30 EST on the previous day.
 	at := time.Date(2024, 7, 1, 4, 30, 0, 0, time.UTC)
-	got, err := ResolveLiuRiTimeAt(at, ny, -74)
+	got, err := resolveLiuRiTime(at, ny, -74)
 	if err != nil {
 		t.Fatal(err)
 	}
-	standard := tianwen.StandardDateAt(at, ny)
+	standard := tianwen.StandardDate(at, ny)
 	last := tianwen.ApparentSolarFromStandard(tianwen.StandardLocalTime(at, ny), -74)
 	lastDate := tianwen.DateOf(last)
 	if got.StandardDate != standard {
@@ -194,8 +194,8 @@ func TestComputeChartAtUsesStandardTimeAndLast(t *testing.T) {
 	standard := tianwen.StandardLocalTime(at, ny)
 	last := tianwen.ApparentSolarFromStandard(standard, -74)
 	want := computeChartFromTimes(standard, last, ganzhi.Male)
-	got := ComputeChartAt(standard, -74, ganzhi.Male)
+	got := ComputeChart(standard, -74, ganzhi.Male)
 	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("ComputeChartAt differs from standard/LAST composition")
+		t.Fatalf("ComputeChart differs from standard/LAST composition")
 	}
 }

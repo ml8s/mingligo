@@ -32,7 +32,7 @@ type LiuYue struct {
 	JieQi              LiuYueJieQi         `json:"jie_qi"`
 }
 
-// ComputeLiuYue computes the month pillar for a resolved solar-term month and
+// computeLiuYue computes the month pillar for a resolved solar-term month and
 // analyzes its interactions with the bazi chart.
 func computeLiuYue(bz ganzhi.Bazi, t LiuYueTime, refs flowRefs) (*LiuYue, error) {
 	riYuan := bz.Ri.Gan

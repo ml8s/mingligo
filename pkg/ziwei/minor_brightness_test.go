@@ -8,6 +8,7 @@ import (
 )
 
 // TestMinorBrightnessGolden：验证文昌/文曲亮度与 iztro golden 一致（testdata/minor_brightness_golden.json）
+
 func TestMinorBrightnessGolden(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("testdata", "minor_brightness_golden.json"))
 	if err != nil {
@@ -23,7 +24,7 @@ func TestMinorBrightnessGolden(t *testing.T) {
 	zhiNames := []string{"子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}
 	check := func(star StarIndex, want map[string]string, label string) {
 		for i, zhiName := range zhiNames {
-			got := DecodeBrightness(miaoWang(star, Zhi(i+1)))
+			got := decodeBrightness(miaoWang(star, Zhi(i+1)))
 			if got != want[zhiName] {
 				t.Errorf("%s %s: got %s want %s", label, zhiName, got, want[zhiName])
 			}

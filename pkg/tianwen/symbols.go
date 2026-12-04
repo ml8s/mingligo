@@ -8,6 +8,7 @@ import (
 // JieQi is the canonical solar-term symbol, indexed from 冬至(0) through
 // 大雪(23) — the same order as AllSolarTerms and qimen's canonical index.
 // It is defined once here in tianwen (the time domain) and shared globally.
+
 type JieQi int
 
 const (
@@ -44,6 +45,7 @@ var jieQiNamesFromDongZhi = [24]string{
 }
 
 // DecodeJieQi decodes a JieQi symbol into its display text.
+
 func (j JieQi) String() string { return DecodeJieQi(j) }
 
 func DecodeJieQi(j JieQi) string {
@@ -59,6 +61,7 @@ func (j JieQi) Longitude() float64 {
 
 // JieQiOfLongitude maps a solar longitude (multiple of 15°) to its canonical
 // JieQi (冬至=0). Returns ok=false for invalid longitudes.
+
 func JieQiOfLongitude(longitude float64) (JieQi, bool) {
 	if longitude < 0 || longitude >= 360 || math.Mod(longitude, 15) != 0 {
 		return 0, false
@@ -67,6 +70,7 @@ func JieQiOfLongitude(longitude float64) (JieQi, bool) {
 }
 
 // EncodeJieQi maps a Chinese solar-term name back to its canonical symbol.
+
 func EncodeJieQi(name string) (JieQi, bool) {
 	for i, n := range jieQiNamesFromDongZhi {
 		if n == name {
@@ -78,6 +82,7 @@ func EncodeJieQi(name string) (JieQi, bool) {
 
 // LunarBasis selects the date frame used to project an instant into the
 // Chinese lunisolar calendar.
+
 type LunarBasis string
 
 const (
@@ -85,15 +90,18 @@ const (
 	LunarBasisOfficial LunarBasis = "official"
 	// LunarBasisLocalLabel uses the caller's local date label with the UTC+8
 	// calendar table. This is the ziwei-compatible school convention.
+
 	LunarBasisLocalLabel LunarBasis = "local_label"
 	// LunarBasisLocalAstronomical uses the caller's local date and a calendar
 	// whose new moons and 中气 are assigned in the caller's zone.
+
 	LunarBasisLocalAstronomical LunarBasis = "local_astronomical"
 )
 
 // EncodeLunarBasis validates a basis name. The empty string is the default
 // local_astronomical basis, which is the globally aligned projection.
-func EncodeLunarBasis(basis string) (LunarBasis, error) {
+
+func encodeLunarBasis(basis string) (LunarBasis, error) {
 	switch LunarBasis(basis) {
 	case "", LunarBasisLocalAstronomical:
 		return LunarBasisLocalAstronomical, nil

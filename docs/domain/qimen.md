@@ -53,7 +53,7 @@ method, err := qimen.ResolveMethod(
 Then compute:
 
 ```go
-chart, err := qimen.ComputeChartWithMethodAt(
+chart, err := qimen.ComputeChartWithMethod(
     standardTime,
     longitude,
     method,
@@ -66,7 +66,7 @@ the default hour/转盘 path. New callers should prefer the explicit method API.
 The separate Golden Mirror entry is:
 
 ```go
-jinhan := qimen.ComputeJinhanChartAt(standardTime, longitude)
+jinhan := qimen.ComputeJinhanChart(standardTime, longitude)
 ```
 
 ## Time contract

@@ -10,6 +10,7 @@ const baseYear = 1864 // 上元一运起始年
 const periodLength = 20
 
 // SanYuanYun holds the 三元九运 classification for a given year.
+
 type SanYuanYun struct {
 	Year         int     `json:"year"`
 	Yuan         Yuan    `json:"yuan"`       // 上元/中元/下元
@@ -23,7 +24,8 @@ type SanYuanYun struct {
 }
 
 // ComputeSanYuanYun determines which 元 and 运 a given year belongs to.
-func ComputeSanYuanYun(year int) SanYuanYun {
+
+func computeSanYuanYun(year int) SanYuanYun {
 	if year < baseYear {
 		year = baseYear
 	}
@@ -63,6 +65,7 @@ func ComputeSanYuanYun(year int) SanYuanYun {
 // positiveZeroShen 返回本运（正神, 零神）。
 // 权威（《沈氏玄空学》三元九运正零神）：正神=当令旺星、零神=合十失运星；
 // 中元五运五黄无卦，前十年寄坤（二为正神、八为零神）、后十年寄艮（八为正神、二为零神）。
+
 func (y SanYuanYun) positiveZeroShen() (int, int) {
 	if y.YunNumber == 5 {
 		if y.Year-y.StartYear < 10 {

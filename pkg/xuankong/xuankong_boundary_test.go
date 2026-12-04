@@ -11,8 +11,9 @@ func TestComputeChartAtUsesLichunYear(t *testing.T) {
 	cst := time.FixedZone("CST", 8*3600)
 
 	// 2024 立春 is 2024-02-04. Before it, 2023 is still 八运.
+
 	before := time.Date(2024, 1, 15, 12, 0, 0, 0, cst)
-	chart, err := ComputeChartAt(before, 2, 14)
+	chart, err := ComputeChart(before, 2, 14)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -21,7 +22,7 @@ func TestComputeChartAtUsesLichunYear(t *testing.T) {
 	}
 
 	after := time.Date(2024, 2, 5, 12, 0, 0, 0, cst)
-	chart, err = ComputeChartAt(after, 2, 14)
+	chart, err = ComputeChart(after, 2, 14)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -33,11 +34,11 @@ func TestComputeChartAtUsesLichunYear(t *testing.T) {
 func TestComputeLiuNianAtStandardUsesLichunYear(t *testing.T) {
 	cst := time.FixedZone("CST", 8*3600)
 	before := time.Date(2024, 1, 15, 12, 0, 0, 0, cst)
-	ly, err := tianwen.LichunYearAt(before)
+	ly, err := tianwen.LichunYearFromInstant(before)
 	if err != nil {
 		t.Fatal(err)
 	}
-	result := ComputeLiuNian(ly.Year, nil)
+	result := ComputeLiuNianForYear(ly.Year, nil)
 	if result.Year != 2023 {
 		t.Fatalf("before 立春 year = %d, want 2023", result.Year)
 	}

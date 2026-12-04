@@ -56,13 +56,13 @@ func TestLiuNian_Golden(t *testing.T) {
 			}
 			chart := computeChartFromTimes(time.Time(when), st, g)
 
-			liuNianTime1, err := ResolveLiuNianTime(tianwen.NewDate(gc.Year, 6, 15))
+			liuNianTime1, err := resolveLiuNianTimeForDate(tianwen.NewDate(gc.Year, 6, 15))
 			if err != nil {
 				t.Fatalf("resolve liunian time gc.Year: %v", err)
 			}
-			ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime1)
+			ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime1)
 			if err != nil {
-				t.Fatalf("ComputeLiuNian gc.Year: %v", err)
+				t.Fatalf("computeLiuNian gc.Year: %v", err)
 			}
 
 			// 流年干对日主的十神（shi_shen）

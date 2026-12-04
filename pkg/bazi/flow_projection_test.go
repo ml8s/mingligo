@@ -25,8 +25,8 @@ func TestFlowProjectionsNormalizeOffset(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	chartZ := ComputeChartAt(tianwen.StandardLocalTime(atZ, loc), 116.407526, ganzhi.Male)
-	chartOffset := ComputeChartAt(tianwen.StandardLocalTime(atOffset, loc), 116.407526, ganzhi.Male)
+	chartZ := ComputeChart(tianwen.StandardLocalTime(atZ, loc), 116.407526, ganzhi.Male)
+	chartOffset := ComputeChart(tianwen.StandardLocalTime(atOffset, loc), 116.407526, ganzhi.Male)
 	if !reflect.DeepEqual(chartZ, chartOffset) {
 		t.Fatal("offset serialization changed chart")
 	}
@@ -36,47 +36,47 @@ func TestFlowProjectionsNormalizeOffset(t *testing.T) {
 		run  func(chart Chart) any
 	}{
 		{"liunian", func(c Chart) any {
-			liuNianTime1, err := ResolveLiuNianTime(tianwen.NewDate(2026, 6, 15))
+			liuNianTime1, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 			if err != nil {
 				t.Fatalf("resolve liunian time 2026: %v", err)
 			}
-			v, err := ComputeLiuNianAtTime(c.Core(), liuNianTime1)
+			v, err := computeLiuNianFromTime(c.Core(), liuNianTime1)
 			if err != nil {
-				t.Fatalf("ComputeLiuNian 2026: %v", err)
+				t.Fatalf("computeLiuNian 2026: %v", err)
 			}
 			return v
 		}},
 		{"liuyue", func(c Chart) any {
-			liuYueTime, err := ResolveLiuYueTimeAt(tianwen.NewDate(2026, 5, 15).Time(), time.UTC)
+			liuYueTime, err := resolveLiuYueTime(tianwen.NewDate(2026, 5, 15).Time(), time.UTC)
 			if err != nil {
 				t.Fatal(err)
 			}
-			v, err := ComputeLiuYueAtTime(c.Core(), liuYueTime)
+			v, err := computeLiuYueFromTime(c.Core(), liuYueTime)
 			if err != nil {
 				t.Fatal(err)
 			}
 			return v
 		}},
 		{"liuri", func(c Chart) any {
-			lt, err := ResolveLiuRiTime(tianwen.NewDate(2026, 5, 20))
+			lt, err := resolveLiuRiTimeForDate(tianwen.NewDate(2026, 5, 20))
 			if err != nil {
 				t.Fatal(err)
 			}
-			v, err := ComputeLiuRi(c.Core(), lt)
+			v, err := computeLiuRi(c.Core().ToBazi(), lt, nil, nil)
 			if err != nil {
 				t.Fatal(err)
 			}
 			return v
 		}},
 		{"liushi", func(c Chart) any {
-			v, err := ComputeLiuShi(c.Core(), resolveTestLiuShi(t, 2026, 5, 20, 12, 30))
+			v := computeLiuShi(c.Core().ToBazi(), resolveTestLiuShi(t, 2026, 5, 20, 12, 30), flowRefs{})
 			if err != nil {
 				t.Fatal(err)
 			}
 			return v
 		}},
 		{"xiaoyun", func(c Chart) any {
-			return ComputeXiaoYun(c.Core(), 3)
+			return computeXiaoYun(c.Core().ToBazi(), c.Core().Gender, 3)
 		}},
 	}
 	for _, tc := range cases {

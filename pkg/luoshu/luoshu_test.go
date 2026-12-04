@@ -4,6 +4,7 @@ import "testing"
 
 func TestPalaceTableAnchors(t *testing.T) {
 	// 洛书九宫核心锚点：宫号/卦名/方位/五行。
+
 	anchors := []struct {
 		num       int
 		name      string

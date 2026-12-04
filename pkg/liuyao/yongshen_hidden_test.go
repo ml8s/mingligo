@@ -10,6 +10,7 @@ import (
 // Regression for feedback: 天风姤 has no visible 妻财. A 妻财 appearing in the
 // changed layer must not be promoted to the primary 用神 and must not inherit
 // the first visible line's state.
+
 func TestComputeChart_HiddenYongShenDoesNotUseBianOrFlyingLine(t *testing.T) {
 	cst := time.FixedZone("CST", 8*3600)
 	when := time.Date(2026, 9, 9, 17, 28, 0, 0, cst)
@@ -26,15 +27,15 @@ func TestComputeChart_HiddenYongShenDoesNotUseBianOrFlyingLine(t *testing.T) {
 		t.Fatal("fu_shen is nil")
 	}
 	if chart.YongShen.FuShen.Position != 2 ||
-		DecodeLiuQin(chart.YongShen.FuShen.LiuQin) != "妻财" ||
+		decodeLiuQin(chart.YongShen.FuShen.LiuQin) != "妻财" ||
 		chart.YongShen.FuShen.Zhi != ganzhi.ZhiYin {
 		t.Fatalf("fu_shen = %+v, want position 2/妻财/寅", chart.YongShen.FuShen)
 	}
 	if chart.YongShen.WangShuai != ganzhi.WSSi {
 		t.Errorf("wang_shuai = %q, want 死 from fu-shen branch 寅", chart.YongShen.WangShuai)
 	}
-	if DecodeLiuShou(chart.YongShen.LiuShou) != "青龙" {
-		t.Errorf("liu_shou = %q, want omitted; fu-shen must not inherit flying liu-shou", DecodeLiuShou(chart.YongShen.LiuShou))
+	if decodeLiuShou(chart.YongShen.LiuShou) != "青龙" {
+		t.Errorf("liu_shou = %q, want omitted; fu-shen must not inherit flying liu-shou", decodeLiuShou(chart.YongShen.LiuShou))
 	}
 	if chart.ForceChain == nil || !chart.ForceChain.IsHidden {
 		t.Fatalf("force_chain = %+v, want hidden force chain", chart.ForceChain)

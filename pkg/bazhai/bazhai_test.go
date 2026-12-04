@@ -8,11 +8,13 @@ import (
 
 // =============================================================================
 // 紫白年飞星 — 入中星验证
-// =============================================================================
 
 func TestComputeYearStars_CenterStarKnownYears(t *testing.T) {
 	// 下元甲子(1984)七赤入中, 每年逆减1
 	// 三元九运: 上元1864一白, 中元1924四绿, 下元1984七赤
+	// =============================================================================
+	// 紫白年飞星 — 入中星验证
+
 	tests := []struct {
 		year          int
 		wantCenterNum int
@@ -48,14 +50,14 @@ func TestComputeYearStars_CenterStarKnownYears(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 紫白年飞星 — 全盘飞布验证
-// =============================================================================
 
 func TestComputeYearStars_FullDistribution_1984(t *testing.T) {
 	// 1984年七赤入中, 按洛书飞行: 6→7→8→9→1→2→3→4
 	// 坎1=三碧, 坤2=四绿, 震3=五黄, 巽4=六白, 中5=七赤
 	// 乾6=八白, 兑7=九紫, 艮8=一白, 离9=二黑
+	// 紫白年飞星 — 全盘飞布验证
+
 	want := map[int]int{
 		1: 3, // 坎 三碧
 		2: 4, // 坤 四绿
@@ -85,6 +87,7 @@ func TestComputeYearStars_FullDistribution_1984(t *testing.T) {
 func TestComputeYearStars_FullDistribution_2024(t *testing.T) {
 	// 2024年三碧入中, 飞星依次: 4→5→6→7→8→9→1→2
 	// 乾6=四绿, 兑7=五黄, 艮8=六白, 离9=七赤, 坎1=八白, 坤2=九紫, 震3=一白, 巽4=二黑, 中5=三碧
+
 	want := map[int]int{
 		1: 8, 2: 9, 3: 1, 4: 2, 5: 3, 6: 4, 7: 5, 8: 6, 9: 7,
 	}
@@ -98,9 +101,7 @@ func TestComputeYearStars_FullDistribution_2024(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 紫白年飞星 — 九宫全
-// =============================================================================
 
 func TestComputeYearStars_AllNinePalaces(t *testing.T) {
 	r := computeYearStars(1984)
@@ -121,32 +122,33 @@ func TestComputeYearStars_AllNinePalaces(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 紫白年飞星 — 1864年前 (上元前)
-// =============================================================================
 
 func TestComputeYearStars_Pre1864(t *testing.T) {
 	// 1804年 = 1864 - 60 (一次上推), 逆行3→2→1→9→8→7→... = 7
 	// 1804 = 上元甲子前推60年 = 七赤入中
+	// 紫白年飞星 — 1864年前 (上元前)
+
 	r := computeYearStars(1804)
 	if r.RuZhong != "七赤破军" {
 		t.Errorf("year 1804: center star=%s, want 七赤", r.RuZhong)
 	}
 
 	// 1844年 (1864前20年): 逆推得三碧入中
+
 	r = computeYearStars(1844)
 	if r.RuZhong != "三碧禄存" {
 		t.Errorf("year 1844: center star=%s, want 三碧", r.RuZhong)
 	}
 }
 
-// =============================================================================
 // 八宅大游年 — 特定命卦方位验证
-// =============================================================================
 
 func TestEightMansionPatterns_KanGua(t *testing.T) {
 	// 坎1: 生气=巽4, 天医=震3, 延年=离9, 伏位=坎1
 	//      祸害=兑7, 五鬼=艮8, 六煞=乾6, 绝命=坤2
+	// 八宅大游年 — 特定命卦方位验证
+
 	aus, inaus := eightMansionDirs(1)
 	wantAus := [4]int{4, 3, 9, 1}
 	wantInaus := [4]int{7, 8, 6, 2}
@@ -165,6 +167,7 @@ func TestEightMansionPatterns_KanGua(t *testing.T) {
 func TestEightMansionPatterns_LiGua(t *testing.T) {
 	// 离9: 生气=震3, 天医=巽4, 延年=坎1, 伏位=离9
 	//      祸害=艮8, 五鬼=兑7, 六煞=坤2, 绝命=乾6
+
 	aus, inaus := eightMansionDirs(9)
 	wantAus := [4]int{3, 4, 1, 9}
 	wantInaus := [4]int{8, 7, 2, 6}
@@ -183,6 +186,7 @@ func TestEightMansionPatterns_LiGua(t *testing.T) {
 func TestEightMansionPatterns_QianGua(t *testing.T) {
 	// 乾6: 生气=兑7, 天医=艮8, 延年=坤2, 伏位=乾6
 	//      祸害=巽4, 五鬼=震3, 六煞=坎1, 绝命=离9（大游年歌：乾六天五祸绝延生）
+
 	aus, inaus := eightMansionDirs(6)
 	wantAus := [4]int{7, 8, 2, 6}
 	wantInaus := [4]int{4, 3, 1, 9}
@@ -198,13 +202,13 @@ func TestEightMansionPatterns_QianGua(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 八宅大游年 — 方向名验证
-// =============================================================================
 
 func TestBaZhaiDirectionsForGua_DirectionNames(t *testing.T) {
 	// 坎1宫: 伏位=北(1), 生气=东南(4), 天医=东(3), 延年=南(9)
 	//        绝命=西南(2), 五鬼=东北(8), 六煞=西北(6), 祸害=西(7)
+	// 八宅大游年 — 方向名验证
+
 	dirs := baZhaiDirectionsForGua(1)
 
 	if dirs.FuWei[0] != "北" {
@@ -233,15 +237,15 @@ func TestBaZhaiDirectionsForGua_DirectionNames(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 八宅大游年 — 东/西四命分组方位验证
-// =============================================================================
 
 func TestBaZhaiDirectionsForGua_DongXiGroups(t *testing.T) {
 	// 东四命(1,3,4,9)的吉方位都是东四卦方向
 	// 西四命(2,6,7,8)的吉方位都是西四卦方向
 	// 东四卦: 1(北),3(东),4(东南),9(南)
 	// 西四卦: 2(西南),6(西北),7(西),8(东北)
+	// 八宅大游年 — 东/西四命分组方位验证
+
 	dongSiHouses := map[int]bool{1: true, 3: true, 4: true, 9: true}
 	xiSiHouses := map[int]bool{2: true, 6: true, 7: true, 8: true}
 
@@ -264,12 +268,12 @@ func TestBaZhaiDirectionsForGua_DongXiGroups(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 八宅大游年 — 无效卦号
-// =============================================================================
 
 func TestEightMansionDirs_InvalidGua(t *testing.T) {
 	// Invalid gua numbers return zero-valued arrays (not empty slices)
+	// 八宅大游年 — 无效卦号
+
 	for _, n := range []int{0, 5, 10, -1, 100} {
 		aus, inaus := eightMansionDirs(n)
 		for _, v := range aus {
@@ -287,12 +291,12 @@ func TestEightMansionDirs_InvalidGua(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // guaTable — 洛书数完整性
-// =============================================================================
 
 func TestGuaTable_Completeness(t *testing.T) {
 	// guaTable indices 1-9 with index 0 empty
+	// guaTable — 洛书数完整性
+
 	if guaTable[0].Index != 0 {
 		t.Error("guaTable[0] should be zero value")
 	}
@@ -306,12 +310,11 @@ func TestGuaTable_Completeness(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 命卦 — 东/西四命完整分组
-// =============================================================================
 
 // ── 八宅游年九星对称性（数据驱动）──
 // 游年关系必须对称：A宅的生气=X ↔ X宅的生气=A（天医/延年/祸害/五鬼/六煞/绝命同理）。
+
 func TestEightMansionSymmetry(t *testing.T) {
 	guaNameToNum := map[string]int{"坎": 1, "坤": 2, "震": 3, "巽": 4, "乾": 6, "兑": 7, "艮": 8, "离": 9}
 	numToName := map[int]string{1: "坎", 2: "坤", 3: "震", 4: "巽", 6: "乾", 7: "兑", 8: "艮", 9: "离"}

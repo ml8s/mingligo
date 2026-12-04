@@ -4,31 +4,21 @@ import (
 	"encoding/json"
 
 	"github.com/google/jsonschema-go/jsonschema"
+	shared "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
 )
 
-// inputSchemaFor derives the DTO-owned JSON Schema used for publication and
-// official SDK validation.
 func inputSchemaFor[T any](options *jsonschema.ForOptions) (json.RawMessage, error) {
-	schema, err := jsonschema.For[T](options)
+	schema, err := shared.SchemaFor[T](options)
 	if err != nil {
 		return nil, err
 	}
-	raw, err := schema.MarshalJSON()
-	if err != nil {
-		return nil, err
-	}
-	return json.RawMessage(raw), nil
+	return schema.MarshalJSON()
 }
 
-// outputSchemaFor derives the DTO-owned JSON Schema for a typed handler result.
 func outputSchemaFor[T any](options *jsonschema.ForOptions) (json.RawMessage, error) {
-	schema, err := jsonschema.For[T](options)
+	schema, err := shared.SchemaFor[T](options)
 	if err != nil {
 		return nil, err
 	}
-	raw, err := schema.MarshalJSON()
-	if err != nil {
-		return nil, err
-	}
-	return json.RawMessage(raw), nil
+	return schema.MarshalJSON()
 }

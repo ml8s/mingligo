@@ -8,7 +8,7 @@ birth instant, longitude, gender, and an explicit lunar calendar basis.
 The default entry is:
 
 ```go
-chart, err := ziwei.ComputeChartAt(standardTime, longitude, gender)
+chart, err := ziwei.ComputeChart(standardTime, longitude, gender)
 ```
 
 It uses the `local_astronomical` lunar basis and derives:
@@ -19,7 +19,7 @@ It uses the `local_astronomical` lunar basis and derives:
 To select a school-compatible calendar basis explicitly, use:
 
 ```go
-chart, err := ziwei.ComputeChartAtBasis(
+chart, err := ziwei.ComputeChartWithBasis(
     standardTime,
     longitude,
     gender,
@@ -39,7 +39,7 @@ cases can change the lunar date used to place the chart.
 
 ## Core chart
 
-`ziwei.ComputeChartAt` returns a complete typed chart. The model is intended for
+`ziwei.ComputeChart` returns a complete typed chart. The model is intended for
 application and interpretation layers, not for string scraping. It includes the
 palace arrangement, star placements, brightness, four transformations, and
 related chart facts defined by the implementation.
@@ -51,14 +51,15 @@ Beyond the natal chart, the package exposes explicit cycle layers:
 | Cycle | API family |
 |---|---|
 | 大限 | `ComputeDaXian` |
-| 流年 | `ComputeLiuNian` |
-| 流月 | `ComputeLiuYueWith` |
-| 流日 | `ComputeLiuRiWith` |
-| 流时 | `ComputeLiuShiWith` and `ComputeLiuShiAtTimeWith` |
+| 流年 | `ComputeLiuNianSeries` |
+| 流月 | `ComputeLiuYueSeries` |
+| 流日 | `ComputeLiuRiSeries` |
+| 流时 | `ComputeLiuShiSeries` |
 
-The `With` APIs accept a `tianwen.LunarProjector` so the caller keeps the same
-lunar basis used for the natal chart. Resolver APIs also expose the boundary
-time facts rather than silently rounding a date.
+Flow series take the natal `FlowContext` (same lunar basis as the chart), a
+standard-time selector, and a `count`; each item carries its own boundary
+facts rather than silently rounding a date; the flow-month/flow-day/flow-hour
+resolvers that locate those boundaries are internal to the package.
 
 ## Compatibility
 

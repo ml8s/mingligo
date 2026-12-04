@@ -5,18 +5,15 @@ import (
 	"fmt"
 	"time"
 
+	tianwencontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/tianwen"
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// TimeNowInput requires an IANA timezone; the tool layer never guesses.
-type TimeNowInput struct {
-	Timezone string `json:"timezone" jsonschema:"IANA timezone, e.g. Asia/Shanghai. Required."`
-}
-
-// TimeNowOutput is the canonical clock fact in standard and civil time.
-type TimeNowOutput struct {
-	LocalStandardTime string `json:"local_standard_time" jsonschema:"当前时区标准时间（无 DST），RFC3339。"`
-}
+// Time wire contracts are defined by internal/apicontract/tianwen.
+type (
+	TimeNowInput  = tianwencontract.TimeNowInput
+	TimeNowOutput = tianwencontract.TimeNowOutput
+)
 
 // TimeNow returns the current standard time in the required IANA timezone. The
 // process wall clock is never used as an implicit source.

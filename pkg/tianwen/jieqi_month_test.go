@@ -4,7 +4,7 @@ import "testing"
 
 func TestYueZhuFromYearGanMatchesYueZhu(t *testing.T) {
 	date := NewDate(2026, 6, 15)
-	window, err := JieqiMonthAt(date.Time(), cstLocation)
+	window, err := JieqiMonth(date.Time(), cstLocation)
 	if err != nil {
 		t.Fatal(err)
 	}

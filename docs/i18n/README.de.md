@@ -16,8 +16,6 @@ MingliGo ist eine allgemeine Open-Source-Go-Bibliothek für Berechnungen der chi
 | Grenze | Verantwortung |
 | --- | --- |
 | `pkg/*` | Domänenberechnungen, Tabellen und Validierung |
-| `examples/mingligo-mcp` | Typed Tool Adapter des offiziellen SDK und Composition Root |
-| `examples/mingligo-mcp/contracts/mcp-tools.json` | MCP-Toolkatalog des Beispieladapters |
 
 Der Bibliothekskern importiert keinen MCP-, Transport-, Produkt- oder Deployment-Code. MCP-DTOs und Wire-Mapping bleiben im Referenzadapter.
 
@@ -38,7 +36,7 @@ if err := tables.Load(); err != nil {
     panic(err)
 }
 
-chart := bazi.ComputeChartAt(birth, 116.407526, ganzhi.Male)
+chart := bazi.ComputeChart(birth, 116.407526, ganzhi.Male)
 ```
 
 Rufen Sie zuerst `tables.Load()` auf, um eine fail-closed-Startbarriere zu schaffen; verwenden Sie danach die Standardeinträge der Domänenpakete für deterministische Berechnungen.
@@ -46,6 +44,5 @@ Rufen Sie zuerst `tables.Load()` auf, um eine fail-closed-Startbarriere zu schaf
 ## Hauptdokumentation
 
 - [Englisches README](../../README.md)
-- [MCP-Toolkatalog](../../examples/mingligo-mcp/contracts/mcp-tools.json)
 - [Entscheidung zum MCP-Adapter](../ARCHITECTURE.md)
 - [MIT-Lizenz](../../LICENSE)

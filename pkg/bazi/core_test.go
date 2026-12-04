@@ -51,28 +51,34 @@ func TestCoreIsNotMutatedByDerivedMethods(t *testing.T) {
 	core := computeChartFromTimes(stgt, st, ganzhi.Male).Core()
 	want := cloneCoreForBondTest(core)
 
-	liuNianTime, err := ResolveLiuNianTime(tianwen.NewDate(2026, 6, 15))
+	liuNianTime, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ComputeLiuNianAtTime(core, liuNianTime); err != nil {
+	if _, err := computeLiuNianFromTime(core, liuNianTime); err != nil {
 		t.Fatal(err)
 	}
-	liuYueTime, err := ResolveLiuYueTimeAt(tianwen.NewDate(2026, 6, 15).Time(), time.UTC)
+	liuYueTime, err := resolveLiuYueTime(tianwen.NewDate(2026, 6, 15).Time(), time.UTC)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := ComputeLiuYueAtTime(core, liuYueTime); err != nil {
-		t.Fatal(err)
+	if _, err := computeLiuYueFromTime(core, liuYueTime); err != nil {
+		if _, err := computeLiuYueFromTime(core, liuYueTime); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := computeLiuRi(core.ToBazi(), LiuRiTime{Date: tianwen.NewDate(2026, 6, 15)}, nil, nil); err != nil {
+			t.Fatal(err)
+		}
+		computeLiuShi(core.ToBazi(), resolveTestLiuShi(t, 2026, 6, 15, 12, 30), flowRefs{})
+		computeXiaoYun(core.ToBazi(), core.Gender, 3)
+		ComputeBond(core, core)
+		computeXiaoYun(core.ToBazi(), core.Gender, 3)
+		ComputeBond(core, core)
+
+		if !reflect.DeepEqual(core, want) {
+			t.Fatal("a derived method mutated Core")
+		}
 	}
-	if _, err := ComputeLiuRi(core, LiuRiTime{Date: tianwen.NewDate(2026, 6, 15)}); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := ComputeLiuShi(core, resolveTestLiuShi(t, 2026, 6, 15, 12, 30)); err != nil {
-		t.Fatal(err)
-	}
-	ComputeXiaoYun(core, 3)
-	ComputeBond(core, core)
 
 	if !reflect.DeepEqual(core, want) {
 		t.Fatal("a derived method mutated Core")

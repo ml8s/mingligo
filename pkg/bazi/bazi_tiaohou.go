@@ -5,6 +5,7 @@ import (
 )
 
 // TiaoHou is the internal 穷通宝鉴 climate-adjustment result.
+
 type TiaoHou struct {
 	Season             string
 	PrimaryWuxing      string
@@ -13,6 +14,7 @@ type TiaoHou struct {
 }
 
 // tiaohouKey is the internal compound key for the lookup table.
+
 type tiaohouKey struct {
 	gan int
 	zhi int
@@ -21,11 +23,6 @@ type tiaohouKey struct {
 // computeTiaoHou returns the TiaoHou (调候) yongshen analysis for a natal
 // chart. The table is keyed by day-master and month-zhi; the availability
 // projection is computed against all four palaces.
-// TiaoHouAt is the explicit domain entry for climate-adjustment evidence.
-func TiaoHouAt(bz ganzhi.Bazi, relations []NatalRelationFact) TiaoHouResult {
-	return computeTiaoHou(bz, relations)
-}
-
 func computeTiaoHou(bz ganzhi.Bazi, relations []NatalRelationFact) TiaoHouResult {
 	riYuan, yueZhi := bz.Ri.Gan, bz.Yue.Zhi
 	th, _ := queryTiaoHou(riYuan, yueZhi)
@@ -59,6 +56,7 @@ func tiaoHouSecondary(bz ganzhi.Bazi, secondary ganzhi.Gan, relations []NatalRel
 // queryTiaoHou returns the 穷通宝鉴 climate-adjustment result for a given
 // day-master and month-zhi. Returns (TiaoHou, true) on match, or
 // (zero, false) if no entry exists.
+
 func queryTiaoHou(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi) (TiaoHou, bool) {
 	e, ok := lookupTiaohou[tiaohouKey{int(riYuan), int(yueZhi)}]
 	if !ok {

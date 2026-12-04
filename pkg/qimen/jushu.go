@@ -17,13 +17,14 @@ func (s solarTermInfo) index() int   { return int(s.JieQi) }
 
 // DetermineJuShu 用 termTime（Gregorian time）判定节气边界，用 chartTime（真太阳时壁钟）
 // 做时辰内的分钟分法，两者与 bz 的时柱口径保持一致。
-func DetermineJuShu(termTime, chartTime time.Time, bz ganzhi.Bazi, method Method) juShu {
+
+func determineJuShu(termTime, chartTime time.Time, bz ganzhi.Bazi, method Method) juShu {
 	actual := currentSolarTermInfo(termTime)
 	switch scopeMethods[method.Scope].MethodSource {
 	case "quarter_rule":
 		variant := quarterRules[method.QuarterRule]
 		if method.QuarterRule == QuarterTwelveMinuteTenDivision {
-			base := DetermineJuShu(termTime, chartTime, bz, Method{
+			base := determineJuShu(termTime, chartTime, bz, Method{
 				Scope: variant.BaseScope, School: variant.BaseSchool, Dingju: method.BaseDingju,
 			})
 			quarter := newTwelveMinuteQuarterInfo(chartTime, bz.Shi, !base.YinDun, method)

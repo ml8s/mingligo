@@ -113,7 +113,7 @@ type YongShenCandidate struct {
 	Basis     []string `json:"basis,omitempty"`
 }
 
-func forceEntry(chart *Chart, role ForceRole, element ganzhi.Wuxing, note string) ForceEntry {
+func forceEntry(chart Chart, role ForceRole, element ganzhi.Wuxing, note string) ForceEntry {
 	entry := ForceEntry{Role: role, Element: ganzhi.DecodeWuxing(element), Note: note}
 	for _, line := range chart.Lines {
 		if line.Wuxing != element {
@@ -143,7 +143,7 @@ func forceEntry(chart *Chart, role ForceRole, element ganzhi.Wuxing, note string
 	return entry
 }
 
-func computeForceChain(chart *Chart, typ YongShen) *ForceChain {
+func computeForceChain(chart Chart, typ YongShen) *ForceChain {
 	position := chart.findYongShen(typ)
 	if position == 0 {
 		if fuShen := chart.findFuShen(typ); fuShen != nil {
@@ -185,7 +185,7 @@ func computeForceChain(chart *Chart, typ YongShen) *ForceChain {
 	return chain
 }
 
-func computeHiddenForceChain(chart *Chart, typ YongShen, fuShen *FuShen) *ForceChain {
+func computeHiddenForceChain(chart Chart, typ YongShen, fuShen *FuShen) *ForceChain {
 	fuZhi := fuShen.Zhi
 	if fuZhi == 0 {
 		return nil
@@ -232,7 +232,7 @@ func computeHiddenForceChain(chart *Chart, typ YongShen, fuShen *FuShen) *ForceC
 	return chain
 }
 
-func computeDayClashFacts(chart *Chart) []DayClashFact {
+func computeDayClashFacts(chart Chart) []DayClashFact {
 	var facts []DayClashFact
 	for i := range chart.Lines {
 		line := chart.Lines[i]
@@ -274,7 +274,7 @@ func computeDayClashFacts(chart *Chart) []DayClashFact {
 	return facts
 }
 
-func computeMovingTransformations(chart *Chart) []MovingTransformation {
+func computeMovingTransformations(chart Chart) []MovingTransformation {
 	var facts []MovingTransformation
 	for _, position := range chart.DongYao {
 		if position < 1 || position > 6 {
@@ -318,7 +318,7 @@ func computeMovingTransformations(chart *Chart) []MovingTransformation {
 	return facts
 }
 
-func computeSanHeCandidates(chart *Chart) []SanHeCandidate {
+func computeSanHeCandidates(chart Chart) []SanHeCandidate {
 	var facts []SanHeCandidate
 	for _, group := range ganzhi.TripleHeList {
 		linePositions := make([]int, 0, len(group.Zhi))
@@ -440,7 +440,7 @@ func containsZhi(list []ganzhi.Zhi, target ganzhi.Zhi) bool {
 	return slices.Contains(list, target)
 }
 
-func computeYongShenCandidates(chart *Chart, typ YongShen) []YongShenCandidate {
+func computeYongShenCandidates(chart Chart, typ YongShen) []YongShenCandidate {
 	if typ == YongShiYao {
 		position := chart.findShiYao()
 		if position == 0 {

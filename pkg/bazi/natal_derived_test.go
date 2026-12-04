@@ -44,7 +44,7 @@ func TestSpousePalaceState_AllStatesAndPriority(t *testing.T) {
 			Members: []NatalRelationMember{{Pillar: pillarRi}},
 		}}}
 		if got := spousePalaceState(chart); got != c.want {
-			t.Errorf("kind %s: state = %q, want %q", DecodeNatalRelationKind(c.kind), got, c.want)
+			t.Errorf("kind %s: state = %q, want %q", decodeNatalRelationKind(c.kind), got, c.want)
 		}
 	}
 	// No relation involving day pillar → 静.

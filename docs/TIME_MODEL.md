@@ -16,10 +16,10 @@ civil time (wall clock, may include DST)
 ```
 
 This chain is shared by domain packages. Domain APIs normally expose
-`Compute*At(standard time.Time, longitude float64, ...)` so callers do not have
+`Compute*(standard time.Time, longitude float64, ...)` so callers do not have
 to implement astronomy themselves.
 
-The direct `Compute*At` APIs expect the caller to provide a standard-time
+The direct `Compute*` APIs expect the caller to provide a standard-time
 `time.Time`. When input may be a DST wall clock, a vague 时辰, a range, or a
 longitude range, call `ResolveStandard` first; it performs DST removal and
 boundary resolution before handing a standard instant to a chart API.

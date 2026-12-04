@@ -32,7 +32,7 @@ type LiuNian struct {
 	NianJie           LiuNianJie          `json:"nian_jie"`
 }
 
-// ComputeLiuNian computes the year pillar for a resolved 立春 year and
+// computeLiuNian computes the year pillar for a resolved 立春 year and
 // analyzes its relationship to the day master.
 func computeLiuNian(bz ganzhi.Bazi, t LiuNianTime, currentDaYun *DaYunStep) (*LiuNian, error) {
 	riYuan := bz.Ri.Gan

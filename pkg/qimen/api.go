@@ -11,6 +11,7 @@ import (
 )
 
 // Method is a closed Qimen method combination.
+
 type Method struct {
 	Scope        Scope
 	School       School
@@ -22,13 +23,15 @@ type Method struct {
 }
 
 // EncodeMethod validates a method combination against the catalog.
-func EncodeMethod(scope, school, dingjuMethod, quarterRule string) (Method, error) {
-	return EncodeMethodWithOptions(scope, school, dingjuMethod, quarterRule, "", "", "")
+
+func encodeMethod(scope, school, dingjuMethod, quarterRule string) (Method, error) {
+	return encodeMethodWithOptions(scope, school, dingjuMethod, quarterRule, "", "", "")
 }
 
 // validateMethodFields validates an already-typed method combination against
 // the catalog. It is the single source of method validation; string parsing
 // lives only in EncodeMethodWithOptions at the input boundary.
+
 func validateMethodFields(scope Scope, school School, dingju DingjuMethod, quarter QuarterRule, baseDingju DingjuMethod, dunSource DunSource, hourBoundary HourBoundary) (Method, error) {
 	scopeEntry, ok := scopeMethods[scope]
 	if !ok {
@@ -139,34 +142,35 @@ func validateDingju(d DingjuMethod) error {
 }
 
 // EncodeMethodWithOptions validates a method and its Kejia-specific options.
-func EncodeMethodWithOptions(
+
+func encodeMethodWithOptions(
 	scope, school, dingjuMethod, quarterRule, baseDingjuMethod, dunSource, hourBoundary string,
 ) (Method, error) {
-	parsedScope, err := EncodeScope(scope)
+	parsedScope, err := encodeScope(scope)
 	if err != nil {
 		return Method{}, err
 	}
-	parsedSchool, err := EncodeSchool(school)
+	parsedSchool, err := encodeSchool(school)
 	if err != nil {
 		return Method{}, err
 	}
 	parsedDingju := DingjuMethod(dingjuMethod)
 	if dingjuMethod != "" {
-		parsedDingju, err = EncodeDingjuMethod(dingjuMethod)
+		parsedDingju, err = encodeDingjuMethod(dingjuMethod)
 		if err != nil {
 			return Method{}, err
 		}
 	}
 	parsedQuarter := QuarterRule(quarterRule)
 	if quarterRule != "" {
-		parsedQuarter, err = EncodeQuarterRule(quarterRule)
+		parsedQuarter, err = encodeQuarterRule(quarterRule)
 		if err != nil {
 			return Method{}, err
 		}
 	}
 	parsedBase := DingjuMethod(baseDingjuMethod)
 	if baseDingjuMethod != "" {
-		parsedBase, err = EncodeDingjuMethod(baseDingjuMethod)
+		parsedBase, err = encodeDingjuMethod(baseDingjuMethod)
 		if err != nil {
 			return Method{}, err
 		}
@@ -174,7 +178,7 @@ func EncodeMethodWithOptions(
 	var parsedDun DunSource
 	if dunSource != "" {
 		var ok bool
-		parsedDun, ok = EncodeDunSource(dunSource)
+		parsedDun, ok = encodeDunSource(dunSource)
 		if !ok {
 			return Method{}, fmt.Errorf("unknown dun source %q", dunSource)
 		}
@@ -182,7 +186,7 @@ func EncodeMethodWithOptions(
 	var parsedBoundary HourBoundary
 	if hourBoundary != "" {
 		var ok bool
-		parsedBoundary, ok = EncodeHourBoundary(hourBoundary)
+		parsedBoundary, ok = encodeHourBoundary(hourBoundary)
 		if !ok {
 			return Method{}, fmt.Errorf("unknown hour boundary %q", hourBoundary)
 		}
@@ -194,47 +198,49 @@ func EncodeMethodWithOptions(
 
 // ResolveMethod fills omitted API dimensions from the catalog and validates the
 // resulting closed combination.
-func ResolveMethod(scope, school, dingjuMethod, quarterRule string) (Method, error) {
+
+func resolveMethod(scope, school, dingjuMethod, quarterRule string) (Method, error) {
 	if scope == "" {
-		scope = DecodeScope(defaultScope)
+		scope = decodeScope(defaultScope)
 	}
 	if school == "" {
-		school = DecodeSchool(defaultSchool)
+		school = decodeSchool(defaultSchool)
 	}
-	parsedScope, err := EncodeScope(scope)
+	parsedScope, err := encodeScope(scope)
 	if err != nil {
 		return Method{}, err
 	}
-	parsedSchool, err := EncodeSchool(school)
+	parsedSchool, err := encodeSchool(school)
 	if err != nil {
 		return Method{}, err
 	}
 	entry := scopeMethods[parsedScope]
 	if parsedScope == ScopeQuarter {
 		if quarterRule == "" {
-			quarterRule = DecodeQuarterRule(entry.DefaultQuarterRule)
+			quarterRule = decodeQuarterRule(entry.DefaultQuarterRule)
 		}
-		return EncodeMethod(scope, school, "", quarterRule)
+		return encodeMethod(scope, school, "", quarterRule)
 	}
 	if dingjuMethod == "" && entry.allowsNoDingjuSchool(parsedSchool) {
-		return EncodeMethod(scope, school, "", "")
+		return encodeMethod(scope, school, "", "")
 	}
 	if dingjuMethod == "" && entry.DefaultDingju != "" {
-		dingjuMethod = DecodeDingjuMethod(entry.DefaultDingju)
+		dingjuMethod = decodeDingjuMethod(entry.DefaultDingju)
 	}
-	return EncodeMethod(scope, school, dingjuMethod, "")
+	return encodeMethod(scope, school, dingjuMethod, "")
 }
 
 func ResolveMethodWithOptions(
 	scope, school, dingjuMethod, quarterRule, baseDingjuMethod, dunSource, hourBoundary string,
 ) (Method, error) {
-	resolved, err := ResolveMethod(scope, school, dingjuMethod, quarterRule)
+	resolved, err := resolveMethod(scope, school, dingjuMethod, quarterRule)
 	if err != nil {
 		return Method{}, err
 	}
 	// resolved already carries typed Scope/School/QuarterRule/Dingju; keep them
 	// symbolic instead of Decode→Encode roundtripping. DingjuNone means "omitted"
 	// at this validation boundary, so pass it as the zero value.
+
 	dingju := resolved.Dingju
 	if dingju == DingjuNone {
 		dingju = ""
@@ -242,7 +248,7 @@ func ResolveMethodWithOptions(
 	var base DingjuMethod
 	if baseDingjuMethod != "" {
 		var err error
-		base, err = EncodeDingjuMethod(baseDingjuMethod)
+		base, err = encodeDingjuMethod(baseDingjuMethod)
 		if err != nil {
 			return Method{}, err
 		}
@@ -250,7 +256,7 @@ func ResolveMethodWithOptions(
 	var dun DunSource
 	if dunSource != "" {
 		var ok bool
-		dun, ok = EncodeDunSource(dunSource)
+		dun, ok = encodeDunSource(dunSource)
 		if !ok {
 			return Method{}, fmt.Errorf("unknown dun source %q", dunSource)
 		}
@@ -258,7 +264,7 @@ func ResolveMethodWithOptions(
 	var boundary HourBoundary
 	if hourBoundary != "" {
 		var ok bool
-		boundary, ok = EncodeHourBoundary(hourBoundary)
+		boundary, ok = encodeHourBoundary(hourBoundary)
 		if !ok {
 			return Method{}, fmt.Errorf("unknown hour boundary %q", hourBoundary)
 		}
@@ -270,6 +276,7 @@ func ResolveMethodWithOptions(
 
 // computeChartWithMethod computes a chart for a catalog method and rejects
 // combinations absent from the catalog.
+
 func computeChartWithMethod(gt time.Time, st time.Time, method Method) (Chart, error) {
 	parsed, err := validateMethodFields(
 		method.Scope, method.School, method.Dingju, method.QuarterRule,
@@ -288,6 +295,7 @@ func computeChartWithMethod(gt time.Time, st time.Time, method Method) (Chart, e
 // chartInputs 返回 (四柱, 节气判定时刻, 盘面时刻)：
 //   - 节气判定用 Gregorian time（节气是绝对瞬时，换局/置闰/茅山元与出生 Gregorian time同帧比较）；
 //   - 盘面分钟分法（十二分钟/十分钟）用真太阳时壁钟，与 bz.Shi（真太阳时辰）一致。
+
 func chartInputs(gt time.Time, st time.Time) (ganzhi.Bazi, time.Time, time.Time) {
 	bz := tianwen.ComputeBazi(gt, st)
 	if qimenDayBoundary == "late_zi_rolls_day_pillar" && st.Hour() >= 23 {
@@ -299,6 +307,7 @@ func chartInputs(gt time.Time, st time.Time) (ganzhi.Bazi, time.Time, time.Time)
 
 // computeChartWithYongShenAndMethod aggregates selected Yong Shen under a
 // catalog method and rejects combinations absent from the catalog.
+
 func computeChartWithYongShenAndMethod(
 	gt time.Time, st time.Time, syms []YongShenSymbol, birthDate BirthDate, method Method,
 ) (Chart, error) {

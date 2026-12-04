@@ -108,7 +108,7 @@ func TestTianwenMultiOracleGolden_LunarMonthBoundaries(t *testing.T) {
 			if err != nil {
 				t.Fatalf("parse jian yue: %v", err)
 			}
-			if gotZhi := JianYue(gregorian); gotZhi != wantZhi {
+			if gotZhi := jianYue(gregorian); gotZhi != wantZhi {
 				t.Fatalf("jian_yue = %s, want %s", ganzhi.ZhiName(gotZhi), golden.Expected.JianYue)
 			}
 		})

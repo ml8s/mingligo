@@ -49,7 +49,7 @@ func TestDomainOracle_LiuyaoConflicts(t *testing.T) {
 			}
 			chart.DongYaoRelations = []DongYaoRelation{{Position: 1, Relations: relations}}
 			got := make([]string, 0)
-			for _, conflict := range computeConflicts(&chart) {
+			for _, conflict := range computeConflicts(chart) {
 				got = append(got, conflict.ID)
 				if strings.HasSuffix(conflict.ID, "opposition") && len(conflict.Facts) != len(tc.Relations) {
 					t.Errorf("%s facts = %v, want %v", conflict.ID, conflict.Facts, tc.Relations)

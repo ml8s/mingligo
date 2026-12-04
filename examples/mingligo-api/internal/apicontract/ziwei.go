@@ -5,289 +5,124 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/ml8s/mingligo/pkg/tianwen"
+	shared "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
+	ziwicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/ziwei"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/ziwei"
 )
 
-func ziweiLunarProjector(loc *time.Location) (tianwen.LunarProjector, error) {
-	return tianwen.NewLunarProjector(tianwen.LunarBasisLocalAstronomical, loc)
+func ziweiChart(subject shared.NatalSubject) (ziwei.Chart, error) {
+	at, _, err := shared.ParseStandardTime(subject.StandardTime)
+	if err != nil {
+		return ziwei.Chart{}, fmt.Errorf("subject.standard_time: %w", err)
+	}
+	gender, err := ganzhi.EncodeGender(string(subject.Gender))
+	if err != nil {
+		return ziwei.Chart{}, fmt.Errorf("subject.gender: %w", err)
+	}
+	return ziwei.ComputeChart(at, float64(subject.Longitude), gender)
 }
 
 // ZiweiChart computes the canonical, domain-aggregated twelve-palace chart view.
 func ZiweiChart(_ context.Context, input ZiweiChartInput) (ziwei.ChartView, error) {
-	chart, err := input.Subject.ziweiChart()
+	chart, err := ziweiChart(input.Subject)
 	if err != nil {
 		return ziwei.ChartView{}, fmt.Errorf("ziwei.chart: %w", err)
 	}
 	return chart.View(), nil
 }
 
-// ZiweiLiupan computes one selected flow layer from the calibrated natal
-// subject. The natal chart is prepared once and reused across the requested
-// batch.
-func ZiweiLiupan(_ context.Context, input ZiweiLiupanInput) (out ZiweiLiupanOutput, err error) {
-	if err := validateZiweiLiupan(input); err != nil {
-		return ZiweiLiupanOutput{}, fmt.Errorf("ziwei.liupan: %w", err)
-	}
-	count := seriesCountValue(input.Count)
-	chart, err := input.Subject.ziweiChart()
+// ZiweiLiunian is the atomic liu-nian domain capability.
+func ZiweiLiunian(_ context.Context, input ziwicontract.LiunianInput) (ziwicontract.LiunianOutput, error) {
+	chart, at, loc, count, err := ziweiSeriesInput(input.Subject, input.StandardTime, input.Count)
 	if err != nil {
-		return ZiweiLiupanOutput{}, fmt.Errorf("ziwei.liupan: %w", err)
+		return ziwicontract.LiunianOutput{}, fmt.Errorf("ziwei.liunian: %w", err)
 	}
-	current := input
-
-	switch input.Scope {
-	case "liu_nian":
-		items := make([]ziwei.LiuNianOutputView, 0, count)
-		for range count {
-			item, err := computeZiweiLiuNian(current, chart)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceZiweiLiuNian(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = ZiweiLiupanOutput{LiuNian: items}
-		return out, nil
-	case "liu_yue":
-		items := make([]ziwei.LiuYueOutputView, 0, count)
-		for range count {
-			item, err := computeZiweiLiuYue(current, chart)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceZiweiLiuYue(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = ZiweiLiupanOutput{LiuYue: items}
-		return out, nil
-	case "liu_ri":
-		items := make([]ziwei.LiuRiOutputView, 0, count)
-		for range count {
-			item, err := computeZiweiLiuRi(current, chart)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceZiweiLiuRi(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = ZiweiLiupanOutput{LiuRi: items}
-		return out, nil
-	case "liu_shi":
-		items := make([]ziwei.LiuShiOutputView, 0, count)
-		for range count {
-			item, err := computeZiweiLiuShi(current, chart)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceZiweiLiuShi(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = ZiweiLiupanOutput{LiuShi: items}
-		return out, nil
-	default:
-		return ZiweiLiupanOutput{}, fmt.Errorf("ziwei.liupan: invalid scope %q", input.Scope)
+	items, err := ziwei.ComputeLiuNianSeries(chart.FlowContext(), at, loc, count)
+	if err != nil {
+		return ziwicontract.LiunianOutput{}, fmt.Errorf("ziwei.liunian: %w", err)
 	}
+	out := ziwicontract.LiunianOutput{LiuNian: make([]ziwei.LiuNianOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuNian = append(out.LiuNian, item.View())
+	}
+	return out, nil
 }
 
-func validateZiweiLiupan(input ZiweiLiupanInput) error {
-	if input.StandardTime == "" {
-		return fmt.Errorf("standard_time is required")
+// ZiweiLiuyue is the atomic liu-yue domain capability.
+func ZiweiLiuyue(_ context.Context, input ziwicontract.LiuyueInput) (ziwicontract.LiuyueOutput, error) {
+	chart, at, loc, count, err := ziweiSeriesInput(input.Subject, input.StandardTime, input.Count)
+	if err != nil {
+		return ziwicontract.LiuyueOutput{}, fmt.Errorf("ziwei.liuyue: %w", err)
 	}
-	switch input.Scope {
-	case "liu_nian", "liu_yue", "liu_ri":
-		if input.Longitude != nil {
-			return fmt.Errorf("longitude is not allowed")
-		}
-	case "liu_shi":
-		if input.Longitude == nil {
-			return fmt.Errorf("longitude is required")
-		}
-		if *input.Longitude < -180 || *input.Longitude > 180 {
-			return fmt.Errorf("longitude must be within [-180,180], got %v", *input.Longitude)
-		}
-	default:
-		return fmt.Errorf("invalid scope %q", input.Scope)
+	items, err := ziwei.ComputeLiuYueSeries(chart.FlowContext(), at, loc, count)
+	if err != nil {
+		return ziwicontract.LiuyueOutput{}, fmt.Errorf("ziwei.liuyue: %w", err)
 	}
-	return nil
+	out := ziwicontract.LiuyueOutput{LiuYue: make([]ziwei.LiuYueOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuYue = append(out.LiuYue, item.View())
+	}
+	return out, nil
 }
 
-func parseZiweiLiuNianTime(input ZiweiLiupanInput) (ziwei.LiuNianTime, tianwen.LunarProjector, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
+// ZiweiLiuri is the atomic liu-ri domain capability.
+func ZiweiLiuri(_ context.Context, input ziwicontract.LiuriInput) (ziwicontract.LiuriOutput, error) {
+	chart, at, loc, count, err := ziweiSeriesInput(input.Subject, input.StandardTime, input.Count)
 	if err != nil {
-		return ziwei.LiuNianTime{}, tianwen.LunarProjector{}, err
+		return ziwicontract.LiuriOutput{}, fmt.Errorf("ziwei.liuri: %w", err)
 	}
-	projector, err := ziweiLunarProjector(loc)
+	items, err := ziwei.ComputeLiuRiSeries(chart.FlowContext(), at, loc, count)
 	if err != nil {
-		return ziwei.LiuNianTime{}, tianwen.LunarProjector{}, err
+		return ziwicontract.LiuriOutput{}, fmt.Errorf("ziwei.liuri: %w", err)
 	}
-	date := projector.SelectorDate(standard)
-	resolved, err := ziwei.ResolveLiuNianTimeWith(projector, date)
-	return resolved, projector, err
+	out := ziwicontract.LiuriOutput{LiuRi: make([]ziwei.LiuRiOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuRi = append(out.LiuRi, item.View())
+	}
+	return out, nil
 }
 
-func computeZiweiLiuNian(input ZiweiLiupanInput, chart ziwei.Chart) (ziwei.LiuNian, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
+// ZiweiLiushi is the atomic liu-shi domain capability.
+func ZiweiLiushi(_ context.Context, input ziwicontract.LiushiInput) (ziwicontract.LiushiOutput, error) {
+	chart, at, loc, count, err := ziweiSeriesInput(input.Subject, input.StandardTime, input.Count)
 	if err != nil {
-		return ziwei.LiuNian{}, fmt.Errorf("ziwei.liupan liu_nian: %w", err)
+		return ziwicontract.LiushiOutput{}, fmt.Errorf("ziwei.liushi: %w", err)
 	}
-	result, err := ziwei.ComputeLiuNianAt(chart.FlowContext(), standard, loc)
+	items, err := ziwei.ComputeLiuShiSeries(chart.FlowContext(), at, loc, float64(input.Longitude), count)
 	if err != nil {
-		return ziwei.LiuNian{}, fmt.Errorf("ziwei.liupan liu_nian: %w", err)
+		return ziwicontract.LiushiOutput{}, fmt.Errorf("ziwei.liushi: %w", err)
 	}
-	return result, nil
+	out := ziwicontract.LiushiOutput{LiuShi: make([]ziwei.LiuShiOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuShi = append(out.LiuShi, item.View())
+	}
+	return out, nil
 }
 
-func advanceZiweiLiuNian(input ZiweiLiupanInput) (ZiweiLiupanInput, error) {
-	resolved, projector, err := parseZiweiLiuNianTime(input)
+func ziweiSeriesInput(
+	subject shared.NatalSubject,
+	standardTime shared.StandardTime,
+	count *shared.SeriesCount,
+) (ziwei.Chart, time.Time, *time.Location, int, error) {
+	chart, err := ziweiChart(subject)
 	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_nian: %w", err)
+		return ziwei.Chart{}, time.Time{}, nil, 0, err
 	}
-	next, err := ziwei.NextLiuNianTimeWith(projector, resolved)
+	at, loc, err := shared.ParseStandardTime(standardTime)
 	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_nian: %w", err)
+		return ziwei.Chart{}, time.Time{}, nil, 0, err
 	}
-	input.StandardTime = standardTimeValue(projector.SelectorInstant(next.Start))
-	return input, nil
-}
-
-func parseZiweiLiuYueTime(input ZiweiLiupanInput) (ziwei.LiuYueTime, tianwen.LunarProjector, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return ziwei.LiuYueTime{}, tianwen.LunarProjector{}, err
-	}
-	projector, err := ziweiLunarProjector(loc)
-	if err != nil {
-		return ziwei.LiuYueTime{}, tianwen.LunarProjector{}, err
-	}
-	date := projector.SelectorDate(standard)
-	resolved, err := ziwei.ResolveLiuYueTimeWith(projector, date)
-	return resolved, projector, err
-}
-
-func computeZiweiLiuYue(input ZiweiLiupanInput, chart ziwei.Chart) (ziwei.LiuYue, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return ziwei.LiuYue{}, fmt.Errorf("ziwei.liupan liu_yue: %w", err)
-	}
-	result, err := ziwei.ComputeLiuYueAt(chart.FlowContext(), standard, loc)
-	if err != nil {
-		return ziwei.LiuYue{}, fmt.Errorf("ziwei.liupan liu_yue: %w", err)
-	}
-	return result, nil
-}
-
-func advanceZiweiLiuYue(input ZiweiLiupanInput) (ZiweiLiupanInput, error) {
-	resolved, projector, err := parseZiweiLiuYueTime(input)
-	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_yue: %w", err)
-	}
-	next, err := ziwei.NextLiuYueTimeWith(projector, resolved)
-	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_yue: %w", err)
-	}
-	input.StandardTime = standardTimeValue(projector.SelectorInstant(next.Date))
-	return input, nil
-}
-
-func parseZiweiLiuRiTime(input ZiweiLiupanInput) (ziwei.LiuRiTime, tianwen.LunarProjector, *time.Location, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return ziwei.LiuRiTime{}, tianwen.LunarProjector{}, nil, err
-	}
-	projector, err := ziweiLunarProjector(loc)
-	if err != nil {
-		return ziwei.LiuRiTime{}, tianwen.LunarProjector{}, nil, err
-	}
-	resolved, err := ziwei.ResolveLiuRiTimeAtWith(projector, standard, loc)
-	return resolved, projector, loc, err
-}
-
-func computeZiweiLiuRi(input ZiweiLiupanInput, chart ziwei.Chart) (ziwei.LiuRi, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return ziwei.LiuRi{}, fmt.Errorf("ziwei.liupan liu_ri: %w", err)
-	}
-	result, err := ziwei.ComputeLiuRiAt(chart.FlowContext(), standard, loc)
-	if err != nil {
-		return ziwei.LiuRi{}, fmt.Errorf("ziwei.liupan liu_ri: %w", err)
-	}
-	return result, nil
-}
-
-func advanceZiweiLiuRi(input ZiweiLiupanInput) (ZiweiLiupanInput, error) {
-	resolved, projector, loc, err := parseZiweiLiuRiTime(input)
-	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_ri: %w", err)
-	}
-	next, err := ziwei.NextLiuRiTimeWith(projector, resolved)
-	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_ri: %w", err)
-	}
-	input.StandardTime = standardTimeValue(next.Standard.In(loc))
-	return input, nil
-}
-
-func parseZiweiLiuShiTime(input ZiweiLiupanInput) (ziwei.LiuShiTime, tianwen.LunarProjector, *time.Location, error) {
-	if input.Longitude == nil {
-		return ziwei.LiuShiTime{}, tianwen.LunarProjector{}, nil, fmt.Errorf("longitude is required")
-	}
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return ziwei.LiuShiTime{}, tianwen.LunarProjector{}, nil, err
-	}
-	projector, err := ziweiLunarProjector(loc)
-	if err != nil {
-		return ziwei.LiuShiTime{}, tianwen.LunarProjector{}, nil, err
-	}
-	resolved, err := ziwei.ResolveLiuShiTimeWith(projector, standard, loc, float64(*input.Longitude))
-	return resolved, projector, loc, err
-}
-
-func computeZiweiLiuShi(input ZiweiLiupanInput, chart ziwei.Chart) (ziwei.LiuShi, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return ziwei.LiuShi{}, fmt.Errorf("ziwei.liupan liu_shi: %w", err)
-	}
-	result, err := ziwei.ComputeLiuShiAt(chart.FlowContext(), standard, loc, float64(*input.Longitude))
-	if err != nil {
-		return ziwei.LiuShi{}, fmt.Errorf("ziwei.liupan liu_shi: %w", err)
-	}
-	return result, nil
-}
-
-func advanceZiweiLiuShi(input ZiweiLiupanInput) (ZiweiLiupanInput, error) {
-	resolved, projector, loc, err := parseZiweiLiuShiTime(input)
-	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_shi: %w", err)
-	}
-	next, err := ziwei.NextLiuShiTimeWith(projector, resolved)
-	if err != nil {
-		return input, fmt.Errorf("ziwei.liupan liu_shi: %w", err)
-	}
-	input.StandardTime = standardTimeValue(next.Standard.In(loc))
-	return input, nil
+	return chart, at, loc, shared.SeriesCountValue(count), nil
 }
 
 // ZiweiBond returns raw cross-chart facts for two charts.
 func ZiweiBond(_ context.Context, input ZiweiBondInput) (ziwei.BondView, error) {
-	chartA, err := input.A.Subject.ziweiChart()
+	chartA, err := ziweiChart(input.A.Subject)
 	if err != nil {
 		return ziwei.BondView{}, fmt.Errorf("ziwei.bond: chart a: %w", err)
 	}
-	chartB, err := input.B.Subject.ziweiChart()
+	chartB, err := ziweiChart(input.B.Subject)
 	if err != nil {
 		return ziwei.BondView{}, fmt.Errorf("ziwei.bond: chart b: %w", err)
 	}

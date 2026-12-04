@@ -4,32 +4,23 @@ import (
 	"context"
 	"fmt"
 
+	bazhaicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/bazhai"
+	shared "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
 	"github.com/ml8s/mingligo/pkg/bazhai"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/luoshu"
 )
 
-// BazhaiSubjectInput is the minimal calibrated identity used by Bazhai. It does
-// not carry longitude because Bazhai does not use local apparent solar time.
-type BazhaiSubjectInput struct {
-	StandardTime StandardTime `json:"standard_time" jsonschema:"出生年代表标准时间（无 DST），RFC3339 带 offset；用于立春年界。"`
-	Gender       GenderName   `json:"gender" jsonschema:"性别。"`
-}
-
-// BazhaiChartInput consumes the Bazhai subject.
-type BazhaiChartInput struct {
-	Subject BazhaiSubjectInput `json:"subject" jsonschema:"八宅命卦主体。"`
-}
-
-type BazhaiLayoutInput struct {
-	MingGua   EightGuaName `json:"ming_gua" jsonschema:"命卦。"`
-	DoorGua   EightGuaName `json:"men_gua" jsonschema:"门卦。"`
-	MasterGua EightGuaName `json:"master_gua" jsonschema:"主卧卦。"`
-	StoveGua  EightGuaName `json:"stove_gua" jsonschema:"灶卦。"`
-}
+// Bazhai wire contracts are defined by internal/apicontract/bazhai.
+type (
+	BazhaiSubjectInput = bazhaicontract.SubjectInput
+	BazhaiChartInput   = bazhaicontract.ChartInput
+	BazhaiLayoutInput  = bazhaicontract.LayoutInput
+	EightGuaName       = bazhaicontract.EightGuaName
+)
 
 func BazhaiChart(_ context.Context, input BazhaiChartInput) (bazhai.BaZhaiMingGuaPanView, error) {
-	standard, _, err := parseStandardTime(input.Subject.StandardTime)
+	standard, _, err := shared.ParseStandardTime(input.Subject.StandardTime)
 	if err != nil {
 		return bazhai.BaZhaiMingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}
@@ -37,7 +28,7 @@ func BazhaiChart(_ context.Context, input BazhaiChartInput) (bazhai.BaZhaiMingGu
 	if err != nil {
 		return bazhai.BaZhaiMingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}
-	chart, err := bazhai.ComputeChartAt(gender, standard)
+	chart, err := bazhai.ComputeChart(standard, gender)
 	if err != nil {
 		return bazhai.BaZhaiMingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}

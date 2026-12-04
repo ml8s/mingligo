@@ -16,8 +16,6 @@ MingliGo é uma biblioteca Go de código aberto e uso geral para cálculos de me
 | Limite | Responsabilidade |
 | --- | --- |
 | `pkg/*` | Cálculos de domínio, tabelas e validação |
-| `examples/mingligo-mcp` | Typed tool adapter do SDK oficial e composition root |
-| `examples/mingligo-mcp/contracts/mcp-tools.json` | Catálogo de ferramentas MCP do adapter de exemplo |
 
 O núcleo da biblioteca nunca importa código de MCP, transporte, produto ou implantação. Os DTOs de MCP e o mapeamento de transporte permanecem no adapter de referência.
 
@@ -38,7 +36,7 @@ if err := tables.Load(); err != nil {
     panic(err)
 }
 
-chart := bazi.ComputeChartAt(birth, 116.407526, ganzhi.Male)
+chart := bazi.ComputeChart(birth, 116.407526, ganzhi.Male)
 ```
 
 Chame `tables.Load()` primeiro para criar uma barreira fail-closed; depois use as entradas padrão de cada pacote para calcular fatos deterministas.
@@ -46,6 +44,5 @@ Chame `tables.Load()` primeiro para criar uma barreira fail-closed; depois use a
 ## Documentação principal
 
 - [README em inglês](../../README.md)
-- [Catálogo de ferramentas MCP](../../examples/mingligo-mcp/contracts/mcp-tools.json)
 - [Decisão do adapter MCP](../ARCHITECTURE.md)
 - [Licença MIT](../../LICENSE)

@@ -7,6 +7,7 @@ import (
 )
 
 // DayRelation describes 日建与爻的关系.
+
 type DayRelation struct {
 	Relations []DayRelationType `json:"relations"` // 冲/合/生/扶/克/平；冲合可与其他关系并存
 }
@@ -38,7 +39,7 @@ func dayInteraction(lineZhi ganzhi.Zhi, riZhi ganzhi.Zhi) DayRelation {
 	return rel
 }
 
-func (p *Chart) dayRelationHas(position int, types ...DayRelationType) bool {
+func (p Chart) dayRelationHas(position int, types ...DayRelationType) bool {
 	if position < 1 || position > 6 {
 		return false
 	}
@@ -55,7 +56,7 @@ func (p *Chart) dayRelationHas(position int, types ...DayRelationType) bool {
 func (r DayRelation) String() string {
 	parts := make([]string, 0, len(r.Relations))
 	for _, item := range r.Relations {
-		parts = append(parts, DecodeDayRelationType(item))
+		parts = append(parts, decodeDayRelationType(item))
 	}
 	return strings.Join(parts, "兼")
 }

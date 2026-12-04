@@ -9,6 +9,7 @@ import (
 )
 
 // YongShenSymbol 表示一个奇门事象用神符号（门/星/神/干）。
+
 type YongShenSymbol struct {
 	Door   *DoorIndex   `json:"men,omitempty"`  // 事象门
 	Star   *StarIndex   `json:"xing,omitempty"` // 事象星
@@ -17,6 +18,7 @@ type YongShenSymbol struct {
 }
 
 // EncodeYongShen 解析单个用神符号（门/星/神/干名）。
+
 func EncodeYongShen(s string) (YongShenSymbol, error) {
 	if d, ok := parseDoor(s); ok {
 		return YongShenSymbol{Door: &d}, nil
@@ -37,17 +39,17 @@ func EncodeYongShen(s string) (YongShenSymbol, error) {
 }
 
 func parseDoor(s string) (DoorIndex, bool) {
-	d, err := EncodeDoorIndex(s)
+	d, err := encodeDoorIndex(s)
 	return d, err == nil
 }
 
 func parseStar(s string) (StarIndex, bool) {
-	st, err := EncodeStarIndex(s)
+	st, err := encodeStarIndex(s)
 	return st, err == nil
 }
 
 func parseSpirit(s string) (SpiritIndex, bool) {
-	sp, err := EncodeSpiritIndex(s)
+	sp, err := encodeSpiritIndex(s)
 	return sp, err == nil
 }
 
@@ -57,6 +59,7 @@ func parseGan(s string) (ganzhi.Gan, bool) {
 }
 
 // SymbolResult 单个用神符号的落宫状态。
+
 type SymbolResult struct {
 	Symbol         string       `json:"symbol"`
 	Palace         GongIndex    `json:"gong"`
@@ -68,6 +71,7 @@ type SymbolResult struct {
 // YongShenResult 奇门用神领域对象（用神符号组合落宫状态 + 年命干）。
 // 奇门用神是问事符号体系，与八字用神候选（扶抑/调候）及格局证据（ge_ju）完全无关。
 // 求测人定位（日干/时干落宫、生克）由排盘固有字段提供，见 Chart 顶层字段。
+
 type YongShenResult struct {
 	NianGanPalace    *GongIndex     `json:"nian_gan_gong,omitempty"` // 年命干落宫（需 birth_date；甲遁看六仪遁宫）
 	NianGanGongFacts []GanGongFact  `json:"nian_gan_gong_facts,omitempty"`
@@ -76,6 +80,7 @@ type YongShenResult struct {
 
 // jiaDunLiuYi 甲遁：六甲 → 六仪（甲子遁戊/甲戌遁己/甲申遁庚/甲午遁辛/甲辰遁壬/甲寅遁癸）。
 // 传入遁甲所依的地支（年支/日支/时支），返回对应的六仪。
+
 func jiaDunLiuYi(zhi ganzhi.Zhi) (ganzhi.Gan, bool) {
 	for i, z := range liuJiaZhi {
 		if z == zhi {
@@ -86,6 +91,7 @@ func jiaDunLiuYi(zhi ganzhi.Zhi) (ganzhi.Gan, bool) {
 }
 
 // resolveJiaDunGan 若天干为甲，按所依地支（年/日/时支）遁入六仪。
+
 func resolveJiaDunGan(gan ganzhi.Gan, zhi ganzhi.Zhi) ganzhi.Gan {
 	if gan == ganzhi.GanJia {
 		if liuYi, ok := jiaDunLiuYi(zhi); ok {
@@ -96,6 +102,7 @@ func resolveJiaDunGan(gan ganzhi.Gan, zhi ganzhi.Zhi) ganzhi.Gan {
 }
 
 // resolveNianGan 出生年份 → 年命干落宫（甲年命遁六仪）。
+
 func resolveNianGan(chart Chart, nian ganzhi.Zhu) *GongIndex {
 	if nian.Gan == 0 {
 		return nil
@@ -116,12 +123,13 @@ func resolveNianGanFacts(chart Chart, nian ganzhi.Zhu) []GanGongFact {
 }
 
 // symbolName 符号名称。
+
 func symbolName(s YongShenSymbol, chart Chart) string {
 	switch {
 	case s.Door != nil:
-		return DecodeDoorIndex(*s.Door)
+		return decodeDoorIndex(*s.Door)
 	case s.Star != nil:
-		return DecodeStarIndex(*s.Star)
+		return decodeStarIndex(*s.Star)
 	case s.Spirit != nil:
 		return spiritDisplayName(*s.Spirit, chart.Board.YinDun, chart.Board.School)
 	case s.Gan != nil:
@@ -131,11 +139,13 @@ func symbolName(s YongShenSymbol, chart Chart) string {
 }
 
 // computeYongShenSymbols 聚合奇门用神（求测人 + 用神符号组合落宫）。
+
 func computeYongShenSymbols(chart Chart, syms []YongShenSymbol) YongShenResult {
 	return computeYongShen(chart, syms, BirthDate{}, false)
 }
 
 // computeYongShenWithBirth 聚合奇门用神，并按精确立春计算年命干落宫。
+
 func computeYongShenWithBirth(chart Chart, syms []YongShenSymbol, birthDate BirthDate) YongShenResult {
 	return computeYongShen(chart, syms, birthDate, true)
 }
@@ -144,6 +154,7 @@ func computeYongShen(chart Chart, syms []YongShenSymbol, birthDate BirthDate, ha
 	ys := YongShenResult{Symbols: []SymbolResult{}}
 
 	// 用神符号组合：逐个定位落宫取状态
+
 	for _, s := range syms {
 		sr := SymbolResult{
 			Symbol: symbolName(s, chart), TianGan: []ganzhi.Gan{}, KongWangBranch: []ganzhi.Zhi{},
@@ -181,6 +192,7 @@ func computeYongShen(chart Chart, syms []YongShenSymbol, birthDate BirthDate, ha
 	}
 
 	// 年命干落宫（需出生年份；甲年命遁六仪）
+
 	if hasBirth && birthDate.Has {
 		nian := tianwen.NianZhu(time.Time(birthDate.Time))
 		ys.NianGanPalace = resolveNianGan(chart, nian)

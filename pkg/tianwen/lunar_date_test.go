@@ -7,6 +7,7 @@ import (
 func TestLunarMonthMeta_LeapMonth(t *testing.T) {
 	// 2025 has a leap sixth month. This is an external calendar fact used as
 	// an oracle for boundary handling.
+
 	meta, err := ShanghaiLunarReference().LunarMonthMeta(2025, 6, true)
 	if err != nil {
 		t.Fatalf("ShanghaiLunarReference().LunarMonthMeta(2025 leap 6): %v", err)
@@ -32,6 +33,7 @@ func TestLunarMonthMeta_LeapMonth(t *testing.T) {
 
 func TestLunarMonthMeta_MissingLeapMonth(t *testing.T) {
 	// 2024 does not have a leap sixth month.
+
 	if _, err := ShanghaiLunarReference().LunarMonthMeta(2024, 6, true); err == nil {
 		t.Fatal("missing leap month succeeded, want error")
 	}
@@ -40,6 +42,7 @@ func TestLunarMonthMeta_MissingLeapMonth(t *testing.T) {
 func TestCivilTimeFromLunarDate_MissingLeapMonthDoesNotFallThrough(t *testing.T) {
 	// Regression: a fallback search previously mapped 2024 leap 6 to the
 	// real 2025 leap 6. A nonexistent lunar month must stay unresolved.
+
 	if _, err := ShanghaiLunarReference().DateFromLunar(LunarDate{Year: 2024, Month: 6, Day: 1, Leap: true}); err == nil {
 		t.Fatal("2024 leap 6 unexpectedly resolved")
 	}

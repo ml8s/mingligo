@@ -12,6 +12,7 @@ import (
 // 收山出煞 理气锚点（《沈氏玄空学》正神正位装/拨水入零堂）。
 // 注意：权威完整"出煞"需峦头砂水，纯排盘给出理气部分（收山=坐宫山星当令、
 // 拨水入零堂=向宫向星零神），本测试锁定该理气判定与正零神表。
+
 func TestShouShanChuSha_LiQi_Anchors(t *testing.T) {
 	cases := []struct {
 		name           string
@@ -23,12 +24,16 @@ func TestShouShanChuSha_LiQi_Anchors(t *testing.T) {
 		wantChuShaOK   bool
 	}{
 		// 七运酉山卯向（旺山旺向）：正神7/零神3；坐宫山星7=收山✓，向宫向星7≠3
+
 		{"七运酉山卯向(旺山旺向)", 1995, 18, 6, 7, 3, true, false},
 		// 八运子山午向（双星会向）：正神8/零神2；坐宫山星9、向宫向星8
+
 		{"八运子山午向(双星会向)", 2010, 0, 12, 8, 2, false, false},
 		// 五运前十年（寄坤）：正神2/零神8
+
 		{"五运前十年(寄坤)", 1945, 0, 12, 2, 8, false, false},
 		// 五运后十年（寄艮）：正神8/零神2
+
 		{"五运后十年(寄艮)", 1960, 0, 12, 8, 2, false, false},
 	}
 	for _, c := range cases {
@@ -36,7 +41,7 @@ func TestShouShanChuSha_LiQi_Anchors(t *testing.T) {
 			st := tianwen.ApparentSolarFromCivil(
 				time.Date(c.year, 6, 1, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 				116.4, 8)
-			chart, err := ComputeChartAt(st, c.sit, c.face)
+			chart, err := ComputeChart(st, c.sit, c.face)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -61,7 +66,7 @@ func TestXingJiaHuiUnknownCombinationIsUnlisted(t *testing.T) {
 		time.Date(2026, 6, 28, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart, err := ComputeChartAt(st, 1, 13)
+	chart, err := ComputeChart(st, 1, 13)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -78,6 +83,7 @@ func TestXingJiaHuiUnknownCombinationIsUnlisted(t *testing.T) {
 }
 
 // 双星加会表完整性：9×9 组合必须全部收录（不得再走兜底）。
+
 func TestXingJiaHui_CompleteMatrix(t *testing.T) {
 	for shan := 1; shan <= 9; shan++ {
 		for xiang := 1; xiang <= 9; xiang++ {
@@ -94,6 +100,7 @@ func TestXingJiaHui_CompleteMatrix(t *testing.T) {
 }
 
 // 双星加会《玄空秘旨》权威星组内容锚点（防止表内容被误改）。
+
 func TestXingJiaHui_Content_Anchors(t *testing.T) {
 	type want struct {
 		name string

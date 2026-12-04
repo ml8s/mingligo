@@ -13,6 +13,7 @@ import (
 // Mountain24 represents one of the 24 directional mountains (二十四山).
 // Each mountain spans 15° of the compass (360° / 24 = 15°).
 // Attribute fields are domain symbols; text is produced only at the boundary.
+
 type Mountain24 struct {
 	Index    int            `json:"index"` // 0-23, starting from 子=0°
 	Name     string         `json:"name"`  // 24山标识（查表 key，不参与运算）
@@ -24,16 +25,19 @@ type Mountain24 struct {
 }
 
 //go:embed data/mountains24.json
+
 var mountains24JSON []byte
 
 var (
 	mountains24Once sync.Once
 	mountains24Err  error
 	// Mountains24Table holds all 24 mountains in order, from 子=0° (North).
+
 	Mountains24Table [24]Mountain24
 )
 
 // Load parses the embedded 24-mountain table (idempotent, fail-closed).
+
 func Load() error {
 	mountains24Once.Do(func() {
 		var rows []struct {
@@ -73,7 +77,7 @@ func Load() error {
 				mountains24Err = fmt.Errorf("fengshui: mountain %s unknown gua %q", row.Name, row.Gua)
 				return
 			}
-			yuanLong, ok := EncodeYuanLong(row.YuanLong)
+			yuanLong, ok := encodeYuanLong(row.YuanLong)
 			if !ok {
 				mountains24Err = fmt.Errorf("fengshui: mountain %s unknown yuan_long %q", row.Name, row.YuanLong)
 				return

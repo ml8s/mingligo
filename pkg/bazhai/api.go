@@ -6,7 +6,8 @@
 //
 // Functions
 //
-//	ComputeChart(gender Gender, birthYear int) → Chart
+//	computeChartForYear(gender Gender, birthYear int) → Chart
+//	ComputeChart(standard time.Time, gender Gender) → Chart
 //	ComputeMingGua(gender Gender, birthYear int) → MingGua
 package bazhai
 
@@ -18,8 +19,9 @@ import (
 )
 
 // ComputeChart computes八宅命盘 from a 立春 birth year and gender.
-func ComputeChart(gender ganzhi.Gender, birthYear int) Chart {
-	mg := ComputeMingGua(gender, birthYear)
+
+func computeChartForYear(gender ganzhi.Gender, birthYear int) Chart {
+	mg := computeMingGua(gender, birthYear)
 	return Chart{
 		MingGua:    mg,
 		BaZhaiDirs: baZhaiDirectionsForGua(mg.Gua.Index),
@@ -27,13 +29,17 @@ func ComputeChart(gender ganzhi.Gender, birthYear int) Chart {
 	}
 }
 
-// ComputeChartAt derives the 立春 year from a standard time and
+// ComputeChart derives the 立春 year from a standard time and
 // computes the 八宅 chart. The 立春 boundary is an absolute instant, so the
 // observer's timezone does not change the year.
-func ComputeChartAt(gender ganzhi.Gender, standard time.Time) (Chart, error) {
-	ly, err := tianwen.LichunYearAt(standard)
+
+func ComputeChart(standard time.Time, gender ganzhi.Gender) (Chart, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return Chart{}, err
+	}
+	ly, err := tianwen.LichunYearFromInstant(standard)
 	if err != nil {
 		return Chart{}, err
 	}
-	return ComputeChart(gender, ly.Year), nil
+	return computeChartForYear(gender, ly.Year), nil
 }

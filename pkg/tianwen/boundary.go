@@ -8,6 +8,7 @@ import (
 )
 
 // JieQiNames are the 24 solar-term names in JieQiLongitudes order (0=立春).
+
 var JieQiNames = [24]string{
 	"立春", "雨水", "惊蛰", "春分", "清明", "谷雨",
 	"立夏", "小满", "芒种", "夏至", "小暑", "大暑",
@@ -17,15 +18,18 @@ var JieQiNames = [24]string{
 
 // Window is a half-open civil instant window [Start, End). A degenerate window
 // (End <= Start) represents an exact instant.
+
 type Window struct {
 	Start time.Time
 	End   time.Time
 }
 
 // IsPoint reports whether the window is degenerate (exact instant).
+
 func (w Window) IsPoint() bool { return !w.End.After(w.Start) }
 
 // BoundaryKind identifies a calendar boundary that can split a time window.
+
 type BoundaryKind string
 
 const (
@@ -34,17 +38,22 @@ const (
 	BoundaryDay BoundaryKind = "day"
 	// BoundarySolarDay is the midnight of the true-solar reading. It changes the
 	// 八字/六爻 day pillar (which is derived from the solar date).
+
 	BoundarySolarDay BoundaryKind = "solar_day"
 	// BoundaryShichen is a true-solar shichen boundary (odd solar hours).
+
 	BoundaryShichen BoundaryKind = "shichen"
 	// BoundarySolarTerm is a solar-term instant (交节).
+
 	BoundarySolarTerm BoundaryKind = "solar_term"
 	// BoundaryLunarYear is the lunar new year's civil midnight (正月初一) in the
 	// selected lunar reference. It changes the 紫微 year stem/branch.
+
 	BoundaryLunarYear BoundaryKind = "lunar_year"
 )
 
 // Boundary is a calendar boundary instant.
+
 type Boundary struct {
 	Kind  BoundaryKind // 边界类型
 	At    time.Time    // 边界瞬时
@@ -52,6 +61,7 @@ type Boundary struct {
 }
 
 // BoundaryOptions carries the location inputs needed by solar-frame boundaries.
+
 type BoundaryOptions struct {
 	Longitude  float64        // 出生地经度
 	Timezone   *time.Location // 输入时区（真太阳时换算与展示）；nil → CST
@@ -68,7 +78,7 @@ func (o BoundaryOptions) zone() *time.Location {
 }
 
 func (o BoundaryOptions) lunarProjector() LunarProjector {
-	basis, err := EncodeLunarBasis(string(o.LunarBasis))
+	basis, err := encodeLunarBasis(string(o.LunarBasis))
 	if err != nil {
 		basis = LunarBasisLocalAstronomical
 	}
@@ -80,7 +90,7 @@ func (o BoundaryOptions) lunarProjector() LunarProjector {
 }
 
 func (o BoundaryOptions) dayLocation() *time.Location {
-	basis, err := EncodeLunarBasis(string(o.LunarBasis))
+	basis, err := encodeLunarBasis(string(o.LunarBasis))
 	if err == nil && basis == LunarBasisOfficial {
 		return cstLocation
 	}
@@ -89,13 +99,15 @@ func (o BoundaryOptions) dayLocation() *time.Location {
 
 // AllBoundaryKinds is the union watched by subject_candidates: every boundary any
 // system cares about (see doc comment on each kind).
+
 var AllBoundaryKinds = []BoundaryKind{
 	BoundaryDay, BoundarySolarDay, BoundaryShichen, BoundarySolarTerm, BoundaryLunarYear,
 }
 
 // BoundariesInWindow returns the boundaries of the requested kinds strictly
 // inside the window (Start < At < End), sorted by instant.
-func BoundariesInWindow(w Window, kinds []BoundaryKind, opts BoundaryOptions) []Boundary {
+
+func boundariesInWindow(w Window, kinds []BoundaryKind, opts BoundaryOptions) []Boundary {
 	if !w.End.After(w.Start) {
 		return nil
 	}
@@ -105,69 +117,93 @@ func BoundariesInWindow(w Window, kinds []BoundaryKind, opts BoundaryOptions) []
 		wanted[kind] = true
 	}
 	inside := func(at time.Time) bool { return at.After(w.Start) && at.Before(w.End) }
-	var out []Boundary
 
+	var out []Boundary
 	if wanted[BoundaryDay] {
-		dayLoc := opts.dayLocation()
-		label := "午夜（当地） "
-		if dayLoc == cstLocation {
-			label = "午夜（CST） "
-		}
-		for d := midnightIn(dayLoc, w.Start); !d.After(w.End); d = d.AddDate(0, 0, 1) {
-			if inside(d) {
-				out = append(out, Boundary{Kind: BoundaryDay, At: d,
-					Label: label + d.In(dayLoc).Format("01-02 15:04")})
-			}
-		}
+		out = append(out, dayBoundaries(w, opts, inside)...)
 	}
 	if wanted[BoundaryLunarYear] {
-		projector := opts.lunarProjector()
-		year := projector.LunarAt(w.Start).Year
-		for _, lunarYear := range []int{year - 1, year, year + 1} {
-			at := LunarNewYearInstantIn(lunarYear, projector)
-			if inside(at) {
-				out = append(out, Boundary{Kind: BoundaryLunarYear, At: at,
-					Label: fmt.Sprintf("农历年界 %d年正月初一", lunarYear)})
-			}
-		}
+		out = append(out, lunarYearBoundaries(w, opts, inside)...)
 	}
 	if wanted[BoundarySolarTerm] {
-		startYear := w.Start.In(tz).Year()
-		endYear := w.End.In(tz).Year()
-		for year := startYear - 1; year <= endYear+1; year++ {
-			for i, lon := range JieQiLongitudes {
-				at := SolarTermTime(year, lon)
-				if inside(at) {
-					out = append(out, Boundary{Kind: BoundarySolarTerm, At: at,
-						Label: JieQiNames[i] + " " + at.In(tz).Format("01-02 15:04:05")})
-				}
-			}
-		}
+		out = append(out, solarTermBoundaries(w, tz, inside)...)
 	}
 	if wanted[BoundaryShichen] || wanted[BoundarySolarDay] {
-		base := midnightIn(tz, w.Start)
-		tzHours := offsetHours(tz, w.Start)
-		if wanted[BoundaryShichen] {
-			for _, at := range crossings(w, base, opts.Longitude, tzHours, 120, 60) {
-				out = append(out, Boundary{Kind: BoundaryShichen, At: at,
-					Label: "时辰界 " + at.In(tz).Format("15:04")})
-			}
+		out = append(out, cycleBoundaries(w, tz, opts, wanted)...)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].At.Before(out[j].At) })
+	return out
+}
+
+func dayBoundaries(w Window, opts BoundaryOptions, inside func(time.Time) bool) []Boundary {
+	dayLoc := opts.dayLocation()
+	label := "午夜（当地） "
+	if dayLoc == cstLocation {
+		label = "午夜（CST） "
+	}
+	var out []Boundary
+	for d := midnightIn(dayLoc, w.Start); !d.After(w.End); d = d.AddDate(0, 0, 1) {
+		if inside(d) {
+			out = append(out, Boundary{Kind: BoundaryDay, At: d,
+				Label: label + d.In(dayLoc).Format("01-02 15:04")})
 		}
-		if wanted[BoundarySolarDay] {
-			for _, at := range crossings(w, base, opts.Longitude, tzHours, 1440, 0) {
-				out = append(out, Boundary{Kind: BoundarySolarDay, At: at,
-					Label: "太阳日界 " + at.In(tz).Format("01-02 15:04")})
+	}
+	return out
+}
+
+func lunarYearBoundaries(w Window, opts BoundaryOptions, inside func(time.Time) bool) []Boundary {
+	projector := opts.lunarProjector()
+	year := projector.Lunar(w.Start).Year
+	var out []Boundary
+	for _, lunarYear := range []int{year - 1, year, year + 1} {
+		at := lunarNewYearInstantIn(lunarYear, projector)
+		if inside(at) {
+			out = append(out, Boundary{Kind: BoundaryLunarYear, At: at,
+				Label: fmt.Sprintf("农历年界 %d年正月初一", lunarYear)})
+		}
+	}
+	return out
+}
+
+func solarTermBoundaries(w Window, tz *time.Location, inside func(time.Time) bool) []Boundary {
+	startYear := w.Start.In(tz).Year()
+	endYear := w.End.In(tz).Year()
+	var out []Boundary
+	for year := startYear - 1; year <= endYear+1; year++ {
+		for i, lon := range JieQiLongitudes {
+			at := SolarTermTime(year, lon)
+			if inside(at) {
+				out = append(out, Boundary{Kind: BoundarySolarTerm, At: at,
+					Label: JieQiNames[i] + " " + at.In(tz).Format("01-02 15:04:05")})
 			}
 		}
 	}
+	return out
+}
 
-	sort.Slice(out, func(i, j int) bool { return out[i].At.Before(out[j].At) })
+func cycleBoundaries(w Window, tz *time.Location, opts BoundaryOptions, wanted map[BoundaryKind]bool) []Boundary {
+	base := midnightIn(tz, w.Start)
+	tzHours := offsetHours(tz, w.Start)
+	var out []Boundary
+	if wanted[BoundaryShichen] {
+		for _, at := range crossings(w, base, opts.Longitude, tzHours, 120, 60) {
+			out = append(out, Boundary{Kind: BoundaryShichen, At: at,
+				Label: "时辰界 " + at.In(tz).Format("15:04")})
+		}
+	}
+	if wanted[BoundarySolarDay] {
+		for _, at := range crossings(w, base, opts.Longitude, tzHours, 1440, 0) {
+			out = append(out, Boundary{Kind: BoundarySolarDay, At: at,
+				Label: "太阳日界 " + at.In(tz).Format("01-02 15:04")})
+		}
+	}
 	return out
 }
 
 // SplitWindow splits w at the given boundaries into half-open cells covering the
 // whole window. Boundaries outside (Start, End) are ignored.
-func SplitWindow(w Window, boundaries []Boundary) []Window {
+
+func splitWindow(w Window, boundaries []Boundary) []Window {
 	if !w.End.After(w.Start) {
 		return []Window{w}
 	}
@@ -199,7 +235,8 @@ func SplitWindow(w Window, boundaries []Boundary) []Window {
 
 // LunarNewYearInstantIn returns the first-day midnight of the lunar year in the
 // projector's date frame.
-func LunarNewYearInstantIn(lunarYear int, projector LunarProjector) time.Time {
+
+func lunarNewYearInstantIn(lunarYear int, projector LunarProjector) time.Time {
 	date, err := projector.DateFromLunar(LunarDate{Year: lunarYear, Month: 1, Day: 1})
 	if err != nil {
 		return time.Time{}
@@ -220,6 +257,7 @@ func offsetHours(loc *time.Location, t time.Time) float64 {
 // solarMinutesSince returns continuous true-solar minutes elapsed since base
 // (a civil midnight in the same fixed-offset zone as t). The longitude shift and
 // equation of time are applied here, exactly as in ApparentSolarFromCivil.
+
 func solarMinutesSince(t, base time.Time, longitude, timezone float64) float64 {
 	lonOffset := 4 * (longitude - 15*timezone)
 	return t.Sub(base).Minutes() + lonOffset + equationOfTime(t)
@@ -228,6 +266,7 @@ func solarMinutesSince(t, base time.Time, longitude, timezone float64) float64 {
 // crossings scans the window for instants where the solar reading crosses
 // values congruent to residue modulo modulus (shichen: odd solar hours,
 // modulus=120, residue=60; solar day: modulus=1440, residue=0).
+
 func crossings(w Window, base time.Time, longitude, timezone, modulus, residue float64) []time.Time {
 	const step = time.Minute
 	var out []time.Time
@@ -267,6 +306,7 @@ func bisectCrossing(a, b time.Time, base time.Time, longitude, timezone, residue
 
 // civilForSolarMinutes inverts solarMinutesSince: returns the civil instant
 // whose solar reading equals target (minutes since base).
+
 func civilForSolarMinutes(base time.Time, target, longitude, timezone float64) time.Time {
 	lo := base.Add(-12 * time.Hour)
 	hi := base.Add(36 * time.Hour)

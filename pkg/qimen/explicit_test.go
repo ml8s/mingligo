@@ -22,16 +22,16 @@ func TestComputeChartAtNormalizesOffset(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	method, err := ResolveMethod("", "", "", "")
+	method, err := resolveMethod("", "", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	canonical, err := ComputeChartWithMethodAt(tianwen.StandardLocalTime(atZ, loc), 116.407526, method)
+	canonical, err := ComputeChartWithMethod(tianwen.StandardLocalTime(atZ, loc), 116.407526, method)
 	if err != nil {
 		t.Fatalf("canonical chart: %v", err)
 	}
-	offset, err := ComputeChartWithMethodAt(tianwen.StandardLocalTime(atOffset, loc), 116.407526, method)
+	offset, err := ComputeChartWithMethod(tianwen.StandardLocalTime(atOffset, loc), 116.407526, method)
 	if err != nil {
 		t.Fatalf("offset chart: %v", err)
 	}

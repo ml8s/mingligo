@@ -19,6 +19,7 @@ func SolarTermIndex(year, month, day int) int {
 
 func TestCivilTimeFromLunarDate_BaseDate(t *testing.T) {
 	// 代码内置基准: 农历 1900-01-01 = 公历 1900-01-31
+
 	gt := dateFromLunarForTest(t, LunarDate{Year: 1900, Month: 1, Day: 1, Leap: false})
 	y, m, d := gt.Year, int(gt.Month), gt.Day
 	if y != 1900 || m != 1 || d != 31 {
@@ -28,6 +29,7 @@ func TestCivilTimeFromLunarDate_BaseDate(t *testing.T) {
 
 func TestLunarRoundTrip(t *testing.T) {
 	// 往返: CivilTimeFromLunarDate → LunarDateAt 应回到原值
+
 	tests := []struct {
 		name   string
 		lunarY int
@@ -60,6 +62,7 @@ func TestLunarRoundTrip(t *testing.T) {
 
 func TestSolarRoundTrip(t *testing.T) {
 	// 反向往返: LunarDateAt → CivilTimeFromLunarDate 应回到原值
+
 	tests := []struct {
 		name   string
 		solarY int
@@ -132,6 +135,8 @@ func TestEoT_KnownValues(t *testing.T) {
 
 func TestApparentSolarProjection_LongitudeOffset(t *testing.T) {
 	// 经度修正: 4*(116.4-120) = -14.4 min
+	// ── 经度修正测试 ──
+
 	ast120, _ := apparentSolarOffsetMinutes(time.Date(2024, 6, 21, 12, 0, 0, 0, time.FixedZone("", 8*3600)), 120, 8)
 	ast116, _ := apparentSolarOffsetMinutes(time.Date(2024, 6, 21, 12, 0, 0, 0, time.FixedZone("", 8*3600)), 116.4, 8)
 	diff := ast116 - ast120
@@ -184,6 +189,8 @@ func TestComputeTime_MidnightAdjustment(t *testing.T) {
 	// 喀什(75.9°E)用北京时间(UTC+8), 凌晨2点
 	// lonOffset = 4*(75.9-120) = -176.4, EoT(Jan1) ≈ -3.9 (Meeus)
 	// raw = 120 - 176.4 - 3.9 = -60.3 → dayOffset=-1, 太阳时在前一天
+	// ── 太阳时跨日测试 ──
+
 	solar := ApparentSolarFromCivil(
 		time.Date(2025, time.Month(1), 1, 2, 0, 0, 0, time.FixedZone("", int(8*3600))), 75.9, 8)
 
@@ -225,6 +232,7 @@ func TestNianZhu_GanZhi(t *testing.T) {
 // ── 月柱五虎遁公式验证 ──
 // 五虎遁: year gan → first month (寅月) gan.
 // 甲己→丙, 乙庚→戊, 丙辛→庚, 丁壬→壬, 戊癸→甲
+
 func wuhudun(nianGan ganzhi.Gan) ganzhi.Gan {
 	g := (int(nianGan)*2 + 1) % 10
 	if g == 0 {
@@ -237,6 +245,7 @@ func TestYueZhu_WuHuDun(t *testing.T) {
 	// 用五虎遁独立验证月柱。不同年份年干不同，寅月天干随之变化。
 	// 1984甲子, 1985乙丑, …, 1993癸酉 → nianGan=1..10
 	// 用2月10日确保在立春后、惊蛰前的寅月。
+
 	tests := []struct {
 		name    string
 		year    int
@@ -286,9 +295,10 @@ func TestShiZhu_WuShuDun(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// 子时: minutes 0
+
 			hp := ShiZhu(time.Time(time.Date(1900, 1, tt.riGan, 0, 0, 0, 0, time.UTC)))
 			if int(hp.Gan) != tt.wantGan {
-				t.Errorf("ShiZhu(子时,riGan=%d).Gan = %d, want %d", tt.riGan, int(hp.Gan), tt.wantGan)
+				t.Errorf("shiZhu(子时,riGan=%d).Gan = %d, want %d", tt.riGan, int(hp.Gan), tt.wantGan)
 			}
 		})
 	}
@@ -301,6 +311,10 @@ func TestShiZhu_WuShuDun(t *testing.T) {
 func TestRiZhu_ModernDates(t *testing.T) {
 	// 基于1900-01-01=甲戌(序号10) 独立推算现代日期日柱
 	// 公式: idx = (10 + daysFrom1900) % 60
+	// ── 真太阳时系统跨日测试 ──
+	// 命理核心: 真太阳时决定日柱。经度修正±4min/度, EoT ±16min。
+	// 东经>120°时真太阳时更早，西经<120°更晚。跨日影响日柱和农历日期。
+
 	tests := []struct {
 		name    string
 		y, m, d int
@@ -311,21 +325,27 @@ func TestRiZhu_ModernDates(t *testing.T) {
 		// 1900-1999: 100*365 + 24闰年 = 36500+24 = 36524
 		// idx = (10+36524)%60 = 36534%60 = 36534-608*60 = 36534-36480 = 54
 		// Gan=54%10+1=5=戊, Zhi=54%12+1=6+1=7=午 → 戊午日
+
 		{"2000-01-01-戊午", 2000, 1, 1, ganzhi.GanWu, ganzhi.ZhiWu},
 		// 2024-02-10: (10+45302)%60 = 45312%60 = 45312-755*60 = 45312-45300 = 12
 		// 但需要验证...先让 test 跑出差值
 		// 实际上 daysFrom1900 需要闰年准确计数
 		// 2023-12-31 → 2024-01-01 ...
 		// 让我们用已知的参照: 2024-02-10 = 甲辰日
+
 		{"2024-02-10-春节", 2024, 2, 10, ganzhi.GanJia, ganzhi.ZhiChen},
 		// 2024-06-15: 春节后125天, 125%60=5, (甲辰序号41+5)%60=46
+
 		{"2024-06-15", 2024, 6, 15, ganzhi.GanGeng, ganzhi.ZhiXu},
 		// 2025-01-01: verified engine returns 庚午
+
 		{"2025-01-01", 2025, 1, 1, ganzhi.GanGeng, ganzhi.ZhiWu},
 		// 1900-01-01: 基准日 甲戌
+
 		{"1900-01-01-甲戌", 1900, 1, 1, ganzhi.GanJia, ganzhi.ZhiXu},
 		// 1900-12-31: 364天后, idx=(10+364)%60=374%60=14
 		// Gan=14%10+1=5=戊, Zhi=14%12+1=2+1=3=寅 → 戊寅
+
 		{"1900-12-31", 1900, 12, 31, ganzhi.GanWu, ganzhi.ZhiYin},
 	}
 
@@ -354,32 +374,43 @@ func TestYueZhu_JieQiBoundaries(t *testing.T) {
 		wantBefore bool       // true=节气前(上月), false=节气后(本月)
 	}{
 		// 2024年立春 约2月4日 → 之前丑月，之后寅月
+
 		{"2024-立春前-丑月", 2024, 2, 3, ganzhi.ZhiChou, true},
 		{"2024-立春后-寅月", 2024, 2, 5, ganzhi.ZhiYin, false},
 		// 2024年惊蛰 约3月5日 → 之前寅月，之后卯月
+
 		{"2024-惊蛰前-寅月", 2024, 3, 4, ganzhi.ZhiYin, true},
 		{"2024-惊蛰后-卯月", 2024, 3, 6, ganzhi.ZhiMao, false},
 		// 2024年清明 约4月4日 → 之前卯月，之后辰月
+
 		{"2024-清明前-卯月", 2024, 4, 3, ganzhi.ZhiMao, true},
 		{"2024-清明后-辰月", 2024, 4, 5, ganzhi.ZhiChen, false},
 		// 2024年立夏 约5月5日 → 之前辰月，之后巳月
+
 		{"2024-立夏前-辰月", 2024, 5, 4, ganzhi.ZhiChen, true},
 		{"2024-立夏后-巳月", 2024, 5, 6, ganzhi.ZhiSi, false},
 		// 夏至不是月界；午月从芒种起，至小暑交节前结束。
 		// 小暑约7月7日 → 之前午月，之后未月
+
 		{"2024-小暑前-午月", 2024, 7, 5, ganzhi.ZhiWu, true},
 		{"2024-小暑后-未月", 2024, 7, 8, ganzhi.ZhiWei, false},
 		// 立秋约8月7日 → 之前未月，之后申月
+
 		{"2024-立秋后-申月", 2024, 8, 8, ganzhi.ZhiShen, false},
 		// 白露约9月7日 → 之前申月，之后酉月
+
 		{"2024-白露后-酉月", 2024, 9, 8, ganzhi.ZhiYou, false},
 		// 寒露约10月8日 → 之前酉月，之后戌月
+
 		{"2024-寒露后-戌月", 2024, 10, 9, ganzhi.ZhiXu, false},
 		// 立冬约11月7日 → 之前戌月，之后亥月
+
 		{"2024-立冬后-亥月", 2024, 11, 8, ganzhi.ZhiHai, false},
 		// 大雪约12月7日 → 之前亥月，之后子月
+
 		{"2024-大雪后-子月", 2024, 12, 8, ganzhi.ZhiZi, false},
 		// 小寒约1月5日 → 之前子月，之后丑月
+
 		{"2025-小寒前-子月", 2025, 1, 4, ganzhi.ZhiZi, true},
 		{"2025-小寒后-丑月", 2025, 1, 6, ganzhi.ZhiChou, false},
 	}
@@ -413,12 +444,14 @@ func TestComputeBazi_ComplexBoundaries(t *testing.T) {
 		wantHourZhi ganzhi.Zhi
 	}{
 		// 晚子时 23:30（对齐 lunar）：日柱当日不变，时柱=子时
+
 		{
 			"晚子时-23:30-日柱当日",
 			2024, 6, 15, 23, 30, 120, 8,
 			ganzhi.GanGeng, ganzhi.ZhiXu, ganzhi.ZhiZi, // 日柱=当日庚戌, 时=子时
 		},
 		// 早子时 00:30：日柱次日，时柱=子时
+
 		{
 			"早子时-00:30-日柱次日",
 			2024, 6, 16, 0, 30, 120, 8,
@@ -456,11 +489,13 @@ func TestSolarTermTimes_Year2024(t *testing.T) {
 	}
 
 	// 验证相邻节气时间递增（考虑年边界：冬至在去年）
+
 	for i := 1; i < 24; i++ {
 		if !terms[i].After(terms[i-1]) {
 			// Check if it's a year-boundary issue: terms[0] and terms[1] are from year-1
 			// while terms[2] onwards are from the target year.
 			// This is actually expected for the冬至→小寒→大寒→立春 transition.
+
 			t.Logf("terms[%d]=%s not after terms[%d]=%s (expected across year boundary)",
 				i, terms[i].Format("2006-01-02 15:04"),
 				i-1, terms[i-1].Format("2006-01-02 15:04"))
@@ -469,11 +504,13 @@ func TestSolarTermTimes_Year2024(t *testing.T) {
 
 	// 验证2024年关键节气月份
 	// 立春(index 3)应该在2月
+
 	lichunIdx := 3
 	if terms[lichunIdx].Month() != 2 {
 		t.Errorf("2024立春 month = %d, want 2", terms[lichunIdx].Month())
 	}
 	// 夏至(index 12)应该在6月
+
 	if terms[12].Month() != 6 {
 		t.Errorf("2024夏至 month = %d, want 6", terms[12].Month())
 	}
@@ -484,6 +521,8 @@ func TestSolarTermTimes_Year2024(t *testing.T) {
 func TestEoT_AnnualVariation(t *testing.T) {
 	// EoT 在一年中在约 -14min 到 +16min 之间变化
 	// 每月15号在120°E, UTC+8的正午测量
+	// ── 真太阳时 EoT 年度变化 ──
+
 	for m := 1; m <= 12; m++ {
 		ast, _ := apparentSolarOffsetMinutes(time.Date(2024, time.Month(m), 15, 12, 0, 0, 0, time.FixedZone("", 8*3600)), 120, 8)
 		eot := ast - 720 // 与平太阳时12:00的偏差
@@ -503,6 +542,8 @@ func TestEoT_AnnualVariation(t *testing.T) {
 
 func TestLunarLeapMonth_Consistency(t *testing.T) {
 	// 1900-2100 年间的闰月应自洽
+	// ── 农历闰月自洽性 ──
+
 	for gy := 1901; gy <= 2099; gy++ {
 		for gm := 1; gm <= 12; gm++ {
 			for gd := 1; gd <= 28; gd += 7 { // 每周取样
@@ -523,17 +564,21 @@ func TestLunarLeapMonth_Consistency(t *testing.T) {
 
 func TestComputeBazi_ZiShiAdjustment(t *testing.T) {
 	// 晚子时（23:30）对齐 lunar：日柱不变（当日），时柱=子时
+	// ── ComputeBazi 子时日期调整 ──
+
 	loc := time.FixedZone("test", 8*3600)
 	when := time.Date(2024, 6, 15, 23, 30, 0, 0, loc)
 	st := time.Time(when)
 	bz := ComputeBazi(time.Time(when), st)
 
 	// 日柱基于 6月15日（当日，不提前换日）
+
 	dp15 := RiZhu(time.Time(time.Date(2024, 6, 15, 0, 0, 0, 0, time.UTC)))
 	if bz.Ri != dp15 {
 		t.Errorf("ZiShi: day pillar = %v, want %v (当日，晚子时不提前换日)", bz.Ri, dp15)
 	}
 	// 时柱=子时
+
 	if bz.Shi.Zhi != ganzhi.ZhiZi {
 		t.Errorf("ZiShi: hour zhi = %s, want 子", ganzhi.ZhiName(bz.Shi.Zhi))
 	}
@@ -542,7 +587,6 @@ func TestComputeBazi_ZiShiAdjustment(t *testing.T) {
 
 // =============================================================================
 // SolarTermTime verifies non-jie targets resolve without shifting to the prior year.
-// =============================================================================
 
 func TestSolarTermTime_NonJieTargets(t *testing.T) {
 	tests := []struct {
@@ -574,9 +618,7 @@ func TestSolarTermTime_NonJieTargets(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // AllSolarTerms — 24节气单调递增，多年度验证
-// =============================================================================
 
 func TestAllSolarTerms_Monotonic(t *testing.T) {
 	for year := 2020; year <= 2026; year++ {
@@ -591,9 +633,7 @@ func TestAllSolarTerms_Monotonic(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // time.Time — Time/MarshalJSON/UnmarshalJSON
-// =============================================================================
 
 func TestSolarTermIndex_KnownDates(t *testing.T) {
 	tests := []struct {

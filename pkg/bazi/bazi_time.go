@@ -10,6 +10,7 @@ import (
 
 // LiuRiTime is the resolved day-level time for 流日: a civil date and its
 // day pillar. Computation consumes this value; it must not re-derive the date.
+
 type LiuRiTime struct {
 	Standard     time.Time      `json:"-"`
 	Location     *time.Location `json:"-"`
@@ -20,10 +21,11 @@ type LiuRiTime struct {
 	RiZhi        ganzhi.Zhi     `json:"ri_zhi"`
 }
 
-// ResolveLiuRiTime resolves the day pillar of a civil date. The day pillar is
+// resolveLiuRiTime resolves the day pillar of a civil date. The day pillar is
 // the almanac day pillar of that date; apparent-solar-time boundaries belong to
 // 流时, not to the day-level projection.
-func ResolveLiuRiTime(date tianwen.Date) (LiuRiTime, error) {
+
+func resolveLiuRiTimeForDate(date tianwen.Date) (LiuRiTime, error) {
 	if err := date.Validate(); err != nil {
 		return LiuRiTime{}, err
 	}
@@ -36,10 +38,14 @@ func ResolveLiuRiTime(date tianwen.Date) (LiuRiTime, error) {
 	}, nil
 }
 
-// ResolveLiuRiTimeAt resolves the day pillar for a standard time. The day
+// resolveLiuRiTime resolves the day pillar for a standard time. The day
 // pillar uses the local LAST date; StandardDate is echoed for
 // audit. The observer's local date is not substituted for the LAST date.
-func ResolveLiuRiTimeAt(standard time.Time, loc *time.Location, longitude float64) (LiuRiTime, error) {
+
+func resolveLiuRiTime(standard time.Time, loc *time.Location, longitude float64) (LiuRiTime, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return LiuRiTime{}, err
+	}
 	if longitude < -180 || longitude > 180 {
 		return LiuRiTime{}, fmt.Errorf("liuri: longitude must be within [-180,180], got %v", longitude)
 	}
@@ -54,7 +60,7 @@ func ResolveLiuRiTimeAt(standard time.Time, loc *time.Location, longitude float6
 		Location:     loc,
 		Longitude:    longitude,
 		Date:         lastDate,
-		StandardDate: tianwen.StandardDateAt(standard, loc),
+		StandardDate: tianwen.StandardDate(standard, loc),
 		RiGan:        pillar.Gan,
 		RiZhi:        pillar.Zhi,
 	}, nil
@@ -62,9 +68,10 @@ func ResolveLiuRiTimeAt(standard time.Time, loc *time.Location, longitude float6
 
 // NextLiuRiTime returns the next day's resolved time. Standard-time values use
 // the next apparent-solar day; date-based values advance by one civil date.
-func NextLiuRiTime(t LiuRiTime) (LiuRiTime, error) {
+
+func nextLiuRiTime(t LiuRiTime) (LiuRiTime, error) {
 	if t.Standard.IsZero() {
-		return ResolveLiuRiTime(t.Date.AddDays(1))
+		return resolveLiuRiTimeForDate(t.Date.AddDays(1))
 	}
 	if t.Location == nil {
 		return LiuRiTime{}, fmt.Errorf("liuri: location is required for series")
@@ -73,30 +80,35 @@ func NextLiuRiTime(t LiuRiTime) (LiuRiTime, error) {
 	if err != nil {
 		return LiuRiTime{}, fmt.Errorf("liuri: %w", err)
 	}
-	return ResolveLiuRiTimeAt(next, t.Location, t.Longitude)
+	return resolveLiuRiTime(next, t.Location, t.Longitude)
 }
 
 // LiuNianTime is the resolved year-level time for 流年. Start is the 立春
 // civil date of the year; End is the next 立春 date (exclusive).
+
 type LiuNianTime struct {
-	LichunYear   int          `json:"lichun_year"`
-	NianGan      ganzhi.Gan   `json:"nian_gan"`
-	NianZhi      ganzhi.Zhi   `json:"nian_zhi"`
-	Start        tianwen.Date `json:"start"`
-	End          tianwen.Date `json:"end"`
-	StartInstant time.Time    `json:"-"`
-	BoundaryDay  bool         `json:"boundary_day"`
+	Standard     time.Time      `json:"-"`
+	Location     *time.Location `json:"-"`
+	LichunYear   int            `json:"lichun_year"`
+	NianGan      ganzhi.Gan     `json:"nian_gan"`
+	NianZhi      ganzhi.Zhi     `json:"nian_zhi"`
+	Start        tianwen.Date   `json:"start"`
+	End          tianwen.Date   `json:"end"`
+	StartInstant time.Time      `json:"-"`
+	BoundaryDay  bool           `json:"boundary_day"`
 }
 
-// ResolveLiuNianTime resolves the 立春 year containing date and its year
+// resolveLiuNianTime resolves the 立春 year containing date and its year
 // pillar. The 立春 boundary date belongs to the new year.
-func ResolveLiuNianTime(date tianwen.Date) (LiuNianTime, error) {
+
+func resolveLiuNianTimeForDate(date tianwen.Date) (LiuNianTime, error) {
 	ly, err := tianwen.LichunYearOf(date)
 	if err != nil {
 		return LiuNianTime{}, err
 	}
 	// The year pillar is constant inside the resolved 立春 year; the mid-year
 	// The standard time is only an implementation detail of NianZhu.
+
 	pillar := tianwen.NianZhu(tianwen.NewDate(ly.Year, 6, 15).Time())
 	return LiuNianTime{
 		LichunYear:   ly.Year,
@@ -111,66 +123,82 @@ func ResolveLiuNianTime(date tianwen.Date) (LiuNianTime, error) {
 
 // LiuYueTime is the resolved month-level time for 流月. JieqiMonth is 1=寅 ..
 // 12=丑; Start is the 节 civil date and End is the next 节 date (exclusive).
+
 type LiuYueTime struct {
-	Date         tianwen.Date `json:"date"`
-	LichunYear   int          `json:"lichun_year"`
-	JieqiMonth   int          `json:"jieqi_month"`
-	YueGan       ganzhi.Gan   `json:"yue_gan"`
-	YueZhi       ganzhi.Zhi   `json:"yue_zhi"`
-	Start        tianwen.Date `json:"start"`
-	End          tianwen.Date `json:"end"`
-	StartInstant time.Time    `json:"-"`
-	EndInstant   time.Time    `json:"-"`
-	BoundaryDay  bool         `json:"boundary_day"`
+	Standard     time.Time      `json:"-"`
+	Location     *time.Location `json:"-"`
+	Date         tianwen.Date   `json:"date"`
+	LichunYear   int            `json:"lichun_year"`
+	JieqiMonth   int            `json:"jieqi_month"`
+	YueGan       ganzhi.Gan     `json:"yue_gan"`
+	YueZhi       ganzhi.Zhi     `json:"yue_zhi"`
+	Start        tianwen.Date   `json:"start"`
+	End          tianwen.Date   `json:"end"`
+	StartInstant time.Time      `json:"-"`
+	EndInstant   time.Time      `json:"-"`
+	BoundaryDay  bool           `json:"boundary_day"`
 }
 
-// ResolveLiuNianTimeAt resolves the 立春 year containing a standard time.
+// resolveLiuNianTime resolves the 立春 year containing a standard time.
 // The year boundary is compared as an instant; Start/End are local dates.
-func ResolveLiuNianTimeAt(standard time.Time, loc *time.Location) (LiuNianTime, error) {
+
+func resolveLiuNianTime(standard time.Time, loc *time.Location) (LiuNianTime, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return LiuNianTime{}, err
+	}
 	if loc == nil {
 		loc = time.UTC
 	}
-	ly, err := tianwen.LichunYearAt(standard)
+	ly, err := tianwen.LichunYearFromInstant(standard)
 	if err != nil {
 		return LiuNianTime{}, err
 	}
 	pillar := tianwen.NianZhu(tianwen.NewDate(ly.Year, 6, 15).Time())
-	start := tianwen.StandardDateAt(ly.Start, loc)
-	end := tianwen.StandardDateAt(ly.End, loc)
+	start := tianwen.StandardDate(ly.Start, loc)
+	end := tianwen.StandardDate(ly.End, loc)
 	return LiuNianTime{
+		Standard:     standard,
+		Location:     loc,
 		LichunYear:   ly.Year,
 		NianGan:      pillar.Gan,
 		NianZhi:      pillar.Zhi,
 		Start:        start,
 		End:          end,
 		StartInstant: ly.Start,
-		BoundaryDay:  tianwen.StandardDateAt(standard, loc) == start,
+		BoundaryDay:  tianwen.StandardDate(standard, loc) == start,
 	}, nil
 }
 
-// NextLiuNianTimeAt returns the next 立春 year's resolved time from an
+// nextLiuNianTime returns the next 立春 year's resolved time from an
 // standard-time resolved period.
-func NextLiuNianTimeAt(t LiuNianTime, loc *time.Location) (LiuNianTime, error) {
-	return ResolveLiuNianTimeAt(tianwen.SolarTermTime(t.LichunYear+1, 315), loc)
+
+func nextLiuNianTime(t LiuNianTime, loc *time.Location) (LiuNianTime, error) {
+	return resolveLiuNianTime(tianwen.SolarTermTime(t.LichunYear+1, 315), loc)
 }
 
-// ResolveLiuYueTimeAt resolves the solar-term month containing an absolute
+// resolveLiuYueTime resolves the solar-term month containing an absolute
 // standard time. The 节 boundary is compared as an instant; dates are local.
-func ResolveLiuYueTimeAt(standard time.Time, loc *time.Location) (LiuYueTime, error) {
+
+func resolveLiuYueTime(standard time.Time, loc *time.Location) (LiuYueTime, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return LiuYueTime{}, err
+	}
 	if loc == nil {
 		loc = time.UTC
 	}
-	window, err := tianwen.JieqiMonthAt(standard, loc)
+	window, err := tianwen.JieqiMonth(standard, loc)
 	if err != nil {
 		return LiuYueTime{}, err
 	}
-	nian, err := ResolveLiuNianTimeAt(standard, loc)
+	nian, err := resolveLiuNianTime(standard, loc)
 	if err != nil {
 		return LiuYueTime{}, err
 	}
 	pillar := tianwen.YueZhuFromYearGan(nian.NianGan, window.Index)
 	return LiuYueTime{
-		Date:         tianwen.StandardDateAt(standard, loc),
+		Standard:     standard,
+		Location:     loc,
+		Date:         tianwen.StandardDate(standard, loc),
 		LichunYear:   nian.LichunYear,
 		JieqiMonth:   window.Index + 1,
 		YueGan:       pillar.Gan,
@@ -183,14 +211,16 @@ func ResolveLiuYueTimeAt(standard time.Time, loc *time.Location) (LiuYueTime, er
 	}, nil
 }
 
-// NextLiuYueTimeAt returns the next solar-term month from a standard-time
+// nextLiuYueTime returns the next solar-term month from a standard-time
 // resolved period.
-func NextLiuYueTimeAt(t LiuYueTime, loc *time.Location) (LiuYueTime, error) {
-	return ResolveLiuYueTimeAt(t.EndInstant, loc)
+
+func nextLiuYueTime(t LiuYueTime, loc *time.Location) (LiuYueTime, error) {
+	return resolveLiuYueTime(t.EndInstant, loc)
 }
 
 // LiuShiTime is the resolved hour-level time for 流时. Standard, Location and
 // Longitude are retained so the series can advance one hour at a time.
+
 type LiuShiTime struct {
 	Standard     time.Time      `json:"-"`
 	Location     *time.Location `json:"-"`
@@ -203,10 +233,14 @@ type LiuShiTime struct {
 	LateZi       bool           `json:"-"` // 真太阳 23:00-24:00，日柱按次日
 }
 
-// ResolveLiuShiTime derives the LAST hour pillar for a standard time. The hour
+// resolveLiuShiTime derives the LAST hour pillar for a standard time. The hour
 // gan follows 五鼠遁; the late 子时 (23:00-24:00 LAST) uses the next day's day
 // gan, matching the repository's zi_shi_rule.
-func ResolveLiuShiTime(standard time.Time, loc *time.Location, longitude float64) (LiuShiTime, error) {
+
+func resolveLiuShiTime(standard time.Time, loc *time.Location, longitude float64) (LiuShiTime, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return LiuShiTime{}, err
+	}
 	if longitude < -180 || longitude > 180 {
 		return LiuShiTime{}, fmt.Errorf("liushi: longitude must be within [-180,180], got %v", longitude)
 	}
@@ -215,7 +249,7 @@ func ResolveLiuShiTime(standard time.Time, loc *time.Location, longitude float64
 	}
 
 	last := tianwen.ApparentSolarFromStandard(standard, longitude)
-	standardDate := tianwen.StandardDateAt(standard, loc)
+	standardDate := tianwen.StandardDate(standard, loc)
 	lastDate := tianwen.DateOf(last)
 	shichen := tianwen.ShichenOf(last)
 
@@ -243,7 +277,8 @@ func ResolveLiuShiTime(standard time.Time, loc *time.Location, longitude float64
 }
 
 // NextLiuShiTime advances one apparent-solar 时辰.
-func NextLiuShiTime(t LiuShiTime) (LiuShiTime, error) {
+
+func nextLiuShiTime(t LiuShiTime) (LiuShiTime, error) {
 	if t.Location == nil {
 		return LiuShiTime{}, fmt.Errorf("liushi: location is required for series")
 	}
@@ -251,5 +286,5 @@ func NextLiuShiTime(t LiuShiTime) (LiuShiTime, error) {
 	if err != nil {
 		return LiuShiTime{}, fmt.Errorf("liushi: %w", err)
 	}
-	return ResolveLiuShiTime(next, t.Location, t.Longitude)
+	return resolveLiuShiTime(next, t.Location, t.Longitude)
 }

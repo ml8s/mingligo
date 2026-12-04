@@ -13,7 +13,7 @@ func chartForTest() Chart {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	return ComputeChart(stgt, st)
+	return ComputeChartForYear(stgt, st)
 }
 
 func TestParseYongShen(t *testing.T) {
@@ -55,7 +55,7 @@ func TestYongShenSpiritNameMatchesCurrentChart(t *testing.T) {
 	if yangChart.Board.YinDun {
 		t.Fatal("first fixture must be an Yang Dun chart")
 	}
-	yinChart := ComputeChart(time.Time(time.Date(2026, 6, 28, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))), tianwen.ApparentSolarFromCivil(
+	yinChart := ComputeChartForYear(time.Time(time.Date(2026, 6, 28, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))), tianwen.ApparentSolarFromCivil(
 		time.Date(2026, 6, 28, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	))

@@ -4,6 +4,7 @@ import "fmt"
 
 // JianChu is the closed set of the twelve 建除 day gods. The symbol value is
 // its stable display text, so it crosses the output boundary unchanged.
+
 type JianChu string
 
 const (
@@ -28,10 +29,12 @@ var jianChuAll = [...]JianChu{
 }
 
 // DecodeJianChu is the authoritative symbol-to-text mapping.
-func DecodeJianChu(jc JianChu) string { return string(jc) }
+
+func decodeJianChu(jc JianChu) string { return string(jc) }
 
 // EncodeJianChu converts display text into the closed symbol set.
-func EncodeJianChu(s string) (JianChu, error) {
+
+func encodeJianChu(s string) (JianChu, error) {
 	for _, jc := range jianChuAll {
 		if string(jc) == s {
 			return jc, nil
@@ -40,4 +43,4 @@ func EncodeJianChu(s string) (JianChu, error) {
 	return "", fmt.Errorf("huangli: unknown jianchu %q", s)
 }
 
-func (jc JianChu) String() string { return DecodeJianChu(jc) }
+func (jc JianChu) String() string { return decodeJianChu(jc) }

@@ -10,6 +10,7 @@ import (
 
 // TestMonthWangShuai verifies 旺相休囚死 classification.
 // Rules: 同我者旺, 月建生爻→相, 爻生月建→休, 爻克月建→囚, 月建克爻→死
+
 func TestWangShuaiOf(t *testing.T) {
 	tests := []struct {
 		name    string
@@ -18,6 +19,7 @@ func TestWangShuaiOf(t *testing.T) {
 		want    ganzhi.WangShuai
 	}{
 		// 月建寅(木)
+
 		{"寅月同木→旺", ganzhi.ZhiYin, ganzhi.ZhiYin, ganzhi.WSWang}, // 寅木=寅木 → 旺
 		{"寅月生火→相", ganzhi.ZhiSi, ganzhi.ZhiYin, ganzhi.WSXiang}, // 木生火,巳=火 → 相
 		{"寅月水生→休", ganzhi.ZhiZi, ganzhi.ZhiYin, ganzhi.WSXiu},   // 水生木,子=水 → 休
@@ -25,6 +27,7 @@ func TestWangShuaiOf(t *testing.T) {
 		{"寅月克土→死", ganzhi.ZhiChen, ganzhi.ZhiYin, ganzhi.WSSi},  // 木克土,辰=土 → 死
 
 		// 月建午(火)
+
 		{"午月同火→旺", ganzhi.ZhiWu, ganzhi.ZhiWu, ganzhi.WSWang},
 		{"午月生土→相", ganzhi.ZhiChen, ganzhi.ZhiWu, ganzhi.WSXiang}, // 火生土
 		{"午月木生→休", ganzhi.ZhiMao, ganzhi.ZhiWu, ganzhi.WSXiu},    // 木生火
@@ -32,6 +35,7 @@ func TestWangShuaiOf(t *testing.T) {
 		{"午月克金→死", ganzhi.ZhiYou, ganzhi.ZhiWu, ganzhi.WSSi},     // 火克金
 
 		// 月建申(金)
+
 		{"申月同金→旺", ganzhi.ZhiShen, ganzhi.ZhiShen, ganzhi.WSWang},
 		{"申月生水→相", ganzhi.ZhiZi, ganzhi.ZhiShen, ganzhi.WSXiang}, // 金生水
 		{"申月土生→休", ganzhi.ZhiChen, ganzhi.ZhiShen, ganzhi.WSXiu}, // 土生金
@@ -39,6 +43,7 @@ func TestWangShuaiOf(t *testing.T) {
 		{"申月克木→死", ganzhi.ZhiYin, ganzhi.ZhiShen, ganzhi.WSSi},   // 金克木
 
 		// 月建亥(水)
+
 		{"亥月同水→旺", ganzhi.ZhiHai, ganzhi.ZhiHai, ganzhi.WSWang},
 		{"亥月生木→相", ganzhi.ZhiYin, ganzhi.ZhiHai, ganzhi.WSXiang}, // 水生木
 		{"亥月金生→休", ganzhi.ZhiShen, ganzhi.ZhiHai, ganzhi.WSXiu},  // 金生水
@@ -59,6 +64,7 @@ func TestWangShuaiOf(t *testing.T) {
 }
 
 // TestChongZhi verifies 六冲 zhi pairs.
+
 func TestChongZhi(t *testing.T) {
 	tests := []struct {
 		z    ganzhi.Zhi
@@ -90,8 +96,10 @@ func TestChongZhi(t *testing.T) {
 }
 
 // TestInvertDongYao verifies correct bit-flip for each line position.
+
 func TestInvertDongYao(t *testing.T) {
 	// 乾为天: all yang lines.
+
 	qianYao := [6]YaoType{ShaoYang, ShaoYang, ShaoYang, ShaoYang, ShaoYang, ShaoYang}
 	qianBin := yaosToBin(qianYao)        // 63
 	qianGua := binaryToGuaTable[qianBin] // guaTable index for 乾为天 = 0
@@ -131,6 +139,7 @@ func TestInvertDongYao(t *testing.T) {
 }
 
 // TestYaosToGua verifies yaosToGua maps to correct guaTable entry.
+
 func TestYaosToGua(t *testing.T) {
 	tests := []struct {
 		name string
@@ -157,6 +166,7 @@ func TestYaosToGua(t *testing.T) {
 }
 
 // TestDongYaoDetection verifies detecting changing lines.
+
 func TestDongYaoDetection(t *testing.T) {
 	yaos := [6]YaoType{ShaoYang, LaoYin, ShaoYang, LaoYang, ShaoYin, ShaoYin}
 	dy := dongYao(yaos)
@@ -170,8 +180,10 @@ func TestDongYaoDetection(t *testing.T) {
 
 // TestComputeLiuQin verifies六亲 classification.
 // Rule: 同我兄弟, 我生子孙, 生我父母, 我克妻财, 克我官鬼
+
 func TestComputeLiuQin(t *testing.T) {
 	// Palace = 乾宫(金), element = 金
+
 	palaceElem := ganzhi.WxJin
 	tests := []struct {
 		name     string
@@ -190,18 +202,21 @@ func TestComputeLiuQin(t *testing.T) {
 			got := computeLiuQin(tt.lineElem, palaceElem)
 			if got != tt.want {
 				t.Errorf("computeLiuQin(%s,%s) = %s, want %s",
-					tt.lineElem.String(), palaceElem.String(), DecodeLiuQin(got), DecodeLiuQin(tt.want))
+					tt.lineElem.String(), palaceElem.String(), decodeLiuQin(got), decodeLiuQin(tt.want))
 			}
 		})
 	}
 }
 
 // TestComputeChart_Smoke uses fixed yaos for deterministic verification.
+
 func TestComputeChart_Smoke(t *testing.T) {
 	// 2000-01-01 12:00:00 CST
+
 	when := time.Date(2000, 1, 1, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))
 	st := time.Time(when)
 	// All ShaoYang → 乾为天, no changing lines.
+
 	chart := computeChartFromTimes(time.Time(when), st, YongShiYao, [6]int{7, 7, 7, 7, 7, 7})
 
 	if chart.Name != "乾为天" {
@@ -214,10 +229,12 @@ func TestComputeChart_Smoke(t *testing.T) {
 		t.Errorf("expected no dongYao, got %v", chart.DongYao)
 	}
 	// 世爻 should be at position 6 for 乾为天.
+
 	if chart.YongShen.Position != 6 {
 		t.Errorf("expected shiYao at 6, got %d", chart.YongShen.Position)
 	}
 	// All lines should have旺衰 set.
+
 	for i := 0; i < 6; i++ {
 		if chart.WangShuai[i].String() == "" {
 			t.Errorf("line %d: empty wangshuai", i+1)
@@ -227,7 +244,6 @@ func TestComputeChart_Smoke(t *testing.T) {
 
 // =============================================================================
 // LiuQin.String — 六亲名称
-// =============================================================================
 
 func TestLiuQin_String(t *testing.T) {
 	tests := []struct {
@@ -244,16 +260,14 @@ func TestLiuQin_String(t *testing.T) {
 		{LiuQin(100), "?"},
 	}
 	for _, tt := range tests {
-		got := DecodeLiuQin(tt.q)
+		got := decodeLiuQin(tt.q)
 		if got != tt.want {
 			t.Errorf("LiuQin(%d).String() = %s, want %s", int(tt.q), got, tt.want)
 		}
 	}
 }
 
-// =============================================================================
 // LiuShou.String — 六兽名称
-// =============================================================================
 
 func TestLiuShou_String(t *testing.T) {
 	tests := []struct {
@@ -271,16 +285,14 @@ func TestLiuShou_String(t *testing.T) {
 		{LiuShou(100), "?"},
 	}
 	for _, tt := range tests {
-		got := DecodeLiuShou(tt.l)
+		got := decodeLiuShou(tt.l)
 		if got != tt.want {
 			t.Errorf("LiuShou(%d).String() = %s, want %s", int(tt.l), got, tt.want)
 		}
 	}
 }
 
-// =============================================================================
 // shakeCoins — 随机摇卦 (固定种子)
-// =============================================================================
 
 func TestShakeCoins_Deterministic(t *testing.T) {
 	rng := rand.New(rand.NewSource(42))
@@ -292,6 +304,7 @@ func TestShakeCoins_Deterministic(t *testing.T) {
 		}
 	}
 	// Verify reproducibility.
+
 	rng2 := rand.New(rand.NewSource(42))
 	yaos2 := shakeCoins(rng2)
 	if yaos != yaos2 {
@@ -299,9 +312,7 @@ func TestShakeCoins_Deterministic(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // yongShenToLiuQin — 用神到六亲映射
-// =============================================================================
 
 func TestYongShenToLiuQin_All(t *testing.T) {
 	tests := []struct {
@@ -320,14 +331,12 @@ func TestYongShenToLiuQin_All(t *testing.T) {
 		got := yongShenToLiuQin(tt.ys)
 		if got != tt.want {
 			t.Errorf("yongShenToLiuQin(%s) = %s, want %s",
-				DecodeYongShen(tt.ys), DecodeLiuQin(got), DecodeLiuQin(tt.want))
+				DecodeYongShen(tt.ys), decodeLiuQin(got), decodeLiuQin(tt.want))
 		}
 	}
 }
 
-// =============================================================================
 // ordinal — 爻位名称
-// =============================================================================
 
 func TestOrdinal(t *testing.T) {
 	tests := []struct {
@@ -345,9 +354,7 @@ func TestOrdinal(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // findShiYao — 找世爻
-// =============================================================================
 
 func TestFindShiYao_Found(t *testing.T) {
 	p := &Chart{
@@ -373,9 +380,7 @@ func TestFindShiYao_NotFound(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // findYongShen — 用神查找 (ben卦 + 变卦路径)
-// =============================================================================
 
 func TestFindYongShen_InBenGua(t *testing.T) {
 	p := &Chart{
@@ -392,6 +397,7 @@ func TestFindYongShen_InBenGua(t *testing.T) {
 		t.Errorf("findYongShen(YongQiCai) = %d, want 2", got)
 	}
 	// YongShiYao with no shiYao → findShiYao returns 0.
+
 	if got := p.findYongShen(YongShiYao); got != 0 {
 		t.Errorf("findYongShen(YongShiYao) = %d, want 0", got)
 	}
@@ -437,14 +443,15 @@ func TestFindYongShen_NotFound(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // findFuShen — 伏神查找
-// =============================================================================
 
 func TestFindFuShen_Found(t *testing.T) {
 	// 天风姤 (乾宫, guaIndex=1, PalaceIdx=0)
 	// 本宫卦 乾为天: 子水→子孙, 寅木→妻财, 辰土→父母, 午火→官鬼, 申金→兄弟, 戌土→父母
 	// 搜索 父母 → 第一个匹配是 line 3 (辰)
+	// =============================================================================
+	// findFuShen — 伏神查找
+
 	p := &Chart{BenGua: 1} // 天风姤, PalaceIdx=0
 	fs := p.findFuShen(YongFumu)
 	if fs == nil {
@@ -454,7 +461,7 @@ func TestFindFuShen_Found(t *testing.T) {
 		t.Errorf("Position = %d, want 3", fs.Position)
 	}
 	if fs.LiuQin != QinFumu {
-		t.Errorf("LiuQin = %s, want 父母", DecodeLiuQin(fs.LiuQin))
+		t.Errorf("LiuQin = %s, want 父母", decodeLiuQin(fs.LiuQin))
 	}
 	if fs.Zhi != ganzhi.ZhiChen {
 		t.Errorf("Zhi = %s, want 辰", fs.Zhi)
@@ -463,6 +470,7 @@ func TestFindFuShen_Found(t *testing.T) {
 
 func TestFindFuShen_DifferentTarget(t *testing.T) {
 	// 天风姤 (乾宫), search for 官鬼 → base line 4 (午火, 火克金=官鬼)
+
 	p := &Chart{BenGua: 1}
 	fs := p.findFuShen(YongGuanGui)
 	if fs == nil {
@@ -476,9 +484,7 @@ func TestFindFuShen_DifferentTarget(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // TimingCandidates — 应期候选（完整路径）
-// =============================================================================
 
 func TestTimingCandidates_MovingYongShenUsesValueCandidate(t *testing.T) {
 	when := time.Date(2000, 1, 1, 12, 0, 0, 0, time.FixedZone("CST", 8))
@@ -511,9 +517,7 @@ func TestTimingCandidates_HiddenYongShenUsesFlyingClash(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ComputeChart — 随机摇卦路径 (先 Qigua 再装卦)
-// =============================================================================
 
 func TestComputeChart_RandomShake(t *testing.T) {
 	when := time.Date(2000, 6, 15, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))
@@ -534,6 +538,7 @@ func TestComputeChart_RandomShake(t *testing.T) {
 		t.Errorf("Lines len = %d, want 6", len(chart.Lines))
 	}
 	// 旺衰 and 日建关系 should all be set.
+
 	for i := 0; i < 6; i++ {
 		if chart.WangShuai[i].String() == "" {
 			t.Errorf("line %d: empty wangshuai", i+1)
@@ -547,12 +552,12 @@ func TestComputeChart_RandomShake(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ComputeChart — 变卦线类型验证
-// =============================================================================
 
 func TestComputeChart_BianLinesType(t *testing.T) {
 	// 初爻 LaoYang (9) → 变出 ShaoYin (8), 二爻 LaoYin (6) → 变出 ShaoYang (7)
+	// ComputeChart — 变卦线类型验证
+
 	when := time.Date(2000, 3, 1, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))
 	st := time.Time(when)
 	chart := computeChartFromTimes(time.Time(when), st, YongFumu, [6]int{9, 6, 7, 7, 7, 7})
@@ -561,22 +566,23 @@ func TestComputeChart_BianLinesType(t *testing.T) {
 		t.Fatalf("expected 2 dongYao, got %d", len(chart.DongYao))
 	}
 	// 初爻 LaoYang → BianLine type should be ShaoYin.
+
 	if chart.BianLines[0].Type != ShaoYin {
 		t.Errorf("bian line 1: type=%d, want ShaoYin(8)", chart.BianLines[0].Type)
 	}
 	// 二爻 LaoYin → BianLine type should be ShaoYang.
+
 	if chart.BianLines[1].Type != ShaoYang {
 		t.Errorf("bian line 2: type=%d, want ShaoYang(7)", chart.BianLines[1].Type)
 	}
 	// 三爻 ShaoYang (未动) → 不变.
+
 	if chart.BianLines[2].Type != ShaoYang {
 		t.Errorf("bian line 3: type=%d, want ShaoYang(7)", chart.BianLines[2].Type)
 	}
 }
 
-// =============================================================================
 // YongShen.String — 用神名称
-// =============================================================================
 
 func TestYongShen_String(t *testing.T) {
 	tests := []struct {
@@ -598,9 +604,7 @@ func TestYongShen_String(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // YaoType — IsYang / IsChanging
-// =============================================================================
 
 func TestYaoType_All(t *testing.T) {
 	tests := []struct {
@@ -623,9 +627,7 @@ func TestYaoType_All(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // WangShuai.String — 旺衰名称
-// =============================================================================
 
 func TestWangShuai_String(t *testing.T) {
 	tests := []struct {
@@ -642,10 +644,12 @@ func TestWangShuai_String(t *testing.T) {
 }
 
 // TestComputeChart_ChangingLines checks变卦 with specific changing lines.
+
 func TestComputeChart_ChangingLines(t *testing.T) {
 	when := time.Date(2000, 6, 15, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))
 	st := time.Time(when)
 	// One changing line at position 2 (LaoYin=6).
+
 	chart := computeChartFromTimes(time.Time(when), st, YongQiCai, [6]int{7, 6, 7, 7, 7, 7})
 
 	if len(chart.DongYao) != 1 {
@@ -655,12 +659,14 @@ func TestComputeChart_ChangingLines(t *testing.T) {
 		t.Errorf("dongYao position = %d, want 2", chart.DongYao[0])
 	}
 	// BenGua should be 乾为天 with one bit flipped.
+
 	if chart.BenGua == chart.BianGua {
 		t.Error("bianGua should differ from benGua")
 	}
 }
 
 // TestDayGanShouOrder verifies六兽 order starts from correct 青龙 position.
+
 func TestDayGanShouOrder(t *testing.T) {
 	tests := []struct {
 		riGan ganzhi.Gan
@@ -683,15 +689,13 @@ func TestDayGanShouOrder(t *testing.T) {
 			order := dayGanShouOrder(tt.riGan)
 			if order[0] != tt.want0 {
 				t.Errorf("dayGanShouOrder(%s)[0] = %s, want %s",
-					ganzhi.GanName(tt.riGan), DecodeLiuShou(order[0]), DecodeLiuShou(tt.want0))
+					ganzhi.GanName(tt.riGan), decodeLiuShou(order[0]), decodeLiuShou(tt.want0))
 			}
 		})
 	}
 }
 
-// =============================================================================
 // Qigua — 起卦校验
-// =============================================================================
 
 func TestQigua_ValuesInRange(t *testing.T) {
 	for i := 0; i < 20; i++ {
@@ -735,9 +739,7 @@ func TestQigua_DongYaoMatchesChangingLines(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ComputeChart — 六十四卦 / yaos 各组合校验
-// =============================================================================
 
 func TestComputeChart_AllShunYangQianWeiTian(t *testing.T) {
 	when := time.Date(2000, 1, 1, 12, 0, 0, 0, time.FixedZone("CST", 8*3600))
@@ -754,7 +756,7 @@ func TestComputeChart_AllShunYangQianWeiTian(t *testing.T) {
 		t.Errorf("BianGua = %d, want 0 (no changing lines)", chart.BianGua)
 	}
 	for i := 0; i < 6; i++ {
-		if DecodeLiuQin(chart.Lines[i].LiuQin) == "?" {
+		if decodeLiuQin(chart.Lines[i].LiuQin) == "?" {
 			t.Errorf("line %d: liu_qin unset", i+1)
 		}
 	}
@@ -794,6 +796,7 @@ func TestComputeChart_YongShenAnalysis(t *testing.T) {
 	st := time.Time(when)
 
 	// 乾为天: 官鬼 at line 4 (世=6)
+
 	chart := computeChartFromTimes(time.Time(when), st, YongGuanGui, [6]int{7, 7, 7, 7, 7, 7})
 	if chart.YongShen.Position != 4 {
 		t.Errorf("yong_shen position = %d, want 4 (官鬼 on 乾为天 line 4)", chart.YongShen.Position)
@@ -822,7 +825,7 @@ func TestComputeChart_FullAnalysis(t *testing.T) {
 		if l.Zhi.String() == "" {
 			t.Errorf("line %d: zhi empty", i+1)
 		}
-		if DecodeLiuQin(l.LiuQin) == "?" {
+		if decodeLiuQin(l.LiuQin) == "?" {
 			t.Errorf("line %d: liu_qin = ?", i+1)
 		}
 	}
@@ -838,6 +841,7 @@ func TestComputeChart_FullAnalysis(t *testing.T) {
 
 // shakeCoins is a test-only coin helper (production uses the crypto/rand based
 // SecureQigua); kept here so math/rand stays out of the engine.
+
 func shakeCoins(rng *rand.Rand) [6]YaoType {
 	var yaos [6]YaoType
 	for i := 0; i < 6; i++ {

@@ -38,6 +38,7 @@ func ShiZhu(st time.Time) ganzhi.Zhu {
 	solarMinutes := apparentSolarMinutes(st)
 	zhi := shichenFromApparentSolarMinutes(solarMinutes)
 	// 晚子时（23:00 后）：日柱不变，但时柱按次日日干起（lunar 约定）
+
 	dayT := st
 	if solarMinutes >= 1380 {
 		dayT = dayT.AddDate(0, 0, 1)

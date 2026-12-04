@@ -8,27 +8,53 @@ import (
 
 // CoinRound is one cast of three coins. Coins keeps the normalized symbols in
 // the order supplied by the caller; only their sum drives Yin/Yang.
+
 type CoinRound struct {
 	Position int        `json:"position"`
 	Coins    []CoinFace `json:"coins"`
 	Value    YaoType    `json:"yao_value"`
-	Label    string     `json:"yao_label"`
+	Label    YaoLabel   `json:"yao_label"`
 	Changing bool       `json:"is_dong_yao"`
 }
 
 // Casting is the complete source-fact input to one divination.
+
 type Casting struct {
-	Mode           string          `json:"mode"`
-	Order          string          `json:"order"`
+	Mode           CastMode        `json:"mode"`
+	Order          OrderName       `json:"order"`
 	CoinConvention *CoinConvention `json:"coin_convention,omitempty"`
 	Rounds         []CoinRound     `json:"rounds,omitempty"`
 	Yaos           [6]int          `json:"yaos"`
 	DongYao        []int           `json:"dong_yao"`
 }
 
+// CastMode is the effective source of a completed casting. OrderName is the
+// canonical bottom-up yao order. They are domain enums, not adapter strings.
+type CastMode string
+
+type OrderName string
+
+const (
+	CastModeCoins CastMode = "coins"
+	CastModeYaos  CastMode = "yaos"
+
+	OrderBottomUp OrderName = "bottom_up"
+)
+
 // CoinFace is a physical coin outcome; CoinScore is its fixed counting value.
+
 type CoinFace string
 type CoinScore int
+
+// YaoLabel is the closed display label for a completed line value.
+type YaoLabel string
+
+const (
+	YaoLabelLaoYin   YaoLabel = "老阴"
+	YaoLabelShaoYang YaoLabel = "少阳"
+	YaoLabelShaoYin  YaoLabel = "少阴"
+	YaoLabelLaoYang  YaoLabel = "老阳"
+)
 
 const (
 	CoinFaceHeads  CoinFace  = "正"
@@ -38,6 +64,7 @@ const (
 )
 
 // CoinConvention records the counting convention as an auditable casting fact.
+
 type CoinConvention struct {
 	Heads CoinScore `json:"正"`
 	Tails CoinScore `json:"反"`
@@ -58,29 +85,30 @@ func coinValue(symbol CoinFace) (CoinScore, error) {
 	}
 }
 
-func yaoLabel(v YaoType) string {
+func yaoLabel(v YaoType) YaoLabel {
 	switch v {
 	case LaoYin:
-		return "老阴"
+		return YaoLabelLaoYin
 	case ShaoYang:
-		return "少阳"
+		return YaoLabelShaoYang
 	case ShaoYin:
-		return "少阴"
+		return YaoLabelShaoYin
 	case LaoYang:
-		return "老阳"
+		return YaoLabelLaoYang
 	default:
 		return ""
 	}
 }
 
 // NewCoinsCasting normalizes six three-coin rounds, bottom line first.
+
 func NewCoinsCasting(rounds [][]CoinFace) (Casting, error) {
 	if len(rounds) != 6 {
 		return Casting{}, fmt.Errorf("coins requires exactly 6 rounds, got %d", len(rounds))
 	}
 	receipt := Casting{
-		Mode:           "coins",
-		Order:          "bottom_up",
+		Mode:           CastModeCoins,
+		Order:          OrderBottomUp,
 		CoinConvention: defaultCoinConvention(),
 	}
 	values := [6]YaoType{}
@@ -114,14 +142,15 @@ func NewCoinsCasting(rounds [][]CoinFace) (Casting, error) {
 }
 
 // NewValuesCasting records user-supplied 6/7/8/9 line values.
+
 func NewValuesCasting(values [6]int) (Casting, error) {
 	yts, err := validateValues(values)
 	if err != nil {
 		return Casting{}, err
 	}
 	receipt := Casting{
-		Mode:    "yaos",
-		Order:   "bottom_up",
+		Mode:    CastModeYaos,
+		Order:   OrderBottomUp,
 		Yaos:    values,
 		DongYao: dongYao(yts),
 	}
@@ -130,11 +159,12 @@ func NewValuesCasting(values [6]int) (Casting, error) {
 
 // Validate ensures a decoded casting describes exactly one set of six lines.
 // It recomputes moving lines and rejects internally inconsistent source facts.
+
 func (c Casting) Validate() error {
-	if c.Mode != "coins" && c.Mode != "yaos" {
+	if c.Mode != CastModeCoins && c.Mode != CastModeYaos {
 		return fmt.Errorf("unsupported casting mode %q", c.Mode)
 	}
-	if c.Order != "bottom_up" {
+	if c.Order != OrderBottomUp {
 		return fmt.Errorf("casting order must be bottom_up")
 	}
 	yts, err := validateValues(c.Yaos)
@@ -211,6 +241,7 @@ func randomCoinBit() (bool, error) {
 }
 
 // secureCoins generates three fair coin symbols.
+
 func secureCoins() ([]CoinFace, error) {
 	coins := make([]CoinFace, 3)
 	for i := range coins {
@@ -228,6 +259,7 @@ func secureCoins() ([]CoinFace, error) {
 }
 
 // SecureQigua casts six rounds using crypto/rand.
+
 func SecureQigua() (Casting, error) {
 	rounds := make([][]CoinFace, 6)
 	for i := range rounds {

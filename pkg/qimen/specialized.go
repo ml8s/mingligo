@@ -8,6 +8,7 @@ import (
 
 // SpecializedContext holds engine-owned facts for specialized readings.
 // Python may add fixed palace presentation metadata, but never reselect facts.
+
 type SpecializedContext struct {
 	GengGe      []GengGeFact      `json:"geng_ge"`
 	LostContext []LostContextFact `json:"lost_facts"`
@@ -80,7 +81,7 @@ func computeGengGeFacts(chart Chart, bz ganzhi.Bazi) []GengGeFact {
 			if int(interaction.Gong) >= 1 && int(interaction.Gong) <= len(chart.Board.GongWei) {
 				palace := chart.Board.GongWei[int(interaction.Gong)-1]
 				if palace.DoorSet && palace.Door != 0 {
-					door = DecodeDoorIndex(palace.Door)
+					door = decodeDoorIndex(palace.Door)
 				}
 			}
 			result = append(result, GengGeFact{
@@ -125,7 +126,7 @@ func computeLostContextFacts(chart Chart) []LostContextFact {
 	if int(palace) >= 1 && int(palace) <= len(chart.Board.GongWei) {
 		item := chart.Board.GongWei[int(palace)-1]
 		if item.DoorSet && item.Door != 0 {
-			door = DecodeDoorIndex(item.Door)
+			door = decodeDoorIndex(item.Door)
 		}
 	}
 	return []LostContextFact{{

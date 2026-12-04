@@ -49,7 +49,7 @@ func TestMingGuaCycleGolden_AllYearsAndGenders(t *testing.T) {
 			t.Fatalf("invalid gender %q", golden.Gender)
 		}
 		t.Run(golden.Gender+"-"+strconv.Itoa(golden.Year), func(t *testing.T) {
-			got := ComputeMingGua(gender, golden.Year)
+			got := computeMingGua(gender, golden.Year)
 			if got.YearBoundary != "立春" {
 				t.Fatalf("year boundary = %q", got.YearBoundary)
 			}

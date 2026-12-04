@@ -9,6 +9,7 @@ import (
 )
 
 // Day is the huangli query result for one day.
+
 type ShiChenFortune struct {
 	Zhi              string  `json:"zhi"`
 	Time             string  `json:"clock_range"` // e.g. "23:00-01:00"
@@ -40,6 +41,7 @@ type Day struct {
 }
 
 // Month holds monthly huangli data.
+
 func renYuanName(ry renYuanSiLing) string {
 	if ry.Current == nil {
 		return ""
@@ -48,7 +50,11 @@ func renYuanName(ry renYuanSiLing) string {
 }
 
 // QueryDate returns huangli info for a single civil date.
+
 func QueryDate(date tianwen.Date, event ...string) (Day, error) {
+	if err := tianwen.CheckSupportedTime(date.Time()); err != nil {
+		return Day{}, err
+	}
 	if err := date.Validate(); err != nil {
 		return Day{}, fmt.Errorf("huangli: %w", err)
 	}
@@ -103,13 +109,13 @@ func withEventRule(entry Day, event string) (Day, error) {
 	switch {
 	case containsJianChu(rule.Suitable, entry.JianChu):
 		entry.Suitability = "宜"
-		entry.EventReason = "建除「" + DecodeJianChu(entry.JianChu) + "」适合" + rule.Label + "。"
+		entry.EventReason = "建除「" + decodeJianChu(entry.JianChu) + "」适合" + rule.Label + "。"
 	case containsJianChu(rule.Forbidden, entry.JianChu):
 		entry.Suitability = "忌"
-		entry.EventReason = "建除「" + DecodeJianChu(entry.JianChu) + "」忌" + rule.Label + "。"
+		entry.EventReason = "建除「" + decodeJianChu(entry.JianChu) + "」忌" + rule.Label + "。"
 	default:
 		entry.Suitability = "两可"
-		entry.EventReason = "建除「" + DecodeJianChu(entry.JianChu) + "」无明确适配或冲突。"
+		entry.EventReason = "建除「" + decodeJianChu(entry.JianChu) + "」无明确适配或冲突。"
 	}
 	return entry, nil
 }

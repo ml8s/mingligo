@@ -30,10 +30,12 @@ func TestRenYuanName_NilCurrent(t *testing.T) {
 
 // =============================================================================
 // QueryDate — eventType 分配宜忌
-// =============================================================================
 
 func TestQueryDate_WithOtherEvents(t *testing.T) {
 	// Test various event types to exercise different jianChuSuitable zhi.
+	// =============================================================================
+	// QueryDate — eventType 分配宜忌
+
 	events := []string{"wedding", "travel", "opening", "medical", "funeral"}
 	for _, ev := range events {
 		t.Run("event="+ev, func(t *testing.T) {
@@ -48,12 +50,12 @@ func TestQueryDate_WithOtherEvents(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // computeRenYuanSiLing — nil phases
-// =============================================================================
 
 func TestComputeRenYuanSiLing_NilPhases(t *testing.T) {
 	// Branch 0 or out-of-range returns nil phases → should get empty slice.
+	// computeRenYuanSiLing — nil phases
+
 	r := computeRenYuanSiLing(ganzhi.Zhi(0))
 	if r.Current != nil {
 		t.Error("Current should be nil for nil phases")
@@ -68,6 +70,7 @@ func TestComputeRenYuanSiLing_NilPhases(t *testing.T) {
 
 // 正月建寅: 寅月寅日=建(offset 0), 寅月卯日=除(offset 1)
 // 二月建卯: 卯月卯日=建(offset 0), 卯月辰日=除(offset 1)
+
 func TestJianChuOffset(t *testing.T) {
 	tests := []struct {
 		name       string
@@ -106,6 +109,7 @@ func TestJianChuOffset(t *testing.T) {
 }
 
 // TestHuangDaoForDay verifies 黄道黑道十二神.
+
 func TestHuangDaoForDay(t *testing.T) {
 	tests := []struct {
 		yueZhi   ganzhi.Zhi
@@ -114,16 +118,20 @@ func TestHuangDaoForDay(t *testing.T) {
 		wantPath string
 	}{
 		// 寅月: 青龙起子 → 子=青龙, 丑=明堂, 寅=天刑
+
 		{ganzhi.ZhiYin, ganzhi.ZhiZi, "青龙", "黄道"},
 		{ganzhi.ZhiYin, ganzhi.ZhiChou, "明堂", "黄道"},
 		{ganzhi.ZhiYin, ganzhi.ZhiYin, "天刑", "黑道"},
 		// 卯月: 青龙起寅 → 寅=青龙, 卯=明堂, 辰=天刑, 巳=朱雀, 午=金匮
+
 		{ganzhi.ZhiMao, ganzhi.ZhiYin, "青龙", "黄道"},
 		{ganzhi.ZhiMao, ganzhi.ZhiWu, "金匮", "黄道"},
 		{ganzhi.ZhiMao, ganzhi.ZhiChen, "天刑", "黑道"},
 		// 子月: 青龙起申
+
 		{ganzhi.ZhiZi, ganzhi.ZhiShen, "青龙", "黄道"},
 		// 丑月: 青龙起戌
+
 		{ganzhi.ZhiChou, ganzhi.ZhiXu, "青龙", "黄道"},
 		{ganzhi.ZhiChou, ganzhi.ZhiHai, "明堂", "黄道"},
 	}
@@ -143,8 +151,10 @@ func TestHuangDaoForDay(t *testing.T) {
 }
 
 // TestHuangDaoCycle verifies all 12 stars cycle correctly in order.
+
 func TestHuangDaoCycle(t *testing.T) {
 	// 寅月子日起青龙, 12日 cycle through all stars.
+
 	expected := []struct{ name, path string }{
 		{"青龙", "黄道"}, {"明堂", "黄道"}, {"天刑", "黑道"}, {"朱雀", "黑道"},
 		{"金匮", "黄道"}, {"天德", "黄道"}, {"白虎", "黑道"}, {"玉堂", "黄道"},
@@ -161,6 +171,7 @@ func TestHuangDaoCycle(t *testing.T) {
 }
 
 // TestQingLongStart verifies青龙起始 for all 12 months.
+
 func TestQingLongStart(t *testing.T) {
 	tests := []struct {
 		yueZhi    ganzhi.Zhi
@@ -196,11 +207,13 @@ func TestQingLongStart(t *testing.T) {
 }
 
 // TestTaiSui verifies太岁 calculation.
+
 func TestQueryDate_Golden_JianChu(t *testing.T) {
 	// 建除十二神: based on month zhi and day zhi
 	// 2024-06-15: 午月(月支=午), 庚戌日(日支=戌)
 	// 午月起午日为建 → 午=建,未=除,申=满,酉=平,戌=定
 	// 戌日 → 定日
+
 	got, err := QueryDate(mustDate("2024-06-15"))
 	if err != nil {
 		t.Fatalf("QueryDate: %v", err)
@@ -212,6 +225,7 @@ func TestQueryDate_Golden_JianChu(t *testing.T) {
 	// 2024-02-10: 寅月(月支=寅), 甲辰日(日支=辰)
 	// 寅月起寅日为建 → 寅=建,卯=除,辰=满
 	// 辰日 → 满日
+
 	got2, err := QueryDate(mustDate("2024-02-10"))
 	if err != nil {
 		t.Fatalf("QueryDate: %v", err)
@@ -223,6 +237,7 @@ func TestQueryDate_Golden_JianChu(t *testing.T) {
 
 func TestQueryDate_Golden_MarksWarnings(t *testing.T) {
 	// Verify that event type filtering produces marks/warnings.
+
 	for _, ev := range []string{"wedding", "travel", "opening"} {
 		t.Run(ev, func(t *testing.T) {
 			got, err := QueryDate(mustDate("2024-06-15"))
@@ -231,6 +246,7 @@ func TestQueryDate_Golden_MarksWarnings(t *testing.T) {
 			}
 			// Each date should have marks and/or warnings or be explicitly empty.
 			// Just verify the fields exist and are correctly typed.
+
 			if got.JianChu == "" {
 				t.Error("JianChu should not be empty")
 			}

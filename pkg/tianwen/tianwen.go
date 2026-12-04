@@ -21,11 +21,13 @@ var solarTermLongitudes = func() [12]float64 {
 // SolarTermTime and the direct longitude projection can differ by a small
 // interval around a boundary. Keep that region on the legacy projection so the
 // public JianYue semantics remain byte-for-byte chart-equivalent.
+
 const jianYueTermFallbackWindow = 3 * time.Minute
 
 // JianYue returns the solar-term month zhi (建月) for a given date.
 // 寅=立春..丑=小寒.
-func JianYue(gt time.Time) ganzhi.Zhi {
+
+func jianYue(gt time.Time) ganzhi.Zhi {
 	if zhi, ok := jianYueFromTermIntervals(gt); ok {
 		return zhi
 	}
@@ -35,6 +37,7 @@ func JianYue(gt time.Time) ganzhi.Zhi {
 // jianYueFromTermIntervals locates the month by comparing the instant with
 // memoized solar-term instants. Away from boundaries, repeated chart work
 // in one year avoids the full VSOP87 longitude evaluation.
+
 func jianYueFromTermIntervals(gt time.Time) (ganzhi.Zhi, bool) {
 	year := gt.Year()
 	for i := 0; i < 12; i++ {
@@ -43,6 +46,7 @@ func jianYueFromTermIntervals(gt time.Time) (ganzhi.Zhi, bool) {
 		// 大雪 (index 10) starts the 子月 interval in December and ends at
 		// 小寒 in January. A January date can therefore belong to the interval
 		// started in the previous December or the one started this December.
+
 		if i == 10 {
 			startYears = [2]int{year - 1, year}
 			startCount = 2
@@ -56,6 +60,7 @@ func jianYueFromTermIntervals(gt time.Time) (ganzhi.Zhi, bool) {
 			end := SolarTermTime(endYear, solarTermLongitudes[(i+1)%12])
 			// Near a term boundary, retain the original continuous-longitude
 			// semantics; normal chart instants remain on the fast path.
+
 			if nearSolarTermInstant(gt, start) || nearSolarTermInstant(gt, end) {
 				return ganzhi.Zhi(0), false
 			}
@@ -87,11 +92,13 @@ func jianYueFromSolarLongitude(gt time.Time) ganzhi.Zhi {
 }
 
 // julianDay returns the Julian Day Number with fractional day (时刻精度).
+
 func julianDay(year, month, day int) float64 {
 	return julianDayHMS(year, month, day, 0, 0, 0)
 }
 
 // julianDayHMS returns the Julian Day with hour/minute/second precision.
+
 func julianDayHMS(year, month, day, hour, min, sec int) float64 {
 	if month <= 2 {
 		year--
@@ -100,6 +107,7 @@ func julianDayHMS(year, month, day, hour, min, sec int) float64 {
 	A := year / 100
 	jd := float64(int(365.25*float64(year+4716)) + int(30.6001*float64(month+1)) + day + (2 - A + A/4) - 1524)
 	// 加时刻（UTC 当天的时分秒转小数天，减 0.5 对齐儒略日中午起算）
+
 	jd += (float64(hour)-12)/24.0 + float64(min)/1440.0 + float64(sec)/86400.0
 	return jd
 }
@@ -130,7 +138,8 @@ func angleInRange(lon, cur, next float64) bool {
 
 // SolarTermTime returns the instant the sun's apparent longitude reaches
 // targetLon degrees (a solar term / 节气) in the given year (Beijing time).
-var solarTermCache sync.Map
+
+const solarTermCacheMaxEntries = 2048
 
 type solarTermKey struct {
 	year int
@@ -139,13 +148,36 @@ type solarTermKey struct {
 
 // SolarTermTime returns the cached instant the sun's apparent longitude
 // reaches targetLon degrees. targetLon 为固定枚举（节气黄经），缓存有界。
+type solarTermCache struct {
+	mu      sync.Mutex
+	entries map[solarTermKey]time.Time
+}
+
+func (c *solarTermCache) get(key solarTermKey) (time.Time, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	t, ok := c.entries[key]
+	return t, ok
+}
+
+func (c *solarTermCache) put(key solarTermKey, t time.Time) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if len(c.entries) >= solarTermCacheMaxEntries {
+		clear(c.entries)
+	}
+	c.entries[key] = t
+}
+
+var solarTerms = &solarTermCache{entries: make(map[solarTermKey]time.Time)}
+
 func SolarTermTime(year int, targetLon float64) time.Time {
 	key := solarTermKey{year: year, lon: targetLon}
-	if cached, ok := solarTermCache.Load(key); ok {
-		return cached.(time.Time)
+	if cached, ok := solarTerms.get(key); ok {
+		return cached
 	}
 	t := computeSolarTermTime(year, targetLon)
-	solarTermCache.Store(key, t)
+	solarTerms.put(key, t)
 	return t
 }
 
@@ -153,6 +185,7 @@ func computeSolarTermTime(year int, targetLon float64) time.Time {
 	// 初始猜测落在目标年内：从 1 月 1 日黄经向东推到 targetLon。
 	// 对 270°（冬至）这样黄经小于年初黄经的目标，加 360° 后落在 12 月，
 	// 不会回退到上一年。
+
 	jan1 := time.Date(year, 1, 1, 12, 0, 0, 0, time.UTC)
 	diff0 := normalizeDegrees(targetLon - solarLongitude(jan1))
 	t := jan1.Add(time.Duration(diff0 / 0.9856 * 24 * float64(time.Hour)))
@@ -181,9 +214,11 @@ func computeSolarTermTime(year int, targetLon float64) time.Time {
 
 // AllSolarTerms returns all 24 solar term times for the given year, ordered
 // from冬至(0) through大雪(23).
+
 func AllSolarTerms(year int) [24]time.Time {
 	// 24 节气顺序：从 year-1 冬至 到 year 大雪。
 	// 冬至(270°)在 year-1 12月，小寒(285°)在 year 1月，其余在 year 年内。
+
 	var terms [24]time.Time
 	terms[0] = SolarTermTime(year-1, JieQiLongitudes[21]) // 冬至 year-1
 	terms[1] = SolarTermTime(year, JieQiLongitudes[22])   // 小寒 year

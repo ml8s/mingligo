@@ -26,7 +26,7 @@ func TestStrength_AllRules_FirstHit(t *testing.T) {
 			season := classifySeason(ganzhi.GanJia, s)
 			strength := lookupStrength(rt, season, 1)
 			if strength != strengthStrong {
-				t.Errorf("%s(season=%s) = %q, want 身强", DecodeRootKind(rt), season, strength)
+				t.Errorf("%s(season=%s) = %q, want 身强", decodeRootKind(rt), season, strength)
 			}
 		}
 	})
@@ -81,9 +81,9 @@ func TestStrength_All25Combos_NoGaps(t *testing.T) {
 
 	for _, r := range roots {
 		for _, s := range seasons {
-			result := DecodeStrengthLevel(lookupStrength(r, s, 0))
+			result := decodeStrengthLevel(lookupStrength(r, s, 0))
 			if result != "身强" && result != "中和" && result != "身弱" {
-				t.Errorf("root=%q, season=%q → result=%q (invalid)", DecodeRootKind(r), ganzhi.DecodeWangShuai(s), result)
+				t.Errorf("root=%q, season=%q → result=%q (invalid)", decodeRootKind(r), ganzhi.DecodeWangShuai(s), result)
 			}
 		}
 	}
@@ -185,7 +185,7 @@ func TestClassifyRoot_AllTypes(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got := classifyRoot(tt.riGan, tt.yueZhi, tt.cg)
-			if DecodeRootKind(got) != tt.want {
+			if decodeRootKind(got) != tt.want {
 				t.Errorf("classifyRoot = %q, want %q", got, tt.want)
 			}
 		})

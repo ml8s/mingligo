@@ -215,7 +215,7 @@ func stemOccurrenceViews(src []StemOccurrence) []StemOccurrenceView {
 	}
 	out := make([]StemOccurrenceView, 0, len(src))
 	for _, s := range src {
-		zhu := DecodePillarIndex(s.Pillar)
+		zhu := decodePillarIndex(s.Pillar)
 		zhi := ganzhi.ZhiName(s.Branch)
 		gan := ganzhi.GanName(s.Stem)
 		src := displayFromBazi(tenGodSourceDisplay, string(s.Source))
@@ -275,7 +275,7 @@ type GeJuResultView struct {
 func elementStructureView(e ElementStructure) ElementStructureView {
 	roots := make([]StemOccurrenceView, 0, len(e.Roots))
 	for _, r := range e.Roots {
-		zhu := DecodePillarIndex(r.Pillar)
+		zhu := decodePillarIndex(r.Pillar)
 		zhi := ganzhi.ZhiName(r.Branch)
 		gan := ganzhi.GanName(r.Stem)
 		src := displayFromBazi(tenGodSourceDisplay, string(r.Source))

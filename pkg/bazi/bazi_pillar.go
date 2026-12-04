@@ -6,6 +6,7 @@ import (
 
 // PillarAnalysis holds the structural projections derived directly from the
 // four pillars. It is a concrete Bazi-domain value, not a generic fact bag.
+
 type PillarAnalysis struct {
 	HiddenStems [4]HiddenStemProjection
 	TenGods     [4][]TenGodProjection
@@ -13,25 +14,27 @@ type PillarAnalysis struct {
 	SelfSitting [4]string
 	NaYin       [4]string
 	ShenSha     [4][]ShenShaProjection
-	VoidPalaces []int
+	voidPalaces []int
 }
 
-// AnalyzePillars derives the structural facts shared by the full-chart view
+// analyzePillars derives the structural facts shared by the full-chart view
 // and downstream rule evaluators.
-func AnalyzePillars(bz ganzhi.Bazi, gender ganzhi.Gender) PillarAnalysis {
-	hiddenStems := HiddenStemFacts(bz)
+
+func analyzePillars(bz ganzhi.Bazi, gender ganzhi.Gender) PillarAnalysis {
+	hiddenStems := hiddenStemFacts(bz)
 	return PillarAnalysis{
 		HiddenStems: hiddenStems,
 		NaYin:       computeNaYin(bz),
-		TenGods:     TenGodProjections(bz, hiddenStems),
+		TenGods:     tenGodProjections(bz, hiddenStems),
 		SelfSitting: computeSelfSitting(bz),
 		LifeStages:  computeDayMasterTrend(bz),
-		ShenSha:     ShenShaProjections(bz, gender),
-		VoidPalaces: VoidPalaces(bz),
+		ShenSha:     shenShaProjections(bz, gender),
+		voidPalaces: voidPalaces(bz),
 	}
 }
 
 // assembleChart projects pillar analysis into the published Chart pillars.
+
 func assembleChart(core Core, bz ganzhi.Bazi, analysis PillarAnalysis) Chart {
 	hs := analysis.HiddenStems
 	ny := analysis.NaYin
@@ -39,7 +42,7 @@ func assembleChart(core Core, bz ganzhi.Bazi, analysis PillarAnalysis) Chart {
 	selfSitting := analysis.SelfSitting
 	dayMasterTrend := analysis.LifeStages
 	shensha := analysis.ShenSha
-	voidHits := analysis.VoidPalaces
+	voidHits := analysis.voidPalaces
 	ps := bz.Slice()
 
 	makeFull := func(i int) Pillar {
@@ -76,12 +79,14 @@ func assembleChart(core Core, bz ganzhi.Bazi, analysis PillarAnalysis) Chart {
 }
 
 // xunKongPairLabel 按干支所居之旬输出旬空两字，如甲申旬 → "午未"。
+
 func xunKongPairLabel(gan ganzhi.Gan, zhi ganzhi.Zhi) string {
 	v := ganzhi.XunKong(gan, zhi)
 	return ganzhi.ZhiName(v[0]) + ganzhi.ZhiName(v[1])
 }
 
 // computeDayMasterTrend returns the day master's twelve-life stage on each pillar branch.
+
 func computeDayMasterTrend(bz ganzhi.Bazi) [4]string {
 	row := ganzhi.ChangShengTable[bz.Ri.Gan]
 	var out [4]string
@@ -96,7 +101,7 @@ func computeDayMasterTrend(bz ganzhi.Bazi) [4]string {
 	return out
 }
 
-func HiddenStemFacts(bz ganzhi.Bazi) [4]HiddenStemProjection {
+func hiddenStemFacts(bz ganzhi.Bazi) [4]HiddenStemProjection {
 	var hs [4]HiddenStemProjection
 	for i, z := range bz.Slice() {
 		if z.Zhi == 0 {
@@ -124,7 +129,7 @@ func computeNaYin(bz ganzhi.Bazi) [4]string {
 	return ny
 }
 
-func TenGodProjections(bz ganzhi.Bazi, hs [4]HiddenStemProjection) [4][]TenGodProjection {
+func tenGodProjections(bz ganzhi.Bazi, hs [4]HiddenStemProjection) [4][]TenGodProjection {
 	dm := bz.Ri.Gan
 	var table [4][]TenGodProjection
 	ps := bz.Slice()

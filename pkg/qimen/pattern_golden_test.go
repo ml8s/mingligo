@@ -150,7 +150,7 @@ func TestLiuYiJiXingUsesPalaceBoundConditions(t *testing.T) {
 	for i, expected := range want {
 		condition := rule.Conditions[i]
 		if len(condition.HeavenGan) != 1 || condition.HeavenGan[0].String() != expected.heavenGan ||
-			len(condition.Palaces) != 1 || DecodeGongIndex(condition.Palaces[0]) != expected.palace ||
+			len(condition.Palaces) != 1 || decodeGongIndex(condition.Palaces[0]) != expected.palace ||
 			len(condition.EarthGan) != 0 || len(condition.Doors) != 0 || len(condition.Spirits) != 0 {
 			t.Fatalf("六仪击刑 condition %d = %+v, want %s at %s", i, condition, expected.heavenGan, expected.palace)
 		}
@@ -185,7 +185,7 @@ func TestSanQiRuMuUsesPalaceBoundConditions(t *testing.T) {
 	for i, expected := range want {
 		condition := rule.Conditions[i]
 		if len(condition.HeavenGan) != 1 || condition.HeavenGan[0].String() != expected.heavenGan ||
-			len(condition.Palaces) != 1 || DecodeGongIndex(condition.Palaces[0]) != expected.palace ||
+			len(condition.Palaces) != 1 || decodeGongIndex(condition.Palaces[0]) != expected.palace ||
 			len(condition.EarthGan) != 0 || len(condition.Doors) != 0 || len(condition.Spirits) != 0 {
 			t.Fatalf("三奇入墓 condition %d = %+v, want %s at %s", i, condition, expected.heavenGan, expected.palace)
 		}
@@ -218,8 +218,8 @@ func assertPatternGoldenVector(t *testing.T, vector patternGoldenVector) {
 			t.Fatalf("%s pattern palaces = %+v, want %+v", vector.ID, pattern.GongWei, vector.ExpectedPalaces)
 		}
 		for i, want := range vector.ExpectedPalaces {
-			if DecodeGongIndex(pattern.GongWei[i]) != want {
-				t.Fatalf("%s palace %d = %s, want %s", vector.ID, i, DecodeGongIndex(pattern.GongWei[i]), want)
+			if decodeGongIndex(pattern.GongWei[i]) != want {
+				t.Fatalf("%s palace %d = %s, want %s", vector.ID, i, decodeGongIndex(pattern.GongWei[i]), want)
 			}
 		}
 	}
@@ -230,21 +230,21 @@ func assertPatternGoldenVector(t *testing.T, vector patternGoldenVector) {
 
 func patternGoldenPan(t *testing.T, golden patternGoldenPanSpec) Board {
 	t.Helper()
-	school, err := EncodeSchool(golden.School)
+	school, err := encodeSchool(golden.School)
 	if err != nil {
 		t.Fatal(err)
 	}
-	dutyStar, err := EncodeStarIndex(golden.DutyStar)
+	dutyStar, err := encodeStarIndex(golden.DutyStar)
 	if err != nil {
 		t.Fatal(err)
 	}
-	dutyDoor, err := EncodeDoorIndex(golden.DutyDoor)
+	dutyDoor, err := encodeDoorIndex(golden.DutyDoor)
 	if err != nil {
 		t.Fatal(err)
 	}
 	result := Board{School: school, YinDun: golden.YinDun, DutyStar: dutyStar, DutyDoor: dutyDoor}
 	for _, goldenPalace := range golden.Palaces {
-		palace, err := EncodePalaceIndex(goldenPalace.Gong)
+		palace, err := encodePalaceIndex(goldenPalace.Gong)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -258,7 +258,7 @@ func patternGoldenPan(t *testing.T, golden patternGoldenPanSpec) Board {
 			if err != nil {
 				t.Fatal(err)
 			}
-			star, err := EncodeStarIndex(symbol.Star)
+			star, err := encodeStarIndex(symbol.Star)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -272,13 +272,13 @@ func patternGoldenPan(t *testing.T, golden patternGoldenPanSpec) Board {
 			item.TianPanGan = &gan
 		}
 		if goldenPalace.Door != "" {
-			item.Door, err = EncodeDoorIndex(goldenPalace.Door)
+			item.Door, err = encodeDoorIndex(goldenPalace.Door)
 			if err != nil {
 				t.Fatal(err)
 			}
 		}
 		if goldenPalace.Spirit != "" {
-			item.Spirit, err = EncodeSpiritIndex(goldenPalace.Spirit)
+			item.Spirit, err = encodeSpiritIndex(goldenPalace.Spirit)
 			if err != nil {
 				t.Fatal(err)
 			}

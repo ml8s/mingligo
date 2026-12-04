@@ -9,7 +9,7 @@ import (
 func BenchmarkComputeChart(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		ComputeChart(ganzhi.Male, 1984)
+		computeChartForYear(ganzhi.Male, 1984)
 	}
 }
 

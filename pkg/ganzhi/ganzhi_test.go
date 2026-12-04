@@ -13,7 +13,6 @@ var lunarMonths = [13]string{
 
 // =============================================================================
 // IsAnHe — 暗合
-// =============================================================================
 
 func IsTripleHe(a, b Zhi) bool {
 	for _, tr := range TripleHeList {
@@ -43,6 +42,7 @@ func zodiac(z Zhi) (string, bool) {
 func ZodiacLabel(z Zhi) string { s, ok := zodiac(z); return zhiLabel(s, ok) }
 
 // ZhiSeasonLabel returns the season label ("春"/"夏"/"秋"/"冬") for a zhi.
+
 func zhiLunarMonth(z Zhi) (string, bool) {
 	if int(z) >= 1 && int(z) <= 12 {
 		return lunarMonths[z], true
@@ -59,10 +59,12 @@ func zhiHourRange(z Zhi) (string, bool) {
 }
 
 // ZhiHourRangeLabel returns the two-hour range for a zhi, or "未知" if invalid.
+
 func ZhiHourRangeLabel(z Zhi) string { s, ok := zhiHourRange(z); return zhiLabel(s, ok) }
 
 func TestIsAnHe_AllPairs(t *testing.T) {
 	// 地支暗合: 寅丑, 卯申, 午亥, 子戌
+
 	pairs := []ZhiPair{
 		{A: ZhiYin, B: ZhiChou}, // 寅丑
 		{A: ZhiMao, B: ZhiShen}, // 卯申
@@ -101,12 +103,13 @@ func TestIsAnHe_SameZhi(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // IsPo — 相破
-// =============================================================================
 
 func TestIsPo_AllPairs(t *testing.T) {
 	// 地支相破: 子酉, 寅亥, 辰丑, 午卯, 申巳, 戌未
+	// =============================================================================
+	// IsPo — 相破
+
 	pairs := []ZhiPair{
 		{A: ZhiZi, B: ZhiYou},    // 子酉
 		{A: ZhiYin, B: ZhiHai},   // 寅亥
@@ -147,9 +150,7 @@ func TestIsPo_SameZhi(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // NayinLabel — 纳音
-// =============================================================================
 
 func TestNayinLabel_Known(t *testing.T) {
 	tests := []struct {
@@ -199,9 +200,7 @@ func TestNayinLabel_All60HaveName(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // CangGanForZhi — 藏干
-// =============================================================================
 
 func TestCangGanForZhi_All(t *testing.T) {
 	tests := []struct {
@@ -271,12 +270,12 @@ func TestCangGan_Slice(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // RenYuanSiLingFenYeForZhi — 人元司令分野
-// =============================================================================
 
 func TestRenYuanSiLingFenYeForZhi_All(t *testing.T) {
 	// Verify each month zhi has phases totaling ~30 days
+	// RenYuanSiLingFenYeForZhi — 人元司令分野
+
 	for z := ZhiZi; z <= ZhiHai; z++ {
 		phases := RenYuanSiLingFenYeForZhi(z)
 		if len(phases) == 0 {
@@ -294,6 +293,7 @@ func TestRenYuanSiLingFenYeForZhi_All(t *testing.T) {
 			totalDays += p.Days
 		}
 		// Should be 30 or 31 days
+
 		if totalDays < 29 || totalDays > 31 {
 			t.Errorf("%s total days=%d, expected 29-31", ZhiName(z), totalDays)
 		}
@@ -302,6 +302,7 @@ func TestRenYuanSiLingFenYeForZhi_All(t *testing.T) {
 
 func TestRenYuanSiLingFenYeForZhi_Known(t *testing.T) {
 	// 寅月: 戊7→丙7→甲16 = 30天
+
 	phases := RenYuanSiLingFenYeForZhi(ZhiYin)
 	if len(phases) != 3 {
 		t.Fatalf("寅月 phases len=%d, want 3", len(phases))
@@ -324,9 +325,7 @@ func TestRenYuanSiLingFenYeForZhi_Invalid(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ShiShen — 十神
-// =============================================================================
 
 func TestShiShenType_AllRelations(t *testing.T) {
 	dmElem := GanWuxing(GanJia)
@@ -392,6 +391,7 @@ func TestShiShenFromGan_All(t *testing.T) {
 
 func TestShiShenFromGan_DifferentDayMasters(t *testing.T) {
 	// 丙(火阳)日主 → 庚(金阳)=偏财, 辛(金阴)=正财
+
 	if got := ShiShenFromGan(GanBing, GanGeng); got != ShiShenPianCai {
 		t.Errorf("ShiShenFromGan(丙,庚)=%s, want 偏财", got)
 	}
@@ -409,9 +409,7 @@ func TestShiShenName_Invalid(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // EncodeWuxing — 五行 (中英文)
-// =============================================================================
 
 func TestParseWuxing_Chinese(t *testing.T) {
 	tests := []struct {
@@ -472,9 +470,7 @@ func TestParseWuxing_Invalid(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // SixtyToZhu — 六十甲子序号转柱
-// =============================================================================
 
 func TestSixtyToZhu_Known(t *testing.T) {
 	tests := []struct {
@@ -505,6 +501,7 @@ func TestSixtyToZhu_Known(t *testing.T) {
 
 func TestSixtyToZhu_Roundtrip(t *testing.T) {
 	// SixtyToZhu → SixtyCycleIndex should be identity
+
 	for g := GanJia; g <= GanGui; g++ {
 		for z := ZhiZi; z <= ZhiHai; z++ {
 			if int(g)%2 != int(z)%2 {
@@ -535,9 +532,7 @@ func TestSixtyToZhu_All60(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // MarshalJSON — Gan/Zhi/Wuxing
-// =============================================================================
 
 func TestGan_MarshalJSON(t *testing.T) {
 	b, err := json.Marshal(GanJia)
@@ -569,9 +564,7 @@ func TestWuxing_MarshalJSON(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // String — Gan/Zhi
-// =============================================================================
 
 func TestGan_String(t *testing.T) {
 	if GanJia.String() != "甲" {
@@ -592,9 +585,7 @@ func TestWuxing_String_Invalid(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // Wuxing UnmarshalJSON — 错误路径
-// =============================================================================
 
 func TestWuxing_UnmarshalJSON_Invalid(t *testing.T) {
 	var w Wuxing
@@ -617,9 +608,7 @@ func TestZhi_UnmarshalJSON_Invalid(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // LoadHeHua — 合化结果验证
-// =============================================================================
 
 func TestZhiHe_Result(t *testing.T) {
 	for _, zh := range ZhiHes {
@@ -639,6 +628,7 @@ func TestGanHe_Result(t *testing.T) {
 
 func TestTripleHe_Consistency(t *testing.T) {
 	// 三合局每局3个地支
+
 	for _, th := range TripleHeList {
 		if len(th.Zhi) != 3 {
 			t.Errorf("TripleHe element=%d: got %d zhi, want 3", th.Element, len(th.Zhi))
@@ -651,6 +641,7 @@ func TestTripleHe_Consistency(t *testing.T) {
 
 func TestTripleHui_Consistency(t *testing.T) {
 	// 三会局每局3个连续地支
+
 	for _, th := range TripleHuiList {
 		if len(th.Zhi) != 3 {
 			t.Errorf("TripleHui element=%d: got %d zhi, want 3", th.Element, len(th.Zhi))
@@ -658,9 +649,7 @@ func TestTripleHui_Consistency(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // NaYinTable — 纳音验证
-// =============================================================================
 
 func TestNayinTable_All60(t *testing.T) {
 	if len(NayinTable) != 60 {
@@ -673,12 +662,12 @@ func TestNayinTable_All60(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ChangShengTable — 十二长生
-// =============================================================================
 
 func TestChangShengTable_AllGan(t *testing.T) {
 	// Each gan should map to exactly 12 stages (zhi positions)
+	// ChangShengTable — 十二长生
+
 	for g := GanJia; g <= GanGui; g++ {
 		stages, ok := ChangShengTable[g]
 		if !ok {
@@ -706,9 +695,7 @@ func TestStageNamesZH(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ChongPairs — 六冲对
-// =============================================================================
 
 func TestChongPairs_Count(t *testing.T) {
 	if len(ChongPairs) != 6 {
@@ -734,9 +721,7 @@ func TestGanHes_Count(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // XingGroups — 刑
-// =============================================================================
 
 func TestXingGroups_NotEmpty(t *testing.T) {
 	if len(XingGroups) == 0 {
@@ -980,12 +965,15 @@ func TestIsXing_Positive(t *testing.T) {
 		a, b Zhi
 	}{
 		// 无礼之刑
+
 		{"子卯无礼之刑", ZhiZi, ZhiMao},
 		// 无恩之刑
+
 		{"寅巳无恩之刑", ZhiYin, ZhiSi},
 		{"巳申无恩之刑", ZhiSi, ZhiShen},
 		{"寅申无恩之刑", ZhiYin, ZhiShen},
 		// 恃势之刑
+
 		{"丑未恃势之刑", ZhiChou, ZhiWei},
 		{"未戌恃势之刑", ZhiWei, ZhiXu},
 		{"丑戌恃势之刑", ZhiChou, ZhiXu},
@@ -1002,12 +990,14 @@ func TestIsXing_Positive(t *testing.T) {
 
 func TestIsXing_SelfXing(t *testing.T) {
 	// 自刑：辰午酉亥
+
 	for _, z := range []Zhi{ZhiChen, ZhiWu, ZhiYou, ZhiHai} {
 		if !IsXing(z, z) {
 			t.Errorf("IsXing(%d,%d)=false, self-xing should be true", z, z)
 		}
 	}
 	// Non-self-xing zhi should not be self-xing
+
 	for _, z := range []Zhi{ZhiZi, ZhiChou, ZhiYin, ZhiMao, ZhiSi, ZhiWei, ZhiShen, ZhiXu} {
 		if IsXing(z, z) {
 			t.Errorf("IsXing(%d,%d)=true, should not be self-xing", z, z)
@@ -1257,6 +1247,7 @@ func TestZhiHourRangeLabel_Invalid(t *testing.T) {
 }
 
 // -- GanName / ZhiName —
+
 func TestGanName_Invalid(t *testing.T) {
 	if got := GanName(0); got != "" {
 		t.Errorf("GanName(0)=%s, want empty", got)
@@ -1306,11 +1297,13 @@ func TestSixtyCycleIndex_Bijection(t *testing.T) {
 	// The 60 JiaZi cycle only includes pairs where gan and zhi have the same
 	// yin-yang parity (both odd or both even). All 60 valid pairs must produce
 	// distinct indices with no collisions.
+
 	seen := make(map[int]bool)
 	count := 0
 	for g := GanJia; g <= GanGui; g++ {
 		for z := ZhiZi; z <= ZhiHai; z++ {
 			// Only valid 60-cycle pairs: same parity (both yang or both yin).
+
 			if int(g)%2 != int(z)%2 {
 				continue
 			}
@@ -1333,6 +1326,7 @@ func TestSixtyCycleIndex_Bijection(t *testing.T) {
 func TestSixtyCycleIndex_Consecutive(t *testing.T) {
 	// In the 60-cycle, consecutive pairs advance both gan and zhi by 1.
 	// Starting from 甲子(0), next is 乙丑(1), then 丙寅(2), etc.
+
 	ganVals := []Gan{GanJia, GanYi, GanBing, GanDing, GanWu, GanJi, GanGeng, GanXin, GanRen, GanGui,
 		GanJia, GanYi, GanBing, GanDing, GanWu, GanJi, GanGeng, GanXin, GanRen, GanGui,
 		GanJia, GanYi, GanBing, GanDing, GanWu, GanJi, GanGeng, GanXin, GanRen, GanGui,
@@ -1599,11 +1593,13 @@ func TestZhiSeason_Known(t *testing.T) {
 
 func TestZhiLunarMonth_Known(t *testing.T) {
 	// 正月 = 寅(3)
+
 	s, ok := zhiLunarMonth(ZhiYin)
 	if !ok || s != "正月" {
 		t.Errorf("zhiLunarMonth(寅)=(%s,%v), want (正月,true)", s, ok)
 	}
 	// 十一月 = 子(1)
+
 	s, ok = zhiLunarMonth(ZhiZi)
 	if !ok || s != "十一月" {
 		t.Errorf("zhiLunarMonth(子)=(%s,%v), want (十一月,true)", s, ok)
@@ -1612,11 +1608,13 @@ func TestZhiLunarMonth_Known(t *testing.T) {
 
 func TestZhiHourRange_Known(t *testing.T) {
 	// 子 = 23:00-01:00
+
 	s, ok := zhiHourRange(ZhiZi)
 	if !ok || s != "23:00-01:00" {
 		t.Errorf("zhiHourRange(子)=(%s,%v), want (23:00-01:00,true)", s, ok)
 	}
 	// 午 = 11:00-13:00
+
 	s, ok = zhiHourRange(ZhiWu)
 	if !ok || s != "11:00-13:00" {
 		t.Errorf("zhiHourRange(午)=(%s,%v), want (11:00-13:00,true)", s, ok)
@@ -1830,6 +1828,7 @@ func TestWangShuai_String(t *testing.T) {
 
 func TestWangShuaiOf(t *testing.T) {
 	// 寅月(正月)=木 → 当令者旺(木), 我生者相(木生火), 生我者休(水生木), 克我者囚(金克木), 我克者死(木克土)
+
 	t.Run("寅月", func(t *testing.T) {
 		if got := WangShuaiOf(WxMu, ZhiYin); got != WSWang {
 			t.Errorf("木在寅月 = %v, want 旺", got)
@@ -1849,6 +1848,7 @@ func TestWangShuaiOf(t *testing.T) {
 	})
 
 	// 巳月(四月)=火 → 当令者旺(火), 我生者相(火生土), 生我者休(木生火), 克我者囚(水克火), 我克者死(火克金)
+
 	t.Run("巳月", func(t *testing.T) {
 		if got := WangShuaiOf(WxHuo, ZhiSi); got != WSWang {
 			t.Errorf("火在巳月 = %v, want 旺", got)
@@ -1868,6 +1868,7 @@ func TestWangShuaiOf(t *testing.T) {
 	})
 
 	// 申月(七月)=金
+
 	t.Run("申月", func(t *testing.T) {
 		if got := WangShuaiOf(WxJin, ZhiShen); got != WSWang {
 			t.Errorf("金在申月 = %v, want 旺", got)
@@ -1887,6 +1888,7 @@ func TestWangShuaiOf(t *testing.T) {
 	})
 
 	// 亥月(十月)=水
+
 	t.Run("亥月", func(t *testing.T) {
 		if got := WangShuaiOf(WxShui, ZhiHai); got != WSWang {
 			t.Errorf("水在亥月 = %v, want 旺", got)
@@ -1906,6 +1908,7 @@ func TestWangShuaiOf(t *testing.T) {
 	})
 
 	// 丑月(十二月)=土
+
 	t.Run("丑月", func(t *testing.T) {
 		if got := WangShuaiOf(WxTu, ZhiChou); got != WSWang {
 			t.Errorf("土在丑月 = %v, want 旺", got)
@@ -1913,6 +1916,7 @@ func TestWangShuaiOf(t *testing.T) {
 	})
 
 	// Edge: invalid month zhi
+
 	t.Run("无效月支", func(t *testing.T) {
 		if got := WangShuaiOf(WxMu, 0); got != -1 {
 			t.Errorf("WangShuaiOf(木, 0) = %d, want -1", got)
@@ -2029,11 +2033,13 @@ func TestShiShen_UnmarshalJSON_StringOnly(t *testing.T) {
 }
 
 // ── 十神全量：10 日主 × 10 天干 = 100 组合（独立五行生克+阴阳规则推导）──
+
 func TestShiShenFromGan_All100(t *testing.T) {
 	gans := []Gan{GanJia, GanYi, GanBing, GanDing, GanWu, GanJi, GanGeng, GanXin, GanRen, GanGui}
 	// 独立推导：五行生克 + 阴阳
 	// 同五行：同阳=比肩 异=劫财；我生：同=食神 异=伤官；
 	// 生我：同=偏印 异=正印；我克：同=偏财 异=正财；克我：同=七杀 异=正官
+
 	expect := map[Gan]map[Gan]string{}
 	for _, dm := range gans {
 		expect[dm] = map[Gan]string{}
@@ -2088,8 +2094,10 @@ func TestShiShenFromGan_All100(t *testing.T) {
 }
 
 // ── 纳音 60 甲子全量（权威表对照，按 60 甲子序列逐支验证）──
+
 func TestNayinLabel_All60Authoritative(t *testing.T) {
 	// 60 甲子序 → 纳音（30 对）
+
 	want := []string{
 		"海中金", "海中金", // 甲子 乙丑
 		"炉中火", "炉中火", // 丙寅 丁卯

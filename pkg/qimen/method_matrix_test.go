@@ -34,12 +34,12 @@ func TestParseMethodMatrix(t *testing.T) {
 	}
 	for _, method := range validMatrix {
 		tc := method
-		got, err := EncodeMethod(DecodeScope(tc.Scope), DecodeSchool(tc.School), DecodeDingjuMethod(tc.Dingju), "")
+		got, err := encodeMethod(decodeScope(tc.Scope), decodeSchool(tc.School), decodeDingjuMethod(tc.Dingju), "")
 		if err != nil {
-			t.Fatalf("EncodeMethod(%q,%q,%q): %v", tc.Scope, tc.School, tc.Dingju, err)
+			t.Fatalf("encodeMethod(%q,%q,%q): %v", tc.Scope, tc.School, tc.Dingju, err)
 		}
 		if got != tc {
-			t.Fatalf("EncodeMethod(%q,%q,%q) = %+v, want %+v", tc.Scope, tc.School, tc.Dingju, got, tc)
+			t.Fatalf("encodeMethod(%q,%q,%q) = %+v, want %+v", tc.Scope, tc.School, tc.Dingju, got, tc)
 		}
 	}
 	invalid := [][3]string{
@@ -49,8 +49,8 @@ func TestParseMethodMatrix(t *testing.T) {
 		{"", "zhuanpan", ""},
 	}
 	for _, tc := range invalid {
-		if _, err := EncodeMethod(tc[0], tc[1], tc[2], ""); err == nil {
-			t.Errorf("EncodeMethod(%q,%q,%q) should reject", tc[0], tc[1], tc[2])
+		if _, err := encodeMethod(tc[0], tc[1], tc[2], ""); err == nil {
+			t.Errorf("encodeMethod(%q,%q,%q) should reject", tc[0], tc[1], tc[2])
 		}
 	}
 	if _, err := computeChartWithMethod(
@@ -61,7 +61,7 @@ func TestParseMethodMatrix(t *testing.T) {
 }
 
 func TestResolveMethodDefaults(t *testing.T) {
-	got, err := ResolveMethod("", "", "", "")
+	got, err := resolveMethod("", "", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -69,7 +69,7 @@ func TestResolveMethodDefaults(t *testing.T) {
 	if got != want {
 		t.Fatalf("default method = %+v, want %+v", got, want)
 	}
-	got, err = ResolveMethod("day", "luoshu_feipan", "", "")
+	got, err = resolveMethod("day", "luoshu_feipan", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -77,7 +77,7 @@ func TestResolveMethodDefaults(t *testing.T) {
 	if got != want {
 		t.Fatalf("day fly default = %+v, want %+v", got, want)
 	}
-	if _, err := ResolveMethod("month", "", "chaibu", ""); err == nil {
+	if _, err := resolveMethod("month", "", "chaibu", ""); err == nil {
 		t.Fatal("explicit dingju method on a fixed-calendar scope should reject")
 	}
 }
@@ -211,7 +211,7 @@ func loadMethodMatrixGoldenFixture(t *testing.T) methodGoldenFixture {
 		default:
 			t.Fatalf("unknown method golden provenance %q", vector.Provenance)
 		}
-		if _, err := EncodeMethod(vector.Method.Scope, vector.Method.School, vector.Method.Dingju, ""); err != nil {
+		if _, err := encodeMethod(vector.Method.Scope, vector.Method.School, vector.Method.Dingju, ""); err != nil {
 			t.Fatalf("invalid method golden combination %+v: %v", vector.Method, err)
 		}
 		if vector.ActualJieQi == "" || vector.YongJuJieQi == "" || vector.Ju < 1 || vector.Ju > 9 ||
@@ -401,12 +401,12 @@ func TestMethodMatrixExternalAnchors(t *testing.T) {
 	fixture := loadMethodMatrixGoldenFixture(t)
 	for _, anchor := range fixture.Vectors {
 		t.Run(anchor.Name, func(t *testing.T) {
-			method, err := EncodeMethod(anchor.Method.Scope, anchor.Method.School, anchor.Method.Dingju, "")
+			method, err := encodeMethod(anchor.Method.Scope, anchor.Method.School, anchor.Method.Dingju, "")
 			if err != nil {
 				t.Fatal(err)
 			}
 			chart := computeMethodChartForTest(t, anchor.When, method)
-			if chart.Method.Scope != DecodeScope(method.Scope) || chart.Method.School != DecodeSchool(method.School) {
+			if chart.Method.Scope != decodeScope(method.Scope) || chart.Method.School != decodeSchool(method.School) {
 				t.Fatalf("method = %s/%s", chart.Method.Scope, chart.Method.School)
 			}
 			if chart.Method.JieQi != anchor.ActualJieQi || chart.Method.YongJuJieQi != anchor.YongJuJieQi ||
@@ -426,7 +426,7 @@ func TestMethodMatrixExternalAnchors(t *testing.T) {
 			if got := ganzhi.ZhiName(chart.Board.KongWang[0].Branch) + ganzhi.ZhiName(chart.Board.KongWang[1].Branch); got != anchor.KongWang {
 				t.Fatalf("kong wang = %s, want %s", got, anchor.KongWang)
 			}
-			if got := DecodeStarIndex(chart.Board.DutyStar); got != anchor.DutyStar {
+			if got := decodeStarIndex(chart.Board.DutyStar); got != anchor.DutyStar {
 				t.Fatalf("duty star = %s, want %s", got, anchor.DutyStar)
 			}
 			if got := int(chart.Method.LeadXunShouGong); got != anchor.DutySource {
@@ -435,7 +435,7 @@ func TestMethodMatrixExternalAnchors(t *testing.T) {
 			if got := int(chart.Board.DutyStarPalace); got != anchor.DutyLand {
 				t.Fatalf("duty landing = %d, want %d", got, anchor.DutyLand)
 			}
-			if got := DecodeDoorIndex(chart.Board.DutyDoor); got != anchor.DutyDoor {
+			if got := decodeDoorIndex(chart.Board.DutyDoor); got != anchor.DutyDoor {
 				t.Fatalf("duty door = %s, want %s", got, anchor.DutyDoor)
 			}
 			if got := int(chart.Board.DutyDoorPalace); got != anchor.DoorLand {
@@ -552,7 +552,7 @@ func assertMethodCrossValidation(
 			t.Fatalf("cross core palace %d has no heaven layer", i+1)
 		}
 		got := palace.TianPan[0].Gan.String() + palace.DiPanGan.String() +
-			string([]rune(DecodeStarIndex(palace.TianPan[0].Star))[1])
+			string([]rune(decodeStarIndex(palace.TianPan[0].Star))[1])
 		if got != want {
 			t.Fatalf("cross core palace %d = %s, want %s", i+1, got, want)
 		}
@@ -569,7 +569,7 @@ func assertMethodCrossValidation(
 			}
 			want := validation.OuterDoors[doorIndex]
 			doorIndex++
-			if string([]rune(DecodeDoorIndex(palace.Door))[0]) != want {
+			if string([]rune(decodeDoorIndex(palace.Door))[0]) != want {
 				t.Fatalf("cross outer door %d = %v, want %s", i+1, palace.Door, want)
 			}
 		}
@@ -613,7 +613,7 @@ func TestMethodMatrixCombinationInvariants(t *testing.T) {
 		{Scope: ScopeYear, School: SchoolZhuanPan},
 		{Scope: ScopeYear, School: SchoolLuoShuFeiPan},
 	} {
-		t.Run(DecodeScope(method.Scope)+"/"+DecodeSchool(method.School)+"/"+DecodeDingjuMethod(method.Dingju), func(t *testing.T) {
+		t.Run(decodeScope(method.Scope)+"/"+decodeSchool(method.School)+"/"+decodeDingjuMethod(method.Dingju), func(t *testing.T) {
 			chart := computeMethodChartForTest(t, "2026-03-02 18:30", method)
 			gt, st := methodTimesForTest(t, "2026-03-02 18:30")
 			bz := tianwen.ComputeBazi(gt, st)
@@ -643,7 +643,7 @@ func TestMethodMatrixCombinationInvariants(t *testing.T) {
 			} else if stars != 9 || doors != 8 || spirits != 8 {
 				t.Fatalf("rotate layer counts = %d/%d/%d, want 9/8/8", stars, doors, spirits)
 			}
-			if chart.Method.Scope != DecodeScope(method.Scope) || chart.Method.School != DecodeSchool(method.School) {
+			if chart.Method.Scope != decodeScope(method.Scope) || chart.Method.School != decodeSchool(method.School) {
 				t.Fatalf("method metadata = %s/%s", chart.Method.Scope, chart.Method.School)
 			}
 		})
@@ -666,10 +666,10 @@ func assertMethodPalaces(t *testing.T, chart Chart, specs [9]string) {
 		}
 		starName := ""
 		if len(palace.TianPan) != 0 {
-			starName = DecodeStarIndex(palace.TianPan[0].Star)
+			starName = decodeStarIndex(palace.TianPan[0].Star)
 		}
 		assertMethodLayer(t, i+1, "star", runes[3], len(palace.TianPan) != 0, starName, starRuneNames)
-		assertMethodLayer(t, i+1, "door", runes[4], palace.Door != 0, DecodeDoorIndex(palace.Door), doorRuneNames)
+		assertMethodLayer(t, i+1, "door", runes[4], palace.Door != 0, decodeDoorIndex(palace.Door), doorRuneNames)
 		assertMethodLayer(
 			t, i+1, "spirit", runes[5], palace.Spirit != 0,
 			spiritNameForChart(chart, palace.Spirit),

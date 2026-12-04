@@ -9,11 +9,13 @@ import (
 
 // =============================================================================
 // mansionForDay — 二十八宿
-// =============================================================================
 
 func TestMansionForDay_ReferencePoints(t *testing.T) {
 	// The standard reference: 甲子日 → 虚宿 (mansion index 10).
 	// Formula: (sbIdx + 10) % 28, where sbIdx = SixtyCycleIndex (0-59).
+	// =============================================================================
+	// mansionForDay — 二十八宿
+
 	tests := []struct {
 		gan, zhi  int
 		sbIdx     int
@@ -54,6 +56,7 @@ func TestMansionForDay_ReferencePoints(t *testing.T) {
 
 func TestMansionForDay_Cycle(t *testing.T) {
 	// Verify sequential六十甲子 days advance mansions one step at a time.
+
 	for sbIdx := 0; sbIdx < 59; sbIdx++ {
 		g1 := ganzhi.Gan((sbIdx % 10) + 1)
 		z1 := ganzhi.Zhi((sbIdx % 12) + 1)
@@ -72,9 +75,7 @@ func TestMansionForDay_Cycle(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // QueryDate — 黄历单日查询
-// =============================================================================
 
 func TestQueryDate_KnownDates(t *testing.T) {
 	tests := []struct {
@@ -124,6 +125,7 @@ func TestQueryDate_WithEvent(t *testing.T) {
 
 func TestQueryDate_NotEmpty(t *testing.T) {
 	// Verify key fields are always populated.
+
 	got, err := QueryDate(mustDate("2024-06-15"))
 	if err != nil {
 		t.Fatalf("QueryDate: %v", err)
@@ -155,9 +157,7 @@ func TestQueryDate_InvalidDate(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // computeJieQiDepth — 节气深度
-// =============================================================================
 
 func TestComputeJieQiDepth_Normal(t *testing.T) {
 	d := computeJieQiDepth(2024, 6, 15)
@@ -195,6 +195,7 @@ func TestComputeJieQiDepth_LiChunBoundary(t *testing.T) {
 					tt.y, tt.m, tt.d, d.TermName, tt.wantTerm, d.DaysIn, d.NextTermName)
 			}
 			// DaysIn must be < 20 (terms are ~15 days apart).
+
 			if d.DaysIn > 20 {
 				t.Errorf("%04d-%02d-%02d: DaysIn = %d > 20 — likely year boundary bug",
 					tt.y, tt.m, tt.d, d.DaysIn)
@@ -208,6 +209,7 @@ func TestComputeJieQiDepth_LiChunBoundary(t *testing.T) {
 
 func TestComputeJieQiDepth_Consistency(t *testing.T) {
 	// For each month's 10th, verify next term follows current in cycle.
+
 	for m := 1; m <= 12; m++ {
 		d := computeJieQiDepth(2024, m, 10)
 		for i := 0; i < 24; i++ {
@@ -221,6 +223,7 @@ func TestComputeJieQiDepth_Consistency(t *testing.T) {
 			}
 		}
 		// Sum should be reasonable (~15 days between terms).
+
 		if d.DaysIn+d.DaysToNext < 10 || d.DaysIn+d.DaysToNext > 20 {
 			t.Logf("2024-%02d-10: %s(%d) → %s(%d), sum=%d",
 				m, d.TermName, d.DaysIn, d.NextTermName, d.DaysToNext,
@@ -229,9 +232,7 @@ func TestComputeJieQiDepth_Consistency(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // renYuanSiLing — 人元司令分野
-// =============================================================================
 
 func TestComputeRenYuanSiLingForDate_Phases(t *testing.T) {
 	phases := ganzhi.RenYuanSiLingFenYeForZhi(ganzhi.ZhiYin)
@@ -240,6 +241,7 @@ func TestComputeRenYuanSiLingForDate_Phases(t *testing.T) {
 	}
 
 	// Day 3 → first phase
+
 	r := computeRenYuanSiLingForDate(ganzhi.ZhiYin, 3)
 	if r.Current == nil {
 		t.Fatal("Current phase should not be nil")
@@ -249,6 +251,7 @@ func TestComputeRenYuanSiLingForDate_Phases(t *testing.T) {
 	}
 
 	// Day 25 → last phase
+
 	r2 := computeRenYuanSiLingForDate(ganzhi.ZhiYin, 25)
 	if r2.Current == nil {
 		t.Fatal("Current phase should not be nil")
@@ -266,9 +269,7 @@ func TestFindCurrentRenYuanSiLingFenYe_Empty(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // 择日 — 喜神/财神/福神/彭祖百忌
-// =============================================================================
 
 func TestXiShenDirection(t *testing.T) {
 	tests := []struct {
@@ -341,6 +342,7 @@ func TestPengZuTaboos(t *testing.T) {
 		t.Errorf("子 taboo = %q", got)
 	}
 	// Spot check: 午不苫盖屋主更张
+
 	if got := pengZuZhiTaboo(ganzhi.ZhiWu); got != "午不苫盖屋主更张" {
 		t.Errorf("午 taboo = %q", got)
 	}
@@ -364,6 +366,4 @@ func TestZeRiFunctions_InvalidInput(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // evaluateZhi — 地支关系评估
-// =============================================================================

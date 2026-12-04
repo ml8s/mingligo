@@ -5,6 +5,7 @@ import "sort"
 // fillChartAreas completes the canonical chart in domain-owned passes. Each
 // function fills one independent chart area; GeJu is recalculated last because
 // patterns read both major stars and miscellaneous stars.
+
 func fillChartAreas(chart Chart) Chart {
 	chart = fillXiaoXian(chart)
 	chart = fillChangSheng(chart)
@@ -12,7 +13,7 @@ func fillChartAreas(chart Chart) Chart {
 	chart = fillZaYao(chart)
 	chart = fillJiangQianSuiQian(chart)
 	chart.Patterns = findPatterns(chart.GongWei)
-	chart.DaXian = ComputeDaXian(chart.Core())
+	chart.DaXian = computeDaXian(chart.Core())
 	return chart
 }
 
@@ -53,7 +54,8 @@ func fillZaYao(chart Chart) Chart {
 			}
 		}
 		// map iteration is unordered; sort by display text to keep output order stable.
-		sort.Slice(types, func(a, b int) bool { return DecodeShenSha(types[a]) < DecodeShenSha(types[b]) })
+
+		sort.Slice(types, func(a, b int) bool { return decodeShenSha(types[a]) < decodeShenSha(types[b]) })
 		chart.GongWei[i].ZaYao = types
 	}
 	return chart

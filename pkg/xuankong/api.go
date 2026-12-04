@@ -11,15 +11,35 @@
 package xuankong
 
 import (
+	"fmt"
+
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// ComputeChartAt derives the 立春 year from a standard time and
+// ComputeChart derives the 立春 year from a standard time and
 // computes the 玄空 chart.
-func ComputeChartAt(standard time.Time, sitMountain, faceMountain int) (Chart, error) {
-	ly, err := tianwen.LichunYearAt(standard)
+
+// ComputeChart derives the 立春 year from a standard time and
+func ComputeChart(standard time.Time, sitMountain, faceMountain int) (Chart, error) {
+	if standard.UTC().Year() < 1864 || standard.UTC().Year() > 2200 {
+		return Chart{}, fmt.Errorf(
+			"year %d out of range (1864-2200)", standard.UTC().Year(),
+		)
+	}
+	if sitMountain < 0 || sitMountain > 23 || faceMountain < 0 || faceMountain > 23 {
+		return Chart{}, fmt.Errorf(
+			"mountains must be within [0,23], got sit=%d face=%d", sitMountain, faceMountain,
+		)
+	}
+	if (sitMountain+12)%24 != faceMountain {
+		return Chart{}, fmt.Errorf(
+			"face mountain must be opposite sit mountain by 12 mountains, got %d/%d",
+			sitMountain, faceMountain,
+		)
+	}
+	ly, err := tianwen.LichunYearFromInstant(standard)
 	if err != nil {
 		return Chart{}, err
 	}

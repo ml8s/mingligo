@@ -10,24 +10,31 @@ import (
 )
 
 //go:embed data/tiaohou.json
+
 var tiaohouJSON []byte
 
 //go:embed data/shensha.json
+
 var shenshaJSON []byte
 
 //go:embed data/ride_rigui.json
+
 var rideRiguiJSON []byte
 
 //go:embed data/ten_god_strength_rules.json
+
 var tenGodStrengthRulesJSON []byte
 
 //go:embed data/yongji_rules.json
+
 var yongjiRulesJSON []byte
 
 //go:embed data/geju_rules.json
+
 var gejuRulesJSON []byte
 
 //go:embed data/xiaoyun_rules.json
+
 var xiaoyunRulesJSON []byte
 
 type tiaohouEntry struct {
@@ -73,6 +80,7 @@ var (
 )
 
 // xiaoYunRule 小运起例（《三命通会》）：男女起运干支与顺逆。
+
 type xiaoYunRule struct {
 	StartGan  int
 	StartZhi  int
@@ -113,6 +121,7 @@ func loadXiaoYunRules() error {
 }
 
 // geJuPattern 格局规则（《子平真诠》）：格神十神 → 格名与顺逆用。
+
 type geJuPattern struct {
 	Name  GeJuKind
 	Usage string
@@ -137,7 +146,7 @@ func loadGeJuRules() error {
 		if err != nil {
 			return fmt.Errorf("invalid geju shishen %q: %w", p.ShiShen, err)
 		}
-		kind, ok := EncodeGeJuKind(p.Name)
+		kind, ok := encodeGeJuKind(p.Name)
 		if !ok {
 			return fmt.Errorf("invalid geju name %q", p.Name)
 		}
@@ -147,6 +156,7 @@ func loadGeJuRules() error {
 }
 
 // yongJiRule 扶抑喜忌规则（《子平真诠》）：身强/身弱 → 用/喜/忌的五行关系。
+
 type yongJiRule struct {
 	Yong RelationKind
 	Xi   RelationKind
@@ -168,19 +178,19 @@ func loadYongJiRules() error {
 	}
 	yongJiRules = make(map[StrengthLevel]yongJiRule, len(raw))
 	for _, r := range raw {
-		strength, ok := EncodeStrengthLevel(r.Strength)
+		strength, ok := encodeStrengthLevel(r.Strength)
 		if !ok {
 			return fmt.Errorf("invalid yongji strength %q", r.Strength)
 		}
-		yong, ok := EncodeRelationKind(r.Yong)
+		yong, ok := encodeRelationKind(r.Yong)
 		if !ok {
 			return fmt.Errorf("invalid yongji yong %q", r.Yong)
 		}
-		xi, ok := EncodeRelationKind(r.Xi)
+		xi, ok := encodeRelationKind(r.Xi)
 		if !ok {
 			return fmt.Errorf("invalid yongji xi %q", r.Xi)
 		}
-		ji, ok := EncodeRelationKind(r.Ji)
+		ji, ok := encodeRelationKind(r.Ji)
 		if !ok {
 			return fmt.Errorf("invalid yongji ji %q", r.Ji)
 		}
@@ -191,6 +201,7 @@ func loadYongJiRules() error {
 
 // tenGodStrengthRule 十神强度判定规则（《子平真诠》旺衰强弱）。
 // 省略的字段为任意；season 取 element 的季节旺弱（strong/weak）。
+
 type tenGodStrengthRule struct {
 	Kind        string
 	Season      *bool
@@ -306,6 +317,7 @@ func loadShensha() error {
 	}
 
 	// --- triad maps (寅午戌 → individual zhi → target) ---
+
 	taohuaZhiMap = make(map[ganzhi.Zhi]ganzhi.Zhi, 12)
 	yimaZhiMap = make(map[ganzhi.Zhi]ganzhi.Zhi, 12)
 	huagaiZhiMap = make(map[ganzhi.Zhi]ganzhi.Zhi, 12)
@@ -345,6 +357,7 @@ func loadShensha() error {
 	}
 
 	// --- gan → single zhi ---
+
 	loadGanSingle := func(src map[string]string) (map[ganzhi.Gan]ganzhi.Zhi, error) {
 		dst := make(map[ganzhi.Gan]ganzhi.Zhi, len(src))
 		for ganStr, zhiStr := range src {
@@ -376,6 +389,7 @@ func loadShensha() error {
 	}
 
 	// --- gan → multi zhi ---
+
 	loadGanMulti := func(src map[string][]string) (map[ganzhi.Gan][]ganzhi.Zhi, error) {
 		dst := make(map[ganzhi.Gan][]ganzhi.Zhi, len(src))
 		for ganStr, zhiStrs := range src {
@@ -425,6 +439,7 @@ func loadShensha() error {
 		return fmt.Errorf("guo_yin: %w", err)
 	}
 	// --- zhi → single zhi ---
+
 	loadZhiSingle := func(src map[string]string) (map[ganzhi.Zhi]ganzhi.Zhi, error) {
 		dst := make(map[ganzhi.Zhi]ganzhi.Zhi, len(src))
 		for zhiStr, targetStr := range src {
@@ -456,6 +471,7 @@ func loadShensha() error {
 	}
 
 	// --- month zhi → gan (keys are zhi, values are gan) ---
+
 	loadBranchToStems := func(src map[string][]string) (map[ganzhi.Zhi][]ganzhi.Gan, error) {
 		dst := make(map[ganzhi.Zhi][]ganzhi.Gan, len(src))
 		for zhiStr, ganStrs := range src {
@@ -477,6 +493,7 @@ func loadShensha() error {
 	}
 
 	// --- month zhi → 天德目标（天干型或地支型，如正月见丁、二月见申） ---
+
 	loadBranchToTianDe := func(src map[string][]string) (map[ganzhi.Zhi][]tianDeTarget, error) {
 		dst := make(map[ganzhi.Zhi][]tianDeTarget, len(src))
 		for zhiStr, targetStrs := range src {
@@ -578,13 +595,14 @@ func loadShensha() error {
 	}
 
 	// --- tian luo di wang ---
+
 	tianLuoDiWang = make(map[ganzhi.Zhi]ShenShaName, len(data.TianLuoDiWang))
 	for zhiStr, label := range data.TianLuoDiWang {
 		zhi, err := ganzhi.EncodeZhi(zhiStr)
 		if err != nil {
 			return fmt.Errorf("tian_luo_di_wang zhi %q: %w", zhiStr, err)
 		}
-		name, ok := EncodeShenShaName(label)
+		name, ok := encodeShenShaName(label)
 		if !ok {
 			return fmt.Errorf("tian_luo_di_wang unknown spirit %q", label)
 		}
@@ -592,6 +610,7 @@ func loadShensha() error {
 	}
 
 	// --- shi e da bai ---
+
 	shiEDaBai = make(map[int]struct{}, len(data.ShiEDaBai))
 	for _, v := range data.ShiEDaBai {
 		shiEDaBai[v] = struct{}{}

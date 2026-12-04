@@ -35,7 +35,7 @@ typed struct / JSON
 2. 月柱用节精确时刻。
 3. 日柱和时柱用真太阳时；经度东移可能导致真太阳时跨日，西移可能退回前一个时辰。
 
-`Compute*At` 系列的 `standardTime` 参数必须已经是标准时。若输入可能是夏令时壁钟、模糊时辰、时间范围或经度范围，先走 `tianwen.ResolveStandard` 做归一和候选解析。
+`Compute*` 系列的 `standardTime` 参数必须已经是标准时。若输入可能是夏令时壁钟、模糊时辰、时间范围或经度范围，先走 `tianwen.ResolveStandard` 做归一和候选解析。
 
 农历投影不是单一规则。MingliGo 显式支持：
 
@@ -97,7 +97,7 @@ typed struct / JSON
 入口：
 
 ```go
-chart := bazi.ComputeChartAt(standardTime, longitude, gender)
+chart := bazi.ComputeChart(standardTime, longitude, gender)
 ```
 
 时间分工：
@@ -125,10 +125,10 @@ chart := bazi.ComputeChartAt(standardTime, longitude, gender)
 入口：
 
 ```go
-chart, err := ziwei.ComputeChartAt(standardTime, longitude, gender)
+chart, err := ziwei.ComputeChart(standardTime, longitude, gender)
 ```
 
-默认农历 basis 是 `local_astronomical`；如果流派要求按北京历或本地标签查农历，用 `ComputeChartAtBasis` 显式指定。
+默认农历 basis 是 `local_astronomical`；如果流派要求按北京历或本地标签查农历，用 `ComputeChartWithBasis` 显式指定。
 
 时辰仍然来自真太阳时。海外经度和跨日案例可能改变农历日期，进而影响命盘。
 
@@ -174,7 +174,7 @@ chart, err := ziwei.ComputeChartAt(standardTime, longitude, gender)
 
 ```go
 method, err := qimen.ResolveMethod(...)
-chart, err := qimen.ComputeChartWithMethodAt(standardTime, longitude, method)
+chart, err := qimen.ComputeChartWithMethod(standardTime, longitude, method)
 ```
 
 盘面保留节气、局、元、符头、值符、值使、九宫、八神、用神落宫等方法元数据。

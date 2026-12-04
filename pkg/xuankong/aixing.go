@@ -9,6 +9,7 @@ import (
 )
 
 // xuanKongStar holds the three stars (运星, 山星, 向星) for one palace.
+
 type palaceJiaHui struct {
 	Name    string `json:"name"`
 	Meaning string `json:"meaning"`
@@ -23,6 +24,7 @@ type xuanKongStar struct {
 }
 
 // Chart is the complete 玄空飞星排盘 for a given坐向 and 运.
+
 type Chart struct {
 	Yun            SanYuanYun        `json:"yun"`
 	SitMountain    int               `json:"zuo_shan"`   // 0-23,坐山 index
@@ -37,6 +39,7 @@ type Chart struct {
 }
 
 // FourSituation records the classical situation name and its four position facts.
+
 type FourSituation struct {
 	Name               string `json:"name"`
 	SitMountainTimely  bool   `json:"sit_mountain_timely"`
@@ -53,29 +56,35 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 		return Chart{}
 	}
 
-	yun := ComputeSanYuanYun(year)
+	yun := computeSanYuanYun(year)
 	yunNum := yun.YunNumber
 
 	// 1. Period star distribution.
+
 	periodStars := flyStars(yunNum, true)
 
 	// 2. Mountain star.
+
 	sitPalace := mountainPalace(sitMountain)
 	sitPeriodStar := periodStars[sitPalace-1]
 	shanNum := sitPeriodStar.Number
 	// 下卦（正向）不用替星：API 输入为山向 index（无兼向度数），按正向排盘。
+
 	shanForward := shanXiangForward(shanNum, sitMountain)
 	mountainStars := flyStars(shanNum, shanForward)
 
 	// 3. Facing star.
+
 	facePalace := mountainPalace(faceMountain)
 	facePeriodStar := periodStars[facePalace-1]
 	xiangNum := facePeriodStar.Number
 	// 同上：正向不用替星。
+
 	xiangForward := shanXiangForward(xiangNum, faceMountain)
 	facingStars := flyStars(xiangNum, xiangForward)
 
 	// 4. Assemble the pan.
+
 	pan := Chart{
 		Yun:           yun,
 		SitMountain:   sitMountain,
@@ -94,9 +103,11 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 	}
 
 	// 5. Evaluate 旺山旺向/上山下水/伏吟.
+
 	pan = withFourSituation(pan)
 
 	// 6. 双星加会（填入各宫） + 收山出煞.
+
 	pan = withXingJiaHui(pan)
 	pan.ShouShanChuSha = pan.computeShouShanChuSha()
 
@@ -110,6 +121,7 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 // 例：七运子山午向，山星 3 入中（3=震宫 甲卯乙，子=天元 → 卯=阴 → 逆飞）；
 // 向星 2 入中（2=坤宫 未坤申，午=天元 → 坤=阳 → 顺飞）→ 双星会坐。
 // 入中星为 5（五黄无卦）时，按坐山/向首自身三元龙阴阳（5 落其宫）。
+
 func shanXiangForward(centerNum int, mountainIdx int) bool {
 	if centerNum == 5 {
 		return fengshui.Mountains24Table[mountainIdx].YinYang == ganzhi.Yang
@@ -129,6 +141,7 @@ func shanXiangForward(centerNum int, mountainIdx int) bool {
 }
 
 // flyStars distributes num stars following luoshu fly order.
+
 func flyStars(centerNum int, forward bool) [9]fengshui.FlyingStar {
 	var stars [9]fengshui.FlyingStar
 	stars[4] = fengshui.StarByNumber(centerNum)
@@ -149,6 +162,7 @@ func flyStars(centerNum int, forward bool) [9]fengshui.FlyingStar {
 }
 
 // mountainPalace returns which palace (1-9) a given 24-mountain index belongs to.
+
 func mountainPalace(idx int) int {
 	idx = idx % 24
 	switch {
@@ -173,13 +187,12 @@ func mountainPalace(idx int) int {
 
 // evaluate computes the four 格局 (四大局) using the standard definitions
 // (《沈氏玄空学》, 当令=运星数):
-//
 //	旺山旺向   : 坐宫山星=当令 且 向宫向星=当令
 //	双星会坐   : 坐宫山星=当令 且 坐宫向星=当令（财星上山）
 //	双星会向   : 向宫山星=当令 且 向宫向星=当令（丁星下水）
 //	上山下水   : 向宫山星=当令（山星下水）且 坐宫向星=当令（向星上山）
-//
 // 伏吟（运盘）：五运运盘顺飞与地盘全盘重合（入中=宫序恒等）；运盘恒顺飞，
+
 func withFourSituation(p Chart) Chart {
 	sitPalace := mountainPalace(p.SitMountain)
 	facePalace := mountainPalace(p.FaceMountain)
@@ -303,7 +316,6 @@ func containsLayer(layers []RecitationLayer, target RecitationLayer) bool {
 }
 
 // -- 收山出煞 (Mountain Containment & Sha Removal) --------------------
-//
 // 权威定义（《沈氏玄空学》/科普中国）：收山=生旺山星见山、生旺向星见水；
 // 出煞=衰死山星见水、衰死向星见山。完整判定需实际峦头砂水配合，
 // 纯排盘仅能给出理气部分：

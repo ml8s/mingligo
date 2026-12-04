@@ -12,6 +12,7 @@ import (
 
 // TestMetaSplitRelocation verifies the MetaView split moved every field to its
 // owning subdomain without changing any value.
+
 func TestMetaSplitRelocation(t *testing.T) {
 	rawBase, err := os.ReadFile("testdata/meta_split_baseline.json")
 	if err != nil {
@@ -22,7 +23,7 @@ func TestMetaSplitRelocation(t *testing.T) {
 		t.Fatal(err)
 	}
 	standard, _ := time.Parse(time.RFC3339, "1984-02-15T00:00:00Z")
-	chart, err := ComputeChartAt(standard, 116.4, ganzhi.Male)
+	chart, err := ComputeChart(standard, 116.4, ganzhi.Male)
 	if err != nil {
 		t.Fatal(err)
 	}

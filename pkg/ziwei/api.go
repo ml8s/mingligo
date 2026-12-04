@@ -1,6 +1,8 @@
 package ziwei
 
 import (
+	"fmt"
+
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -10,15 +12,17 @@ import (
 // ComputeChart computes a complete紫微命盘 from an already-resolved lunar time
 // and gender. Timezone, lunar reference, and date validity belong to the
 // caller's projection; this entry does not re-derive the calendar. Use
-// ComputeChartAtBasis when resolving a standard-time input.
+// ComputeChartWithBasis when resolving a standard-time input.
 // computeChartFromLunarTime assembles a chart from a caller-resolved lunar
 // time. It deliberately does not re-validate the calendar reference.
+
 func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart {
 	nianGan := Gan(((lt.Year-4)%10+10)%10 + 1)
 	nianZhi := Zhi(((lt.Year-4)%12+12)%12 + 1)
 	shiZhi := Zhi(lt.Shichen)
 
 	// Reconstruct minimal Bazi for computeChart
+
 	bz := ganzhi.Bazi{
 		Nian: ganzhi.Zhu{Gan: ganzhi.Gan(nianGan), Zhi: ganzhi.Zhi(nianZhi)},
 		Shi:  ganzhi.Zhu{Zhi: ganzhi.Zhi(shiZhi)},
@@ -32,6 +36,7 @@ func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart
 		Source:    "iztro_compatible",
 	}
 	// LunarMonth/LunarDay 已在 computeChart 内设置（含闰月调整），不覆盖
+
 	chart.NianZhi = nianZhi
 	chart = buildChartDetail(chart)
 	chart.MingZhu = starName(soulStar(chart.GongWei[0].Zhi))
@@ -40,29 +45,40 @@ func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart
 	return chart
 }
 
-// ComputeChartAt is the standard-time entry for new callers. The default lunar
+// ComputeChart is the standard-time entry for new callers. The default lunar
 // basis is the local astronomical calendar, which aligns each locality.
-func ComputeChartAt(
+
+func ComputeChart(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
 ) (Chart, error) {
-	return ComputeChartAtBasis(standard, longitude, gender, tianwen.LunarBasisLocalAstronomical)
+	if longitude < -180 || longitude > 180 {
+		return Chart{}, fmt.Errorf(
+			"longitude must be within [-180,180], got %v", longitude,
+		)
+	}
+	return computeChartWithBasis(standard, longitude, gender, tianwen.LunarBasisLocalAstronomical)
 }
 
-// ComputeChartAtBasis is ComputeChartAt with an explicit lunar basis.
-func ComputeChartAtBasis(
+// ComputeChartWithBasis is ComputeChart with an explicit lunar basis.
+
+func computeChartWithBasis(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
 	basis tianwen.LunarBasis,
 ) (Chart, error) {
+
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return Chart{}, err
+	}
 	loc := standard.Location()
 	projector, err := tianwen.NewLunarProjector(basis, loc)
 	if err != nil {
 		return Chart{}, err
 	}
-	lunarDate := projector.LunarAt(standard)
+	lunarDate := projector.Lunar(standard)
 	shichen := tianwen.ShichenFromStandard(standard, longitude)
 	lunar := tianwen.LunarTime{
 		Year:    lunarDate.Year,
@@ -74,6 +90,7 @@ func ComputeChartAtBasis(
 	// The projector already validated the civil-date projection, so validating
 	// the resulting lunar date again would repeat expensive new-moon and
 	// leap-month work.
+
 	chart := computeChartFromLunarTime(lunar, gender)
 	return chart, nil
 }

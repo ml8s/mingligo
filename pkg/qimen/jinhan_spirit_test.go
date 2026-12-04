@@ -13,15 +13,15 @@ func TestJinhanSpiritSymbols(t *testing.T) {
 	}
 	for i, name := range names {
 		spirit := JinhanSpirit(i + 1)
-		if got := DecodeJinhanSpirit(spirit); got != name {
-			t.Errorf("DecodeJinhanSpirit(%d) = %q, want %q", spirit, got, name)
+		if got := decodeJinhanSpirit(spirit); got != name {
+			t.Errorf("decodeJinhanSpirit(%d) = %q, want %q", spirit, got, name)
 		}
-		if got := DecodeJinhanSpiritKey(spirit); got != keys[i] {
-			t.Errorf("DecodeJinhanSpiritKey(%d) = %q, want %q", spirit, got, keys[i])
+		if got := decodeJinhanSpiritKey(spirit); got != keys[i] {
+			t.Errorf("decodeJinhanSpiritKey(%d) = %q, want %q", spirit, got, keys[i])
 		}
-		parsed, err := EncodeJinhanSpirit(name)
+		parsed, err := encodeJinhanSpirit(name)
 		if err != nil || parsed != spirit {
-			t.Errorf("EncodeJinhanSpirit(%q) = %d, %v; want %d", name, parsed, err, spirit)
+			t.Errorf("encodeJinhanSpirit(%q) = %d, %v; want %d", name, parsed, err, spirit)
 		}
 	}
 }
@@ -30,12 +30,15 @@ func TestJinhanDaySpiritsCarrySymbol(t *testing.T) {
 	if err := Load(); err != nil {
 		t.Fatal(err)
 	}
-	chart := ComputeJinhanChartAt(time.Date(2024, 6, 29, 12, 0, 0, 0, time.UTC), 116.4)
+	chart, err := ComputeJinhanChart(time.Date(2024, 6, 29, 12, 0, 0, 0, time.UTC), 116.4)
+	if err != nil {
+		t.Fatal(err)
+	}
 	for i, day := range chart.Board.DaySpirits {
 		if day.ShenSymbol == 0 {
 			t.Errorf("day spirit %d lacks shen_symbol", i)
 		}
-		parsed, err := EncodeJinhanSpirit(day.Shen)
+		parsed, err := encodeJinhanSpirit(day.Shen)
 		if err != nil || parsed != day.ShenSymbol {
 			t.Errorf("day spirit %d: shen=%q symbol=%v mismatch (%v)", i, day.Shen, day.ShenSymbol, err)
 		}

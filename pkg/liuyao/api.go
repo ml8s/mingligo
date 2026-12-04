@@ -22,6 +22,8 @@
 package liuyao
 
 import (
+	"fmt"
+
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/tianwen"
@@ -37,17 +39,28 @@ func yaosToInts(y [6]YaoType) [6]int {
 
 // computeChartFromTimes builds a full 六爻 chart from projected times (年/月柱),
 // true-solar time (日/时柱), question type, and yaos.
+
 func computeChartFromTimes(gt time.Time, st time.Time, yongShen YongShen, yaos [6]int) Chart {
 	return computeChart(tianwen.ComputeBazi(gt, st), yongShen, yaos)
 }
 
-// ComputeChartAt is the standard-time entry for new callers.
-func ComputeChartAt(
+// ComputeChart is the standard-time entry for new callers.
+
+// ComputeChart is the standard-time entry for new callers.
+func ComputeChart(
 	standard time.Time,
 	longitude float64,
 	yongShen YongShen,
 	yaos [6]int,
-) Chart {
+) (Chart, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return Chart{}, err
+	}
+	if longitude < -180 || longitude > 180 {
+		return Chart{}, fmt.Errorf(
+			"longitude must be within [-180,180], got %v", longitude,
+		)
+	}
 	solar := tianwen.ApparentSolarFromStandard(standard, longitude)
-	return computeChartFromTimes(standard, solar, yongShen, yaos)
+	return computeChartFromTimes(standard, solar, yongShen, yaos), nil
 }

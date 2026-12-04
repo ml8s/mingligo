@@ -103,7 +103,7 @@ func TestDomainOracle_BaziClassicCorrections(t *testing.T) {
 				Ri:   ganzhi.Zhu{Gan: gan, Zhi: ganzhi.ZhiChen},
 				Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiXu},
 			}
-			if got := hasShenShaName(ShenShaProjections(bz, ganzhi.Male), "羊刃"); got != tc.Hit {
+			if got := hasShenShaName(shenShaProjections(bz, ganzhi.Male), "羊刃"); got != tc.Hit {
 				t.Fatalf("羊刃 = %v, want %v", got, tc.Hit)
 			}
 		})
@@ -116,7 +116,7 @@ func TestDomainOracle_BaziClassicCorrections(t *testing.T) {
 				Ri:   parseOracleZhu(t, tc.Day),
 				Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiXu},
 			}
-			if got := hasShenShaName(ShenShaProjections(bz, ganzhi.Male), tc.Name); got != tc.Hit {
+			if got := hasShenShaName(shenShaProjections(bz, ganzhi.Male), tc.Name); got != tc.Hit {
 				t.Fatalf("%s = %v, want %v", tc.Name, got, tc.Hit)
 			}
 		})
@@ -177,7 +177,7 @@ func TestDomainOracle_BaziClassicCorrections(t *testing.T) {
 				Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiWu},
 				Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiShen},
 			}
-			if got := hasShenShaName(ShenShaProjections(bz, ganzhi.Male), tc.Name); got != (tc.Name != "") {
+			if got := hasShenShaName(shenShaProjections(bz, ganzhi.Male), tc.Name); got != (tc.Name != "") {
 				t.Fatalf("hit=%v, want %v", got, tc.Name != "")
 			}
 		})

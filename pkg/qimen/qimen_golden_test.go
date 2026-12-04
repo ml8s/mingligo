@@ -18,9 +18,10 @@ func TestGoldenComputeChart(t *testing.T) {
 		time.Date(2026, 6, 28, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := ComputeChart(stgt, st)
+	chart := ComputeChartForYear(stgt, st)
 
 	// 命理锚点断言（独立于 golden 文件——UPDATE_GOLDEN=1 时同样执行）。
+
 	assertChartAnchors(t, chart)
 
 	got, err := json.MarshalIndent(chart, "", "  ")
@@ -50,6 +51,7 @@ func TestGoldenComputeChart(t *testing.T) {
 
 // assertChartAnchors 校验命理关键字段（2026-06-28 12:00 CST 时家）：
 // 日干落震、时干落离；震木生离火；空亡（子丑→坎艮）未命中日/时干宫；马星（申→坤）未命中日/时干宫。
+
 func assertChartAnchors(t *testing.T, chart Chart) {
 	t.Helper()
 	// 2026-06-28 午时：夏至中元（癸酉日）→ 阴遁3局。日干癸天盘落震、时干戊天盘落兑（用神落宫以天盘为核心）；

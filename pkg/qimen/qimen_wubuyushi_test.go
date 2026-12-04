@@ -75,6 +75,7 @@ func TestWuBuYuShi_SameYinYang_Required(t *testing.T) {
 
 	// 验证最重要的: 丙日(阳火) → 壬(阳水克阳火=五不遇) ✅
 	// 但癸(阴水克阳火=阴阳不同) → 不是五不遇时
+
 	tests := []struct {
 		riGan  ganzhi.Gan
 		shiGan ganzhi.Gan
@@ -107,7 +108,7 @@ func TestWuBuYuShi_ChartField_Present(t *testing.T) {
 				}
 				stgt := time.Time(bt)
 				st := tianwen.ApparentSolarFromCivil(bt, 116.4, 8)
-				chart := ComputeChart(stgt, st)
+				chart := ComputeChartForYear(stgt, st)
 				// 验证isWuBuYuShi与chart字段一致
 				riGan := chart.Board.RiGan
 				shiGan := chart.Board.HourGan

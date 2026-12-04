@@ -195,7 +195,7 @@ func tiaoHouAvailabilityView(a TiaoHouAvailability) TiaoHouAvailabilityView {
 	}
 	v.Occurrences = make([]StemOccurrenceView, 0, len(a.Occurrences))
 	for _, occ := range a.Occurrences {
-		pillar := DecodePillarIndex(occ.Pillar)
+		pillar := decodePillarIndex(occ.Pillar)
 		branch := ganzhi.ZhiName(occ.Branch)
 		stem := ganzhi.GanName(occ.Stem)
 		source := displayFromBazi(tenGodSourceDisplay, string(occ.Source))

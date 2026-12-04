@@ -9,6 +9,7 @@ import (
 )
 
 // Chart bundles a complete奇门盘 with all analysis layers.
+
 type Chart struct {
 	Method           ChartMethod        `json:"method"`
 	Board            Board              `json:"pan"`
@@ -38,6 +39,7 @@ type Chart struct {
 
 // StemPalace is the canonical view of one stem's placement: the primary
 // heaven-first palace, all heaven/earth occurrences, and seasonal state.
+
 type StemPalace struct {
 	Palace    GongIndex     `json:"gong"`
 	Facts     []GanGongFact `json:"facts"`
@@ -47,6 +49,7 @@ type StemPalace struct {
 // GanGongFact records every palace layer occupied by a stem. The primary
 // primary palace keeps the heaven-first rule; facts preserve
 // the earth-stem palace that the single value previously discarded.
+
 type GanGongFact struct {
 	Palace GongIndex `json:"gong"`
 	Layer  string    `json:"layer"` // heaven / earth
@@ -67,6 +70,7 @@ type AffectedSymbol struct {
 }
 
 // GongWangShuai 表示宫位五行在当前月令下的旺相休囚死状态。
+
 type GongWangShuai struct {
 	Gong      GongIndex        `json:"gong"`
 	Wuxing    ganzhi.Wuxing    `json:"wuxing"`
@@ -74,6 +78,7 @@ type GongWangShuai struct {
 }
 
 // computeChart computes a qimen chart with the base timing focus.
+
 func computeChart(bz ganzhi.Bazi, termTime, chartTime time.Time, method Method) Chart {
 	chart := buildChart(bz, termTime, chartTime, method)
 	chart.YingQi = computeYingQi(chart, chartTime, baseYingQiFocuses(chart))
@@ -82,6 +87,7 @@ func computeChart(bz ganzhi.Bazi, termTime, chartTime time.Time, method Method) 
 
 // computeChartWithYongShen computes the chart and projects timing through the
 // selected symbols without first building and discarding a base timing result.
+
 func computeChartWithYongShen(
 	bz ganzhi.Bazi, termTime, chartTime time.Time, method Method,
 	syms []YongShenSymbol, birthDate BirthDate,
@@ -99,8 +105,8 @@ func computeChartWithYongShen(
 }
 
 func buildChart(bz ganzhi.Bazi, termTime, chartTime time.Time, method Method) Chart {
-	ju := DetermineJuShu(termTime, chartTime, bz, method)
-	p := ArrangePan(ju, bz)
+	ju := determineJuShu(termTime, chartTime, bz, method)
+	p := arrangePan(ju, bz)
 
 	riGanP := findGanPalaceIdx(p, resolveJiaDunGan(bz.Ri.Gan, bz.Ri.Zhi))
 	shiGanP := findGanPalaceIdx(p, resolveJiaDunGan(bz.Shi.Gan, bz.Shi.Zhi))
@@ -165,12 +171,12 @@ func buildChartMethod(ju juShu, bz ganzhi.Bazi) ChartMethod {
 		Scope: scope.Scope, School: school.School,
 		DingjuMethod: string(ju.Method.Dingju), QuarterRule: string(ju.Method.QuarterRule),
 		BaseDingjuMethod: string(ju.Method.BaseDingju),
-		MethodSource:     DecodeMethodSourceKind(scope.MethodSource), DayBoundary: DecodeDayBoundaryKind(qimenDayBoundary),
+		MethodSource:     decodeMethodSourceKind(scope.MethodSource), DayBoundary: decodeDayBoundaryKind(qimenDayBoundary),
 		SpiritMode: school.SpiritMode, Geometry: school.Geometry,
 		StarMode: school.StarMode, DoorMode: school.DoorMode,
 		SpiritFlight: school.SpiritFlight,
-		JieQi:        tianwen.DecodeJieQi(ju.JieQi), YongJuJieQi: ju.YongJuJieQi, Yuan: DecodeYuan(ju.Yuan),
-		ZhiRunState:     DecodeZhiRunState(ju.ZhiRunState),
+		JieQi:        tianwen.DecodeJieQi(ju.JieQi), YongJuJieQi: ju.YongJuJieQi, Yuan: decodeYuan(ju.Yuan),
+		ZhiRunState:     decodeZhiRunState(ju.ZhiRunState),
 		TianQin:         tianQin,
 		LeadPillar:      newPillarInfo(leadZhu),
 		LeadXunShou:     xunShouInfo,
@@ -261,6 +267,7 @@ func leadPillarPalace(p Board) GongIndex {
 // 奇门领域规则：用神落宫以天盘为核心判断依据（天盘主求测人/所问事之当下状态，
 // 地盘反映过去/潜藏）。故优先取天盘干所在宫；无天盘则取地盘干所在宫。
 // 甲遁：甲不露，遁于六仪（由 resolveJiaDunGan 先转成六仪）。
+
 func findGanPalaceIdx(p Board, g ganzhi.Gan) GongIndex {
 	for i := range p.GongWei {
 		for _, item := range p.GongWei[i].TianPan {
@@ -324,11 +331,12 @@ func analyzeRiShiRelation(dayPalace, hourPalace GongIndex) RiShiRelation {
 	}
 	return RiShiRelation{
 		Zhu: "day_stem_palace", Ke: "hour_stem_palace",
-		Relation: DecodeWuxingRelation(relation), Name: riShiRelations[relation],
+		Relation: decodeWuxingRelation(relation), Name: riShiRelations[relation],
 	}
 }
 
 // findDoorPalaceIdx finds which gong a door resides in.
+
 func findDoorPalaceIdx(p Board, d DoorIndex) GongIndex {
 	for i, pg := range p.GongWei {
 		if pg.Door == d {

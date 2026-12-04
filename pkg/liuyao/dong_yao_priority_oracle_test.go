@@ -54,7 +54,7 @@ func TestDomainOracle_DongYaoDirectPriority(t *testing.T) {
 				},
 				DongYao: []int{4},
 			}
-			got := computeDongYaoRelations(&chart, typ)
+			got := computeDongYaoRelations(chart, typ)
 			gotNames := []string{}
 			if len(got) == 1 {
 				for _, item := range got[0].Relations {

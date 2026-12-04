@@ -24,7 +24,7 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			chart := ComputeChartFromCore(pillarsCoreFromStrings(t, tc.pillars))
-			detection := DetectRelations(chart.ToBazi())
+			detection := detectRelations(chart.ToBazi())
 			byID := make(map[string]NatalRelationFact, len(chart.GuanXi))
 			for _, fact := range chart.GuanXi {
 				if fact.ID != natalRelationFactID(fact) {
@@ -59,7 +59,7 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 						{Pillar: PillarIndex(relation.PillarA), Gan: relation.GanA},
 						{Pillar: PillarIndex(relation.PillarB), Gan: relation.GanB},
 					},
-					Wuxing: relation.HeElement.String(), Position: DecodeRelationPosition(relation.Position), Contested: relation.Contested,
+					Wuxing: relation.HeElement.String(), Position: decodeRelationPosition(relation.Position), Contested: relation.Contested,
 				})
 			}
 			for _, relation := range detection.GanChong {
@@ -74,7 +74,7 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 						{Pillar: PillarIndex(relation.PillarA), Gan: relation.GanA},
 						{Pillar: PillarIndex(relation.PillarB), Gan: relation.GanB},
 					},
-					Position: DecodeRelationPosition(relation.Position),
+					Position: decodeRelationPosition(relation.Position),
 				})
 			}
 
@@ -138,7 +138,7 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 }
 
 func mustEncodeNatalKind(k string) NatalRelationKind {
-	n, ok := EncodeNatalRelationKind(k)
+	n, ok := encodeNatalRelationKind(k)
 	if !ok {
 		panic("bad kind: " + k)
 	}

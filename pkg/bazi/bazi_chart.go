@@ -61,7 +61,7 @@ type Chart struct {
 	// 出生公历年份。derived methods 用它定位大运；bazi.chart 同时输出该字段。
 	BirthYear int `json:"birth_year"`
 
-	// 用神候选与结构证据独立输出：FuYi 是扶抑候选，
+	// 用神候选与结构证据独立输出：fuYi 是扶抑候选，
 	// TiaoHou 是调候候选，GeJu 是月令结构证据；最终用神由判断层裁决。
 	FuYi    FuYiResult    `json:"fu_yi"`
 	TiaoHou TiaoHouResult `json:"tiao_hou"`

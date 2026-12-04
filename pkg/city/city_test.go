@@ -37,6 +37,7 @@ func TestParseFloat(t *testing.T) {
 
 func TestBuiltin_CountyExact(t *testing.T) {
 	// 抚远市（佳木斯下辖，中国最东端）应精确命中内置表
+
 	candidates, err := ResolveCandidates(context.Background(), "抚远市")
 	if err != nil {
 		t.Fatalf("ResolveCandidates: %v", err)
@@ -55,6 +56,7 @@ func TestBuiltin_CountyExact(t *testing.T) {
 
 func TestBuiltin_CountySuffixMatch(t *testing.T) {
 	// 不带"市"后缀应回退命中县级条目
+
 	candidates, err := ResolveCandidates(context.Background(), "抚远")
 	if err != nil {
 		t.Fatalf("ResolveCandidates: %v", err)
@@ -69,6 +71,7 @@ func TestBuiltin_CountySuffixMatch(t *testing.T) {
 
 func TestBuiltin_PrefectureFallback(t *testing.T) {
 	// 只给地级市"佳木斯" → 命中 cities 代表坐标（向阳区）
+
 	candidates, err := ResolveCandidates(context.Background(), "佳木斯")
 	if err != nil {
 		t.Fatalf("ResolveCandidates: %v", err)
@@ -99,6 +102,7 @@ func TestBuiltin_WorldCity(t *testing.T) {
 
 func TestBuiltin_ConflictingSuffix(t *testing.T) {
 	// 输入带错误后缀（表里是"抚远市"，输入"抚远区"）→ 去后缀回退应命中
+
 	candidates, err := ResolveCandidates(context.Background(), "抚远区")
 	if err != nil {
 		t.Fatalf("ResolveCandidates: %v", err)
@@ -113,6 +117,7 @@ func TestBuiltin_ConflictingSuffix(t *testing.T) {
 
 func TestBuiltin_Municipality(t *testing.T) {
 	// 直辖市："北京" → 应命中 cities["北京市"]
+
 	candidates, err := ResolveCandidates(context.Background(), "北京")
 	if err != nil {
 		t.Fatalf("ResolveCandidates: %v", err)
@@ -127,6 +132,7 @@ func TestBuiltin_Municipality(t *testing.T) {
 
 func TestBuiltin_DataIntegrity(t *testing.T) {
 	// 校验内嵌数据完整性：条目数、经纬度合法、region 非空
+
 	geoOnce.Do(loadGeo)
 	if len(geo.Counties) < 2800 {
 		t.Errorf("counties = %d, want >= 2800", len(geo.Counties))
@@ -152,6 +158,7 @@ func TestBuiltin_DataIntegrity(t *testing.T) {
 	check("world", geo.World)
 
 	// 佳木斯下辖关键县级必须独立存在（抚远/富锦/同江）
+
 	for _, c := range []string{"抚远市", "富锦市", "同江市", "桦南县"} {
 		if _, ok := geoIndex[c]; !ok {
 			t.Errorf("missing county %q", c)
@@ -160,6 +167,7 @@ func TestBuiltin_DataIntegrity(t *testing.T) {
 
 	// 跨省同名区县必须全量存在（曾被 name 键覆盖：北京朝阳区、天津和平区、杭州西湖区……）。
 	// 期望条数与民政部区划全表一致，新增同名区县时同步此表。
+
 	expectedDuplicates := map[string]int{
 		"朝阳区": 2, "通州区": 2, "和平区": 2, "河东区": 2, "普陀区": 2, "宝山区": 2,
 		"白云区": 2, "西湖区": 2, "鼓楼区": 4, "长安区": 2, "新城区": 2, "江北区": 2,
@@ -174,6 +182,7 @@ func TestBuiltin_DataIntegrity(t *testing.T) {
 	}
 
 	// (name, region, city) 唯一：同名同省不同市（南京/徐州鼓楼区）必须靠 city 区分。
+
 	seen := map[string]bool{}
 	for _, record := range geo.Counties {
 		key := record.Name + "|" + record.Region + "|" + record.City

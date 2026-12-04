@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract"
 )
@@ -52,6 +53,7 @@ func main() {
 		},
 	}
 	for _, ms := range schemas {
+		inputName, outputName := componentNames(ms.Name)
 		var input, output any
 		if err := json.Unmarshal(ms.Input, &input); err != nil {
 			panic(err)
@@ -59,18 +61,24 @@ func main() {
 		if err := json.Unmarshal(ms.Output, &output); err != nil {
 			panic(err)
 		}
+		doc.Components["schemas"][inputName] = input
+		doc.Components["schemas"][outputName] = output
 		doc.Paths["/mingligo/api/"+ms.Name] = map[string]any{
 			"post": map[string]any{
 				"operationId": ms.Name,
 				"summary":     "Execute " + ms.Name + " (domain fact computation)",
 				"requestBody": map[string]any{
 					"required": true,
-					"content":  map[string]any{"application/json": map[string]any{"schema": input}},
+					"content": map[string]any{"application/json": map[string]any{
+						"schema": map[string]any{"$ref": "#/components/schemas/" + inputName},
+					}},
 				},
 				"responses": map[string]any{
 					"200": map[string]any{
 						"description": "Domain View",
-						"content":     map[string]any{"application/json": map[string]any{"schema": output}},
+						"content": map[string]any{"application/json": map[string]any{
+							"schema": map[string]any{"$ref": "#/components/schemas/" + outputName},
+						}},
 					},
 					"400": problemRef("Invalid JSON"),
 					"415": problemRef("Unsupported media type"),
@@ -89,6 +97,20 @@ func main() {
 		panic(err)
 	}
 	fmt.Printf("generated %s (%d methods)\n", out, len(schemas))
+}
+
+// componentNames derives stable OpenAPI component names from the operation id.
+func componentNames(operationID string) (string, string) {
+	parts := strings.Split(operationID, "_")
+	name := make([]byte, 0, len(operationID))
+	for _, part := range parts {
+		if part == "" {
+			continue
+		}
+		name = append(name, []byte(strings.ToUpper(part[:1])+part[1:])...)
+	}
+	pascal := string(name)
+	return pascal + "Input", pascal + "Output"
 }
 
 func problemRef(title string) map[string]any {

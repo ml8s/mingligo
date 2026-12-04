@@ -15,9 +15,11 @@ var huangDaoStars [12]huangDaoStar
 var qingLongStart map[ganzhi.Zhi]ganzhi.Zhi
 
 //go:embed data/jianchu.yaml
+
 var jianchuYAML []byte
 
 //go:embed data/huangdao.json
+
 var huangdaoJSON []byte
 
 var jianChuCfg jianchuConfig
@@ -28,6 +30,7 @@ var (
 )
 
 // Load parses the embedded huangli tables. Idempotent; call from main/TestMain.
+
 func Load() error {
 	loadOnce.Do(func() {
 		if err := ganzhi.Load(); err != nil {
@@ -52,6 +55,7 @@ func Load() error {
 
 func loadJianchu() error {
 	// Parse into anonymous struct — yaml.v3 skips map values with named types.
+
 	var raw struct {
 		Jianchu struct {
 			Sequence   []string            `yaml:"sequence"`
@@ -77,7 +81,7 @@ func loadJianchu() error {
 	c.Sequence = seq
 	c.Suitable = make(map[JianChu][]string, len(cfg.Suitable))
 	for k, v := range cfg.Suitable {
-		jc, err := EncodeJianChu(k)
+		jc, err := encodeJianChu(k)
 		if err != nil {
 			return err
 		}
@@ -85,7 +89,7 @@ func loadJianchu() error {
 	}
 	c.Forbidden = make(map[JianChu][]string, len(cfg.Forbidden))
 	for k, v := range cfg.Forbidden {
-		jc, err := EncodeJianChu(k)
+		jc, err := encodeJianChu(k)
 		if err != nil {
 			return err
 		}
@@ -113,7 +117,7 @@ func loadJianchu() error {
 func encodeJianChuList(values []string) ([]JianChu, error) {
 	out := make([]JianChu, 0, len(values))
 	for _, v := range values {
-		jc, err := EncodeJianChu(v)
+		jc, err := encodeJianChu(v)
 		if err != nil {
 			return nil, err
 		}

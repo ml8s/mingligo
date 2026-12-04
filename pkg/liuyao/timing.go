@@ -67,7 +67,7 @@ func appendBranchTrigger(
 // staticHarmonySources names the actual sources that can lift a static line.
 // A six-harmony relation alone is insufficient: 《增删卜易·六合章》 defines
 // 静而逢合 as 合起 when the partner comes from the day, month, or a moving line.
-func staticHarmonySources(p *Chart, partner ganzhi.Zhi) []string {
+func staticHarmonySources(p Chart, partner ganzhi.Zhi) []string {
 	var sources []string
 	if partner == p.RiZhi {
 		sources = append(sources, "day_branch")
@@ -86,7 +86,7 @@ func staticHarmonySources(p *Chart, partner ganzhi.Zhi) []string {
 // computeTimingCandidates derives trigger hypotheses from the already computed
 // YongShen state. It intentionally does not assign a probability or a final
 // date; the caller must judge which candidates apply to the concrete question.
-func computeTimingCandidates(p *Chart, typ YongShen) []TimingCandidate {
+func computeTimingCandidates(p Chart, typ YongShen) []TimingCandidate {
 	var candidates []TimingCandidate
 	yongPos := p.findYongShen(typ)
 	if yongPos == 0 {

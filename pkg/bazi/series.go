@@ -1,0 +1,118 @@
+package bazi
+
+import (
+	"fmt"
+	"time"
+)
+
+const MaxSeriesCount = 50
+
+func ComputeLiuNianSeries(core Core, at time.Time, loc *time.Location, count int) ([]LiuNian, error) {
+	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	items := make([]LiuNian, 0, count)
+	resolved, err := resolveLiuNianTime(at, loc)
+	if err != nil {
+		return nil, err
+	}
+	for range count {
+		item, err := computeLiuNianFromTime(core, resolved)
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, *item)
+		next, err := nextLiuNianTime(resolved, loc)
+		if err != nil {
+			return nil, err
+		}
+		resolved = next
+	}
+	return items, nil
+}
+
+func ComputeLiuYueSeries(core Core, at time.Time, loc *time.Location, count int) ([]LiuYue, error) {
+	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	items := make([]LiuYue, 0, count)
+	resolved, err := resolveLiuYueTime(at, loc)
+	if err != nil {
+		return nil, err
+	}
+	for range count {
+		item, err := computeLiuYueFromTime(core, resolved)
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, *item)
+		next, err := nextLiuYueTime(resolved, loc)
+		if err != nil {
+			return nil, err
+		}
+		resolved = next
+	}
+	return items, nil
+}
+
+func ComputeLiuRiSeries(core Core, at time.Time, loc *time.Location, longitude float64, count int) ([]LiuRi, error) {
+	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	items := make([]LiuRi, 0, count)
+	resolved, err := resolveLiuRiTime(at, loc, longitude)
+	if err != nil {
+		return nil, err
+	}
+	for range count {
+		item, err := computeLiuRiFromStandard(core, resolved.Standard, resolved.Location, longitude)
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, *item)
+		next, err := nextLiuRiTime(resolved)
+		if err != nil {
+			return nil, err
+		}
+		resolved = next
+	}
+	return items, nil
+}
+
+func ComputeLiuShiSeries(core Core, at time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
+	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	items := make([]LiuShi, 0, count)
+	resolved, err := resolveLiuShiTime(at, loc, longitude)
+	if err != nil {
+		return nil, err
+	}
+	for range count {
+		item, err := computeLiuShiFromStandard(core, resolved.Standard, resolved.Location, longitude)
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, *item)
+		next, err := nextLiuShiTime(resolved)
+		if err != nil {
+			return nil, err
+		}
+		resolved = next
+	}
+	return items, nil
+}
+
+func ComputeXiaoYunSeries(core Core, count int) ([]XiaoYunSet, error) {
+	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	return computeXiaoYun(core.ToBazi(), core.Gender, count), nil
+}
+
+func validateSeriesCount(count int) error {
+	if count < 1 || count > MaxSeriesCount {
+		return fmt.Errorf("count must be within [1,%d], got %d", MaxSeriesCount, count)
+	}
+	return nil
+}

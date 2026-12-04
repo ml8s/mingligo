@@ -8,6 +8,7 @@ import (
 
 // RelationDetection holds complete relation detection evidence for a Bazi
 // chart: 合冲刑害破暗合 are detector-owned facts before canonical projection.
+
 type RelationDetection struct {
 	GanHe        []GanHeDetection
 	GanChong     []GanChongDetection
@@ -24,6 +25,7 @@ type RelationDetection struct {
 
 // GanHeDetection describes a 天干五合 pair. Adjacency is an engine-owned fact;
 // non-adjacent pairs remain candidates and must not be promoted to tight combinations.
+
 type GanHeDetection struct {
 	GanA      ganzhi.Gan
 	GanB      ganzhi.Gan
@@ -36,6 +38,7 @@ type GanHeDetection struct {
 
 // GanChongDetection describes a paired gan relationship (天干相冲). Position is an
 // engine-owned strength hint: tight pairs are adjacent, others are candidates.
+
 type GanChongDetection struct {
 	GanA     ganzhi.Gan
 	GanB     ganzhi.Gan
@@ -46,6 +49,7 @@ type GanChongDetection struct {
 
 // ZhiPairDetection describes a paired zhi relationship (六合/六冲/六害/相刑/六破/暗合)
 // between two pillars.
+
 type ZhiPairDetection struct {
 	ZhiA    ganzhi.Zhi
 	ZhiB    ganzhi.Zhi
@@ -55,6 +59,7 @@ type ZhiPairDetection struct {
 }
 
 // TripleRelationDetection describes a complete 三合局/三会方 or a 半合局 candidate.
+
 type TripleRelationDetection struct {
 	Kind     TripleRelationKind
 	Name     string
@@ -63,8 +68,9 @@ type TripleRelationDetection struct {
 	Pillars  []PillarIndex
 }
 
-// DetectRelations detects all published relation candidates from four pillars.
-func DetectRelations(bz ganzhi.Bazi) RelationDetection {
+// detectRelations detects all published relation candidates from four pillars.
+
+func detectRelations(bz ganzhi.Bazi) RelationDetection {
 	return RelationDetection{
 		GanHe:        detectGanHe(bz),
 		GanChong:     detectGanChong(bz),
@@ -159,6 +165,7 @@ func ganHeResult(a, b ganzhi.Gan) ganzhi.Wuxing {
 
 // detectZhiPairs checks all pillar zhi pairs using check. When withElem is true,
 // also computes the 六合 element produced by the pair.
+
 func detectZhiPairs(bz ganzhi.Bazi, check func(ganzhi.Zhi, ganzhi.Zhi) bool, withElem bool) []ZhiPairDetection {
 	zhus := bz.Slice()
 	rels := []ZhiPairDetection{}
@@ -202,6 +209,7 @@ func detectTriple(bz ganzhi.Bazi, list []ganzhi.SanHeHui, kind TripleRelationKin
 
 // detectPartialTriple finds 半合 (partial 三合: any 2 of 3 branches present).
 // Only reports when the complete 三合 is NOT already satisfied.
+
 func detectPartialTriple(bz ganzhi.Bazi) []TripleRelationDetection {
 	bs := zhiSet(bz)
 	results := []TripleRelationDetection{}
@@ -215,10 +223,12 @@ func detectPartialTriple(bz ganzhi.Bazi) []TripleRelationDetection {
 		}
 		// 半合必须包含旺支（三合表中第二支）。缺旺支的生墓二支是拱合候选，
 		// 不标为半合，避免把 巳丑 误判成 巳酉丑 半合。
+
 		if !bs[tr.Zhi[1]] {
 			continue
 		}
 		// Find which 2 branches are present
+
 		var present []ganzhi.Zhi
 		for _, z := range tr.Zhi {
 			if bs[z] {

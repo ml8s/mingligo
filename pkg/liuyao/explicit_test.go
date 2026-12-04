@@ -27,8 +27,14 @@ func TestComputeChartAtNormalizesOffset(t *testing.T) {
 		yaos[i] = 7
 	}
 
-	canonical := ComputeChartAt(tianwen.StandardLocalTime(atZ, loc), 116.407526, YongShiYao, yaos)
-	offset := ComputeChartAt(tianwen.StandardLocalTime(atOffset, loc), 116.407526, YongShiYao, yaos)
+	canonical, err := ComputeChart(tianwen.StandardLocalTime(atZ, loc), 116.407526, YongShiYao, yaos)
+	if err != nil {
+		t.Fatal(err)
+	}
+	offset, err := ComputeChart(tianwen.StandardLocalTime(atOffset, loc), 116.407526, YongShiYao, yaos)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if !reflect.DeepEqual(canonical, offset) {
 		t.Fatal("offset serialization changed liuyao chart")
 	}

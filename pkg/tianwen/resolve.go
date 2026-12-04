@@ -91,7 +91,11 @@ func resolveCandidates(in ResolveInput) (ResolveResult, error) {
 	if in.Longitude < -180 || in.Longitude > 180 {
 		return ResolveResult{}, fmt.Errorf("longitude must be within [-180,180]")
 	}
-	if err := validateLongitudeRange(in.Longitude, in.LongitudeRange); err != nil {
+	var longitudeRange LongitudeRange
+	if in.LongitudeRange != nil {
+		longitudeRange = *in.LongitudeRange
+	}
+	if err := validateLongitudeRange(in.Longitude, longitudeRange); err != nil {
 		return ResolveResult{}, err
 	}
 
@@ -124,13 +128,10 @@ func resolveCandidates(in ResolveInput) (ResolveResult, error) {
 			return ResolveResult{}, err
 		}
 		anchor := resolveAnchor(in, form, base)
-		expanded, err := expandWindow(base, in.Longitude, in.LongitudeRange)
-		if err != nil {
-			return ResolveResult{}, err
-		}
-		bounds := BoundariesInWindow(expanded, chartBoundaryKinds,
+		expanded := expandWindow(base, in.Longitude, longitudeRange)
+		bounds := boundariesInWindow(expanded, chartBoundaryKinds,
 			BoundaryOptions{Longitude: in.Longitude, Timezone: fixed})
-		cells := SplitWindow(expanded, bounds)
+		cells := splitWindow(expanded, bounds)
 		inputIndex := cellIndex(cells, anchor)
 
 		for index, cell := range cells {
@@ -201,8 +202,8 @@ func resolveFormOf(in ResolveInput) (ResolveForm, error) {
 	return form, nil
 }
 
-func validateLongitudeRange(longitude float64, span *LongitudeRange) error {
-	if span == nil {
+func validateLongitudeRange(longitude float64, span LongitudeRange) error {
+	if span.West == 0 && span.East == 0 {
 		return nil
 	}
 	if span.West > span.East {
@@ -348,13 +349,13 @@ func resolveAnchor(in ResolveInput, form ResolveForm, base Window) time.Time {
 // expandWindow widens the civil window by the east-west longitude span. The
 // true-solar reading is monotonic in both instant and longitude, so the
 // reachable civil instants are the window shifted by the longitude range.
-func expandWindow(base Window, longitude float64, span *LongitudeRange) (Window, error) {
-	if span == nil {
-		return base, nil
+func expandWindow(base Window, longitude float64, span LongitudeRange) Window {
+	if span.West == 0 && span.East == 0 {
+		return base
 	}
 	westShift := time.Duration(4 * (longitude - span.West) * float64(time.Minute))
 	eastShift := time.Duration(4 * (span.East - longitude) * float64(time.Minute))
-	return Window{Start: base.Start.Add(-westShift), End: base.End.Add(eastShift)}, nil
+	return Window{Start: base.Start.Add(-westShift), End: base.End.Add(eastShift)}
 }
 
 func cellIndex(cells []Window, instant time.Time) int {

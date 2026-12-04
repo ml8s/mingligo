@@ -140,7 +140,7 @@ func TestTimingCandidates_StaticHarmonyRequiresSource(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			chart := staticHarmonyChart(tc.day, tc.month, tc.movingPos, tc.movingBranch)
-			candidates := computeTimingCandidates(&chart, YongShiYao)
+			candidates := computeTimingCandidates(chart, YongShiYao)
 			got, found := findTimingCandidate(candidates, "静爻逢合")
 			if tc.wantSource == "" {
 				if found {
@@ -169,7 +169,7 @@ func TestTimingCandidates_StaticHarmonyRequiresSource(t *testing.T) {
 func TestTimingCandidates_MovingYaoDoesNotUseStaticHarmony(t *testing.T) {
 	chart := staticHarmonyChart(ganzhi.ZhiYin, ganzhi.ZhiMao, 0, 0)
 	chart.Lines[0].Type = LaoYang
-	candidates := computeTimingCandidates(&chart, YongShiYao)
+	candidates := computeTimingCandidates(chart, YongShiYao)
 	if _, found := findTimingCandidate(candidates, "静爻逢合"); found {
 		t.Fatalf("static harmony used for moving yao: %+v", candidates)
 	}
@@ -185,7 +185,7 @@ func TestTimingCandidates_VoidOrBreakDoesNotDuplicateStaticHarmony(t *testing.T)
 	} {
 		chart := staticHarmonyChart(ganzhi.ZhiChou, ganzhi.ZhiYin, 0, 0)
 		state(&chart.YongShen)
-		candidates := computeTimingCandidates(&chart, YongShiYao)
+		candidates := computeTimingCandidates(chart, YongShiYao)
 		if _, found := findTimingCandidate(candidates, "静爻逢合"); found {
 			t.Fatalf("unexpected static harmony duplicate for state %+v: %+v", chart.YongShen, candidates)
 		}

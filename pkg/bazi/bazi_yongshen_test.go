@@ -19,23 +19,23 @@ func TestComputeYongshenEvidence_PresentsCandidatesAndStructure(t *testing.T) {
 
 	validStrengths := map[string]bool{"身强": true, "身弱": true, "中和": true}
 	if !validStrengths[fuYi.Strength] {
-		t.Errorf("FuYi.Strength = %q", fuYi.Strength)
+		t.Errorf("fuYi.Strength = %q", fuYi.Strength)
 	}
 	// wuxing_count and wang_shuai should be present
 	if len(fuYi.WuxingCount) == 0 {
-		t.Error("FuYi.WuxingCount is empty")
+		t.Error("fuYi.WuxingCount is empty")
 	}
 	if len(fuYi.WangShuai) != 5 {
-		t.Errorf("FuYi.WangShuai has %d elements, want 5", len(fuYi.WangShuai))
+		t.Errorf("fuYi.WangShuai has %d elements, want 5", len(fuYi.WangShuai))
 	}
 	if fuYi.Strength != "中和" {
 		for _, field := range []struct {
 			name string
 			val  string
 		}{
-			{"FuYi.Yong", string(fuYi.Yong)},
-			{"FuYi.Xi", string(fuYi.Xi)},
-			{"FuYi.Ji", string(fuYi.Ji)},
+			{"fuYi.Yong", string(fuYi.Yong)},
+			{"fuYi.Xi", string(fuYi.Xi)},
+			{"fuYi.Ji", string(fuYi.Ji)},
 		} {
 			if field.val == "" || field.val == string(NoCandidateWuxing) {
 				t.Errorf("%s is empty: %q", field.name, field.val)

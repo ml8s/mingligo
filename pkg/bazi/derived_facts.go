@@ -9,6 +9,7 @@ import (
 
 // LuRoot records a visible stem whose traditional Lu branch appears in one of
 // the four palaces. Hidden stems are not promoted to Lu roots.
+
 type LuRoot struct {
 	ShiShen string     `json:"shi_shen"`
 	Gan     ganzhi.Gan `json:"gan"`
@@ -16,6 +17,7 @@ type LuRoot struct {
 }
 
 // NatalRelationMember locates one stem or branch participant in its palace.
+
 type NatalRelationMember struct {
 	Pillar PillarIndex `json:"zhu"`
 	Gan    ganzhi.Gan  `json:"gan,omitempty"`
@@ -25,6 +27,7 @@ type NatalRelationMember struct {
 // NatalRelationFact is the canonical natal relation projection. Group is the
 // stable match key; members carry palace-resolved evidence. Name-like text is
 // presentation and is intentionally not part of the domain fact.
+
 type NatalRelationFact struct {
 	ID        string                `json:"id"`
 	Kind      NatalRelationKind     `json:"relation_kind"`
@@ -38,6 +41,7 @@ type NatalRelationFact struct {
 // TenGodState aggregates all visible and hidden occurrences of one ten god.
 // Rooted, timely and strength follow the underlying element; transparent and
 // hidden describe this specific ten god.
+
 type TenGodState struct {
 	ShiShen     string `json:"shi_shen"`
 	Wuxing      string `json:"wuxing"`
@@ -52,6 +56,7 @@ type TenGodState struct {
 // ElementState records engine-owned seasonal, rooted and control facts for one
 // element. Combined strength is strong when timely, or transparent and rooted;
 // weak only when untimely, not transparent and rootless.
+
 type ElementState struct {
 	Wuxing             string   `json:"wuxing"`
 	Season             string   `json:"season"`
@@ -120,6 +125,7 @@ func computeTenGodStates(c Chart) ([]TenGodState, map[ganzhi.Wuxing]ElementState
 		element := elements[accumulator.wuxing]
 		// 十神强度按 ten_god_strength_rules 表判定（《子平真诠》旺衰强弱：
 		// 得令且透/根为强，失令且不透不根为弱；旺而不强判 neutral）。
+
 		strength := "neutral"
 		seasonStrong := element.SeasonStrength == "strong"
 		for _, rule := range tenGodStrengthRules {
@@ -155,6 +161,7 @@ func hiddenTenGodSource(source TenGodSource) bool {
 
 // fuYiWangShuaiAt reads the published string-keyed WangShuai map through a
 // single string↔symbol boundary; callers stay on the symbol.
+
 func fuYiWangShuaiAt(fuYi FuYiResult, elem ganzhi.Wuxing) ganzhi.WangShuai {
 	ws, err := ganzhi.EncodeWangShuai(fuYi.WangShuai[ganzhi.DecodeWuxing(elem)])
 	if err != nil {
@@ -241,6 +248,7 @@ func computeLuRoots(c Chart) []LuRoot {
 
 // ChartConclusions are the small set of natal conclusions used to fill the
 // published GuanSha, CaiKu, and GeJu transparency fields.
+
 type ChartConclusions struct {
 	PatternGodTransparent bool
 	OfficerKillingCleaned bool
@@ -327,7 +335,7 @@ func computeChartConclusions(c Chart) ChartConclusions {
 }
 
 func computeNatalRelations(bz ganzhi.Bazi) []NatalRelationFact {
-	return buildNatalRelationsFromDetection(bz, DetectRelations(bz))
+	return buildNatalRelationsFromDetection(bz, detectRelations(bz))
 }
 
 func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetection) []NatalRelationFact {
@@ -351,7 +359,7 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 			kind = relationKindGanHe
 		}
 		add(NatalRelationFact{
-			ID:    DecodeNatalRelationKind(kind) + ":" + ganHeGroupLabel(relation.GanA, relation.GanB),
+			ID:    decodeNatalRelationKind(kind) + ":" + ganHeGroupLabel(relation.GanA, relation.GanB),
 			Kind:  kind,
 			Group: ganHeGroupLabel(relation.GanA, relation.GanB),
 			Members: []NatalRelationMember{
@@ -359,7 +367,7 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 				{Pillar: PillarIndex(relation.PillarB), Gan: relation.GanB},
 			},
 			Wuxing:    wuxingOutput(relation.HeElement),
-			Position:  DecodeRelationPosition(relation.Position),
+			Position:  decodeRelationPosition(relation.Position),
 			Contested: relation.Contested,
 		})
 	}
@@ -370,14 +378,14 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 		}
 		group := ganChongGroupLabel(relation.GanA, relation.GanB)
 		add(NatalRelationFact{
-			ID:    DecodeNatalRelationKind(kind) + ":" + group,
+			ID:    decodeNatalRelationKind(kind) + ":" + group,
 			Kind:  kind,
 			Group: group,
 			Members: []NatalRelationMember{
 				{Pillar: PillarIndex(relation.PillarA), Gan: relation.GanA},
 				{Pillar: PillarIndex(relation.PillarB), Gan: relation.GanB},
 			},
-			Position: DecodeRelationPosition(relation.Position),
+			Position: decodeRelationPosition(relation.Position),
 		})
 	}
 	for _, relation := range detection.ZhiLiuHe {
@@ -408,6 +416,7 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 	// LiuXing detection keeps pairwise evidence. A complete three-branch 刑组
 	// is an additional canonical fact and must not be lost when the pairwise
 	// projection is later retired.
+
 	zhiCounts := map[ganzhi.Zhi]int{}
 	for _, pillar := range bz.Slice() {
 		zhiCounts[pillar.Zhi]++
@@ -438,7 +447,7 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 	}
 	sort.Slice(facts, func(i, j int) bool {
 		if facts[i].Kind != facts[j].Kind {
-			return DecodeNatalRelationKind(facts[i].Kind) < DecodeNatalRelationKind(facts[j].Kind)
+			return decodeNatalRelationKind(facts[i].Kind) < decodeNatalRelationKind(facts[j].Kind)
 		}
 		if facts[i].Group != facts[j].Group {
 			return facts[i].Group < facts[j].Group
@@ -455,9 +464,9 @@ func natalRelationFactID(fact NatalRelationFact) string {
 		if member.Gan == 0 {
 			value = ganzhi.ZhiName(member.Zhi)
 		}
-		keys = append(keys, DecodePillarIndex(member.Pillar)+":"+value)
+		keys = append(keys, decodePillarIndex(member.Pillar)+":"+value)
 	}
-	return DecodeNatalRelationKind(fact.Kind) + ":" + fact.Group + "@" + strings.Join(keys, "|")
+	return decodeNatalRelationKind(fact.Kind) + ":" + fact.Group + "@" + strings.Join(keys, "|")
 }
 
 func wuxingOutput(w ganzhi.Wuxing) string {
@@ -469,7 +478,7 @@ func wuxingOutput(w ganzhi.Wuxing) string {
 
 func newZhiPairFact(kind NatalRelationKind, group string, zhiA ganzhi.Zhi, pillarA int, zhiB ganzhi.Zhi, pillarB int, wuxing ganzhi.Wuxing) NatalRelationFact {
 	return NatalRelationFact{
-		ID:    DecodeNatalRelationKind(kind) + ":" + group,
+		ID:    decodeNatalRelationKind(kind) + ":" + group,
 		Kind:  kind,
 		Group: group,
 		Members: []NatalRelationMember{
@@ -490,7 +499,7 @@ func newTripleRelationFact(kind NatalRelationKind, bz ganzhi.Bazi, relation Trip
 		})
 	}
 	return NatalRelationFact{
-		ID:      DecodeNatalRelationKind(kind) + ":" + group,
+		ID:      decodeNatalRelationKind(kind) + ":" + group,
 		Kind:    kind,
 		Group:   group,
 		Members: members,
@@ -566,6 +575,7 @@ func pillarWithZhi(bz ganzhi.Bazi, target ganzhi.Zhi) PillarIndex {
 
 // ganHeGroupLabel canonicalizes an observed adjacent stem pair to the table's
 // stable group order. Non-adjacent stems never enter this function.
+
 func ganHeGroupLabel(a, b ganzhi.Gan) string {
 	for _, relation := range ganzhi.GanHes {
 		if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {

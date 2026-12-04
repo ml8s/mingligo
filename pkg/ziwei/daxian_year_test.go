@@ -9,12 +9,13 @@ import (
 )
 
 // 大限公历年段使用 start_year = birthYear + QiSui − 1。
+
 func TestDaXian_StartYear(t *testing.T) {
 	st := tianwen.ApparentSolarFromCivil(
 		time.Date(1981, 8, 26, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)), 116.4, 8)
 	lt := lunarTimeFromSolar(st)
 	chart := computeChartFromLunarTime(lt, ganzhi.Male)
-	steps := ComputeDaXian(chart.Core())
+	steps := computeDaXian(chart.Core())
 	if len(steps) == 0 {
 		t.Fatal("大限为空")
 	}
@@ -25,6 +26,7 @@ func TestDaXian_StartYear(t *testing.T) {
 			steps[0].StartYear, wantStart, chart.BirthYear, qiSui)
 	}
 	// 每步 10 年、连续
+
 	for i := 1; i < len(steps); i++ {
 		if steps[i].StartYear != steps[i-1].StartYear+10 {
 			t.Errorf("大限[%d] start_year = %d, want 上步+10（%d）", i, steps[i].StartYear, steps[i-1].StartYear+10)

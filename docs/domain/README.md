@@ -34,13 +34,13 @@ code.
 | `tables` | `Load` | Explicit startup barrier for embedded tables |
 | `luoshu` | Shared palace table and loaders | 洛书九宫 / 后天八卦 facts |
 | `city` | `ResolveCandidates` | Embedded place candidates with longitude/timezone |
-| `bazi` | `ComputeChartAt`, `ComputeCoreAt`, cycle APIs | Complete 八字 chart and flow projections |
-| `ziwei` | `ComputeChartAt`, `ComputeChartAtBasis`, flow APIs | Complete 紫微 chart and flow layers |
-| `liuyao` | `NewCoinsCasting`, `NewValuesCasting`, `ComputeChartAt` | Auditable casting and 六爻 board |
-| `qimen` | `ResolveMethod`, `ComputeChartWithMethodAt` | Typed 奇门 method and board |
+| `bazi` | `ComputeChart`, `ComputeCore`, cycle APIs | Complete 八字 chart and flow projections |
+| `ziwei` | `ComputeChart`, `ComputeChartWithBasis`, flow APIs | Complete 紫微 chart and flow layers |
+| `liuyao` | `NewCoinsCasting`, `NewValuesCasting`, `ComputeChart` | Auditable casting and 六爻 board |
+| `qimen` | `ResolveMethod`, `ComputeChartWithMethod` | Typed 奇门 method and board |
 | `huangli` | `QueryDate` | One-day 黄历 facts and event assessment |
-| `bazhai` | `ComputeChartAtStandard`, `ComputeLayout` | 命卦, 大游年, 门主灶 |
-| `xuankong` | `ComputeChartAtStandard`, `ComputeSanYuanYun` | 玄空飞星 board |
+| `bazhai` | `ComputeChart`, `ComputeLayout` | 命卦, 大游年, 门主灶 |
+| `xuankong` | `ComputeChart`, `ComputeSanYuanYun` | 玄空飞星 board |
 | `fengshui` | `ComputeAnnualFlyingStars`, mountain/star tables | 24 mountains and annual stars |
 
 ## Shared invariants
@@ -49,7 +49,7 @@ code.
 
 Domains that depend on birth or event time use the common time model in
 [`../TIME_MODEL.md`](../TIME_MODEL.md). They do not invent their own DST or
-true-solar-time rules. Direct `Compute*At` APIs expect a standard-time
+true-solar-time rules. Direct `Compute*` APIs expect a standard-time
 `time.Time`; use `tianwen.ResolveStandard` when DST, ambiguous wall-clock input,
 时辰-only input, or longitude ranges require boundary resolution.
 

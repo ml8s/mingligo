@@ -60,7 +60,7 @@ func computeGongProfiles(yinDun bool) [9]GongProfile {
 		}
 		out[i-1] = GongProfile{
 			Gong:      g,
-			Name:      DecodeGongIndex(g),
+			Name:      decodeGongIndex(g),
 			Direction: luoshu.ByNumber(i).Direction,
 			Person:    f.Person,
 			Range:     f.Range,

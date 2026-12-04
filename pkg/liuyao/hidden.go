@@ -36,7 +36,7 @@ func hiddenExitCondition(relation FeiFuRelation) string {
 	}
 }
 
-func computeHiddenLines(p *Chart) []HiddenLine {
+func computeHiddenLines(p Chart) []HiddenLine {
 	palaceBase := guaTable[p.BenGua].PalaceIdx * 8
 	if palaceBase < 0 || palaceBase >= len(guaTable) {
 		return nil
@@ -58,16 +58,16 @@ func computeHiddenLines(p *Chart) []HiddenLine {
 		tombTypes := fuTombSources(p, base.Wuxing)
 		facts = append(facts, HiddenLine{
 			Position:       i + 1,
-			LiuQin:         DecodeLiuQin(base.LiuQin),
+			LiuQin:         decodeLiuQin(base.LiuQin),
 			Gan:            ganzhi.GanName(base.Gan),
 			Zhi:            ganzhi.ZhiName(base.Zhi),
 			Wuxing:         ganzhi.DecodeWuxing(base.Wuxing),
 			FlyingPosition: flying.Position,
-			FlyingLiuQin:   DecodeLiuQin(flying.LiuQin),
+			FlyingLiuQin:   decodeLiuQin(flying.LiuQin),
 			FlyingGan:      ganzhi.GanName(flying.Gan),
 			FlyingZhi:      ganzhi.ZhiName(flying.Zhi),
 			FlyingWuxing:   ganzhi.DecodeWuxing(flying.Wuxing),
-			FeiFuRelation:  DecodeFeiFuRelation(relation),
+			FeiFuRelation:  decodeFeiFuRelation(relation),
 			XunKong:        base.Zhi == p.XunKong[0] || base.Zhi == p.XunKong[1],
 			YuePo:          ganzhi.IsLiuChong(base.Zhi, p.YueZhi),
 			MuKu:           len(tombTypes) > 0,
@@ -77,7 +77,7 @@ func computeHiddenLines(p *Chart) []HiddenLine {
 	return facts
 }
 
-func fuTombSources(p *Chart, element ganzhi.Wuxing) []MuKuSource {
+func fuTombSources(p Chart, element ganzhi.Wuxing) []MuKuSource {
 	tomb := tombOf(element)
 	if tomb == 0 {
 		return nil

@@ -9,6 +9,7 @@ import (
 
 // StemOccurrence records one exact stem occurrence in a palace. For a visible
 // stem source is "gan"; for a hidden stem it is main_qi / mid_qi / minor_qi.
+
 type StemOccurrence struct {
 	Pillar PillarIndex  `json:"zhu"`
 	Branch ganzhi.Zhi   `json:"zhi"`
@@ -16,7 +17,8 @@ type StemOccurrence struct {
 	Source TenGodSource `json:"source"`
 }
 
-// ElementStructure is an atomic element projection used by the FuYi, TiaoHou, and GeJu projections. It never asserts final pattern success or failure.
+// ElementStructure is an atomic element projection used by the fuYi, TiaoHou, and GeJu projections. It never asserts final pattern success or failure.
+
 type ElementStructure struct {
 	Wuxing             ganzhi.Wuxing    `json:"wuxing"`
 	TransparentPillars []PillarIndex    `json:"transparent_pillars"`
@@ -28,6 +30,7 @@ type ElementStructure struct {
 
 // RelationLink points to one canonical guan_xi occurrence and records why the
 // calling evidence projection selected it.
+
 type RelationLink struct {
 	ID      string   `json:"id"`
 	Targets []string `json:"targets"`
@@ -36,6 +39,7 @@ type RelationLink struct {
 // TargetedRelationEvidence is an internal targeted projection used while building links.
 // Targets are supplied by the calling evidence projection (for example
 // pattern/controller/generator).
+
 type TargetedRelationEvidence struct {
 	Kind     NatalRelationKind
 	Group    string
@@ -48,6 +52,7 @@ type TargetedRelationEvidence struct {
 // GeJuStructure records the month-command element, its controller and its
 // generator. These are structural inputs only; classical success, failure and
 // rescue conclusions remain outside this candidate model.
+
 type GeJuStructure struct {
 	Pattern     ElementStructure `json:"ge_ju_shen"`
 	Controller  ElementStructure `json:"controller"`
@@ -57,6 +62,7 @@ type GeJuStructure struct {
 
 // FuYiBasis exposes the actual inputs of the qualitative strength lookup and
 // the day-master-relevant relation projection.
+
 type FuYiBasis struct {
 	RiGanGen      string           `json:"ri_gan_gen"`
 	YinBiShuLiang int              `json:"yin_bi_shu_liang"`
@@ -66,6 +72,7 @@ type FuYiBasis struct {
 
 // TiaoHouAvailability records whether an exact tabulated stem is visible,
 // hidden, or absent, and which branch relations touch its containing palace.
+
 type TiaoHouAvailability struct {
 	Stem        string           `json:"gan"`
 	Transparent bool             `json:"transparent"`
@@ -108,7 +115,7 @@ func buildFuYiBasis(
 	dayMaster := ganzhi.GanWuxing(bz.Ri.Gan)
 	support := elementThatGenerates(dayMaster)
 	return FuYiBasis{
-		RiGanGen:      DecodeRootKind(rootType),
+		RiGanGen:      decodeRootKind(rootType),
 		YinBiShuLiang: yinBi,
 		RiGanTongGen:  hiddenStemOccurrences(bz, dayMaster),
 		GuanXiLinks: relationLinks(buildTargetedRelationEvidence(relations,
@@ -155,7 +162,7 @@ func buildTiaoHouAvailability(
 		{zhuRi, bz.Ri.Gan, bz.Ri.Zhi},
 		{zhuShi, bz.Shi.Gan, bz.Shi.Zhi},
 	}
-	cangGan := HiddenStemFacts(bz)
+	cangGan := hiddenStemFacts(bz)
 	targetPillars := map[int]bool{}
 	for _, pillar := range pillars {
 		if pillar.gan == stem {
@@ -252,7 +259,7 @@ func transparentPillars(bz ganzhi.Bazi, elem ganzhi.Wuxing, exact *ganzhi.Gan) [
 
 func hiddenStemOccurrences(bz ganzhi.Bazi, elem ganzhi.Wuxing) []StemOccurrence {
 	result := make([]StemOccurrence, 0, 8)
-	cangGan := HiddenStemFacts(bz)
+	cangGan := hiddenStemFacts(bz)
 	branches := []ganzhi.Zhi{bz.Nian.Zhi, bz.Yue.Zhi, bz.Ri.Zhi, bz.Shi.Zhi}
 	for index, hidden := range cangGan {
 		items := []struct {
@@ -354,7 +361,7 @@ func branchElementTargets(bz ganzhi.Bazi, pillar int, labels map[ganzhi.Wuxing]s
 	if branch == 0 {
 		return nil
 	}
-	hidden := HiddenStemFacts(bz)[pillar]
+	hidden := hiddenStemFacts(bz)[pillar]
 	stems := []ganzhi.Gan{hidden.Main}
 	if hidden.Mid != nil {
 		stems = append(stems, *hidden.Mid)
@@ -391,7 +398,7 @@ func dedupeTargetedRelationEvidence(values []TargetedRelationEvidence) []Targete
 	result := make([]TargetedRelationEvidence, 0, len(values))
 	seen := map[string]bool{}
 	for _, value := range values {
-		key := strings.Join([]string{DecodeNatalRelationKind(value.Kind), value.Group, pillarIndexKeys(value.Pillars), zhiKeys(value.Branches), strings.Join(value.Targets, ",")}, "\x00")
+		key := strings.Join([]string{decodeNatalRelationKind(value.Kind), value.Group, pillarIndexKeys(value.Pillars), zhiKeys(value.Branches), strings.Join(value.Targets, ",")}, "\x00")
 		if seen[key] {
 			continue
 		}
@@ -403,6 +410,7 @@ func dedupeTargetedRelationEvidence(values []TargetedRelationEvidence) []Targete
 
 // relationLinks converts school-targeted relation facts into links to the
 // chart's canonical guan_xi occurrences while retaining projection targets.
+
 func relationLinks(values []TargetedRelationEvidence) []RelationLink {
 	links := map[string]map[string]bool{}
 	for _, value := range values {
@@ -511,7 +519,7 @@ func zhiKeys(zhis []ganzhi.Zhi) string {
 func pillarIndexKeys(pillars []PillarIndex) string {
 	parts := make([]string, 0, len(pillars))
 	for _, p := range pillars {
-		parts = append(parts, DecodePillarIndex(p))
+		parts = append(parts, decodePillarIndex(p))
 	}
 	return strings.Join(parts, ",")
 }

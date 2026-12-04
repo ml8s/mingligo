@@ -15,10 +15,10 @@ func TestBoundariesInWindowUsesLunarBasis(t *testing.T) {
 		End:   time.Date(2024, 2, 10, 12, 0, 0, 0, ny),
 	}
 
-	local := BoundariesInWindow(w, []BoundaryKind{BoundaryDay, BoundaryLunarYear}, BoundaryOptions{
+	local := boundariesInWindow(w, []BoundaryKind{BoundaryDay, BoundaryLunarYear}, BoundaryOptions{
 		Timezone: ny, LunarBasis: LunarBasisLocalAstronomical,
 	})
-	official := BoundariesInWindow(w, []BoundaryKind{BoundaryDay, BoundaryLunarYear}, BoundaryOptions{
+	official := boundariesInWindow(w, []BoundaryKind{BoundaryDay, BoundaryLunarYear}, BoundaryOptions{
 		Timezone: ny, LunarBasis: LunarBasisOfficial,
 	})
 

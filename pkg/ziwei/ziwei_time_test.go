@@ -20,7 +20,7 @@ func dateOfLunar(t *testing.T, lunar tianwen.LunarDate) tianwen.Date {
 func TestResolveLiuNianTimeLunarNewYearBoundary(t *testing.T) {
 	start := dateOfLunar(t, tianwen.LunarDate{Year: 2026, Month: 1, Day: 1})
 
-	before, err := ResolveLiuNianTimeWith(tianwen.LocalLabelProjector(), start.AddDays(-1))
+	before, err := resolveLiuNianTimeForDate(tianwen.LocalLabelProjector(), start.AddDays(-1))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -28,7 +28,7 @@ func TestResolveLiuNianTimeLunarNewYearBoundary(t *testing.T) {
 		t.Fatalf("day before 正月初一 = %+v, want 2025 without boundary", before)
 	}
 
-	boundary, err := ResolveLiuNianTimeWith(tianwen.LocalLabelProjector(), start)
+	boundary, err := resolveLiuNianTimeForDate(tianwen.LocalLabelProjector(), start)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -39,7 +39,7 @@ func TestResolveLiuNianTimeLunarNewYearBoundary(t *testing.T) {
 		t.Fatalf("start = %s, want %s", boundary.Start, start)
 	}
 
-	after, err := ResolveLiuNianTimeWith(tianwen.LocalLabelProjector(), start.AddDays(1))
+	after, err := resolveLiuNianTimeForDate(tianwen.LocalLabelProjector(), start.AddDays(1))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +52,7 @@ func TestResolveLiuYueTimeLeapMonth(t *testing.T) {
 	target := tianwen.LunarDate{Year: 2025, Month: 6, Day: 15, Leap: true}
 	date := dateOfLunar(t, target)
 
-	resolved, err := ResolveLiuYueTimeWith(tianwen.LocalLabelProjector(), date)
+	resolved, err := resolveLiuYueTimeForDate(tianwen.LocalLabelProjector(), date)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -72,11 +72,11 @@ func TestResolveLiuYueTimeLeapMonth(t *testing.T) {
 
 func TestNextLiuYueTimeCrossesLeapMonth(t *testing.T) {
 	ordinary := dateOfLunar(t, tianwen.LunarDate{Year: 2025, Month: 6, Day: 15})
-	current, err := ResolveLiuYueTimeWith(tianwen.LocalLabelProjector(), ordinary)
+	current, err := resolveLiuYueTimeForDate(tianwen.LocalLabelProjector(), ordinary)
 	if err != nil {
 		t.Fatal(err)
 	}
-	leap, err := NextLiuYueTimeWith(tianwen.LocalLabelProjector(), current)
+	leap, err := nextLiuYueTimeWith(tianwen.LocalLabelProjector(), current)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -84,7 +84,7 @@ func TestNextLiuYueTimeCrossesLeapMonth(t *testing.T) {
 		t.Fatalf("next month = %+v, want 闰六月", leap.Lunar)
 	}
 
-	seventh, err := NextLiuYueTimeWith(tianwen.LocalLabelProjector(), leap)
+	seventh, err := nextLiuYueTimeWith(tianwen.LocalLabelProjector(), leap)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -95,11 +95,11 @@ func TestNextLiuYueTimeCrossesLeapMonth(t *testing.T) {
 
 func TestNextLiuRiTimeHandles29DayLeapMonth(t *testing.T) {
 	endOfLeap := dateOfLunar(t, tianwen.LunarDate{Year: 2025, Month: 6, Day: 29, Leap: true})
-	current, err := ResolveLiuRiTimeWith(tianwen.LocalLabelProjector(), endOfLeap)
+	current, err := resolveLiuRiTimeForDate(tianwen.LocalLabelProjector(), endOfLeap)
 	if err != nil {
 		t.Fatal(err)
 	}
-	next, err := NextLiuRiTimeWith(tianwen.LocalLabelProjector(), current)
+	next, err := nextLiuRiTimeWith(tianwen.LocalLabelProjector(), current)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +111,7 @@ func TestNextLiuRiTimeHandles29DayLeapMonth(t *testing.T) {
 
 func TestResolveLiuRiTimeMatchesLunarProjection(t *testing.T) {
 	date := tianwen.NewDate(2026, 6, 1)
-	got, err := ResolveLiuRiTimeWith(tianwen.LocalLabelProjector(), date)
+	got, err := resolveLiuRiTimeForDate(tianwen.LocalLabelProjector(), date)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -129,8 +129,9 @@ func TestComputeChartAtDefaultsToLocalAstronomical(t *testing.T) {
 	// 23:30 EDT on 2026-06-01 is 2026-06-02 in Beijing. The local astronomical
 	// calendar assigns the new moon to the local date, so it differs from the
 	// official UTC+8 table near this boundary.
+
 	at := time.Date(2026, 6, 1, 23, 30, 0, 0, loc)
-	chart, err := ComputeChartAt(tianwen.StandardLocalTime(at, loc), -74.0, ganzhi.Male)
+	chart, err := ComputeChart(tianwen.StandardLocalTime(at, loc), -74.0, ganzhi.Male)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -159,7 +160,7 @@ func TestLunarBasisSelectsZiweiProjection(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(string(tc.basis), func(t *testing.T) {
-			chart, err := ComputeChartAtBasis(tianwen.StandardLocalTime(at, loc), -74.0, ganzhi.Male, tc.basis)
+			chart, err := computeChartWithBasis(tianwen.StandardLocalTime(at, loc), -74.0, ganzhi.Male, tc.basis)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -173,7 +174,7 @@ func TestLunarBasisSelectsZiweiProjection(t *testing.T) {
 				t.Fatal(err)
 			}
 			selector := projector.SelectorDate(at)
-			liuri, err := ResolveLiuRiTimeAtWith(projector, at, loc)
+			liuri, err := resolveLiuRiTime(projector, at, loc)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -181,14 +182,14 @@ func TestLunarBasisSelectsZiweiProjection(t *testing.T) {
 				t.Fatalf("liuri lunar = %+v, want %d-%d-%d", liuri.Lunar, tc.wantYear, tc.wantMonth, tc.wantDay)
 			}
 
-			liunian, err := ResolveLiuNianTimeWith(projector, selector)
+			liunian, err := resolveLiuNianTimeForDate(projector, selector)
 			if err != nil {
 				t.Fatal(err)
 			}
 			if liunian.LunarYear != tc.wantYear {
 				t.Fatalf("liunian year = %d, want %d", liunian.LunarYear, tc.wantYear)
 			}
-			next, err := NextLiuNianTimeWith(projector, liunian)
+			next, err := nextLiuNianTimeWith(projector, liunian)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -205,12 +206,13 @@ func TestComputeChartAtUsesStandardDateAcrossDST(t *testing.T) {
 		t.Fatal(err)
 	}
 	// 00:30 EDT is 23:30 EST on the previous day.
+
 	at := time.Date(2024, 7, 1, 4, 30, 0, 0, time.UTC)
 	standard := tianwen.StandardLocalTime(at, ny)
 	ref := tianwen.NewLunarReference(time.FixedZone("standard", -5*3600))
-	want := ref.SolarDateToLunar(tianwen.StandardDateAt(standard, time.FixedZone("standard", -5*3600)))
+	want := ref.SolarDateToLunar(tianwen.StandardDate(standard, time.FixedZone("standard", -5*3600)))
 
-	chart, err := ComputeChartAt(standard, -74.0, ganzhi.Male)
+	chart, err := ComputeChart(standard, -74.0, ganzhi.Male)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -232,11 +234,11 @@ func TestResolveLiuRiTimeAtWithUsesStandardDate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, err := ResolveLiuRiTimeAtWith(projector, standard, ny)
+	got, err := resolveLiuRiTime(projector, standard, ny)
 	if err != nil {
 		t.Fatal(err)
 	}
-	wantDate := tianwen.StandardDateAt(standard, ny)
+	wantDate := tianwen.StandardDate(standard, ny)
 	if got.StandardDate != wantDate || got.Date != wantDate {
 		t.Fatalf("dates = %s/%s, want %s", got.StandardDate, got.Date, wantDate)
 	}
@@ -248,12 +250,13 @@ func TestResolveLiuRiTimeAtWithUsesStandardDate(t *testing.T) {
 func TestNextLiuShiTimeAdvancesOneApparentSolarShichen(t *testing.T) {
 	// The selector is a few seconds inside 巳. A fixed +2h standard-time step
 	// remains a fraction of a second before the 午 boundary.
+
 	at := time.Date(2024, 1, 2, 20, 28, 0, 0, time.UTC)
-	current, err := ResolveLiuShiTimeWith(tianwen.LocalLabelProjector(), at, time.UTC, -171)
+	current, err := resolveLiuShiTime(tianwen.LocalLabelProjector(), at, time.UTC, -171)
 	if err != nil {
 		t.Fatal(err)
 	}
-	next, err := NextLiuShiTimeWith(tianwen.LocalLabelProjector(), current)
+	next, err := nextLiuShiTimeWith(tianwen.LocalLabelProjector(), current)
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -17,7 +17,7 @@ func flowP1Core(t *testing.T) Core {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return ComputeCoreAt(standard, 116.4, ganzhi.Male)
+	return ComputeCore(standard, 116.4, ganzhi.Male)
 }
 
 func flowP1TestResults(t *testing.T) (*LiuRi, *LiuShi) {
@@ -257,7 +257,7 @@ func TestFlowRefsBoundaryBases(t *testing.T) {
 			t.Errorf("liushi liuri = %+v, want %+v (next day)", refs.liuri, wantDay)
 		}
 		// 大运/流年 also keyed to the true-solar day (not civil next day)
-		wantNian, _ := ResolveLiuNianTime(st.LastDate)
+		wantNian, _ := resolveLiuNianTimeForDate(st.LastDate)
 		if refs.liunian == nil || refs.liunian.Gan != wantNian.NianGan || refs.liunian.Zhi != wantNian.NianZhi {
 			t.Errorf("liushi liunian ref = %+v, want %+v", refs.liunian, wantNian)
 		}
@@ -265,12 +265,12 @@ func TestFlowRefsBoundaryBases(t *testing.T) {
 
 	t.Run("liuyue refs nian matches pillar nian", func(t *testing.T) {
 		standard, _ := time.Parse(time.RFC3339, "2024-02-04T02:00:00Z") // 立春 boundary 10:00 CST
-		nianInstant, _ := ResolveLiuNianTimeAt(standard, loc)
-		nianDate, _ := ResolveLiuNianTime(tianwen.StandardDateAt(standard, loc))
+		nianInstant, _ := resolveLiuNianTime(standard, loc)
+		nianDate, _ := resolveLiuNianTimeForDate(tianwen.StandardDate(standard, loc))
 		// Document the two authorities may differ at the boundary; the fix makes
 		// liu-yue refs use the instant-based one (same as its month pillar).
 		_ = nianDate
-		day := tianwen.RiZhu(tianwen.StandardDateAt(standard, loc).Time())
+		day := tianwen.RiZhu(tianwen.StandardDate(standard, loc).Time())
 		refs, err := resolveFlowRefs(core, nianInstant, ganzhi.Zhu{Gan: day.Gan, Zhi: day.Zhi})
 		if err != nil {
 			t.Fatal(err)

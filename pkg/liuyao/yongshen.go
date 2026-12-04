@@ -5,7 +5,7 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 // findYongShen finds the 用神 in the visible ben-gua only. The bian-gua is a
 // transformation layer; it must never become the primary 用神 location. When
 // the target is absent here the caller must use findFuShen.
-func (p *Chart) findYongShen(typ YongShen) int {
+func (p Chart) findYongShen(typ YongShen) int {
 	switch typ {
 	case YongShiYao:
 		return p.findShiYao()
@@ -56,7 +56,7 @@ func boolInt(v bool) int {
 	return 0
 }
 
-func (p *Chart) lineInjured(line Line) bool {
+func (p Chart) lineInjured(line Line) bool {
 	if line.DongKe || p.dayRelationHas(line.Position, DayKe, DayChong) {
 		return true
 	}
@@ -76,7 +76,7 @@ func lessRank(left, right [6]int) bool {
 	return false
 }
 
-func (p *Chart) findShiYao() int {
+func (p Chart) findShiYao() int {
 	for _, l := range p.Lines {
 		if l.ShiYing == ShiYingShi {
 			return l.Position
@@ -85,7 +85,7 @@ func (p *Chart) findShiYao() int {
 	return 0
 }
 
-func (p *Chart) findYingYao() int {
+func (p Chart) findYingYao() int {
 	for _, l := range p.Lines {
 		if l.ShiYing == ShiYingYing {
 			return l.Position
@@ -120,7 +120,7 @@ func yongShenToLiuQin(typ YongShen) LiuQin {
 }
 
 // findFuShen finds the 伏神 when 用神 is not present.
-func (p *Chart) findFuShen(typ YongShen) *FuShen {
+func (p Chart) findFuShen(typ YongShen) *FuShen {
 	all := p.findFuShenAll(typ)
 	if len(all) == 0 {
 		return nil
@@ -128,7 +128,7 @@ func (p *Chart) findFuShen(typ YongShen) *FuShen {
 	return &all[0]
 }
 
-func (p *Chart) findFuShenAll(typ YongShen) []FuShen {
+func (p Chart) findFuShenAll(typ YongShen) []FuShen {
 	meta := guaTable[p.BenGua]
 	palaceBase := meta.PalaceIdx * 8 // 本宫卦 = palace * 8
 	baseMeta := guaTable[palaceBase]

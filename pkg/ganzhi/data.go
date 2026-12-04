@@ -8,24 +8,31 @@ import (
 )
 
 //go:embed data/he_hua.json
+
 var heHuaJSON []byte
 
 //go:embed data/chong_xing_hai.json
+
 var chongXingHaiJSON []byte
 
 //go:embed data/nayin.json
+
 var nayinJSON []byte
 
 //go:embed data/hidden_stems.json
+
 var cangGanJSON []byte
 
 //go:embed data/chang_sheng.json
+
 var lifeStagesJSON []byte
 
 //go:embed data/ren_yuan.json
+
 var renYuanJSON []byte
 
 // NayinTable maps sexagenary index (1-60) to nayin name.
+
 var NayinTable map[int]string
 
 var (
@@ -39,6 +46,7 @@ var (
 )
 
 // CangGan holds the hidden (藏干) gan for a zhi.
+
 type CangGan struct {
 	Main  *Gan
 	Mid   *Gan
@@ -46,23 +54,28 @@ type CangGan struct {
 }
 
 // Slice returns the three hidden gan as a [3]*Gan for indexed access.
+
 func (h CangGan) Slice() [3]*Gan {
 	return [3]*Gan{h.Main, h.Mid, h.Minor}
 }
 
 // CangGanTable maps zhi to its hidden gan.
+
 var CangGanTable map[Zhi]CangGan
 
 // ChangShengTable maps gan to the 12 zhi positions for 十二长生.
+
 var ChangShengTable map[Gan][]Zhi
 
 // StageNamesZH is the Chinese names for the 12 life stages.
+
 var StageNamesZH = [12]string{
 	"长生", "沐浴", "冠带", "临官", "帝旺",
 	"衰", "病", "死", "墓", "绝", "胎", "养",
 }
 
 // RenYuanSiLingFenYe is one phase in the 人元司令分野 table.
+
 type RenYuanSiLingFenYe struct {
 	Gan     Gan    `json:"gan"`
 	GanName string `json:"gan_name"`
@@ -70,37 +83,44 @@ type RenYuanSiLingFenYe struct {
 }
 
 // RenYuanTable maps month zhi to its governing gan phases (人元司令分野).
+
 var renYuanTable map[Zhi][]RenYuanSiLingFenYe
 
 // GanHe describes a 天干五合 pair and its resulting element.
+
 type GanHe struct {
 	A, B   Gan
 	Result Wuxing
 }
 
 // ZhiHe describes a 地支六合 pair and its resulting element.
+
 type ZhiHe struct {
 	A, B   Zhi
 	Result Wuxing
 }
 
 // BranchPair describes a pair of zhi (used for 六冲, 六害, 暗合, 破).
+
 type ZhiPair struct {
 	A, B Zhi
 }
 
 // GanPair describes a pair of gan (used for 天干相冲).
+
 type GanPair struct {
 	A, B Gan
 }
 
 // SanHeHui describes a triple-zhi configuration (三合 or 三会).
+
 type SanHeHui struct {
 	Zhi     []Zhi
 	Element Wuxing
 }
 
 // Xing describes a 相刑 group.
+
 type Xing struct {
 	Type XingKind
 	Zhi  []Zhi
@@ -114,6 +134,7 @@ var (
 // Load parses the embedded ganzhi data tables. It is idempotent; call it from
 // main (or a test's TestMain) before using the package. It does not call
 // os.Exit: the caller decides how to report a failure.
+
 func Load() error {
 	loadOnce.Do(func() {
 		for _, load := range []struct {
@@ -230,7 +251,7 @@ func loadChongXingHai() error {
 		for i, s := range x.Zhi {
 			zhi[i] = parseZhi(s)
 		}
-		xingKind, ok := EncodeXingKind(x.Type)
+		xingKind, ok := encodeXingKind(x.Type)
 		if !ok {
 			return fmt.Errorf("load: unknown xing type %q", x.Type)
 		}
@@ -259,6 +280,7 @@ func loadNayin() error {
 }
 
 // NayinLabel returns the NaYin name for a gan-zhi combination.
+
 func NayinLabel(s Gan, b Zhi) string {
 	idx := SixtyCycleIndex(s, b)
 	if idx < 60 && NayinTable != nil {
@@ -270,6 +292,7 @@ func NayinLabel(s Gan, b Zhi) string {
 }
 
 // NayinWuxing extracts the five-element from a nayin name by its last character.
+
 func NayinWuxing(nayin string) Wuxing {
 	rs := []rune(nayin)
 	if len(rs) == 0 {
@@ -284,6 +307,7 @@ func NayinWuxing(nayin string) Wuxing {
 
 // NayinWuxingOf returns the nayin five-element directly from a gan-zhi pair,
 // keeping callers on the typed Wuxing symbol without a name roundtrip.
+
 func NayinWuxingOf(s Gan, b Zhi) Wuxing {
 	return NayinWuxing(NayinLabel(s, b))
 }
@@ -341,6 +365,7 @@ func loadLifeStages() error {
 }
 
 // CangGanForZhi returns the hidden gan (藏干) for a zhi.
+
 func CangGanForZhi(b Zhi) CangGan {
 	if hs, ok := CangGanTable[b]; ok {
 		return hs
@@ -372,6 +397,7 @@ func loadRenYuan() error {
 }
 
 // RenYuanSiLingFenYeForZhi returns the 人元司令分野 phases for a month zhi.
+
 func RenYuanSiLingFenYeForZhi(zhi Zhi) []RenYuanSiLingFenYe {
 	if phases, ok := renYuanTable[zhi]; ok {
 		return phases

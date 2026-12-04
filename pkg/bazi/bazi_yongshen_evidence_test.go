@@ -56,7 +56,7 @@ func TestYongshenEvidence_Consistency(t *testing.T) {
 				t.Error("格局为空")
 			}
 			if !tt.wantFuYiEmpty && fuYi.Yong == NoCandidateWuxing {
-				t.Errorf("FuYi.Yong 不应为空(strength=%s)", fuYi.Strength)
+				t.Errorf("fuYi.Yong 不应为空(strength=%s)", fuYi.Strength)
 			}
 		})
 	}

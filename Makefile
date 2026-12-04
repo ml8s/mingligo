@@ -16,31 +16,24 @@ unexport GOROOT
 GOROOT := $(shell env -u GOROOT go env GOROOT)
 export GOROOT
 
-.PHONY: help build example-build run test vet fmt fmt-check lint security-go check gate docs-lint image-mcp image-api runimage smoke-mcp smoke-api boundary
+.PHONY: help build contract test vet fmt fmt-check lint security-go check gate docs-lint image-api smoke-api boundary
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-20s %s\n", $$1, $$2}'
 
-build: ## Compile the library and example packages
+build: ## Compile the library and API service
 	$(GO) build ./...
 
-example-build: ## Build the example MCP binary
-	$(GO) build -trimpath -o bin/mingligo-mcp ./examples/mingligo-mcp
-
-run: ## Run the reference MCP server for quick validation
-	$(GO) run ./examples/mingligo-mcp --addr :8081
+contract: ## Regenerate and verify the OpenAPI contract
+	$(GO) run ./examples/mingligo-api/cmd/gen_openapi
+	$(GO) test ./examples/mingligo-api -run "TestOpenAPIMatchesCode|TestAllOutputSchemasResolveForValidation"
 
 test: ## Run all tests
 	$(GO) test -count=1 ./...
 
-boundary: ## Reject fact-core imports of MCP adapters or other internals
-	@! grep -RIn --include='*.go' 'github.com/ml8s/mingligo/examples\|github.com/ml8s/mingligo/internal' pkg
-	@files="$$(grep -RIl --include='*.go' 'github.com/modelcontextprotocol/go-sdk' . | grep -v '^./examples/' || true)"; \
-	if [ -n "$$files" ]; then \
-		echo "MCP SDK imports outside examples:"; \
-		echo "$$files"; \
-		exit 1; \
-	fi
+boundary: ## Reject fact-core transport dependencies and MCP SDK imports
+	@$(GO) test ./pkg -run TestFactCoreDoesNotImportAdapters -count=1
+	@$(GO) test ./examples/mingligo-api -run "TestDomainCoreHasNoTransportDependencies|TestContractOwnershipStaysInAPI|TestNoMCPSDKImports" -count=1
 
 vet: ## Run go vet
 	$(GO) vet ./...
@@ -68,22 +61,6 @@ docs-lint: ## Run Markdown style checks
 	$(NPM) run lint:docs
 
 gate: check test build ## Full source gate: static checks, tests, and binary build
-
-image-mcp: ## Build the mingligo-mcp image
-	docker build -f examples/mingligo-mcp/deploy/Dockerfile \
-		--build-arg GIT_SHA=$(GIT_SHA) \
-		--build-arg COMMIT=$(GIT_COMMIT) \
-		--build-arg BUILD_TIME=$(BUILD_TIME) \
-		-t $(IMAGE_REGISTRY)/mingligo-mcp:$(IMAGE_TAG) .
-
-runimage: image-mcp ## Run the mingligo-mcp image for quick validation
-	docker run --rm -p 8081:8081 \
-		--env MINGLIGO_SERVER_NAME=local/mingligo-mcp \
-		$(IMAGE_REGISTRY)/mingligo-mcp:$(IMAGE_TAG)
-
-smoke-mcp: image-mcp ## Smoke the mingligo-mcp image
-	IMAGE_TAG=$(IMAGE_TAG) IMAGE_REGISTRY=$(IMAGE_REGISTRY) \
-		examples/mingligo-mcp/deploy/smoke-mcp.sh
 
 image-api: ## Build the mingligo-api image
 	docker build -f examples/mingligo-api/deploy/Dockerfile \

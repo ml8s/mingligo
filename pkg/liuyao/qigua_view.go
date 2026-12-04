@@ -3,6 +3,9 @@ package liuyao
 // QiguaView is the domain-owned output contract for one immutable casting
 // event. The adapter patches enum constraints onto the casting and context
 // properties at schema-build time; this type is the single handler output.
+
+// event. Casting enums are owned here so every transport schema derives the
+// same closed contract.
 type QiguaView struct {
 	Event QiguaEventView `json:"qi_gua" jsonschema:"一次起卦创建的不可变卦象事件。"`
 }
@@ -13,8 +16,8 @@ type QiguaEventView struct {
 }
 
 type QiguaCastingView struct {
-	Mode           string          `json:"fang_shi" jsonschema:"实际使用的起卦模式。"`
-	Order          string          `json:"yao_xu" jsonschema:"爻序；当前固定为初爻到上爻。"`
+	Mode           CastMode        `json:"fang_shi" jsonschema:"实际使用的起卦模式。"`
+	Order          OrderName       `json:"yao_xu" jsonschema:"爻序；当前固定为初爻到上爻。"`
 	CoinConvention *CoinConvention `json:"tong_qian_yue_ding,omitempty" jsonschema:"coins 模式的铜钱记分约定。"`
 	Rounds         []CoinRound     `json:"tong_qian_ji_lu,omitempty" jsonschema:"coins 模式的六组铜钱记录。"`
 	Yaos           [6]int          `json:"yao_zhi" jsonschema:"六个爻值，初爻到上爻。"`
@@ -29,6 +32,11 @@ type QiguaCastingContextView struct {
 
 // QiguaCastingView maps the pure casting value into its tagged output view.
 // Mapping is explicit so the View key names never depend on domain json tags.
+func CastingFromView(view QiguaCastingView) (Casting, error) {
+	casting := Casting(view)
+	return casting, casting.Validate()
+}
+
 func (c Casting) QiguaCastingView() QiguaCastingView {
 	return QiguaCastingView(c)
 }

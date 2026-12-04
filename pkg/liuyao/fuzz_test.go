@@ -22,6 +22,7 @@ func FuzzShakeCoins(f *testing.F) {
 		}
 
 		// Reproducibility: same seed must produce same result
+
 		rng2 := rand.New(rand.NewSource(seed))
 		yaos2 := shakeCoins(rng2)
 		if yaos != yaos2 {

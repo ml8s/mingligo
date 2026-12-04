@@ -12,10 +12,11 @@ import (
 var updateGolden = os.Getenv("UPDATE_GOLDEN") == "1"
 
 func TestGoldenComputeChart(t *testing.T) {
-	chart := ComputeChart(ganzhi.Male, 1984)
+	chart := computeChartForYear(ganzhi.Male, 1984)
 
 	// 命理锚点断言（独立于 golden 文件——UPDATE_GOLDEN=1 时同样执行，
 	// 防止错误输出被锁进 golden 后测试自证）。
+
 	assertChartAnchors(t, chart)
 
 	got, err := json.MarshalIndent(chart, "", "  ")
@@ -45,6 +46,7 @@ func TestGoldenComputeChart(t *testing.T) {
 
 // assertChartAnchors 校验命理关键字段（1984 男）：
 // 男命 1984 → 兑卦/西四命；四吉方之首生气=西北；流年紫白 1984 七赤入中。
+
 func assertChartAnchors(t *testing.T, chart Chart) {
 	t.Helper()
 	// 1984 男：命卦公式（《八宅明镜》2000 前）男 (100-84)%9=7 → 兑，西四命。

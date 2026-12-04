@@ -5,6 +5,7 @@ import (
 )
 
 // NayinRelEntry describes a nayin relation between two pillars.
+
 type NayinRelEntry struct {
 	A        string             `json:"a"`
 	B        string             `json:"b"`
@@ -12,6 +13,7 @@ type NayinRelEntry struct {
 }
 
 // ChangShengStage describes one of the 12 life stages.
+
 type ChangShengStage struct {
 	Name string     `json:"name"`
 	Zhi  ganzhi.Zhi `json:"index" jsonschema:"地支符号（json key 沿用 index 以兼容消费端）。"`
@@ -54,6 +56,6 @@ func withChartExtraFields(chart Chart, core Core) Chart {
 	chart.GongJia = computeGongJia(bz)
 	chart.NayinRel = nayinRels
 	chart.ChangSheng = stages
-	chart.SanQiName = DecodeSanQiKind(sanQiType(bz))
+	chart.SanQiName = decodeSanQiKind(sanQiType(bz))
 	return chart
 }

@@ -17,9 +17,12 @@ func TestComputeChartAtUsesStandardAndLast(t *testing.T) {
 	standard := tianwen.StandardLocalTime(at, ny)
 	last := tianwen.ApparentSolarFromStandard(standard, -74)
 	yaos := [6]int{7, 8, 7, 8, 7, 8}
-	got := ComputeChartAt(standard, -74, YongShiYao, yaos)
+	got, err := ComputeChart(standard, -74, YongShiYao, yaos)
+	if err != nil {
+		t.Fatal(err)
+	}
 	want := computeChartFromTimes(standard, last, YongShiYao, yaos)
 	if !reflect.DeepEqual(got, want) {
-		t.Fatal("liuyao standard/LAST composition differs from ComputeChartAt")
+		t.Fatal("liuyao standard/LAST composition differs from ComputeChart")
 	}
 }

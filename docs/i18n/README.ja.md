@@ -16,8 +16,6 @@ MingliGo は、中国命理計算のための汎用オープンソース Go ラ�
 | 境界 | 責務 |
 | --- | --- |
 | `pkg/*` | ドメイン計算、テーブル、検証 |
-| `examples/mingligo-mcp` | official SDK の typed tool adapter と composition root |
-| `examples/mingligo-mcp/contracts/mcp-tools.json` | サンプル adapter の MCP ツールカタログ |
 
 ライブラリコアは MCP、transport、プロダクト、デプロイのコードを import しません。MCP DTO と wire mapping はリファレンス adapter 内にだけ置きます。
 
@@ -38,7 +36,7 @@ if err := tables.Load(); err != nil {
     panic(err)
 }
 
-chart := bazi.ComputeChartAt(birth, 116.407526, ganzhi.Male)
+chart := bazi.ComputeChart(birth, 116.407526, ganzhi.Male)
 ```
 
 最初に `tables.Load()` を呼び出して fail-closed の起動障壁を作り、その後に各ドメインパッケージの標準エントリポイントで決定論的なファクトを計算します。
@@ -46,6 +44,4 @@ chart := bazi.ComputeChartAt(birth, 116.407526, ganzhi.Male)
 ## 主要ドキュメント
 
 - [英語 README](../../README.md)
-- [MCP ツールカタログ](../../examples/mingligo-mcp/contracts/mcp-tools.json)
-- [MCP adapter の意思決定記録](../ARCHITECTURE.md)
 - [MIT License](../../LICENSE)

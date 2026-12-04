@@ -331,5 +331,5 @@ func computeGeJu(c Chart, _ map[ganzhi.Wuxing]int) GeJuResult {
 	if gender == "" {
 		gender = ganzhi.Male
 	}
-	return GeJuAt(c.ToBazi(), AnalyzePillars(c.ToBazi(), gender), computeNatalRelations(c.ToBazi()))
+	return GeJu(c.ToBazi(), analyzePillars(c.ToBazi(), gender), computeNatalRelations(c.ToBazi()))
 }

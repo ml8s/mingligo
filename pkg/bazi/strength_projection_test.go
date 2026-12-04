@@ -37,8 +37,8 @@ func strengthTestChart() Chart {
 
 func TestAnalyzeDayMasterStrengthHasCompleteEvidence(t *testing.T) {
 	chart := strengthTestChart()
-	analysis := AnalyzePillars(chart.ToBazi(), chart.Gender)
-	strength := AnalyzeDayMasterStrength(chart.ToBazi(), analysis.HiddenStems)
+	analysis := analyzePillars(chart.ToBazi(), chart.Gender)
+	strength := analyzeDayMasterStrength(chart.ToBazi(), analysis.HiddenStems)
 
 	if strength.RootType == rootUnknown || strength.Season == ganzhi.WSNone || strength.Label == strengthUnknown {
 		t.Fatalf("incomplete strength evidence: %+v", strength)

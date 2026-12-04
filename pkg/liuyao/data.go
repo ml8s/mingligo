@@ -54,8 +54,8 @@ func loadHexagrams() error {
 			Palace string `json:"gong"`
 			ShiPos int    `json:"shi_pos"`
 		} `json:"hexagrams"`
-		NaGan map[string]interface{} `json:"na_gan"`
-		NaZhi map[string][]string    `json:"na_zhi"`
+		NaGan map[string]any      `json:"na_gan"`
+		NaZhi map[string][]string `json:"na_zhi"`
 	}
 	if err := json.Unmarshal(hexagramsJSON, &data); err != nil {
 		return err

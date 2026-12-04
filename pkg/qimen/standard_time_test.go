@@ -16,11 +16,11 @@ func TestComputeChartWithMethodAtUsesStandardAndLast(t *testing.T) {
 	at := time.Date(2024, 7, 1, 4, 30, 0, 0, time.UTC)
 	standard := tianwen.StandardLocalTime(at, ny)
 	last := tianwen.ApparentSolarFromStandard(standard, -74)
-	method, err := ResolveMethod("", "", "", "")
+	method, err := resolveMethod("", "", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, err := ComputeChartWithMethodAt(standard, -74, method)
+	got, err := ComputeChartWithMethod(standard, -74, method)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -29,6 +29,6 @@ func TestComputeChartWithMethodAtUsesStandardAndLast(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(got, want) {
-		t.Fatal("qimen standard/LAST composition differs from ComputeChartWithMethodAt")
+		t.Fatal("qimen standard/LAST composition differs from ComputeChartWithMethod")
 	}
 }

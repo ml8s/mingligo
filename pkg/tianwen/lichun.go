@@ -7,6 +7,7 @@ import (
 
 // LichunYear is the 立春 year containing a civil date. The 立春 boundary date
 // belongs to the new year; BoundaryDay reports that date-level truncation.
+
 type LichunYear struct {
 	Year        int
 	Start       Date
@@ -16,6 +17,7 @@ type LichunYear struct {
 
 // LichunYearOf returns the 立春 year containing date. The 立春 boundary date
 // belongs to the new year.
+
 func LichunYearOf(date Date) (LichunYear, error) {
 	if err := date.Validate(); err != nil {
 		return LichunYear{}, err
@@ -41,6 +43,7 @@ func LichunYearOf(date Date) (LichunYear, error) {
 // LichunYearInstant is the 立春 year containing an absolute instant, with the
 // exact boundary instants. BoundaryDay reports whether the instant's CST date
 // is the 立春 date.
+
 type LichunYearInstant struct {
 	Year        int
 	Start       time.Time
@@ -48,9 +51,11 @@ type LichunYearInstant struct {
 	BoundaryDay bool
 }
 
-// LichunYearAt returns the 立春 year containing instant. The comparison uses
+// LichunYearFromInstant returns the 立春 year containing instant. The comparison uses
 // absolute instants, so it is independent of the observer's timezone.
-func LichunYearAt(instant time.Time) (LichunYearInstant, error) {
+
+// LichunYear returns the 立春 year containing instant. The comparison uses
+func LichunYearFromInstant(instant time.Time) (LichunYearInstant, error) {
 	cst := instant.In(cstLocation)
 	year := cst.Year()
 	lichun := SolarTermTime(year, 315)

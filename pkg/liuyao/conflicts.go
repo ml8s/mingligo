@@ -10,10 +10,7 @@ type Conflict struct {
 	Facts  []string `json:"facts,omitempty"`
 }
 
-func computeConflicts(chart *Chart) []Conflict {
-	if chart == nil {
-		return nil
-	}
+func computeConflicts(chart Chart) []Conflict {
 	relations := make([]string, 0, len(chart.DongYaoRelations))
 	has := map[DongYaoRelationType]bool{}
 	for _, relation := range chart.DongYaoRelations {

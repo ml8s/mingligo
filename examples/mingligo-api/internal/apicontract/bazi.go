@@ -5,294 +5,159 @@ import (
 	"fmt"
 	"time"
 
+	bazicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/bazi"
+	shared "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
 	"github.com/ml8s/mingligo/pkg/bazi"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
 // BaziChartInput consumes a resolved natal subject. The chart domain derives
 // year/month from solar-term events and day/hour from LAST + 子时.
-type BaziChartInput struct {
-	Subject NatalSubject `json:"subject" jsonschema:"schema 合法的出生主体；可来自用户明确事实或用户确认后的 subject_candidates 候选。"`
-}
-
 // BaziChartCompute returns the canonical, domain-aggregated natal chart view.
-func BaziChart(_ context.Context, input BaziChartInput) (bazi.ChartView, error) {
-	chart, err := input.Subject.baziChart()
+func BaziChart(_ context.Context, input bazicontract.ChartInput) (bazi.ChartView, error) {
+	chart, err := baziChart(input.Subject)
 	if err != nil {
 		return bazi.ChartView{}, fmt.Errorf("bazi.chart: %w", err)
 	}
 	return chart.View(), nil
 }
 
+func baziChart(subject shared.NatalSubject) (bazi.Chart, error) {
+	at, _, err := shared.ParseStandardTime(subject.StandardTime)
+	if err != nil {
+		return bazi.Chart{}, fmt.Errorf("subject.standard_time: %w", err)
+	}
+	gender, err := ganzhi.EncodeGender(string(subject.Gender))
+	if err != nil {
+		return bazi.Chart{}, fmt.Errorf("subject.gender: %w", err)
+	}
+	return bazi.ComputeChart(at, float64(subject.Longitude), gender), nil
+}
+
+func baziCore(subject shared.NatalSubject) (bazi.Core, error) {
+	at, _, err := shared.ParseStandardTime(subject.StandardTime)
+	if err != nil {
+		return bazi.Core{}, fmt.Errorf("subject.standard_time: %w", err)
+	}
+	gender, err := ganzhi.EncodeGender(string(subject.Gender))
+	if err != nil {
+		return bazi.Core{}, fmt.Errorf("subject.gender: %w", err)
+	}
+	return bazi.ComputeCore(at, float64(subject.Longitude), gender), nil
+}
+
 // ── typed handlers for the remaining bazi tools ──
 
 // BaziBond returns cross-chart facts for two bazi charts.
 func BaziBond(_ context.Context, input BaziBondInput) (bazi.BondView, error) {
-	coreA, err := input.A.Subject.baziCore()
+	coreA, err := baziCore(input.A.Subject)
 	if err != nil {
 		return bazi.BondView{}, fmt.Errorf("bazi.bond: chart a: %w", err)
 	}
-	coreB, err := input.B.Subject.baziCore()
+	coreB, err := baziCore(input.B.Subject)
 	if err != nil {
 		return bazi.BondView{}, fmt.Errorf("bazi.bond: chart b: %w", err)
 	}
 	return bazi.ComputeBond(coreA, coreB).View(), nil
 }
 
-// BaziLiupan computes one selected dynamic time layer from the calibrated natal
-// subject. The five layers share one core preparation; their calendar advance
-// rules remain domain-specific.
-func BaziLiupan(_ context.Context, input BaziLiupanInput) (out BaziLiupanOutput, err error) {
-	if err := validateBaziLiupan(input); err != nil {
-		return out, fmt.Errorf("bazi.liupan: %w", err)
-	}
-	count := seriesCountValue(input.Count)
-	core, err := input.Subject.baziCore()
+// BaziLiunian is the atomic liu-nian domain capability.
+func BaziLiunian(_ context.Context, input bazicontract.LiunianInput) (bazicontract.LiunianOutput, error) {
+	core, at, loc, count, err := baziSeriesInput(input.Subject, input.StandardTime, input.Count)
 	if err != nil {
-		return out, fmt.Errorf("bazi.liupan: %w", err)
+		return bazicontract.LiunianOutput{}, fmt.Errorf("bazi.liunian: %w", err)
 	}
-	current := input
-
-	switch input.Scope {
-	case "liu_nian":
-		items := make([]bazi.LiuNianOutputView, 0, count)
-		for range count {
-			item, err := computeBaziLiuNian(current, core)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceBaziLiuNian(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = BaziLiupanOutput{LiuNian: items}
-		return out, nil
-	case "liu_yue":
-		items := make([]bazi.LiuYueOutputView, 0, count)
-		for range count {
-			item, err := computeBaziLiuYue(current, core)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceBaziLiuYue(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = BaziLiupanOutput{LiuYue: items}
-		return out, nil
-	case "liu_ri":
-		items := make([]bazi.LiuRiOutputView, 0, count)
-		for range count {
-			item, err := computeBaziLiuRi(current, core)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceBaziLiuRi(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = BaziLiupanOutput{LiuRi: items}
-		return out, nil
-	case "liu_shi":
-		items := make([]bazi.LiuShiOutputView, 0, count)
-		for range count {
-			item, err := computeBaziLiuShi(current, core)
-			if err != nil {
-				return out, err
-			}
-			items = append(items, item.View())
-			current, err = advanceBaziLiuShi(current)
-			if err != nil {
-				return out, err
-			}
-		}
-		out = BaziLiupanOutput{LiuShi: items}
-		return out, nil
-	case "xiao_yun":
-		raw := bazi.ComputeXiaoYun(core, count)
-		items := make([]bazi.XiaoYunItemView, 0, len(raw))
-		for _, set := range raw {
-			items = append(items, set.View())
-		}
-		out = BaziLiupanOutput{XiaoYun: items}
-		return out, nil
-	default:
-		return BaziLiupanOutput{}, fmt.Errorf("bazi.liupan: invalid scope %q", input.Scope)
+	items, err := bazi.ComputeLiuNianSeries(core, at, loc, count)
+	if err != nil {
+		return bazicontract.LiunianOutput{}, fmt.Errorf("bazi.liunian: %w", err)
 	}
+	out := bazicontract.LiunianOutput{LiuNian: make([]bazi.LiuNianOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuNian = append(out.LiuNian, item.View())
+	}
+	return out, nil
 }
 
-func validateBaziLiupan(input BaziLiupanInput) error {
-	if input.Longitude != nil && (*input.Longitude < -180 || *input.Longitude > 180) {
-		return fmt.Errorf("longitude must be within [-180,180], got %v", *input.Longitude)
+// BaziLiuyue is the atomic liu-yue domain capability.
+func BaziLiuyue(_ context.Context, input bazicontract.LiuyueInput) (bazicontract.LiuyueOutput, error) {
+	core, at, loc, count, err := baziSeriesInput(input.Subject, input.StandardTime, input.Count)
+	if err != nil {
+		return bazicontract.LiuyueOutput{}, fmt.Errorf("bazi.liuyue: %w", err)
 	}
-	switch input.Scope {
-	case "liu_nian", "liu_yue", "liu_ri", "liu_shi":
-		if input.StandardTime == "" {
-			return fmt.Errorf("standard_time is required")
-		}
-		if input.Scope == "liu_ri" || input.Scope == "liu_shi" {
-			if input.Longitude == nil {
-				return fmt.Errorf("longitude is required")
-			}
-		} else if input.Longitude != nil {
-			return fmt.Errorf("longitude is not allowed")
-		}
-	case "xiao_yun":
-		if input.StandardTime != "" {
-			return fmt.Errorf("standard_time is not allowed")
-		}
-		if input.Longitude != nil {
-			return fmt.Errorf("longitude is not allowed")
-		}
-	default:
-		return fmt.Errorf("invalid scope %q", input.Scope)
+	items, err := bazi.ComputeLiuYueSeries(core, at, loc, count)
+	if err != nil {
+		return bazicontract.LiuyueOutput{}, fmt.Errorf("bazi.liuyue: %w", err)
 	}
-	return nil
+	out := bazicontract.LiuyueOutput{LiuYue: make([]bazi.LiuYueOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuYue = append(out.LiuYue, item.View())
+	}
+	return out, nil
 }
 
-func parseBaziLiuNianTime(input BaziLiupanInput) (bazi.LiuNianTime, *time.Location, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
+// BaziLiuri is the atomic liu-ri domain capability.
+func BaziLiuri(_ context.Context, input bazicontract.LiuriInput) (bazicontract.LiuriOutput, error) {
+	core, at, loc, count, err := baziSeriesInput(input.Subject, input.StandardTime, input.Count)
 	if err != nil {
-		return bazi.LiuNianTime{}, nil, err
+		return bazicontract.LiuriOutput{}, fmt.Errorf("bazi.liuri: %w", err)
 	}
-	resolved, err := bazi.ResolveLiuNianTimeAt(standard, loc)
-	return resolved, loc, err
+	items, err := bazi.ComputeLiuRiSeries(core, at, loc, float64(input.Longitude), count)
+	if err != nil {
+		return bazicontract.LiuriOutput{}, fmt.Errorf("bazi.liuri: %w", err)
+	}
+	out := bazicontract.LiuriOutput{LiuRi: make([]bazi.LiuRiOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuRi = append(out.LiuRi, item.View())
+	}
+	return out, nil
 }
 
-func computeBaziLiuNian(input BaziLiupanInput, core bazi.Core) (bazi.LiuNian, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
+// BaziLiushi is the atomic liu-shi domain capability.
+func BaziLiushi(_ context.Context, input bazicontract.LiushiInput) (bazicontract.LiushiOutput, error) {
+	core, at, loc, count, err := baziSeriesInput(input.Subject, input.StandardTime, input.Count)
 	if err != nil {
-		return bazi.LiuNian{}, fmt.Errorf("bazi.liupan liu_nian: %w", err)
+		return bazicontract.LiushiOutput{}, fmt.Errorf("bazi.liushi: %w", err)
 	}
-	result, err := bazi.ComputeLiuNianAt(core, standard, loc)
+	items, err := bazi.ComputeLiuShiSeries(core, at, loc, float64(input.Longitude), count)
 	if err != nil {
-		return bazi.LiuNian{}, fmt.Errorf("bazi.liupan liu_nian: %w", err)
+		return bazicontract.LiushiOutput{}, fmt.Errorf("bazi.liushi: %w", err)
 	}
-	return *result, nil
+	out := bazicontract.LiushiOutput{LiuShi: make([]bazi.LiuShiOutputView, 0, len(items))}
+	for _, item := range items {
+		out.LiuShi = append(out.LiuShi, item.View())
+	}
+	return out, nil
 }
 
-func advanceBaziLiuNian(input BaziLiupanInput) (BaziLiupanInput, error) {
-	resolved, loc, err := parseBaziLiuNianTime(input)
+// BaziXiaoyun is the atomic xiao-yun domain capability.
+func BaziXiaoyun(_ context.Context, input bazicontract.XiaoyunInput) (bazicontract.XiaoyunOutput, error) {
+	core, err := baziCore(input.Subject)
 	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_nian: %w", err)
+		return bazicontract.XiaoyunOutput{}, fmt.Errorf("bazi.xiaoyun: %w", err)
 	}
-	next, err := bazi.NextLiuNianTimeAt(resolved, loc)
+	items, err := bazi.ComputeXiaoYunSeries(core, shared.SeriesCountValue(input.Count))
 	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_nian: %w", err)
+		return bazicontract.XiaoyunOutput{}, fmt.Errorf("bazi.xiaoyun: %w", err)
 	}
-	input.StandardTime = standardTimeValue(next.StartInstant.In(loc))
-	return input, nil
+	out := bazicontract.XiaoyunOutput{XiaoYun: make([]bazi.XiaoYunItemView, 0, len(items))}
+	for _, item := range items {
+		out.XiaoYun = append(out.XiaoYun, item.View())
+	}
+	return out, nil
 }
 
-func parseBaziLiuYueTime(input BaziLiupanInput) (bazi.LiuYueTime, *time.Location, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
+func baziSeriesInput(
+	subject shared.NatalSubject,
+	standardTime shared.StandardTime,
+	count *shared.SeriesCount,
+) (bazi.Core, time.Time, *time.Location, int, error) {
+	core, err := baziCore(subject)
 	if err != nil {
-		return bazi.LiuYueTime{}, nil, err
+		return bazi.Core{}, time.Time{}, nil, 0, err
 	}
-	resolved, err := bazi.ResolveLiuYueTimeAt(standard, loc)
-	return resolved, loc, err
-}
-
-func computeBaziLiuYue(input BaziLiupanInput, core bazi.Core) (bazi.LiuYue, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
+	at, loc, err := shared.ParseStandardTime(standardTime)
 	if err != nil {
-		return bazi.LiuYue{}, fmt.Errorf("bazi.liupan liu_yue: %w", err)
+		return bazi.Core{}, time.Time{}, nil, 0, err
 	}
-	result, err := bazi.ComputeLiuYueAt(core, standard, loc)
-	if err != nil {
-		return bazi.LiuYue{}, fmt.Errorf("bazi.liupan liu_yue: %w", err)
-	}
-	return *result, nil
-}
-
-func advanceBaziLiuYue(input BaziLiupanInput) (BaziLiupanInput, error) {
-	resolved, loc, err := parseBaziLiuYueTime(input)
-	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_yue: %w", err)
-	}
-	next, err := bazi.NextLiuYueTimeAt(resolved, loc)
-	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_yue: %w", err)
-	}
-	input.StandardTime = standardTimeValue(next.StartInstant.In(loc))
-	return input, nil
-}
-
-func parseBaziLiuRiTime(input BaziLiupanInput) (bazi.LiuRiTime, *time.Location, error) {
-	if input.Longitude == nil {
-		return bazi.LiuRiTime{}, nil, fmt.Errorf("longitude is required")
-	}
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return bazi.LiuRiTime{}, nil, err
-	}
-	resolved, err := bazi.ResolveLiuRiTimeAt(standard, loc, float64(*input.Longitude))
-	return resolved, loc, err
-}
-
-func computeBaziLiuRi(input BaziLiupanInput, core bazi.Core) (bazi.LiuRi, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return bazi.LiuRi{}, fmt.Errorf("bazi.liupan liu_ri: %w", err)
-	}
-	result, err := bazi.ComputeLiuRiAt(core, standard, loc, float64(*input.Longitude))
-	if err != nil {
-		return bazi.LiuRi{}, fmt.Errorf("bazi.liupan liu_ri: %w", err)
-	}
-	return *result, nil
-}
-
-func advanceBaziLiuRi(input BaziLiupanInput) (BaziLiupanInput, error) {
-	resolved, loc, err := parseBaziLiuRiTime(input)
-	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_ri: %w", err)
-	}
-	next, err := bazi.NextLiuRiTime(resolved)
-	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_ri: %w", err)
-	}
-	input.StandardTime = standardTimeValue(next.Standard.In(loc))
-	return input, nil
-}
-
-func parseBaziLiuShiTime(input BaziLiupanInput) (bazi.LiuShiTime, *time.Location, error) {
-	if input.Longitude == nil {
-		return bazi.LiuShiTime{}, nil, fmt.Errorf("longitude is required")
-	}
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return bazi.LiuShiTime{}, nil, err
-	}
-	resolved, err := bazi.ResolveLiuShiTime(standard, loc, float64(*input.Longitude))
-	return resolved, loc, err
-}
-
-func computeBaziLiuShi(input BaziLiupanInput, core bazi.Core) (bazi.LiuShi, error) {
-	standard, loc, err := parseStandardTime(input.StandardTime)
-	if err != nil {
-		return bazi.LiuShi{}, fmt.Errorf("bazi.liupan liu_shi: %w", err)
-	}
-	result, err := bazi.ComputeLiuShiAt(core, standard, loc, float64(*input.Longitude))
-	if err != nil {
-		return bazi.LiuShi{}, fmt.Errorf("bazi.liupan liu_shi: %w", err)
-	}
-	return *result, nil
-}
-
-func advanceBaziLiuShi(input BaziLiupanInput) (BaziLiupanInput, error) {
-	resolved, loc, err := parseBaziLiuShiTime(input)
-	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_shi: %w", err)
-	}
-	next, err := bazi.NextLiuShiTime(resolved)
-	if err != nil {
-		return input, fmt.Errorf("bazi.liupan liu_shi: %w", err)
-	}
-	input.StandardTime = standardTimeValue(next.Standard.In(loc))
-	return input, nil
+	return core, at, loc, shared.SeriesCountValue(count), nil
 }

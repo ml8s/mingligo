@@ -6,6 +6,7 @@ import (
 )
 
 // gua is a bagua trigram (bazhai wire contract: index/name/wuxing/yin_yang).
+
 type gua struct {
 	Index   int    `json:"index"`
 	Name    string `json:"name"`
@@ -16,6 +17,7 @@ type gua struct {
 // guaTable maps 洛书数 (1-9) to trigrams, sourced from the shared luoshu table
 // (names/wuxing/yin_yang) so there is a single 洛书九宫 truth. 中宫 (5) 的寄宫
 // 由 ComputeMingGua 显式重映射（男寄坤/女寄艮），此处不再重复。
+
 var guaTable [10]gua
 
 func buildGuaTable() {
@@ -26,6 +28,7 @@ func buildGuaTable() {
 }
 
 // MingGua is the 命卦 result.
+
 type MingGua struct {
 	Gua          gua       `json:"gua"`
 	Group        LifeGroup `json:"group"`
@@ -35,11 +38,11 @@ type MingGua struct {
 // ComputeMingGua computes the 命卦 from gender and birth year.
 //
 // 公式（《八宅明镜》通行算法，2000 年为分界）：
-//
 //	2000 年前：男 (100-年后两位)%9；女 (年后两位-4)%9
 //	2000 年后：男 (99-年后两位)%9； 女 (年后两位+6)%9
 //	余数 0 → 9（离）；余数 5 → 男寄坤、女寄艮
-func ComputeMingGua(gender ganzhi.Gender, birthYear int) MingGua {
+
+func computeMingGua(gender ganzhi.Gender, birthYear int) MingGua {
 	y := birthYear % 100
 	var n int
 	if birthYear < 2000 {
@@ -74,6 +77,7 @@ func ComputeMingGua(gender ganzhi.Gender, birthYear int) MingGua {
 }
 
 // Chart is the complete八宅合参 result.
+
 type Chart struct {
 	MingGua    MingGua          `json:"ming_gua"`
 	BaZhaiDirs baZhaiDirections `json:"ba_zhai_dirs"`

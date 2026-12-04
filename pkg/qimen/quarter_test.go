@@ -44,7 +44,7 @@ type quarterGoldenFixture struct {
 }
 
 func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
-	method, err := ResolveMethod("quarter", "zhuanpan", "", "")
+	method, err := resolveMethod("quarter", "zhuanpan", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,7 +55,7 @@ func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
 	if method != want {
 		t.Fatalf("quarter method = %+v, want %+v", method, want)
 	}
-	method, err = ResolveMethod(
+	method, err = resolveMethod(
 		"quarter", "zhuanpan", "", "twelve_minute_ten_division",
 	)
 	if err != nil {
@@ -72,7 +72,7 @@ func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
 	for method, wantBase := range map[string]DingjuMethod{
 		"zhirun": DingjuZhiRun, "maoshan": DingjuMaoShan,
 	} {
-		got, err := EncodeMethodWithOptions(
+		got, err := encodeMethodWithOptions(
 			"quarter", "zhuanpan", "", "twelve_minute_ten_division", method, "", "",
 		)
 		if err != nil {
@@ -93,7 +93,7 @@ func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
 		{"hour_branch", "late_zi"},
 		{"solar_term", "zi_zheng"},
 	} {
-		method, err := EncodeMethodWithOptions(
+		method, err := encodeMethodWithOptions(
 			"quarter", "zhuanpan", "", "twelve_minute_ten_division",
 			"maoshan", item.dun, item.boundary,
 		)
@@ -114,8 +114,8 @@ func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
 		{"hour", "zhuanpan", "chaibu", "", "zhirun"},
 		{"quarter", "zhuanpan", "ten_minute_sanyuan", "", "chaibu"},
 	} {
-		if _, err := EncodeMethodWithOptions(item[0], item[1], item[2], item[3], item[4], "", ""); err == nil {
-			t.Errorf("EncodeMethodWithOptions(%v) should reject", item)
+		if _, err := encodeMethodWithOptions(item[0], item[1], item[2], item[3], item[4], "", ""); err == nil {
+			t.Errorf("encodeMethodWithOptions(%v) should reject", item)
 		}
 	}
 	for _, item := range [][7]string{
@@ -124,8 +124,8 @@ func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
 		{"hour", "zhuanpan", "chaibu", "", "", "solar_term", ""},
 		{"hour", "zhuanpan", "chaibu", "", "", "", "zi_zheng"},
 	} {
-		if _, err := EncodeMethodWithOptions(item[0], item[1], item[2], item[3], item[4], item[5], item[6]); err == nil {
-			t.Errorf("EncodeMethodWithOptions(%v) should reject", item)
+		if _, err := encodeMethodWithOptions(item[0], item[1], item[2], item[3], item[4], item[5], item[6]); err == nil {
+			t.Errorf("encodeMethodWithOptions(%v) should reject", item)
 		}
 	}
 	for _, item := range [][3]string{
@@ -140,14 +140,15 @@ func TestQuarterCatalogIsClosedToTwoMethods(t *testing.T) {
 		{"hour", "zhuanpan", "ten_minute_sanyuan"},
 		{"hour", "zhuanpan", "twelve_minute_ten_division"},
 	} {
-		if _, err := EncodeMethod(item[0], item[1], item[2], ""); err == nil {
-			t.Errorf("EncodeMethod(%q,%q,%q) should reject", item[0], item[1], item[2])
+		if _, err := encodeMethod(item[0], item[1], item[2], ""); err == nil {
+			t.Errorf("encodeMethod(%q,%q,%q) should reject", item[0], item[1], item[2])
 		}
 	}
 }
 
 func TestTenMinuteQuarterIndexBoundaries(t *testing.T) {
 	// 十分钟分刻（ten_minute_sanyuan）的分钟级边界：直接测生产统一入口。
+
 	cases := []struct {
 		hour, minute int
 		index        int
@@ -216,7 +217,7 @@ func TestTwelveMinuteTenDivisionDunSourceOptions(t *testing.T) {
 		{"solar_term", "zi_zheng", true, 4},
 	}
 	for _, want := range tests {
-		method, err := EncodeMethodWithOptions(
+		method, err := encodeMethodWithOptions(
 			"quarter", "zhuanpan", "", "twelve_minute_ten_division",
 			"chaibu", want.dun, want.boundary,
 		)
@@ -228,8 +229,8 @@ func TestTwelveMinuteTenDivisionDunSourceOptions(t *testing.T) {
 			t.Fatal(err)
 		}
 		if chart.Board.YinDun != want.yin || chart.Board.Jushu != want.ju ||
-			DecodeDunSource(chart.Method.Quarter.DunSource) != want.dun ||
-			DecodeHourBoundary(chart.Method.Quarter.HourBoundary) != want.boundary {
+			decodeDunSource(chart.Method.Quarter.DunSource) != want.dun ||
+			decodeHourBoundary(chart.Method.Quarter.HourBoundary) != want.boundary {
 			t.Fatalf("options %s/%s = %d/%v/%+v", want.dun, want.boundary,
 				chart.Board.Jushu, chart.Board.YinDun, chart.Method.Quarter)
 		}
@@ -331,10 +332,10 @@ func TestTenMinuteQuarterGoldenVectors(t *testing.T) {
 			if got := chart.Method.LeadXunShou.Name; got != want.XunShou {
 				t.Fatalf("lead xun shou = %s, want %s", got, want.XunShou)
 			}
-			if got := DecodeStarIndex(chart.Board.DutyStar); got != want.DutyStar {
+			if got := decodeStarIndex(chart.Board.DutyStar); got != want.DutyStar {
 				t.Fatalf("duty star = %s, want %s", got, want.DutyStar)
 			}
-			if got := DecodeDoorIndex(chart.Board.DutyDoor); got != want.DutyDoor {
+			if got := decodeDoorIndex(chart.Board.DutyDoor); got != want.DutyDoor {
 				t.Fatalf("duty door = %s, want %s", got, want.DutyDoor)
 			}
 		})
@@ -384,8 +385,8 @@ func TestTwelveMinuteTenDivisionQuarterGoldenVectors(t *testing.T) {
 			if chart.Method.Quarter == nil || chart.Method.Quarter.Index != want.QuarterIndex ||
 				chart.Method.Quarter.MinutesPerQuarter != 12 ||
 				chart.Method.Quarter.LeadPillarMode != "hour" ||
-				DecodeDunSource(chart.Method.Quarter.DunSource) != want.DunSource ||
-				DecodeHourBoundary(chart.Method.Quarter.HourBoundary) != want.HourBoundary {
+				decodeDunSource(chart.Method.Quarter.DunSource) != want.DunSource ||
+				decodeHourBoundary(chart.Method.Quarter.HourBoundary) != want.HourBoundary {
 				t.Fatalf("quarter metadata = %+v, want index %d/12min/hour lead", chart.Method.Quarter, want.QuarterIndex)
 			}
 			if got := chart.Method.LeadPillar.Name; got != want.Hour || got != want.Lead {
@@ -402,7 +403,7 @@ func TestTwelveMinuteTenDivisionQuarterGoldenVectors(t *testing.T) {
 
 func mustDingjuForTest(t *testing.T, value string) DingjuMethod {
 	t.Helper()
-	method, err := EncodeDingjuMethod(value)
+	method, err := encodeDingjuMethod(value)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -410,7 +411,7 @@ func mustDingjuForTest(t *testing.T, value string) DingjuMethod {
 }
 
 func mustDunSource(name string) DunSource {
-	v, ok := EncodeDunSource(name)
+	v, ok := encodeDunSource(name)
 	if !ok {
 		panic("bad dun source: " + name)
 	}
@@ -418,7 +419,7 @@ func mustDunSource(name string) DunSource {
 }
 
 func mustHourBoundary(name string) HourBoundary {
-	v, ok := EncodeHourBoundary(name)
+	v, ok := encodeHourBoundary(name)
 	if !ok {
 		panic("bad hour boundary: " + name)
 	}

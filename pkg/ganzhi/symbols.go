@@ -8,6 +8,7 @@ import (
 // -- Symbol → Text -----------------------------------------------------------
 
 // GanName returns the Chinese character for a heavenly gan (e.g. "甲").
+
 func DecodeGan(g Gan) string { return ganNames[g] }
 
 func (g Gan) String() string { return DecodeGan(g) }
@@ -15,6 +16,7 @@ func (g Gan) String() string { return DecodeGan(g) }
 func GanName(g Gan) string { return DecodeGan(g) }
 
 // ZhiName returns the Chinese character for an earthly zhi (e.g. "子").
+
 func DecodeZhi(z Zhi) string { return zhiNames[z] }
 
 func (z Zhi) String() string { return DecodeZhi(z) }
@@ -22,6 +24,7 @@ func (z Zhi) String() string { return DecodeZhi(z) }
 func ZhiName(z Zhi) string { return DecodeZhi(z) }
 
 // ZhiAnimal returns the zodiac animal for an earthly zhi (e.g. "鼠" for 子).
+
 func ZhiAnimal(z Zhi) string { return zhiAnimals[z] }
 
 func (w Wuxing) String() string { return DecodeWuxing(w) }
@@ -47,6 +50,7 @@ func (g Gender) String() string { return string(g) }
 // -- Text → Symbol -----------------------------------------------------------
 
 // EncodeGan converts a Chinese gan name (e.g. "甲") to a Gan value.
+
 func EncodeGan(s string) (Gan, error) {
 	for i := 1; i <= 10; i++ {
 		if ganNames[i] == s {
@@ -57,6 +61,7 @@ func EncodeGan(s string) (Gan, error) {
 }
 
 // EncodeZhi converts a Chinese zhi name (e.g. "子") to a Zhi value.
+
 func EncodeZhi(s string) (Zhi, error) {
 	for i := 1; i <= 12; i++ {
 		if zhiNames[i] == s {
@@ -67,6 +72,7 @@ func EncodeZhi(s string) (Zhi, error) {
 }
 
 // EncodeWuxing converts a Chinese or English element name to a Wuxing value.
+
 func EncodeWuxing(s string) (Wuxing, error) {
 	switch s {
 	case "木", "wood":
@@ -84,6 +90,7 @@ func EncodeWuxing(s string) (Wuxing, error) {
 }
 
 // EncodeGender converts a string to a Gender value.
+
 func EncodeGender(s string) (Gender, error) {
 	switch s {
 	case "male", "男":
@@ -97,6 +104,7 @@ func EncodeGender(s string) (Gender, error) {
 // -- WangShuai (五行旺衰) ------------------------------------------------------
 
 // WangShuai classifies the five-phase prosperity state.
+
 type WangShuai int
 
 const WSNone WangShuai = -1 // 空/未聚合
@@ -230,6 +238,7 @@ func zhiLabel(s string, ok bool) string {
 }
 
 // ZodiacLabel returns the Chinese zodiac animal name, or "未知" if invalid.
+
 func zhiSeason(z Zhi) (string, bool) {
 	switch int(z) {
 	case 3, 4, 5:
@@ -245,11 +254,13 @@ func zhiSeason(z Zhi) (string, bool) {
 }
 
 // ZhiSeasonLabel returns the season label ("春"/"夏"/"秋"/"冬") for a zhi.
+
 func ZhiSeasonLabel(z Zhi) string { s, ok := zhiSeason(z); return zhiLabel(s, ok) }
 
 // -- ShiShen (十神) ----------------------------------------------------------
 
 // ShiShen classifies the ten-god relationship (十神).
+
 type ShiShen int
 
 const (
@@ -297,6 +308,7 @@ func (tg *ShiShen) UnmarshalJSON(data []byte) error {
 }
 
 // EncodeShiShen converts a Chinese ten-god name to a ShiShen value.
+
 func EncodeShiShen(s string) (ShiShen, error) {
 	for i, name := range shiShenNamesZH {
 		if name == s {
@@ -308,6 +320,7 @@ func EncodeShiShen(s string) (ShiShen, error) {
 
 // XingKind is the 相刑 group type: 无礼/无恩/恃势/自刑.
 // Defined in ganzhi (the domain that owns 地支 relations).
+
 type XingKind uint8
 
 const (
@@ -323,7 +336,7 @@ var xingKindNames = [...]string{"", "无礼之刑", "无恩之刑", "恃势之�
 
 func DecodeXingKind(x XingKind) string { return xingKindNames[x] }
 
-func EncodeXingKind(code string) (XingKind, bool) {
+func encodeXingKind(code string) (XingKind, bool) {
 	for i, c := range xingKindCodes {
 		if c != "" && c == code {
 			return XingKind(i), true

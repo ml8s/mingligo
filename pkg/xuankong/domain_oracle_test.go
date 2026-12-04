@@ -35,7 +35,7 @@ func TestDomainOracle_XuankongCore(t *testing.T) {
 		t.Fatalf("decode oracle: %v", err)
 	}
 	for _, want := range doc.Periods {
-		got := ComputeSanYuanYun(want.Year)
+		got := computeSanYuanYun(want.Year)
 		if got.Yuan != Yuan(want.Yuan) || got.YunNumber != want.YunNumber || got.StartYear != want.StartYear || got.EndYear != want.EndYear {
 			t.Errorf("year %d = %s/%d/%d-%d, want %s/%d/%d-%d", want.Year, got.Yuan, got.YunNumber, got.StartYear, got.EndYear, want.Yuan, want.YunNumber, want.StartYear, want.EndYear)
 		}

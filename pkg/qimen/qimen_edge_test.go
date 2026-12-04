@@ -9,6 +9,7 @@ import (
 
 func TestEdgeDates(t *testing.T) {
 	// 边界日期：节气交节日、闰年、午夜、冬/夏至、年初/年末
+
 	dates := []string{
 		"2024-02-04", // 立春
 		"2024-06-21", // 夏至
@@ -27,10 +28,11 @@ func TestEdgeDates(t *testing.T) {
 			t.Fatalf("解析日期 %s: %v", d, err)
 		}
 		// 测两个时辰（子时/午时）
+
 		for _, h := range []int{0, 12} {
 			stgt := time.Time(bt.Add(time.Duration(h) * time.Hour))
 			st := tianwen.ApparentSolarFromCivil(bt.Add(time.Duration(h)*time.Hour), 116.4, 8)
-			ch := ComputeChart(stgt, st)
+			ch := ComputeChartForYear(stgt, st)
 			if ch.Board.Jushu < 1 || ch.Board.Jushu > 9 {
 				t.Errorf("%s %d时: 局数越界 %d", d, h, ch.Board.Jushu)
 			}
@@ -38,6 +40,7 @@ func TestEdgeDates(t *testing.T) {
 				t.Errorf("%s %d时: 干支缺失", d, h)
 			}
 			// 用神符号冒烟
+
 			for _, s := range []string{"生门", "戊", "天辅", "六合"} {
 				sym, err := EncodeYongShen(s)
 				if err != nil {

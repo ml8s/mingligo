@@ -29,7 +29,7 @@ type LiuRi struct {
 	RiJie              LiuRiJie            `json:"ri_jie"`
 }
 
-// ComputeLiuRi computes the day pillar for the resolved date and its full
+// computeLiuRi computes the day pillar for the resolved date and its full
 // interactions with the bazi chart, current dayun, and current liunian.
 func computeLiuRi(bz ganzhi.Bazi, t LiuRiTime, daYunZhu *ganzhi.Zhu, liuNianZhu *ganzhi.Zhu) (*LiuRi, error) {
 	riYuan := bz.Ri.Gan

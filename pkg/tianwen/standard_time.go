@@ -4,7 +4,8 @@ import "time"
 
 // StandardOffsetSeconds returns the zone's non-DST offset for the instant.
 // It is the offset used by 命理 local time; DST is an input/display concern.
-func StandardOffsetSeconds(at time.Time, loc *time.Location) int {
+
+func standardOffsetSeconds(at time.Time, loc *time.Location) int {
 	if loc == nil {
 		loc = time.UTC
 	}
@@ -28,36 +29,40 @@ func StandardOffsetSeconds(at time.Time, loc *time.Location) int {
 
 // StandardLocalTime projects an instant to the zone's standard local time
 // (the instant with DST removed). It is the 命理 local clock.
+
 func StandardLocalTime(at time.Time, loc *time.Location) time.Time {
 	if loc == nil {
 		loc = time.UTC
 	}
-	return at.In(time.FixedZone("standard", StandardOffsetSeconds(at, loc)))
+	return at.In(time.FixedZone("standard", standardOffsetSeconds(at, loc)))
 }
 
-// StandardDateAt returns the standard local civil date of an instant.
-func StandardDateAt(at time.Time, loc *time.Location) Date {
+// StandardDate returns the standard local civil date of an instant.
+
+func StandardDate(at time.Time, loc *time.Location) Date {
 	return DateOf(StandardLocalTime(at, loc))
 }
 
 // StandardMidnight returns the standard local midnight of a date.
-func StandardMidnight(date Date, loc *time.Location) time.Time {
+
+func standardMidnight(date Date, loc *time.Location) time.Time {
 	if loc == nil {
 		loc = time.UTC
 	}
 	noon := time.Date(date.Year, time.Month(date.Month), date.Day, 12, 0, 0, 0, loc)
-	offset := StandardOffsetSeconds(noon, loc)
+	offset := standardOffsetSeconds(noon, loc)
 	return time.Date(date.Year, time.Month(date.Month), date.Day, 0, 0, 0, 0,
 		time.FixedZone("standard", offset))
 }
 
 // StandardNoon returns the standard local noon of a date.
-func StandardNoon(date Date, loc *time.Location) time.Time {
+
+func standardNoon(date Date, loc *time.Location) time.Time {
 	if loc == nil {
 		loc = time.UTC
 	}
 	noon := time.Date(date.Year, time.Month(date.Month), date.Day, 12, 0, 0, 0, loc)
-	offset := StandardOffsetSeconds(noon, loc)
+	offset := standardOffsetSeconds(noon, loc)
 	return time.Date(date.Year, time.Month(date.Month), date.Day, 12, 0, 0, 0,
 		time.FixedZone("standard", offset))
 }

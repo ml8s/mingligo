@@ -8,26 +8,52 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-// ComputeLiuNianAt computes the flow-year flying stars directly from a standard
+// computeLiuNian computes the flow-year flying stars directly from a standard
 // time. It resolves the 立春 boundary internally and fills the NianJie facts.
-func ComputeLiuNianAt(standard time.Time, loc *time.Location, chart *Chart) (LiuNianResult, error) {
-	ly, err := tianwen.LichunYearAt(standard)
-	if err != nil {
-		return LiuNianResult{}, fmt.Errorf("computeLiuNian: lichun: %w", err)
+
+// ComputeLiuNianSeries is the domain-owned liu-nian sequence operator. Each
+// item is selected by the same 立春 boundary rule as computeLiuNian; the
+// next selector is the end instant of the current 立春 year.
+func ComputeLiuNianSeries(standard time.Time, loc *time.Location, chart *Chart, count int) ([]LiuNianOutputView, error) {
+	if count < 1 || count > maxLiuNianCount {
+		return nil, fmt.Errorf("count must be within [1,%d], got %d", maxLiuNianCount, count)
 	}
-	result := ComputeLiuNian(ly.Year, chart)
+	items := make([]LiuNianOutputView, 0, count)
+	current := standard
+	for range count {
+		result, next, err := liuNianAt(current, loc, chart)
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, result.View())
+		current = next
+	}
+	return items, nil
+}
+
+const maxLiuNianCount = 50
+
+func liuNianAt(standard time.Time, loc *time.Location, chart *Chart) (LiuNianResult, time.Time, error) {
+	ly, err := tianwen.LichunYearFromInstant(standard)
+	if err != nil {
+		return LiuNianResult{}, time.Time{}, fmt.Errorf("computeLiuNian: lichun: %w", err)
+	}
+	result := ComputeLiuNianForYear(ly.Year, chart)
+	if chart == nil {
+		return result, time.Time{}, nil
+	}
 	if loc == nil {
 		loc = time.UTC
 	}
-	startDate := tianwen.StandardDateAt(ly.Start, loc)
+	startDate := tianwen.StandardDate(ly.Start, loc)
 	result.NianJie = LiuNianJie{
 		StandardTime: standard.In(loc).Format(time.RFC3339Nano),
 		LichunYear:   ly.Year,
 		LichunStart:  startDate.String(),
-		LichunEnd:    tianwen.StandardDateAt(ly.End, loc).String(),
-		BoundaryDay:  tianwen.StandardDateAt(standard, loc) == startDate,
+		LichunEnd:    tianwen.StandardDate(ly.End, loc).String(),
+		BoundaryDay:  tianwen.StandardDate(standard, loc) == startDate,
 	}
-	return result, nil
+	return result, ly.End.In(loc), nil
 }
 
 // LiuNianResult is the 流年飞星 result for a year, optionally overlaid on a
@@ -35,6 +61,7 @@ func ComputeLiuNianAt(standard time.Time, loc *time.Location, chart *Chart) (Liu
 // house_overlay 把每个流年星落宫对照宅盘该宫三星；不预设星曜固有吉凶。
 // LiuNianJie locates the flow year: the observer's standard clock and the
 // 立春 year boundary. Values are human-readable.
+
 type LiuNianJie struct {
 	StandardTime string `json:"standard_time"`
 	LichunYear   int    `json:"lichun_year"`
@@ -52,15 +79,18 @@ type LiuNianResult struct {
 }
 
 // HouseOverlay highlights a 流年凶星落宫 and the 宅盘 stars in that palace.
+
 type HouseOverlay struct {
 	GongNum     int    `json:"gong_num"`
 	Star        string `json:"xing"`       // 流年星名（如 五黄廉贞）
 	PalaceStars string `json:"gong_stars"` // 宅盘该宫 运星/山星/向星
 }
 
-// ComputeLiuNian computes the annual flying-star board for a year.
+// computeLiuNian computes the annual flying-star board for a year.
 // chart 可选：nil 时只返回流年飞星盘；非 nil 时叠加宅盘全量流年星落宫对照。
-func ComputeLiuNian(year int, chart *Chart) LiuNianResult {
+
+// ComputeLiuNianForYear computes the annual flying-star board for a year.
+func ComputeLiuNianForYear(year int, chart *Chart) LiuNianResult {
 	board := fengshui.ComputeAnnualFlyingStars(year)
 	res := LiuNianResult{
 		Year:    board.Year,

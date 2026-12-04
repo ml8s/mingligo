@@ -26,17 +26,17 @@ func TestJianYueTermIntervalsMatchSolarLongitude(t *testing.T) {
 				time.Second, 3 * time.Second, 15 * time.Minute,
 			} {
 				at := boundary.Add(offset)
-				got, want := JianYue(at), jianYueReference(at)
+				got, want := jianYue(at), jianYueReference(at)
 				if got != want {
-					t.Errorf("JianYue(%s, longitude %.0f, offset %s) = %v, want %v lon=%.12f", at, longitude, offset, got, want, solarLongitude(at))
+					t.Errorf("jianYue(%s, longitude %.0f, offset %s) = %v, want %v lon=%.12f", at, longitude, offset, got, want, solarLongitude(at))
 				}
 			}
 		}
 
 		for at := time.Date(year, 1, 1, 12, 0, 0, 0, time.UTC); at.Year() == year; at = at.AddDate(0, 0, 1) {
-			got, want := JianYue(at), jianYueReference(at)
+			got, want := jianYue(at), jianYueReference(at)
 			if got != want {
-				t.Fatalf("JianYue(%s) = %v, want %v", at, got, want)
+				t.Fatalf("jianYue(%s) = %v, want %v", at, got, want)
 			}
 		}
 	}

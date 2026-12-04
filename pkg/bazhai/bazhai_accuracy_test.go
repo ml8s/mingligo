@@ -9,6 +9,7 @@ import (
 
 func TestComputeMingGua_WestGroupMembership(t *testing.T) {
 	// westGroup: 坤2,乾6,兑7,艮8
+
 	if len(westGroup) != 4 {
 		t.Errorf("westGroup size = %d, want 4", len(westGroup))
 	}
@@ -18,6 +19,7 @@ func TestComputeMingGua_WestGroupMembership(t *testing.T) {
 		}
 	}
 	// 东四命不在 westGroup
+
 	for _, n := range []int{1, 3, 4, 9} {
 		if westGroup[n] {
 			t.Errorf("gua %d should NOT be in westGroup (east group)", n)
@@ -27,24 +29,24 @@ func TestComputeMingGua_WestGroupMembership(t *testing.T) {
 
 // =============================================================================
 // 命卦 — 寄宫规则
-// =============================================================================
 
 func TestComputeMingGua_ZhongGongRule(t *testing.T) {
 	// n=5: 男寄坤(2) 女寄艮(8)
-	mgMale := ComputeMingGua(ganzhi.Male, 1995) // (100-95)%9=5 → 坤
+	// =============================================================================
+	// 命卦 — 寄宫规则
+
+	mgMale := computeMingGua(ganzhi.Male, 1995) // (100-95)%9=5 → 坤
 	if mgMale.Gua.Index != 2 || mgMale.Gua.Name != "坤" {
 		t.Errorf("男寄坤: got %d(%s), want 2(坤)", mgMale.Gua.Index, mgMale.Gua.Name)
 	}
 
-	mgFemale := ComputeMingGua(ganzhi.Female, 1990) // (90-4)%9=5 → 艮
+	mgFemale := computeMingGua(ganzhi.Female, 1990) // (90-4)%9=5 → 艮
 	if mgFemale.Gua.Index != 8 || mgFemale.Gua.Name != "艮" {
 		t.Errorf("女寄艮: got %d(%s), want 8(艮)", mgFemale.Gua.Index, mgFemale.Gua.Name)
 	}
 }
 
-// =============================================================================
 // 命卦 — 公式锚点（《八宅明镜》通行算法示例，2000 年分界）
-// =============================================================================
 
 func TestComputeMingGua_FormulaAnchors(t *testing.T) {
 	cases := []struct {
@@ -67,19 +69,17 @@ func TestComputeMingGua_FormulaAnchors(t *testing.T) {
 		{ganzhi.Female, 2005, "坤", "西四命"}, // (5+6)%9=2 坤
 	}
 	for _, c := range cases {
-		mg := ComputeMingGua(c.gender, c.year)
+		mg := computeMingGua(c.gender, c.year)
 		if mg.Gua.Name != c.name || mg.Group != LifeGroup(c.group) {
 			t.Errorf("%d年%v: got %s(%s), want %s(%s)", c.year, c.gender, mg.Gua.Name, mg.Group, c.name, c.group)
 		}
 	}
 }
 
-// =============================================================================
 // ComputeChart — 整合测试
-// =============================================================================
 
 func TestComputeChart_Integration(t *testing.T) {
-	chart := ComputeChart(ganzhi.Male, 1984)
+	chart := computeChartForYear(ganzhi.Male, 1984)
 
 	if chart.MingGua.Gua.Name == "" {
 		t.Error("MingGua.Name is empty")
@@ -92,26 +92,24 @@ func TestComputeChart_Integration(t *testing.T) {
 	}
 }
 
-// =============================================================================
 // ComputeChart — 年星一致性
-// =============================================================================
 
 func TestComputeChart_YearStarMatches(t *testing.T) {
-	chart := ComputeChart(ganzhi.Female, 2024)
+	chart := computeChartForYear(ganzhi.Female, 2024)
 
 	// 2024: 三碧入中
+
 	if chart.YearStars.RuZhong != "三碧禄存" {
 		t.Errorf("2024 center star = %s, want 三碧", chart.YearStars.RuZhong)
 	}
 	// Year stars should have 9 palaces
+
 	if len(chart.YearStars.Palaces) != 9 {
 		t.Errorf("YearStars.Palaces len = %d, want 9", len(chart.YearStars.Palaces))
 	}
 }
 
-// =============================================================================
 // 飞星 — Star 对象完整性
-// =============================================================================
 
 func TestComputeYearStars_StarIntegrity(t *testing.T) {
 	r := computeYearStars(1984)
@@ -124,6 +122,7 @@ func TestComputeYearStars_StarIntegrity(t *testing.T) {
 			t.Errorf("palace %d: star name empty", ps.GongNum)
 		}
 		// Verify against authoritative StarByNumber
+
 		ref := fengshui.StarByNumber(ps.Xing)
 		if ps.XingName != ref.Name || ps.Wuxing != ref.Element.String() {
 			t.Errorf("palace %d star %d: mismatch with StarByNumber", ps.GongNum, ps.Xing)
@@ -140,6 +139,7 @@ func TestComputeMingGua(t *testing.T) {
 		wantGroup string
 	}{
 		// 《八宅明镜》通行公式（2000 前）：男 (100-年后两位)%9；女 (年后两位-4)%9
+
 		{"男1984→兑(7)西四命", ganzhi.Male, 1984, "兑", 7, "西四命"},
 		{"男1990→坎(1)东四命", ganzhi.Male, 1990, "坎", 1, "东四命"},
 		{"男1986→中宫寄坤(2)西四命", ganzhi.Male, 1986, "坤", 2, "西四命"},
@@ -160,7 +160,7 @@ func TestComputeMingGua(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			mg := ComputeMingGua(tt.gender, tt.birthYear)
+			mg := computeMingGua(tt.gender, tt.birthYear)
 			if mg.Gua.Name != tt.wantName {
 				t.Errorf("Name = %s, want %s", mg.Gua.Name, tt.wantName)
 			}
@@ -175,6 +175,7 @@ func TestComputeMingGua(t *testing.T) {
 }
 
 // TestBaZhaiDirections verifies eight mansion directions for all gua numbers.
+
 func TestBaZhaiDirections(t *testing.T) {
 	for _, num := range []int{1, 2, 3, 4, 6, 7, 8, 9} {
 		dirs := baZhaiDirectionsForGua(num)
@@ -188,6 +189,7 @@ func TestBaZhaiDirections(t *testing.T) {
 }
 func TestComputeMingGua_LowYearBoundary(t *testing.T) {
 	// 2000 前女公式 (y-4)%9 对 y<4 产生负模，需处理（1900-1903 女）.
+
 	tests := []struct {
 		gender    ganzhi.Gender
 		birthYear int
@@ -195,18 +197,20 @@ func TestComputeMingGua_LowYearBoundary(t *testing.T) {
 		wantName  string
 	}{
 		// 2000 前男: (100-y)%9
+
 		{ganzhi.Male, 1900, 1, "坎"}, // (100-0)%9=1
 		{ganzhi.Male, 1901, 9, "离"}, // (100-1)%9=0→9
 		{ganzhi.Male, 1902, 8, "艮"}, // (100-2)%9=8
 		{ganzhi.Male, 1903, 7, "兑"}, // (100-3)%9=7
 		{ganzhi.Male, 1904, 6, "乾"}, // (100-4)%9=6
 		// 2000 前女: (y-4)%9（y<4 时负模 → +9）
+
 		{ganzhi.Female, 1900, 8, "艮"}, // (0-4)%9=-4 → 5 → 寄艮(8)
 		{ganzhi.Female, 1901, 6, "乾"}, // (1-4)%9=-3 → 6
 		{ganzhi.Female, 1904, 9, "离"}, // (4-4)%9=0 → 9
 	}
 	for _, tt := range tests {
-		mg := ComputeMingGua(tt.gender, tt.birthYear)
+		mg := computeMingGua(tt.gender, tt.birthYear)
 		if mg.Gua.Index != tt.wantNum {
 			t.Errorf("%s %d: num=%d(%s), want %d(%s)",
 				tt.gender, tt.birthYear, mg.Gua.Index, mg.Gua.Name, tt.wantNum, tt.wantName)
@@ -216,10 +220,11 @@ func TestComputeMingGua_LowYearBoundary(t *testing.T) {
 
 func TestComputeMingGua_FemaleZhongGong(t *testing.T) {
 	// 女寄艮(8)：2000 前 (y-4)%9=5 → y%9=0；2000 后 (y+6)%9=5 → y%9=8
+
 	tests := []int{1909, 1918, 1927, 1936, 1945, 1954, 1963, 1972, 1981, 1990, 1999,
 		2008, 2017, 2026, 2035, 2044, 2053, 2062, 2071, 2080, 2089, 2098}
 	for _, year := range tests {
-		mg := ComputeMingGua(ganzhi.Female, year)
+		mg := computeMingGua(ganzhi.Female, year)
 		if mg.Gua.Index != 8 || mg.Gua.Name != "艮" {
 			t.Errorf("female %d: got %d(%s), want 8(艮) — 中宫寄艮", year, mg.Gua.Index, mg.Gua.Name)
 		}
@@ -228,10 +233,11 @@ func TestComputeMingGua_FemaleZhongGong(t *testing.T) {
 
 func TestComputeMingGua_MaleZhongGong(t *testing.T) {
 	// 男寄坤(2)：2000 前 (100-y)%9=5 → y%9=5；2000 后 (99-y)%9=5 → y%9=4
+
 	tests := []int{1905, 1914, 1923, 1932, 1941, 1950, 1959, 1968, 1977, 1986, 1995,
 		2004, 2013, 2022, 2031, 2040, 2049, 2058, 2067, 2076, 2085, 2094}
 	for _, year := range tests {
-		mg := ComputeMingGua(ganzhi.Male, year)
+		mg := computeMingGua(ganzhi.Male, year)
 		if mg.Gua.Index != 2 || mg.Gua.Name != "坤" {
 			t.Errorf("male %d: got %d(%s), want 2(坤) — 中宫寄坤", year, mg.Gua.Index, mg.Gua.Name)
 		}
@@ -243,6 +249,8 @@ func TestComputeMingGua_MaleZhongGong(t *testing.T) {
 func TestBaZhaiDirectionsForGua_AllEight(t *testing.T) {
 	// Golden values for all 8 gua numbers against standard 大游年歌.
 	// Order: 生气,天医,延年,伏位,祸害,五鬼,六煞,绝命
+	// ── baZhaiDirections golden: all 8 gua ──
+
 	tests := []struct {
 		num  int
 		want [8]string // direction names
@@ -272,6 +280,8 @@ func TestBaZhaiDirectionsForGua_AllEight(t *testing.T) {
 
 func TestGuaTable_WuxingCorrectness(t *testing.T) {
 	// Verify five-element attributes against standard bagua 五行
+	// ── guaTable completeness ──
+
 	want := map[int]string{
 		1: "水", 2: "土", 3: "木", 4: "木",
 		6: "金", 7: "金", 8: "土", 9: "火",

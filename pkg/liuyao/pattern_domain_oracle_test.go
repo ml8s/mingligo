@@ -186,7 +186,7 @@ func TestDomainOracle_LiuyaoPatternSemantics(t *testing.T) {
 				t.Fatalf("mu_ku_types = %#v, want %#v", chart.Lines[0].MuKuTypes, tc.ExpectedTypes)
 			}
 			for index := range tc.ExpectedTypes {
-				if DecodeMuKuSource(chart.Lines[0].MuKuTypes[index]) != tc.ExpectedTypes[index] {
+				if decodeMuKuSource(chart.Lines[0].MuKuTypes[index]) != tc.ExpectedTypes[index] {
 					t.Fatalf("mu_ku_types = %#v, want %#v", chart.Lines[0].MuKuTypes, tc.ExpectedTypes)
 				}
 			}
@@ -214,7 +214,7 @@ func TestDomainOracle_LiuyaoPatternSemantics(t *testing.T) {
 				chart.Lines[item.Position-1] = Line{
 					Position: item.Position, Zhi: zhi, LiuQin: parseOracleLiuQin(t, item.LiuQin),
 					XunKong: item.XunKong, YuePo: item.YuePo, MuKu: item.MuKu,
-					DongSelf: item.DongSelf, ShiYing: EncodeShiYing(item.ShiYing),
+					DongSelf: item.DongSelf, ShiYing: encodeShiYing(item.ShiYing),
 				}
 				chart.WangShuai[item.Position-1] = ws
 			}
@@ -249,11 +249,11 @@ func TestDomainOracle_LiuyaoPatternSemantics(t *testing.T) {
 				for index, relation := range tc.DayRelations {
 					types := make([]DayRelationType, 0, len(relation.Relations))
 					for _, name := range relation.Relations {
-						types = append(types, EncodeDayRelationType(name))
+						types = append(types, encodeDayRelationType(name))
 					}
 					chart.DayRelations[index] = DayRelation{Relations: types}
 				}
-				patterns := computeYuePo(&chart, typ)
+				patterns := computeYuePo(chart, typ)
 				if len(patterns) != 1 || string(patterns[0].SubType) != tc.ExpectedSubtype || patterns[0].IsTrue != tc.ExpectedIsTrue {
 					t.Fatalf("patterns = %#v, want %s", patterns, tc.ExpectedSubtype)
 				}
@@ -279,7 +279,7 @@ func TestDomainOracle_LiuyaoPatternSemantics(t *testing.T) {
 				chart.Lines[index] = Line{Position: index + 1, Type: lineType, Zhi: from, LiuQin: parseOracleLiuQin(t, tc.Target)}
 				chart.BianLines[index] = Line{Position: index + 1, Type: changedType, Zhi: to}
 			}
-			patterns := computeFanFuYin(&chart, typ)
+			patterns := computeFanFuYin(chart, typ)
 			if tc.ExpectedAbsentSubtype != "" {
 				for _, pattern := range patterns {
 					if string(pattern.SubType) == tc.ExpectedAbsentSubtype {
@@ -408,7 +408,7 @@ func TestDomainOracle_LiuyaoPatternSemantics(t *testing.T) {
 				}
 				chart.Lines[item.Position-1] = Line{Position: item.Position, Zhi: zhi}
 			}
-			for _, candidate := range computeSanHeCandidates(&chart) {
+			for _, candidate := range computeSanHeCandidates(chart) {
 				if candidate.Element != tc.Element {
 					continue
 				}
@@ -425,7 +425,7 @@ func TestDomainOracle_LiuyaoPatternSemantics(t *testing.T) {
 				}
 				return
 			}
-			t.Fatalf("water candidate absent: %#v", computeSanHeCandidates(&chart))
+			t.Fatalf("water candidate absent: %#v", computeSanHeCandidates(chart))
 		})
 	}
 }

@@ -32,13 +32,13 @@ func TestLunarProjectorBases(t *testing.T) {
 		t.Fatalf("local_astronomical selector date = %s, want %s", got, want)
 	}
 
-	if got, want := official.LunarAt(at), (LunarDate{Year: 2024, Month: 1, Day: 1}); got != want {
+	if got, want := official.Lunar(at), (LunarDate{Year: 2024, Month: 1, Day: 1}); got != want {
 		t.Fatalf("official lunar = %+v, want %+v", got, want)
 	}
-	if got, want := localLabel.LunarAt(at), (LunarDate{Year: 2023, Month: 12, Day: 30}); got != want {
+	if got, want := localLabel.Lunar(at), (LunarDate{Year: 2023, Month: 12, Day: 30}); got != want {
 		t.Fatalf("local_label lunar = %+v, want %+v", got, want)
 	}
-	if got, want := localAstro.LunarAt(at), (LunarDate{Year: 2024, Month: 1, Day: 1}); got != want {
+	if got, want := localAstro.Lunar(at), (LunarDate{Year: 2024, Month: 1, Day: 1}); got != want {
 		t.Fatalf("local_astronomical lunar = %+v, want %+v", got, want)
 	}
 
@@ -56,11 +56,11 @@ func TestLunarProjectorBases(t *testing.T) {
 
 func TestParseLunarBasis(t *testing.T) {
 	for _, input := range []string{"", "official", "local_label", "local_astronomical"} {
-		if _, err := EncodeLunarBasis(input); err != nil {
-			t.Fatalf("EncodeLunarBasis(%q): %v", input, err)
+		if _, err := encodeLunarBasis(input); err != nil {
+			t.Fatalf("encodeLunarBasis(%q): %v", input, err)
 		}
 	}
-	if _, err := EncodeLunarBasis("solar"); err == nil {
-		t.Fatal("EncodeLunarBasis(solar) should fail")
+	if _, err := encodeLunarBasis("solar"); err == nil {
+		t.Fatal("encodeLunarBasis(solar) should fail")
 	}
 }

@@ -14,7 +14,7 @@ func TestFullWalkthrough_19810826(t *testing.T) {
 	}
 	chart := canonicalChart(bz, ganzhi.Male, 1981)
 	full := ComputeChartFromCore(chart.Core())
-	detection := DetectRelations(chart.ToBazi())
+	detection := detectRelations(chart.ToBazi())
 
 	t.Run("TaiYuan", func(t *testing.T) {
 		// Oracle: 胎元 = 丁亥 (月干丙+1=丁, 月支申+3=亥)

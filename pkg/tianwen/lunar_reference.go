@@ -10,6 +10,7 @@ import (
 // LunarReference assigns astronomical instants to civil dates for the Chinese
 // lunisolar calendar. It is the only timezone-bearing layer in the calendar:
 // new moons, solar terms, and winter solstices stay absolute instants.
+
 type LunarReference struct {
 	id  string
 	loc *time.Location
@@ -20,12 +21,14 @@ var shanghaiLunarReference = &LunarReference{id: "UTC+8", loc: cstLocation}
 // ShanghaiLunarReference returns the GB/T 33661 reference: Chinese calendar
 // dates are UTC+8 civil dates. The fixed zone is deliberate; Asia/Shanghai
 // would introduce historical DST and diverge from the official table.
+
 func ShanghaiLunarReference() *LunarReference {
 	return shanghaiLunarReference
 }
 
 // NewLunarReference returns a reference that assigns each astronomical event
 // to the civil date in loc. A nil loc falls back to the official UTC+8 frame.
+
 func NewLunarReference(loc *time.Location) *LunarReference {
 	if loc == nil {
 		return ShanghaiLunarReference()
@@ -34,21 +37,22 @@ func NewLunarReference(loc *time.Location) *LunarReference {
 }
 
 func (r *LunarReference) dateOf(at time.Time) Date {
-	return StandardDateAt(at, r.loc)
+	return StandardDate(at, r.loc)
 }
 
 func (r *LunarReference) offsetHours(date Date) float64 {
-	return float64(StandardOffsetSeconds(date.TimeIn(r.loc), r.loc)) / 3600.0
+	return float64(standardOffsetSeconds(date.TimeIn(r.loc), r.loc)) / 3600.0
 }
 
 // dateToJD is a civil-date serial, not a local instant: both endpoints use the
 // same reference, so DST transitions cannot make day arithmetic non-integral.
+
 func (r *LunarReference) dateToJD(date Date) float64 {
 	return gregorianToJD(date.Year, date.Month, date.Day, 0)
 }
 
 func (r *LunarReference) dateOfJD(jd float64) Date {
-	return StandardDateAt(jdToUTCTime(jd), r.loc)
+	return StandardDate(jdToUTCTime(jd), r.loc)
 }
 
 func (r *LunarReference) approximateK(date Date) float64 {
@@ -131,6 +135,7 @@ func (r *LunarReference) leapMonthK(currentYearMonth11K, nextYearMonth11K float6
 
 // SolarDateToLunar converts a civil solar date to the Chinese lunar date. The
 // date is taken as given; month/leap boundaries follow this reference.
+
 func (r *LunarReference) SolarDateToLunar(date Date) LunarDate {
 	gDayJD := r.dateToJD(date)
 	targetK := math.Round(r.approximateK(date))
@@ -184,6 +189,7 @@ func (r *LunarReference) SolarDateToLunar(date Date) LunarDate {
 
 // DateFromLunar converts a Chinese lunar date to the civil date assigned
 // by this reference.
+
 func (r *LunarReference) DateFromLunar(ld LunarDate) (Date, error) {
 	targetK, ok := r.findLunarMonthInLunarYear(ld.Year, ld.Month, ld.Leap)
 	if !ok {

@@ -28,7 +28,7 @@ func TestStructureSplitFieldRelocation(t *testing.T) {
 	}
 
 	standard, _ := time.Parse(time.RFC3339, "1990-05-20T03:49:00Z")
-	c := ComputeCoreAt(standard, 116.4, ganzhi.Male)
+	c := ComputeCore(standard, 116.4, ganzhi.Male)
 	v := ComputeChartFromCore(c).View()
 	gotRaw, _ := json.Marshal(v)
 	var got map[string]any

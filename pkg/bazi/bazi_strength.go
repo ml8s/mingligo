@@ -12,6 +12,7 @@ import (
 // ── Data-driven strength & congge rule lookup ────────────────
 
 // strengthRule is the symbol-typed strength classification rule.
+
 type strengthRule struct {
 	Rule      int
 	Root      RootKind
@@ -23,6 +24,7 @@ type strengthRule struct {
 }
 
 // congGeRule is the symbol-typed 从格 detection rule.
+
 type congGeRule struct {
 	Rule       int
 	Type       CongGeKind
@@ -53,9 +55,11 @@ type ganConditions struct {
 // ── Embed and load ──
 
 //go:embed data/strength_rules.json
+
 var strengthRulesJSON []byte
 
 //go:embed data/congge_rules.json
+
 var congGeRulesJSON []byte
 
 var (
@@ -79,10 +83,10 @@ func loadStrengthRules() error {
 	for _, r := range raw {
 		rule := strengthRule{Rule: r.Rule, NeedYinBi: r.NeedYinBi, Note: r.Note}
 		var ok bool
-		if rule.Root, ok = EncodeRootKind(r.Root); !ok {
+		if rule.Root, ok = encodeRootKind(r.Root); !ok {
 			return fmt.Errorf("strength rule %d: invalid root %q", r.Rule, r.Root)
 		}
-		if rule.Strength, ok = EncodeStrengthLevel(r.Strength); !ok {
+		if rule.Strength, ok = encodeStrengthLevel(r.Strength); !ok {
 			return fmt.Errorf("strength rule %d: invalid strength %q", r.Rule, r.Strength)
 		}
 		for _, name := range r.Season {
@@ -93,7 +97,7 @@ func loadStrengthRules() error {
 			rule.Season = append(rule.Season, ws)
 		}
 		if r.Upgrade != nil {
-			up, ok := EncodeStrengthLevel(*r.Upgrade)
+			up, ok := encodeStrengthLevel(*r.Upgrade)
 			if !ok {
 				return fmt.Errorf("strength rule %d: invalid upgrade %q", r.Rule, *r.Upgrade)
 			}
@@ -126,21 +130,21 @@ func loadCongGeRules() error {
 		return fmt.Errorf("unmarshal: %w", err)
 	}
 	for _, r := range raw {
-		congKind, ok := EncodeCongGeKind(r.Type)
+		congKind, ok := encodeCongGeKind(r.Type)
 		if !ok {
 			return fmt.Errorf("invalid congge type %q", r.Type)
 		}
 		rule := congGeRule{Rule: r.Rule, Type: congKind, Source: r.Source}
-		if rule.Conditions.Root, ok = EncodeRootKind(r.Conditions.Root); !ok {
+		if rule.Conditions.Root, ok = encodeRootKind(r.Conditions.Root); !ok {
 			return fmt.Errorf("congge rule %d: invalid root %q", r.Rule, r.Conditions.Root)
 		}
-		if rule.Yong, ok = EncodeYongXiJiKind(r.Yong); !ok {
+		if rule.Yong, ok = encodeYongXiJiKind(r.Yong); !ok {
 			return fmt.Errorf("congge rule %d: invalid yong %q", r.Rule, r.Yong)
 		}
-		if rule.Xi, ok = EncodeYongXiJiKind(r.Xi); !ok {
+		if rule.Xi, ok = encodeYongXiJiKind(r.Xi); !ok {
 			return fmt.Errorf("congge rule %d: invalid xi %q", r.Rule, r.Xi)
 		}
-		if rule.Ji, ok = EncodeYongXiJiKind(r.Ji); !ok {
+		if rule.Ji, ok = encodeYongXiJiKind(r.Ji); !ok {
 			return fmt.Errorf("congge rule %d: invalid ji %q", r.Rule, r.Ji)
 		}
 		for _, name := range r.Conditions.Season {
@@ -151,7 +155,7 @@ func loadCongGeRules() error {
 			rule.Conditions.Season = append(rule.Conditions.Season, ws)
 		}
 		for _, name := range r.Conditions.RootDetail {
-			rk, ok := EncodeRootKind(name)
+			rk, ok := encodeRootKind(name)
 			if !ok {
 				return fmt.Errorf("congge rule %d: invalid root_detail %q", r.Rule, name)
 			}
@@ -169,6 +173,7 @@ func loadCongGeRules() error {
 // ── Root type classification ──
 
 // classifyRoot determines the root type for the day master.
+
 func classifyRoot(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi, cangGan [4]HiddenStemProjection) RootKind {
 	dmElem := ganzhi.GanWuxing(riYuan)
 
@@ -197,6 +202,7 @@ func classifyRoot(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi, cangGan [4]HiddenStemPro
 }
 
 // classifySeason returns the season label (旺相休囚死) for the day master.
+
 func classifySeason(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi) ganzhi.WangShuai {
 	dmElem := ganzhi.GanWuxing(riYuan)
 	monthElem := ganzhi.ZhiWuxing(yueZhi)
@@ -218,6 +224,7 @@ func classifySeason(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi) ganzhi.WangShuai {
 }
 
 // DayMasterStrength is the qualitative strength verdict used by 扶抑 and 从格.
+
 type DayMasterStrength struct {
 	RootType   RootKind
 	Season     ganzhi.WangShuai
@@ -226,7 +233,8 @@ type DayMasterStrength struct {
 }
 
 // AnalyzeDayMasterStrength derives the data-driven day-master strength facts.
-func AnalyzeDayMasterStrength(
+
+func analyzeDayMasterStrength(
 	bz ganzhi.Bazi,
 	hiddenStems [4]HiddenStemProjection,
 ) DayMasterStrength {
@@ -240,9 +248,11 @@ func AnalyzeDayMasterStrength(
 }
 
 // WuxingCounts are transparent and hidden-branch element counts.
+
 type WuxingCounts map[ganzhi.Wuxing]int
 
 // StringCount projects the typed counts into the published wire shape.
+
 func (counts WuxingCounts) StringCount() map[string]int {
 	stringCount := make(map[string]int, len(counts))
 	for element, count := range counts {
@@ -251,7 +261,7 @@ func (counts WuxingCounts) StringCount() map[string]int {
 	return stringCount
 }
 
-func WuxingCountsAt(
+func computeWuxingCounts(
 	bz ganzhi.Bazi,
 	hiddenStems [4]HiddenStemProjection,
 ) WuxingCounts {
@@ -272,8 +282,10 @@ func WuxingCountsAt(
 }
 
 // countYinBi returns印比 count (比劫同五行+印生我) from the 4 gan.
+
 func countYinBi(bz ganzhi.Bazi) int {
 	// Count 印(生我) and 比劫(同我) from年/月/时干 only (excluding日主自身).
+
 	dmElem := ganzhi.GanWuxing(bz.Ri.Gan)
 	genElem := elementThatGenerates(dmElem)
 	count := 0
@@ -292,6 +304,7 @@ func countYinBi(bz ganzhi.Bazi) int {
 
 // lookupStrength returns the day master's strength by matching
 // root type, season, and 印比 against the strength rules JSON.
+
 func lookupStrength(rootType RootKind, season ganzhi.WangShuai, yinBiCount int) StrengthLevel {
 	for _, rule := range strengthRules {
 		if rule.Root != rootType {
@@ -316,10 +329,11 @@ func lookupStrength(rootType RootKind, season ganzhi.WangShuai, yinBiCount int) 
 }
 
 // lookupCongGe checks the day master against 从格 rules in priority order.
+
 func lookupCongGe(bz ganzhi.Bazi) (CongGeKind, CandidateWuxing, CandidateWuxing, CandidateWuxing) {
 	riYuan := bz.Ri.Gan
 	dmElem := ganzhi.GanWuxing(riYuan)
-	rootType := classifyRoot(riYuan, bz.Yue.Zhi, HiddenStemFacts(bz))
+	rootType := classifyRoot(riYuan, bz.Yue.Zhi, hiddenStemFacts(bz))
 	season := classifySeason(riYuan, bz.Yue.Zhi)
 	gan := countGan(bz)
 

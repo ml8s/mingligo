@@ -9,7 +9,7 @@ MingliGo's standard-time API style.
 The preferred entry point is:
 
 ```go
-chart := bazi.ComputeChartAt(standardTime, longitude, gender)
+chart := bazi.ComputeChart(standardTime, longitude, gender)
 ```
 
 Internally:
@@ -63,17 +63,17 @@ After computing a natal core, MingliGo can derive:
 | Cycle | API |
 |---|---|
 | 大运 | Included in `Chart` |
-| 流年 | `ComputeLiuNianAtTime` |
-| 流月 | `ComputeLiuYueAtTime` |
-| 流日 | `ComputeLiuRi` |
-| 流时 | `ComputeLiuShi` |
-| 小运 | `ComputeXiaoYun` |
+| 流年 | `ComputeLiuNianSeries` |
+| 流月 | `ComputeLiuYueSeries` |
+| 流日 | `ComputeLiuRiSeries` |
+| 流时 | `ComputeLiuShiSeries` |
+| 小运 | `ComputeXiaoYunSeries` |
 | 合盘 | `ComputeBond` |
 
-Each flow has explicit resolver APIs, such as
-`ResolveLiuYueTimeAt(standard, location)` and
-`ResolveLiuShiTime(standard, location, longitude)`, so callers can inspect the
-boundary instants instead of guessing.
+Flow series take the natal `Core`, a standard-time selector, and a `count`;
+each item carries its own boundary facts (`jie_xian.nian_jie` /
+`jie_qi` / `ri_jie` / `shi_chen`), so callers never need to resolve
+boundaries themselves.
 
 ## Evidence, not final judgment
 

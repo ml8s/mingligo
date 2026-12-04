@@ -6,6 +6,7 @@ import (
 )
 
 // min/max Unix seconds for valid Gregorian range (1900–2100)
+
 const (
 	minEpoch = int64(-2208988800) // 1900-01-01 UTC
 	maxEpoch = int64(4133980800)  // 2100-12-31 UTC
@@ -23,9 +24,11 @@ func FuzzLunarDateAt(f *testing.F) {
 		gt := time.Time(time.Unix(epochSec, 0))
 
 		// LunarDateAt should never panic even for extreme values
+
 		lt := lunarDateAtForTest(ShanghaiLunarReference(), gt)
 
 		// Basic sanity: lunar year should be reasonable
+
 		if lt.Year < -5000 || lt.Year > 5000 {
 			t.Skipf("skipping extreme lunar year %d from epoch %d", lt.Year, epochSec)
 		}

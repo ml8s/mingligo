@@ -7,6 +7,7 @@ import (
 
 // TestChartPipelineDeterministic guards against map-iteration ordering bugs:
 // za_yao (and the resulting chart digest) must be identical across runs.
+
 func TestChartPipelineDeterministic(t *testing.T) {
 	base := Chart{
 		MingGong:   0,
@@ -18,6 +19,7 @@ func TestChartPipelineDeterministic(t *testing.T) {
 		Gender:     "male",
 	}
 	// 12 宫地支各不相同，确保多宫杂曜参与
+
 	for i := 0; i < 12; i++ {
 		base.GongWei[i].Zhi = Zhi(i + 1)
 	}

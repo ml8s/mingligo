@@ -48,7 +48,7 @@ func TestDomainOracle_BazhaiCore(t *testing.T) {
 		if want.Gender == "female" {
 			gender = ganzhi.Female
 		}
-		got := ComputeMingGua(gender, want.Year)
+		got := computeMingGua(gender, want.Year)
 		if got.YearBoundary != "立春" {
 			t.Fatalf("%s %d year_boundary = %s", want.Gender, want.Year, got.YearBoundary)
 		}

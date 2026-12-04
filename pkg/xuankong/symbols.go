@@ -1,8 +1,7 @@
 package xuankong
 
-import "fmt"
-
 // Yuan is the closed set of the three 60-year 元 of 三元九运.
+
 type Yuan string
 
 const (
@@ -11,18 +10,8 @@ const (
 	YuanXia   Yuan = "下元"
 )
 
-func DecodeYuan(y Yuan) string { return string(y) }
-
-func EncodeYuan(s string) (Yuan, error) {
-	for _, y := range [...]Yuan{YuanShang, YuanZhong, YuanXia} {
-		if string(y) == s {
-			return y, nil
-		}
-	}
-	return "", fmt.Errorf("xuankong: unknown yuan %q", s)
-}
-
 // YunName is the closed set of the nine 20-year 运 names.
+
 type YunName string
 
 const (
@@ -39,19 +28,9 @@ const (
 
 var yunNames = [...]YunName{"", Yun1, Yun2, Yun3, Yun4, Yun5, Yun6, Yun7, Yun8, Yun9}
 
-func DecodeYunName(y YunName) string { return string(y) }
-
-func EncodeYunName(s string) (YunName, error) {
-	for _, y := range yunNames {
-		if y != "" && string(y) == s {
-			return y, nil
-		}
-	}
-	return "", fmt.Errorf("xuankong: unknown yun %q", s)
-}
-
 // RecitationLayer names a 伏吟/反吟 finding on one flying-star layer (or the
 // whole chart). The value is the stable display text.
+
 type RecitationLayer string
 
 const (
@@ -64,17 +43,3 @@ const (
 	RecitationFacingFanYin   RecitationLayer = "向星反吟"
 	RecitationAllFanYin      RecitationLayer = "全盘反吟"
 )
-
-func DecodeRecitationLayer(r RecitationLayer) string { return string(r) }
-
-func EncodeRecitationLayer(s string) (RecitationLayer, error) {
-	for _, r := range [...]RecitationLayer{
-		RecitationPeriodFuYin, RecitationMountainFuYin, RecitationFacingFuYin, RecitationAllFuYin,
-		RecitationPeriodFanYin, RecitationMountainFanYin, RecitationFacingFanYin, RecitationAllFanYin,
-	} {
-		if string(r) == s {
-			return r, nil
-		}
-	}
-	return "", fmt.Errorf("xuankong: unknown recitation layer %q", s)
-}

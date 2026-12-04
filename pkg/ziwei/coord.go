@@ -18,27 +18,32 @@ import (
 //   zhiIdx → GongIndex（命宫支锚定）: 见 palace_map.go zhiIdxToPalaceIndex
 
 // zhiIdxToZhi converts earth zhi index (0=子) to Zhi (1-12).
+
 func zhiIdxToZhi(zhiIdx int) Zhi {
 	return Zhi((zhiIdx%12+12)%12 + 1)
 }
 
 // zhiToZhiIdx converts Zhi (1-12) to earth zhi index (0=子).
+
 func zhiToZhiIdx(z Zhi) int {
 	return (int(z) - 1 + 12) % 12
 }
 
 // anXingIdxToZhiIdx converts 安星索引 (寅=0 安星序) to 地支索引 (子=0).
+
 func anXingIdxToZhiIdx(anXingIdx int) int {
 	return (2 + anXingIdx) % 12
 }
 
 // zhiIdxToAnXingIdx converts 地支索引 (子=0) to 安星索引 (寅=0 安星序).
+
 func zhiIdxToAnXingIdx(zhiIdx int) int {
 	return ((zhiIdx-2)%12 + 12) % 12
 }
 
 // FlowPalace is one gong of a flow chart (流年/流月/流日/流时盘),
 // expressed in earth-zhi coordinates.
+
 type FlowPalace struct {
 	Zhi    Zhi        `json:"zhi"`         // 地支
 	Gan    Gan        `json:"gan"`         // 宫干（五虎遁，流期干遁出）
@@ -51,12 +56,14 @@ type FlowPalace struct {
 // 真相源：宫名 = 地支 → GongIndex → 标签，顺逆由公式表达，不存宫名顺序数组。
 // liuPanIdx 是流盘索引（流年/月/日/时），用于确定流盘命宫（IsMing 标记）。
 // liuPanIdx 是流盘起点（安星索引），用于宫名推导。
+
 func buildFlowPalaces(liuPanIdx int, flowGan Gan, starByAnXingIdx map[int][]FlowStar) [12]FlowPalace {
 	var out [12]FlowPalace
 	for i := 0; i < 12; i++ {
 		zhiIdx := anXingIdxToZhiIdx(i)
 		// 流盘宫名 = gongLabels（根）的反向索引（顺时针序）：
 		//   流盘序 names[i] = PALACES[(i - liuPanIdx) % 12]
+
 		palIdx := ((i-liuPanIdx)%12 + 12) % 12
 		name := gongLabels[(12-palIdx)%12]
 		stars := starByAnXingIdx[i]
@@ -77,6 +84,7 @@ func buildFlowPalaces(liuPanIdx int, flowGan Gan, starByAnXingIdx map[int][]Flow
 
 // FlowTransformation is one complete flow-period transformation: the
 // transformed natal star, its Hua, and the natal palace where it lands.
+
 type FlowTransformation struct {
 	Star   StarIndex `json:"xing"`
 	Hua    SiHua     `json:"hua"`
@@ -85,6 +93,7 @@ type FlowTransformation struct {
 
 // newFlowTransformations projects the transformation map into a stable,
 // palace-resolved fact list. It never emits two maps for one fact.
+
 func newFlowTransformations(
 	transformations siHuaResult, palaces map[StarIndex]GongIndex,
 ) []FlowTransformation {
@@ -101,6 +110,7 @@ func newFlowTransformations(
 }
 
 // flowStarKindOf extracts the FlowStarKind from a period-prefixed display name.
+
 func flowStarKindOf(name string) FlowStarKind {
 	runes := []rune(name)
 	var k rune
@@ -112,7 +122,7 @@ func flowStarKindOf(name string) FlowStarKind {
 	} else {
 		k = runes[1]
 	}
-	parsed, _ := EncodeFlowStarKind(string(k))
+	parsed, _ := encodeFlowStarKind(string(k))
 	return parsed
 }
 
@@ -120,6 +130,7 @@ func flowStarKindOf(name string) FlowStarKind {
 // sortFlowStars gives the JSON contract a deterministic array order. The order
 // follows the conventional flow-star enumeration (禄羊陀魁钺马鸾喜昌曲), not a
 // new fortune ranking.
+
 func sortFlowStars(stars []FlowStar) []FlowStar {
 	ordered := make([]FlowStar, 0, len(stars))
 	ordered = append(ordered, stars...)

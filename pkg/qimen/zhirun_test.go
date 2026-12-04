@@ -14,14 +14,14 @@ func TestParseDingjuMethod(t *testing.T) {
 		"zhirun": DingjuZhiRun,
 	}
 	for input, want := range valid {
-		got, err := EncodeDingjuMethod(input)
+		got, err := encodeDingjuMethod(input)
 		if err != nil || got != want {
-			t.Fatalf("EncodeDingjuMethod(%q) = %v, %v; want %v", input, got, err, want)
+			t.Fatalf("encodeDingjuMethod(%q) = %v, %v; want %v", input, got, err, want)
 		}
 	}
 	for _, input := range []string{"", "luoshu_feipan", "SHIRUN", "day"} {
-		if _, err := EncodeDingjuMethod(input); err == nil {
-			t.Errorf("EncodeDingjuMethod(%q) should reject", input)
+		if _, err := encodeDingjuMethod(input); err == nil {
+			t.Errorf("encodeDingjuMethod(%q) should reject", input)
 		}
 	}
 }
@@ -180,10 +180,10 @@ func TestLateZiRollsQimenDayPillar(t *testing.T) {
 func TestZhiRunExternalRotatingPlateAnchor(t *testing.T) {
 	chart := zhiRunChartForTest(t, "2026-01-05 13:00", DingjuZhiRun)
 	if chart.Board.DutyStar != StarTianRui || chart.Board.DutyDoor != DoorSi {
-		t.Fatalf("duty = %s/%s, want 天芮/死门", DecodeStarIndex(chart.Board.DutyStar), DecodeDoorIndex(chart.Board.DutyDoor))
+		t.Fatalf("duty = %s/%s, want 天芮/死门", decodeStarIndex(chart.Board.DutyStar), decodeDoorIndex(chart.Board.DutyDoor))
 	}
 	if chart.DutyStarPalace != GongKun || chart.DutyDoorPalace != GongLi {
-		t.Fatalf("duty palaces = %s/%s, want 坤/离", DecodeGongIndex(chart.DutyStarPalace), DecodeGongIndex(chart.DutyDoorPalace))
+		t.Fatalf("duty palaces = %s/%s, want 坤/离", decodeGongIndex(chart.DutyStarPalace), decodeGongIndex(chart.DutyDoorPalace))
 	}
 	assertExternalPalaces(t, chart, [9]string{
 		"乙乙丁蓬生合", "戊戊癸芮惊符", "己己庚冲杜玄",

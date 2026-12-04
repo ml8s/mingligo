@@ -9,6 +9,7 @@ import (
 
 func Test24MountainsYinYang(t *testing.T) {
 	// Build index of 天元龙 yin-yang by trigram (symbol keys).
+
 	tianYinYang := make(map[luoshu.Trigram]ganzhi.YinYang)
 	for _, m := range Mountains24Table {
 		if m.YuanLong == YuanLongTian {
@@ -17,6 +18,7 @@ func Test24MountainsYinYang(t *testing.T) {
 	}
 
 	// Verify 天元龙 follows 四正阴/四隅阳.
+
 	for _, m := range Mountains24Table {
 		if m.YuanLong != YuanLongTian {
 			continue
@@ -34,6 +36,7 @@ func Test24MountainsYinYang(t *testing.T) {
 	}
 
 	// Verify 人元龙 = 天元龙 (same yin-yang).
+
 	for _, m := range Mountains24Table {
 		if m.YuanLong != YuanLongRen {
 			continue
@@ -45,6 +48,7 @@ func Test24MountainsYinYang(t *testing.T) {
 	}
 
 	// Verify 地元龙 = 天元龙 reversed.
+
 	for _, m := range Mountains24Table {
 		if m.YuanLong != YuanLongDi {
 			continue
@@ -58,8 +62,10 @@ func Test24MountainsYinYang(t *testing.T) {
 }
 
 // TestStarTable verifies紫白飞星 data integrity.
+
 func TestStarTable(t *testing.T) {
 	// Verify 1-9 all present and non-empty.
+
 	for i := 1; i <= 9; i++ {
 		s := StarTable[i]
 		if s.Number != i {
@@ -76,6 +82,7 @@ func TestStarTable(t *testing.T) {
 }
 
 // TestPalaceTable verifies九宫 data integrity.
+
 func TestPalaceTable(t *testing.T) {
 	palaceNames := map[int]string{
 		1: "坎", 2: "坤", 3: "震", 4: "巽", 5: "中",
@@ -93,8 +100,10 @@ func TestPalaceTable(t *testing.T) {
 }
 
 // TestLuoshuFlyOrder verifies the飞星 order skips center.
+
 func TestLuoshuFlyOrder(t *testing.T) {
 	// The 8-cell fly order: 6,7,8,9,1,2,3,4
+
 	expected := [8]int{6, 7, 8, 9, 1, 2, 3, 4}
 	if LuoshuFlyOrder != expected {
 		t.Errorf("LuoshuFlyOrder = %v, want %v", LuoshuFlyOrder, expected)

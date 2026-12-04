@@ -6,7 +6,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
-func lineTargets(p *Chart, left, right int) []TargetRole {
+func lineTargets(p Chart, left, right int) []TargetRole {
 	var targets []TargetRole
 	yongPos := p.YongShen.Position
 	if yongPos > 0 && (left == yongPos || right == yongPos) {
@@ -55,7 +55,7 @@ func branchRelations(left, right ganzhi.Zhi) []BranchRelationType {
 	return relations
 }
 
-func computeBranchRelationFacts(p *Chart) []BranchRelationFact {
+func computeBranchRelationFacts(p Chart) []BranchRelationFact {
 	var facts []BranchRelationFact
 	for leftIndex := 0; leftIndex < 6; leftIndex++ {
 		for rightIndex := leftIndex + 1; rightIndex < 6; rightIndex++ {

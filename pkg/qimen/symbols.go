@@ -6,7 +6,8 @@ import (
 )
 
 // EncodePalaceIndex converts a Chinese gong name to a GongIndex value.
-func EncodePalaceIndex(s string) (GongIndex, error) {
+
+func encodePalaceIndex(s string) (GongIndex, error) {
 	for i := 1; i <= 9; i++ {
 		if gongNames[i] == s {
 			return GongIndex(i), nil
@@ -16,7 +17,8 @@ func EncodePalaceIndex(s string) (GongIndex, error) {
 }
 
 // EncodeStarIndex converts a Chinese star name to a StarIndex value.
-func EncodeStarIndex(s string) (StarIndex, error) {
+
+func encodeStarIndex(s string) (StarIndex, error) {
 	for i := 1; i <= 9; i++ {
 		if starNames[i] == s {
 			return StarIndex(i), nil
@@ -26,7 +28,8 @@ func EncodeStarIndex(s string) (StarIndex, error) {
 }
 
 // EncodeDoorIndex converts a Chinese door name to a DoorIndex value.
-func EncodeDoorIndex(s string) (DoorIndex, error) {
+
+func encodeDoorIndex(s string) (DoorIndex, error) {
 	for i := 1; i <= len(doorNames)-1; i++ {
 		if doorNames[i]+"门" == s {
 			return DoorIndex(i), nil
@@ -36,7 +39,8 @@ func EncodeDoorIndex(s string) (DoorIndex, error) {
 }
 
 // EncodeSpiritIndex converts a Chinese spirit name to a SpiritIndex value.
-func EncodeSpiritIndex(s string) (SpiritIndex, error) {
+
+func encodeSpiritIndex(s string) (SpiritIndex, error) {
 	if s == "太常" {
 		return SpiritTaiChang, nil
 	}
@@ -51,6 +55,7 @@ func EncodeSpiritIndex(s string) (SpiritIndex, error) {
 // WuxingRelation is a qimen-domain symbol for a five-element relation between
 // two members (a star and a gong, or 日 and 时). The relation key is stable and
 // has a reverse mapping to its catalog identifier.
+
 type WuxingRelation uint8
 
 const (
@@ -73,14 +78,15 @@ var wuxingRelationNames = [...]string{
 }
 
 // DecodeWuxingRelation decodes a WuxingRelation symbol into its display text (authoritative mapping).
-func DecodeWuxingRelation(v WuxingRelation) string {
+
+func decodeWuxingRelation(v WuxingRelation) string {
 	if int(v) < len(wuxingRelationNames) {
 		return wuxingRelationNames[v]
 	}
 	return ""
 }
 
-func EncodeWuxingRelation(name string) (WuxingRelation, bool) {
+func encodeWuxingRelation(name string) (WuxingRelation, bool) {
 	for i, n := range wuxingRelationNames {
 		if n == name {
 			return WuxingRelation(i), true
@@ -91,6 +97,7 @@ func EncodeWuxingRelation(name string) (WuxingRelation, bool) {
 
 // Yuan is the qimen-domain symbol for the upper/middle/lower 元 of a
 // solar-term or fu-tou cycle.
+
 type Yuan uint8
 
 const (
@@ -101,15 +108,16 @@ const (
 
 var yuanLabels = [...]string{"上元", "中元", "下元"}
 
-// DecodeYuan decodes a Yuan symbol into its display text (authoritative mapping).
-func DecodeYuan(v Yuan) string {
+// decodeYuan decodes a Yuan symbol into its display text (authoritative mapping).
+
+func decodeYuan(v Yuan) string {
 	if int(v) < len(yuanLabels) {
 		return yuanLabels[v]
 	}
 	return ""
 }
 
-func EncodeYuan(name string) (Yuan, bool) {
+func encodeYuan(name string) (Yuan, bool) {
 	for i, n := range yuanLabels {
 		if n == name {
 			return Yuan(i), true
@@ -119,6 +127,7 @@ func EncodeYuan(name string) (Yuan, bool) {
 }
 
 // ZhiRunState is the qimen-domain symbol for the 置闰 state of a dingju.
+
 type ZhiRunState uint8
 
 const (
@@ -133,7 +142,8 @@ var zhiRunStateNamesByKey = [...]string{"", "exact", "ahead", "behind", "repeat"
 var zhiRunStateLabels = [...]string{"", "正授", "超神", "接气", "置闰"}
 
 // DecodeZhiRunState decodes a ZhiRunState symbol into its display text (authoritative mapping).
-func DecodeZhiRunState(v ZhiRunState) string {
+
+func decodeZhiRunState(v ZhiRunState) string {
 	if int(v) < len(zhiRunStateLabels) {
 		return zhiRunStateLabels[v]
 	}
@@ -147,7 +157,7 @@ func (s ZhiRunState) Key() string {
 	return ""
 }
 
-func EncodeZhiRunState(key string) (ZhiRunState, bool) {
+func encodeZhiRunState(key string) (ZhiRunState, bool) {
 	for i, n := range zhiRunStateNamesByKey {
 		if n == key && key != "" {
 			return ZhiRunState(i), true
@@ -158,6 +168,7 @@ func EncodeZhiRunState(key string) (ZhiRunState, bool) {
 
 // DunSource is the qimen-domain symbol for how 遁阴阳 is selected in the
 // twelve-minute quarter method.
+
 type DunSource uint8
 
 const (
@@ -168,16 +179,17 @@ const (
 var dunSourceNames = [...]string{"hour_branch", "solar_term"}
 
 // DecodeDunSource decodes a DunSource symbol into its display text (authoritative mapping).
-func DecodeDunSource(v DunSource) string {
+
+func decodeDunSource(v DunSource) string {
 	if int(v) < len(dunSourceNames) {
 		return dunSourceNames[v]
 	}
 	return ""
 }
 
-func (d DunSource) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeDunSource(d)) }
+func (d DunSource) MarshalJSON() ([]byte, error) { return json.Marshal(decodeDunSource(d)) }
 
-func EncodeDunSource(name string) (DunSource, bool) {
+func encodeDunSource(name string) (DunSource, bool) {
 	for i, n := range dunSourceNames {
 		if n == name {
 			return DunSource(i), true
@@ -188,6 +200,7 @@ func EncodeDunSource(name string) (DunSource, bool) {
 
 // HourBoundary is the qimen-domain symbol for the hour-start boundary used by
 // the twelve-minute quarter method.
+
 type HourBoundary uint8
 
 const (
@@ -198,16 +211,17 @@ const (
 var hourBoundaryNames = [...]string{"late_zi", "zi_zheng"}
 
 // DecodeHourBoundary decodes a HourBoundary symbol into its display text (authoritative mapping).
-func DecodeHourBoundary(v HourBoundary) string {
+
+func decodeHourBoundary(v HourBoundary) string {
 	if int(v) < len(hourBoundaryNames) {
 		return hourBoundaryNames[v]
 	}
 	return ""
 }
 
-func (h HourBoundary) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeHourBoundary(h)) }
+func (h HourBoundary) MarshalJSON() ([]byte, error) { return json.Marshal(decodeHourBoundary(h)) }
 
-func EncodeHourBoundary(name string) (HourBoundary, bool) {
+func encodeHourBoundary(name string) (HourBoundary, bool) {
 	for i, n := range hourBoundaryNames {
 		if n == name {
 			return HourBoundary(i), true
@@ -217,6 +231,7 @@ func EncodeHourBoundary(name string) (HourBoundary, bool) {
 }
 
 // DingjuMethod selects a stable method for determining the Qimen ju (局数).
+
 type DingjuMethod string
 
 const (
@@ -227,7 +242,8 @@ const (
 )
 
 // EncodeDingjuMethod validates a dingju-method identifier.
-func EncodeDingjuMethod(value string) (DingjuMethod, error) {
+
+func encodeDingjuMethod(value string) (DingjuMethod, error) {
 	switch DingjuMethod(value) {
 	case DingjuChaiBu, DingjuZhiRun, DingjuMaoShan, DingjuNone:
 		return DingjuMethod(value), nil
@@ -239,9 +255,11 @@ func EncodeDingjuMethod(value string) (DingjuMethod, error) {
 }
 
 // DecodeDingjuMethod decodes a DingjuMethod symbol into its display text.
-func DecodeDingjuMethod(v DingjuMethod) string { return string(v) }
+
+func decodeDingjuMethod(v DingjuMethod) string { return string(v) }
 
 // QuarterRule selects a named Kejia time-division rule.
+
 type QuarterRule string
 
 const (
@@ -250,7 +268,8 @@ const (
 )
 
 // EncodeQuarterRule validates a Kejia rule identifier.
-func EncodeQuarterRule(value string) (QuarterRule, error) {
+
+func encodeQuarterRule(value string) (QuarterRule, error) {
 	switch QuarterRule(value) {
 	case QuarterTenMinuteSanYuan, QuarterTwelveMinuteTenDivision:
 		return QuarterRule(value), nil
@@ -262,9 +281,11 @@ func EncodeQuarterRule(value string) (QuarterRule, error) {
 }
 
 // DecodeQuarterRule decodes a QuarterRule symbol into its display text.
-func DecodeQuarterRule(v QuarterRule) string { return string(v) }
+
+func decodeQuarterRule(v QuarterRule) string { return string(v) }
 
 // Scope selects the chart's time layer and duty pillar.
+
 type Scope string
 
 const (
@@ -276,7 +297,8 @@ const (
 )
 
 // EncodeScope validates a time-scope identifier.
-func EncodeScope(value string) (Scope, error) {
+
+func encodeScope(value string) (Scope, error) {
 	switch Scope(value) {
 	case ScopeHour, ScopeDay, ScopeQuarter, ScopeMonth, ScopeYear:
 		return Scope(value), nil
@@ -286,9 +308,11 @@ func EncodeScope(value string) (Scope, error) {
 }
 
 // DecodeScope decodes a Scope symbol into its display text.
-func DecodeScope(v Scope) string { return string(v) }
+
+func decodeScope(v Scope) string { return string(v) }
 
 // School selects a plate geometry and its spirit convention.
+
 type School string
 
 const (
@@ -299,7 +323,8 @@ const (
 )
 
 // EncodeSchool validates a plate-school identifier.
-func EncodeSchool(value string) (School, error) {
+
+func encodeSchool(value string) (School, error) {
 	switch School(value) {
 	case SchoolZhuanPan, SchoolLuoShuFeiPan, SchoolMingFaFeiPan, SchoolJinhanYuJing:
 		return School(value), nil
@@ -309,10 +334,12 @@ func EncodeSchool(value string) (School, error) {
 }
 
 // DecodeSchool decodes a School symbol into its display text.
-func DecodeSchool(v School) string { return string(v) }
+
+func decodeSchool(v School) string { return string(v) }
 
 // GongIndex is a 洛书九宫 index:
 // 1=坎, 2=坤, 3=震, 4=巽, 5=中, 6=乾, 7=兑, 8=艮, 9=离.
+
 type GongIndex int
 
 const (
@@ -329,8 +356,9 @@ const (
 
 var gongNames = [10]string{"", "坎", "坤", "震", "巽", "中", "乾", "兑", "艮", "离"}
 
-// DecodeGongIndex decodes a GongIndex symbol into its display text (authoritative mapping).
-func DecodeGongIndex(v GongIndex) string {
+// decodeGongIndex decodes a GongIndex symbol into its display text (authoritative mapping).
+
+func decodeGongIndex(v GongIndex) string {
 	if v >= 1 && v <= 9 {
 		return gongNames[v]
 	}
@@ -338,7 +366,7 @@ func DecodeGongIndex(v GongIndex) string {
 }
 
 func (p GongIndex) MarshalJSON() ([]byte, error) {
-	return json.Marshal(DecodeGongIndex(p))
+	return json.Marshal(decodeGongIndex(p))
 }
 
 func (p *GongIndex) UnmarshalJSON(data []byte) error {
@@ -346,7 +374,7 @@ func (p *GongIndex) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &s); err != nil {
 		return fmt.Errorf("gong must be a string, got %s", string(data))
 	}
-	v, err := EncodePalaceIndex(s)
+	v, err := encodePalaceIndex(s)
 	if err != nil {
 		return err
 	}
@@ -355,6 +383,7 @@ func (p *GongIndex) UnmarshalJSON(data []byte) error {
 }
 
 // StarIndex represents one of the 九星 (nine stars).
+
 type StarIndex int
 
 const (
@@ -371,8 +400,9 @@ const (
 
 var starNames = [10]string{"", "天蓬", "天芮", "天冲", "天辅", "天禽", "天心", "天柱", "天任", "天英"}
 
-// DecodeStarIndex decodes a StarIndex symbol into its display text (authoritative mapping).
-func DecodeStarIndex(v StarIndex) string {
+// decodeStarIndex decodes a StarIndex symbol into its display text (authoritative mapping).
+
+func decodeStarIndex(v StarIndex) string {
 	if v >= 1 && v <= 9 {
 		return starNames[v]
 	}
@@ -380,7 +410,7 @@ func DecodeStarIndex(v StarIndex) string {
 }
 
 func (s StarIndex) MarshalJSON() ([]byte, error) {
-	return json.Marshal(DecodeStarIndex(s))
+	return json.Marshal(decodeStarIndex(s))
 }
 
 func (s *StarIndex) UnmarshalJSON(data []byte) error {
@@ -388,7 +418,7 @@ func (s *StarIndex) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return fmt.Errorf("star must be a string (e.g. \"天蓬\"), got %s", string(data))
 	}
-	v, err := EncodeStarIndex(name)
+	v, err := encodeStarIndex(name)
 	if err != nil {
 		return err
 	}
@@ -397,6 +427,7 @@ func (s *StarIndex) UnmarshalJSON(data []byte) error {
 }
 
 // DoorIndex represents the eight doors and the Ming Fa center door.
+
 type DoorIndex int
 
 const (
@@ -414,7 +445,8 @@ const (
 var doorNames = [10]string{"", "休", "生", "伤", "杜", "景", "死", "惊", "开", "中"}
 
 // DecodeDoorIndex decodes a DoorIndex symbol into its display text (authoritative mapping).
-func DecodeDoorIndex(v DoorIndex) string {
+
+func decodeDoorIndex(v DoorIndex) string {
 	if v >= 1 && v <= 9 {
 		return doorNames[v] + "门"
 	}
@@ -422,7 +454,7 @@ func DecodeDoorIndex(v DoorIndex) string {
 }
 
 func (d DoorIndex) MarshalJSON() ([]byte, error) {
-	return json.Marshal(DecodeDoorIndex(d))
+	return json.Marshal(decodeDoorIndex(d))
 }
 
 func (d *DoorIndex) UnmarshalJSON(data []byte) error {
@@ -430,7 +462,7 @@ func (d *DoorIndex) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return fmt.Errorf("door must be a string (e.g. \"休门\"), got %s", string(data))
 	}
-	v, err := EncodeDoorIndex(name)
+	v, err := encodeDoorIndex(name)
 	if err != nil {
 		return err
 	}
@@ -439,6 +471,7 @@ func (d *DoorIndex) UnmarshalJSON(data []byte) error {
 }
 
 // SpiritIndex represents the rotate-plate 八神 and the fly-plate ninth spirit.
+
 type SpiritIndex int
 
 const (
@@ -456,12 +489,14 @@ const (
 // spiritKeys are stable cross-school identifiers for the shared spirit slots.
 // A key denotes the slot's identity (e.g. gouchen), never its school/yin-dun
 // dependent display name (e.g. baihu), so it stays constant across schools.
+
 var spiritKeys = [10]string{
 	"", "zhifu", "tengshe", "taiyin", "liuhe", "gouchen", "zhuque", "jiudi", "jiutian", "taichang",
 }
 
 // DecodeSpiritKey returns the stable cross-school key for a spirit slot.
-func DecodeSpiritKey(s SpiritIndex) string {
+
+func decodeSpiritKey(s SpiritIndex) string {
 	if s >= 1 && s <= 9 {
 		return spiritKeys[s]
 	}
@@ -469,6 +504,7 @@ func DecodeSpiritKey(s SpiritIndex) string {
 }
 
 // YangSpiritNames returns the spirit name for 阳遁.
+
 func (s SpiritIndex) YangName() string {
 	if s >= 1 && int(s) < len(spiritYangNames) {
 		if spiritYangNames[s] != "" {
@@ -482,6 +518,7 @@ func (s SpiritIndex) YangName() string {
 }
 
 // YinName returns the spirit name for 阴遁.
+
 func (s SpiritIndex) YinName() string {
 	if s >= 1 && int(s) < len(spiritYinNames) {
 		if spiritYinNames[s] != "" {
@@ -495,12 +532,13 @@ func (s SpiritIndex) YinName() string {
 }
 
 // UnmarshalJSON accepts a spirit name (值符/螣蛇/…).
+
 func (s *SpiritIndex) UnmarshalJSON(data []byte) error {
 	var name string
 	if err := json.Unmarshal(data, &name); err != nil {
 		return fmt.Errorf("spirit must be a string, got %s", string(data))
 	}
-	v, err := EncodeSpiritIndex(name)
+	v, err := encodeSpiritIndex(name)
 	if err != nil {
 		return err
 	}
@@ -510,6 +548,7 @@ func (s *SpiritIndex) UnmarshalJSON(data []byte) error {
 
 // DutyStarPosition is the qimen-domain symbol for a duty star's required
 // position relative to its home palace.
+
 type DutyStarPosition uint8
 
 const (
@@ -518,7 +557,7 @@ const (
 	dspOpposite                         // opposite 对冲
 )
 
-func EncodeDutyStarPosition(name string) (DutyStarPosition, bool) {
+func encodeDutyStarPosition(name string) (DutyStarPosition, bool) {
 	switch name {
 	case "home":
 		return dspHome, true
@@ -530,6 +569,7 @@ func EncodeDutyStarPosition(name string) (DutyStarPosition, bool) {
 }
 
 // PillarLevel is the qimen-domain symbol for a four-pillar level.
+
 type PillarLevel uint8
 
 const (
@@ -542,16 +582,17 @@ const (
 var pillarLevelNames = [...]string{"year", "month", "day", "hour"}
 
 // DecodePillarLevel decodes a PillarLevel symbol into its display text (authoritative mapping).
-func DecodePillarLevel(v PillarLevel) string {
+
+func decodePillarLevel(v PillarLevel) string {
 	if int(v) < len(pillarLevelNames) {
 		return pillarLevelNames[v]
 	}
 	return ""
 }
 
-func (l PillarLevel) MarshalJSON() ([]byte, error) { return json.Marshal(DecodePillarLevel(l)) }
+func (l PillarLevel) MarshalJSON() ([]byte, error) { return json.Marshal(decodePillarLevel(l)) }
 
-func EncodePillarLevel(name string) (PillarLevel, bool) {
+func encodePillarLevel(name string) (PillarLevel, bool) {
 	for i, n := range pillarLevelNames {
 		if n == name {
 			return PillarLevel(i), true
@@ -563,6 +604,7 @@ func EncodePillarLevel(name string) (PillarLevel, bool) {
 // ElementRelation is the five-element relation between two elements (same /
 // generates / controls / generated_by / controlled_by). Its value is the
 // stable output code. Shared by hour-palace facts and palace-pair relations.
+
 type ElementRelation string
 
 const (
@@ -574,25 +616,30 @@ const (
 )
 
 // LeadPillarKind selects which pillar leads a chart.
+
 type LeadPillarKind string
 
 // MethodSourceKind selects how the ju (局) is determined.
+
 type MethodSourceKind string
 
 // FeatureKind is an optional catalog feature.
+
 type FeatureKind string
 
 // DayBoundaryKind selects the day-boundary convention.
+
 type DayBoundaryKind string
 
 const (
 	featureWuBuYuShi FeatureKind = "wu_bu_yu_shi"
 )
 
-func DecodeMethodSourceKind(m MethodSourceKind) string { return string(m) }
-func DecodeDayBoundaryKind(d DayBoundaryKind) string   { return string(d) }
+func decodeMethodSourceKind(m MethodSourceKind) string { return string(m) }
+func decodeDayBoundaryKind(d DayBoundaryKind) string   { return string(d) }
 
 // YingQiRuleType selects a 应期 date-match rule.
+
 type YingQiRuleType string
 
 const (
@@ -603,6 +650,7 @@ const (
 )
 
 // YingQiMatchKind selects same/opposite branch matching.
+
 type YingQiMatchKind string
 
 const (
@@ -615,8 +663,8 @@ func (v *DunSource) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded, ok := EncodeDunSource(name)
-	if !ok || DecodeDunSource(decoded) != name {
+	decoded, ok := encodeDunSource(name)
+	if !ok || decodeDunSource(decoded) != name {
 		return fmt.Errorf("unknown dun source %q", name)
 	}
 	*v = decoded
@@ -628,8 +676,8 @@ func (v *HourBoundary) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded, ok := EncodeHourBoundary(name)
-	if !ok || DecodeHourBoundary(decoded) != name {
+	decoded, ok := encodeHourBoundary(name)
+	if !ok || decodeHourBoundary(decoded) != name {
 		return fmt.Errorf("unknown hour boundary %q", name)
 	}
 	*v = decoded
@@ -641,8 +689,8 @@ func (v *PillarLevel) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded, ok := EncodePillarLevel(name)
-	if !ok || DecodePillarLevel(decoded) != name {
+	decoded, ok := encodePillarLevel(name)
+	if !ok || decodePillarLevel(decoded) != name {
 		return fmt.Errorf("unknown pillar level %q", name)
 	}
 	*v = decoded

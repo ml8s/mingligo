@@ -61,7 +61,7 @@ func TestDomainOracle_Mountains24(t *testing.T) {
 	for _, want := range doc.Mountains {
 		got := Mountains24Table[want.Index]
 		wantTrigram, _ := luoshu.EncodeTrigram(want.Trigram)
-		wantYuanLong, _ := EncodeYuanLong(want.YuanLong)
+		wantYuanLong, _ := encodeYuanLong(want.YuanLong)
 		wantYinYang, _ := ganzhi.EncodeYinYang(want.YinYang)
 		if got.Name != want.Name || got.Angle != want.Angle || got.Trigram != wantTrigram ||
 			got.YuanLong != wantYuanLong || got.YinYang != wantYinYang || got.Element.String() != want.Wuxing {

@@ -7,6 +7,7 @@ import (
 )
 
 // ShenShaProjection describes a single shensha hit on a pillar.
+
 type ShenShaProjection struct {
 	Name        ShenShaName     `json:"name"`
 	Category    ShenShaCategory `json:"category"`
@@ -19,6 +20,7 @@ type ganZhiPair struct {
 }
 
 // Package-level lookup maps, populated by Load() from data/shensha.json.
+
 var (
 	taohuaZhiMap   map[ganzhi.Zhi]ganzhi.Zhi
 	yimaZhiMap     map[ganzhi.Zhi]ganzhi.Zhi
@@ -59,6 +61,7 @@ type deXiuStems struct {
 }
 
 // tianDeTarget 天德贵人的匹配目标：天德可为天干型（如正月见丁）或地支型（如二月见申）。
+
 type tianDeTarget struct {
 	IsZhi bool
 	Gan   ganzhi.Gan
@@ -67,6 +70,7 @@ type tianDeTarget struct {
 
 // mergeShenSha purely appends per-pillar shensha hits. Deduplication stays
 // inside each producer (its own marked/seen set); no cross-producer dedup exists.
+
 func mergeShenSha(dst, hits [4][]ShenShaProjection) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	for i := range out {
@@ -76,7 +80,8 @@ func mergeShenSha(dst, hits [4][]ShenShaProjection) [4][]ShenShaProjection {
 }
 
 // ShenShaProjections computes all shensha for the bazi chart, grouped by pillar.
-func ShenShaProjections(bz ganzhi.Bazi, gender ganzhi.Gender) [4][]ShenShaProjection {
+
+func shenShaProjections(bz ganzhi.Bazi, gender ganzhi.Gender) [4][]ShenShaProjection {
 	riYuan := bz.Ri.Gan
 	yueZhi := bz.Yue.Zhi
 	zhus := bz.Slice()
@@ -86,6 +91,7 @@ func ShenShaProjections(bz ganzhi.Bazi, gender ganzhi.Gender) [4][]ShenShaProjec
 	nianZhi := zhus[0].Zhi
 	// yearSanHuiIdx（年支三会组）供孤辰寡宿使用：寅卯辰→0 巳午未→1 申酉戌→2 亥子丑→3。
 	// 孤辰寡宿以年支为准（亥子丑人见寅为孤、见戌为寡），与月支三会组不同。
+
 	yearSanHuiIdx := ((int(nianZhi) - 3 + 12) % 12) / 3
 
 	out = mergeShenSha(out, addTianYi(bz, riYuan, zhus[0].Gan))
@@ -128,6 +134,7 @@ func ShenShaProjections(bz ganzhi.Bazi, gender ganzhi.Gender) [4][]ShenShaProjec
 }
 
 // addTianYi 天乙贵人：按日干与年干双查（兼容两种流派），同一柱只标注一次（去重）。
+
 func addTianYi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	marked := map[int]bool{}
@@ -136,16 +143,14 @@ func addTianYi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjectio
 		if !ok {
 			return
 		}
-		zhus := bz.Slice()
-		for pi, p := range zhus {
-			for _, t := range targets {
-				if p.Zhi == t && !marked[pi] {
-					marked[pi] = true
-					out[pi] = append(out[pi], ShenShaProjection{
-						Name: "天乙贵人", Category: ShenShaCategoryJi, Description: "主贵人相助，逢凶化吉",
-					})
-				}
+		for pi, p := range bz.Slice() {
+			if marked[pi] || !slices.Contains(targets, p.Zhi) {
+				continue
 			}
+			marked[pi] = true
+			out[pi] = append(out[pi], ShenShaProjection{
+				Name: "天乙贵人", Category: ShenShaCategoryJi, Description: "主贵人相助，逢凶化吉",
+			})
 		}
 	}
 	mark(riYuan)
@@ -160,14 +165,13 @@ func addTaiJi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjection
 	marked := map[int]bool{}
 	mark := func(gan ganzhi.Gan) {
 		for pi, p := range bz.Slice() {
-			for _, target := range taiJiLookup[gan] {
-				if p.Zhi == target && !marked[pi] {
-					marked[pi] = true
-					out[pi] = append(out[pi], ShenShaProjection{
-						Name: "太极贵人", Category: ShenShaCategoryJi, Description: "主聪慧好学，宜研哲理玄学",
-					})
-				}
+			if marked[pi] || !slices.Contains(taiJiLookup[gan], p.Zhi) {
+				continue
 			}
+			marked[pi] = true
+			out[pi] = append(out[pi], ShenShaProjection{
+				Name: "太极贵人", Category: ShenShaCategoryJi, Description: "主聪慧好学，宜研哲理玄学",
+			})
 		}
 	}
 	mark(riYuan)
@@ -218,6 +222,7 @@ func addWenChang(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 
 // addXueTang 采用《三命通会》学堂正位：年命纳音五行的长生支上，
 // 再见同一纳音五行的干支，方为学堂。
+
 func addXueTang(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	out = mergeShenSha(out, addNayinStageShenSha(bz, "学堂", "主学业聪颖", true))
@@ -247,6 +252,7 @@ func addChangShengShenSha(bz ganzhi.Bazi, riYuan ganzhi.Gan, stageIdx int, name 
 
 // addCiGuan 采用《三命通会》词馆正位：年命纳音五行的临官支上，
 // 再见同一纳音五行的干支，方为词馆。
+
 func addCiGuan(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	out = mergeShenSha(out, addNayinStageShenSha(bz, "词馆", "主文章、口才、文职", false))
@@ -443,6 +449,7 @@ func addYueDe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 
 // addTriadShenSha 三合类神煞（驿马/桃花/华盖/劫煞/灾煞/将星）：
 // 以年支与日支为参考（兼容两种流派），同一柱同一神煞只标注一次（去重）。
+
 func addTriadShenSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi, lookup map[ganzhi.Zhi]ganzhi.Zhi, name ShenShaName, cat ShenShaCategory, desc string) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
@@ -598,6 +605,7 @@ func addTianLuoDiWang(bz ganzhi.Bazi) [4][]ShenShaProjection {
 }
 
 // sanHuiSeasonIndex returns 寅卯辰→0、巳午未→1、申酉戌→2、亥子丑→3.
+
 func sanHuiSeasonIndex(zhi ganzhi.Zhi) int {
 	return ((int(zhi) - int(ganzhi.ZhiYin) + 12) % 12) / 3
 }
@@ -704,7 +712,8 @@ func appendShenShaByGanLookup(bz ganzhi.Bazi, s ganzhi.Gan, lookup map[ganzhi.Ga
 
 // VoidPalaces returns pillar indices whose zhi fall in the void (空亡)
 // of the day pillar's 旬.
-func VoidPalaces(bz ganzhi.Bazi) []int {
+
+func voidPalaces(bz ganzhi.Bazi) []int {
 	sbIdx := ganzhi.SixtyCycleIndex(bz.Ri.Gan, bz.Ri.Zhi)
 	xunIdx := sbIdx / 10
 
@@ -724,6 +733,7 @@ func VoidPalaces(bz ganzhi.Bazi) []int {
 }
 
 // computeDynamicShenSha computes shensha triggered by an external zhi against the bazi chart.
+
 func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ganzhi.Gan) []ShenShaProjection {
 	var result []ShenShaProjection
 	seen := map[ShenShaName]bool{}
@@ -734,6 +744,7 @@ func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ga
 		}
 	}
 	// 三合局系神煞（桃花/驿马/华盖/劫煞/灾煞）——年支+日支双查（《三命通会》年支/日支桃花驿马）
+
 	for _, rb := range []ganzhi.Zhi{nianZhi, riBranch} {
 		if tb, ok := taohuaZhiMap[rb]; ok && tb == b {
 			add("桃花", ShenShaCategoryZhongXing, "流运桃花，异性缘佳")
@@ -752,6 +763,7 @@ func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ga
 		}
 	}
 	// 红鸾/天喜——仅年支查（红鸾属年支体系，日支不取）
+
 	if hl, ok := hongluanLookup[nianZhi]; ok && hl == b {
 		add("红鸾", ShenShaCategoryJi, "流运红鸾，主婚喜添丁")
 	}
@@ -759,6 +771,7 @@ func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ga
 		add("天喜", ShenShaCategoryJi, "流运天喜，喜庆之事")
 	}
 	// 天乙贵人/羊刃——按日干
+
 	if targets, ok := tianYiLookup[riYuan]; ok {
 		for _, t := range targets {
 			if t == b {
@@ -779,6 +792,7 @@ func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ga
 
 // computeAnnualShenSha 值年神煞（《协纪辨方书》——按太岁/流年支查表，命局四柱逢煞支即应）。
 // 病符=太岁后1辰、丧门=前2辰、吊客=后2辰、大耗（岁破）=对冲。白虎查表有版本争议，不做。
+
 func computeAnnualShenSha(b ganzhi.Zhi, bz ganzhi.Bazi) []ShenShaProjection {
 	annual := []struct {
 		name ShenShaName
@@ -808,6 +822,7 @@ func computeAnnualShenSha(b ganzhi.Zhi, bz ganzhi.Bazi) []ShenShaProjection {
 }
 
 // zhiOffset 地支循环偏移（z 后移 n 位，n 可为负）。
+
 func zhiOffset(z ganzhi.Zhi, n int) ganzhi.Zhi {
 	return ganzhi.Zhi((int(z)-1+n+120)%12 + 1)
 }
@@ -826,6 +841,7 @@ func yuanChenZhi(nianZhi ganzhi.Zhi, nianGan ganzhi.Gan, gender ganzhi.Gender) g
 
 // yuanChenOffset applies the gender-aware offset to the clash zhi.
 // 阳男阴女取冲前一位；阴男阳女取冲后一位（《三命通会·论元辰》）。
+
 func yuanChenOffset(chongZhi ganzhi.Zhi, nianGan ganzhi.Gan, gender ganzhi.Gender) ganzhi.Zhi {
 	if yangMaleOrYinFemale(nianGan, gender) {
 		return chongZhi%12 + 1

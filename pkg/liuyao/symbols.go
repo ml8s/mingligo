@@ -6,6 +6,7 @@ import (
 )
 
 // EncodeYongShen converts a Chinese yongshen name to a YongShen value.
+
 func EncodeYongShen(s string) (YongShen, error) {
 	for i, name := range yongShenNames {
 		if name == s {
@@ -16,6 +17,7 @@ func EncodeYongShen(s string) (YongShen, error) {
 }
 
 // YaoType classifies a single coin-toss result.
+
 type YaoType int
 
 const (
@@ -29,6 +31,7 @@ func (y YaoType) IsYang() bool     { return y == ShaoYang || y == LaoYang }
 func (y YaoType) IsChanging() bool { return y == LaoYang || y == LaoYin }
 
 // LiuQin is the 六亲 classification.
+
 type LiuQin int
 
 const (
@@ -42,14 +45,15 @@ const (
 var liuQinNames = [5]string{"父母", "兄弟", "官鬼", "妻财", "子孙"}
 
 // DecodeLiuQin decodes a LiuQin symbol into its display text (authoritative mapping).
-func DecodeLiuQin(v LiuQin) string {
+
+func decodeLiuQin(v LiuQin) string {
 	if v >= 0 && v <= 4 {
 		return liuQinNames[v]
 	}
 	return "?"
 }
 
-func (q LiuQin) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeLiuQin(q)) }
+func (q LiuQin) MarshalJSON() ([]byte, error) { return json.Marshal(decodeLiuQin(q)) }
 
 func (q *LiuQin) UnmarshalJSON(data []byte) error {
 	var s string
@@ -66,6 +70,7 @@ func (q *LiuQin) UnmarshalJSON(data []byte) error {
 }
 
 // LiuShou is the 六兽.
+
 type LiuShou int
 
 const (
@@ -80,14 +85,15 @@ const (
 var liuShouNames = [6]string{"青龙", "朱雀", "勾陈", "螣蛇", "白虎", "玄武"}
 
 // DecodeLiuShou decodes a LiuShou symbol into its display text (authoritative mapping).
-func DecodeLiuShou(v LiuShou) string {
+
+func decodeLiuShou(v LiuShou) string {
 	if v >= 0 && v <= 5 {
 		return liuShouNames[v]
 	}
 	return "?"
 }
 
-func (l LiuShou) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeLiuShou(l)) }
+func (l LiuShou) MarshalJSON() ([]byte, error) { return json.Marshal(decodeLiuShou(l)) }
 
 func (l *LiuShou) UnmarshalJSON(data []byte) error {
 	var name string
@@ -104,6 +110,7 @@ func (l *LiuShou) UnmarshalJSON(data []byte) error {
 }
 
 // MuKuSource 是入墓来源（日墓/动墓/化墓），域内符号双向映射。
+
 type MuKuSource uint8
 
 const (
@@ -115,16 +122,17 @@ const (
 var muKuSourceNames = [...]string{"日墓", "动墓", "化墓"}
 
 // DecodeMuKuSource decodes a MuKuSource symbol into its display text (authoritative mapping).
-func DecodeMuKuSource(v MuKuSource) string {
+
+func decodeMuKuSource(v MuKuSource) string {
 	if int(v) < len(muKuSourceNames) {
 		return muKuSourceNames[v]
 	}
 	return ""
 }
 
-func (m MuKuSource) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeMuKuSource(m)) }
+func (m MuKuSource) MarshalJSON() ([]byte, error) { return json.Marshal(decodeMuKuSource(m)) }
 
-func EncodeMuKuSource(name string) MuKuSource {
+func encodeMuKuSource(name string) MuKuSource {
 	for i, n := range muKuSourceNames {
 		if n == name {
 			return MuKuSource(i)
@@ -134,6 +142,7 @@ func EncodeMuKuSource(name string) MuKuSource {
 }
 
 // ShiYing 是爻的世应标记（世/应/无）。
+
 type ShiYing uint8
 
 const (
@@ -143,7 +152,8 @@ const (
 )
 
 // DecodeShiYing decodes a ShiYing symbol into its display text (authoritative mapping).
-func DecodeShiYing(v ShiYing) string {
+
+func decodeShiYing(v ShiYing) string {
 	switch v {
 	case ShiYingShi:
 		return "世"
@@ -154,9 +164,9 @@ func DecodeShiYing(v ShiYing) string {
 	}
 }
 
-func (s ShiYing) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeShiYing(s)) }
+func (s ShiYing) MarshalJSON() ([]byte, error) { return json.Marshal(decodeShiYing(s)) }
 
-func EncodeShiYing(name string) ShiYing {
+func encodeShiYing(name string) ShiYing {
 	switch name {
 	case "世":
 		return ShiYingShi
@@ -168,20 +178,22 @@ func EncodeShiYing(name string) ShiYing {
 }
 
 // guaIndex identifies one of the 64 hexagrams.
+
 type guaIndex int // 0-63, upper trigram 0-7, lower trigram 0-7
 
 // DecodeGuaIndex decodes a guaIndex symbol into its hexagram name.
-func DecodeGuaIndex(g guaIndex) string {
+
+func decodeGuaIndex(g guaIndex) string {
 	if int(g) < 0 || int(g) >= len(zhouyiTable) {
 		return ""
 	}
 	return zhouyiTable[g].Name
 }
 
-func (g guaIndex) Name() string { return DecodeGuaIndex(g) }
+func (g guaIndex) Name() string { return decodeGuaIndex(g) }
 
 func (g guaIndex) MarshalJSON() ([]byte, error) {
-	return json.Marshal(DecodeGuaIndex(g))
+	return json.Marshal(decodeGuaIndex(g))
 }
 
 func (g *guaIndex) UnmarshalJSON(data []byte) error {
@@ -199,6 +211,7 @@ func (g *guaIndex) UnmarshalJSON(data []byte) error {
 }
 
 // DayRelationType 是日建与爻的单一关系类型（冲/合/生/扶/克/平）。
+
 type DayRelationType uint8
 
 const (
@@ -213,16 +226,17 @@ const (
 var dayRelationNames = [...]string{"冲", "合", "生", "扶", "克", "平"}
 
 // DecodeDayRelationType decodes a DayRelationType symbol into its display text (authoritative mapping).
-func DecodeDayRelationType(v DayRelationType) string {
+
+func decodeDayRelationType(v DayRelationType) string {
 	if int(v) < len(dayRelationNames) {
 		return dayRelationNames[v]
 	}
 	return ""
 }
 
-func (r DayRelationType) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeDayRelationType(r)) }
+func (r DayRelationType) MarshalJSON() ([]byte, error) { return json.Marshal(decodeDayRelationType(r)) }
 
-func EncodeDayRelationType(name string) DayRelationType {
+func encodeDayRelationType(name string) DayRelationType {
 	for i, n := range dayRelationNames {
 		if n == name {
 			return DayRelationType(i)
@@ -232,6 +246,7 @@ func EncodeDayRelationType(name string) DayRelationType {
 }
 
 // FeiFuRelation 是飞神与伏神的五行关系（飞伏域内符号，双向映射）。
+
 type FeiFuRelation uint8
 
 const (
@@ -246,16 +261,17 @@ const (
 var feiFuNames = [...]string{"飞伏比和", "飞来生伏", "飞来克伏", "伏来生飞", "伏来克飞", ""}
 
 // DecodeFeiFuRelation decodes a FeiFuRelation symbol into its display text (authoritative mapping).
-func DecodeFeiFuRelation(v FeiFuRelation) string {
+
+func decodeFeiFuRelation(v FeiFuRelation) string {
 	if int(v) < len(feiFuNames) {
 		return feiFuNames[v]
 	}
 	return ""
 }
 
-func (r FeiFuRelation) MarshalJSON() ([]byte, error) { return json.Marshal(DecodeFeiFuRelation(r)) }
+func (r FeiFuRelation) MarshalJSON() ([]byte, error) { return json.Marshal(decodeFeiFuRelation(r)) }
 
-func EncodeFeiFuRelation(name string) FeiFuRelation {
+func encodeFeiFuRelation(name string) FeiFuRelation {
 	for i, n := range feiFuNames {
 		if n == name {
 			return FeiFuRelation(i)
@@ -265,6 +281,7 @@ func EncodeFeiFuRelation(name string) FeiFuRelation {
 }
 
 // DongYaoRelationType 动爻与用神的关系类型（枚举，正交化）。
+
 type DongYaoRelationType string
 
 const (
@@ -279,6 +296,7 @@ const (
 )
 
 // PatternType 特殊格局类型
+
 type PatternType string
 
 const (
@@ -305,6 +323,7 @@ const (
 )
 
 // YongShen categorizes what the user is asking about.
+
 type YongShen int
 
 const (
@@ -320,10 +339,12 @@ const (
 var yongShenNames = [7]string{"父母", "兄弟", "官鬼", "妻财", "子孙", "世爻", "应爻"}
 
 // DecodeYongShen decodes a YongShen symbol into its display text.
+
 func DecodeYongShen(v YongShen) string { return yongShenNames[v] }
 
 // TargetRole is the role a line plays for a branch-relation fact.
 // Its value is the stable code used in output.
+
 type TargetRole string
 
 const (
@@ -335,13 +356,16 @@ const (
 
 // LifeStage is one of the twelve life-cycle stages (长生十二宫).
 // Backed by ganzhi's ChangShengTable index; value is the display name.
+
 type LifeStage string
 
 // PatternSubType is the specific kind of a 格局 pattern. Its value IS the
 // stable display text; the set is closed by the compute* producers.
+
 type PatternSubType string
 
 // BranchRelationType is a zhi-zhi relation (六冲/六合/六害/自刑/成组刑).
+
 type BranchRelationType string
 
 func (v *MuKuSource) UnmarshalJSON(data []byte) error {
@@ -349,8 +373,8 @@ func (v *MuKuSource) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded := EncodeMuKuSource(name)
-	if DecodeMuKuSource(decoded) != name {
+	decoded := encodeMuKuSource(name)
+	if decodeMuKuSource(decoded) != name {
 		return fmt.Errorf("unknown mu-ku source %q", name)
 	}
 	*v = decoded
@@ -362,8 +386,8 @@ func (v *ShiYing) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded := EncodeShiYing(name)
-	if DecodeShiYing(decoded) != name {
+	decoded := encodeShiYing(name)
+	if decodeShiYing(decoded) != name {
 		return fmt.Errorf("unknown shi-ying %q", name)
 	}
 	*v = decoded
@@ -375,8 +399,8 @@ func (v *DayRelationType) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded := EncodeDayRelationType(name)
-	if DecodeDayRelationType(decoded) != name {
+	decoded := encodeDayRelationType(name)
+	if decodeDayRelationType(decoded) != name {
 		return fmt.Errorf("unknown day relation %q", name)
 	}
 	*v = decoded
@@ -388,8 +412,8 @@ func (v *FeiFuRelation) UnmarshalJSON(data []byte) error {
 	if err := json.Unmarshal(data, &name); err != nil {
 		return err
 	}
-	decoded := EncodeFeiFuRelation(name)
-	if DecodeFeiFuRelation(decoded) != name {
+	decoded := encodeFeiFuRelation(name)
+	if decodeFeiFuRelation(decoded) != name {
 		return fmt.Errorf("unknown fei-fu relation %q", name)
 	}
 	*v = decoded

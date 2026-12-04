@@ -7,8 +7,9 @@ import (
 )
 
 // TestComputeLiuNian_NoChart：只给年份 → 纯流年飞星盘，无宅盘叠加。
+
 func TestComputeLiuNian_NoChart(t *testing.T) {
-	res := ComputeLiuNian(2024, nil)
+	res := ComputeLiuNianForYear(2024, nil)
 	if res.Year != 2024 {
 		t.Errorf("year = %d, want 2024", res.Year)
 	}
@@ -24,6 +25,7 @@ func TestComputeLiuNian_NoChart(t *testing.T) {
 }
 
 // TestComputeLiuNian_HouseOverlay：流年星落宫全量叠加，不预设星曜固有吉凶。
+
 func TestComputeLiuNian_HouseOverlay(t *testing.T) {
 	chart := &Chart{}
 	for i := 0; i < 9; i++ {
@@ -35,7 +37,7 @@ func TestComputeLiuNian_HouseOverlay(t *testing.T) {
 			FacingStar:   fengshui.StarByNumber(n),
 		}
 	}
-	res := ComputeLiuNian(2024, chart)
+	res := ComputeLiuNianForYear(2024, chart)
 
 	if len(res.HouseOverlay) != 9 {
 		t.Fatalf("house_overlay len = %d, want 9", len(res.HouseOverlay))
@@ -57,6 +59,7 @@ func TestComputeLiuNian_HouseOverlay(t *testing.T) {
 }
 
 // TestComputeLiuNian_HouseOverlay_2027：另一个年份锚点。
+
 func TestComputeLiuNian_HouseOverlay_2027(t *testing.T) {
 	chart := &Chart{}
 	for i := 0; i < 9; i++ {
@@ -68,7 +71,7 @@ func TestComputeLiuNian_HouseOverlay_2027(t *testing.T) {
 			FacingStar:   fengshui.StarByNumber(n),
 		}
 	}
-	res := ComputeLiuNian(2027, chart)
+	res := ComputeLiuNianForYear(2027, chart)
 
 	if len(res.HouseOverlay) != 9 {
 		t.Fatalf("2027 house_overlay len = %d, want 9", len(res.HouseOverlay))

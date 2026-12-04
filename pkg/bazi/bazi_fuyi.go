@@ -2,9 +2,10 @@ package bazi
 
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
-// computeFuYi computes the FuYi (扶抑) yongshen analysis from pillars.
+// computeFuYi computes the fuYi (扶抑) yongshen analysis from pillars.
 // Uses data-driven lookup tables for strength, congGe, and yong/xi/ji.
-func FuYi(
+
+func fuYi(
 	bz ganzhi.Bazi,
 	counts WuxingCounts,
 	seasonStrength SeasonStrength,
@@ -15,6 +16,7 @@ func FuYi(
 	basis := buildFuYiBasis(bz, strength.RootType, strength.YinBiCount, relations)
 
 	// Try congGe rules first (qualitative rule chain, not percentages).
+
 	pat, congYong, congXi, congJi := lookupCongGe(bz)
 	if pat != congGeUnknown {
 		return FuYiResult{
@@ -23,7 +25,7 @@ func FuYi(
 			Yong:        congYong,
 			Xi:          congXi,
 			Ji:          congJi,
-			Strength:    DecodeStrengthLevel(strength.Label),
+			Strength:    decodeStrengthLevel(strength.Label),
 			Pattern:     string(pat),
 			ModelID:     "support_control_with_day_master_strength",
 			Basis:       basis,
@@ -31,6 +33,7 @@ func FuYi(
 	}
 
 	// Normal扶抑 (qualitative, no element count comparison).
+
 	yong, xi, ji := computeNormalYongJi(riYuan, strength.Label)
 
 	return FuYiResult{
@@ -39,13 +42,14 @@ func FuYi(
 		Yong:        yong,
 		Xi:          xi,
 		Ji:          ji,
-		Strength:    DecodeStrengthLevel(strength.Label),
+		Strength:    decodeStrengthLevel(strength.Label),
 		ModelID:     "support_control_with_day_master_strength",
 		Basis:       basis,
 	}
 }
 
 // computeNormalYongJi determines yong/xi/ji by strength (qualitative, no scoring).
+
 func computeNormalYongJi(riYuan ganzhi.Gan, strength StrengthLevel) (CandidateWuxing, CandidateWuxing, CandidateWuxing) {
 	dmElem := ganzhi.GanWuxing(riYuan)
 	rule, ok := yongJiRules[strength]
@@ -53,6 +57,7 @@ func computeNormalYongJi(riYuan ganzhi.Gan, strength StrengthLevel) (CandidateWu
 		return candidateNone, candidateNone, candidateNone
 	}
 	// 五行关系 → 具体五行：克我者官杀、生我者印、同我者比劫、生克我者财生官杀。
+
 	resolve := func(rel RelationKind) ganzhi.Wuxing {
 		switch rel {
 		case relationKeWo:

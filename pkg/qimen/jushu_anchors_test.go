@@ -11,6 +11,7 @@ import (
 // 奇门定局数据驱动锚点（《奇门遁甲》通行定局表 + 三元符头规则）。
 
 // 24 节气 × 上中下元 = 72 项权威定局值（阳遁/阴遁）。
+
 func TestJushu_SolarTermDingju_All72(t *testing.T) {
 	want := []struct {
 		name                   string
@@ -42,6 +43,7 @@ func TestJushu_SolarTermDingju_All72(t *testing.T) {
 }
 
 // 三元符头（拆补法）：子午卯酉=上元、寅申巳亥=中元、辰戌丑未=下元。
+
 func TestJushu_DetermineYuan_FuTou(t *testing.T) {
 	cases := []struct {
 		gan  ganzhi.Gan
@@ -75,6 +77,7 @@ func TestJushu_DetermineYuan_FuTou(t *testing.T) {
 
 // 端到端：具体日期（拆补法定局链：节气 → 符头定元 → 定局表）→ 阴阳遁 + 局数。
 // 锚点由「通行定局表 × 三元符头规则」独立手算确认。
+
 func TestJushu_EndToEnd_Dates(t *testing.T) {
 	cases := []struct {
 		date    string
@@ -97,7 +100,7 @@ func TestJushu_EndToEnd_Dates(t *testing.T) {
 			bt = bt.Add(12 * time.Hour)
 			stgt := time.Time(bt)
 			st := tianwen.ApparentSolarFromCivil(bt, 116.4, 8)
-			chart := ComputeChart(stgt, st)
+			chart := ComputeChartForYear(stgt, st)
 			if chart.Board.Jushu != c.wantJu || chart.Board.YinDun != c.wantYin {
 				t.Errorf("%s: ju=%d yin=%v, want ju=%d yin=%v（拆补法）",
 					c.date, chart.Board.Jushu, chart.Board.YinDun, c.wantJu, c.wantYin)

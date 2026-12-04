@@ -36,7 +36,7 @@ MingliGo is an open-source, general-purpose Go library for Chinese metaphysics
 calculations. It computes calendars, natal charts, divination and date-selection
 boards, and feng-shui layouts from explicit time, location, casting, and school
 inputs. Results are typed and reproducible. The public library surface is
-`pkg/*`; the MCP adapter is only an example, not part of that API.
+`pkg/*`; agent-facing MCP belongs to Counsel, not MingliGo.
 
 ## Why MingliGo
 
@@ -57,7 +57,7 @@ civil birth time
 Key properties:
 
 - **One standard-time entry point.** APIs such as
-  `bazi.ComputeChartAt(standard, longitude, gender)` accept a civil instant and
+  `bazi.ComputeChart(standard, longitude, gender)` accept a civil instant and
   a longitude.
 - **Standard time is a contract.** Direct chart APIs expect a `time.Time`
   already expressed in standard time. For ambiguous historical wall clocks,
@@ -103,7 +103,7 @@ func main() {
   }
 
   birth := time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600))
-  chart := bazi.ComputeChartAt(birth, 116.407526, ganzhi.Male)
+  chart := bazi.ComputeChart(birth, 116.407526, ganzhi.Male)
 
   data, err := json.MarshalIndent(chart, "", "  ")
   if err != nil {
@@ -193,34 +193,11 @@ The full provenance, license, fixture paths, tolerances, and known limits are in
 | Boundary | Responsibility |
 | --- | --- |
 | `pkg/*` | Domain calculations, embedded tables, and validation |
-| `examples/mingligo-mcp` | Example MCP adapter; isolated from the library API |
-| `examples/mingligo-mcp/contracts/mcp-tools.json` | Frozen tool catalog for the example adapter |
+| `examples/mingligo-api` | Official HTTP API adapter |
 
-The library core never imports MCP, transport, product, deployment, or judgment
-product code. Domain packages can be consumed directly by Go services, CLIs, or
-an adapter.
-
-MCP SDK imports and transport adapters must remain under `examples/`. They are
-not accepted in `pkg/*`.
-
-## Example: MCP adapter
-
-The MCP adapter is an example, not a MingliGo product. It is deliberately kept
-production-quality as a robust reference integration, but its implementation, wire DTOs,
-tool catalog, and deployment assets remain isolated under `examples/`.
-
-The optional adapter publishes 17 tools with the official Go MCP SDK. Typed wire
-DTOs are registered through `mcp.AddTool`; handlers map domain results to wire
-contracts.
-
-```bash
-make run        # HTTP server at :8081, endpoint /mcp
-make test       # Go and MCP contract tests
-make boundary   # reject MCP/internal imports inside pkg/*
-make smoke-mcp  # build and smoke-test the container image
-```
-
-Use `--stdio` for the same tool surface over standard input/output.
+The library core never imports MCP SDKs, transport frameworks, product deployment,
+or judgment product code. HTTP transport is isolated in the API service. Agent-facing
+MCP aggregation belongs to Counsel, not MingliGo.
 
 ## Documentation
 
@@ -229,7 +206,6 @@ Use `--stdio` for the same tool surface over standard input/output.
 - Domain packages: [`docs/domain/README.md`](docs/domain/README.md)
 - Domain overview in Chinese: [`docs/domain/README.zh-CN.md`](docs/domain/README.zh-CN.md)
 - Validation sources: [`docs/VALIDATION.md`](docs/VALIDATION.md)
-- MCP transport: [Streamable HTTP](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports)
 - Architecture: [Domain symbol space and operators](docs/ARCHITECTURE.md)
 - Geographic attribution: [`pkg/city/ATTRIBUTION.txt`](pkg/city/ATTRIBUTION.txt)
 

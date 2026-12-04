@@ -26,7 +26,7 @@ func TestComputeJinTui(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			chart := &Chart{
+			chart := Chart{
 				Lines: [6]Line{
 					{Position: 1, Type: LaoYang, Zhi: tt.ben, LiuQin: QinQiCai},
 				},
@@ -53,7 +53,7 @@ func TestComputeJinTui(t *testing.T) {
 }
 
 func TestTrueVacantAndBrokenSubtypes(t *testing.T) {
-	chart := &Chart{
+	chart := Chart{
 		XunKong: [2]ganzhi.Zhi{ganzhi.ZhiZi},
 		Lines: [6]Line{
 			{Position: 1, Type: ShaoYin, Zhi: ganzhi.ZhiZi, LiuQin: QinQiCai, YuePo: true},

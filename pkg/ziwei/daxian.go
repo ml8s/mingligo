@@ -6,12 +6,13 @@ func daXianQiSui(ju JuShu) int {
 	return int(ju)
 }
 
-func ComputeDaXian(core Core) [12]DaXianStep {
+func computeDaXian(core Core) [12]DaXianStep {
 	forward := isDaXianForward(core.Gender, core.NianGan)
 	qiSui := daXianQiSui(core.JuShu)
 	var steps [12]DaXianStep
 	pos := GongIndex(0)
 	// 大限起于出生年：虚岁 QiSui → 公历年 = birthYear + QiSui − 1（虚岁 1 岁 = 出生年）。
+
 	startY := core.BirthYear + qiSui - 1
 	for i := 0; i < 12; i++ {
 		steps[i] = DaXianStep{
@@ -34,5 +35,6 @@ func isDaXianForward(gender ganzhi.Gender, nianGan Gan) bool {
 	isYang := int(nianGan)%2 == 1
 	isMale := gender == Male
 	// 阳男阴女→顺行（与长生方向相反）
+
 	return (isMale && isYang) || (!isMale && !isYang)
 }

@@ -5,6 +5,7 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 // Bond-side fact containers hold the two parties as nested objects, matching
 // the domain's readable output shape: a pillar is {zhu, gan, zhi}, not three
 // flat fields.
+
 type bondZhuSide struct {
 	Zhu string `json:"zhu"`
 	Gan string `json:"gan"`
@@ -141,6 +142,7 @@ type ShenshaCross struct {
 // Bond holds natal pair facts only. Dynamic DaYun and LiuYun timing remain in
 // each person's own chart and yearly tools; this type does not synthesize a
 // compatibility rhythm or rating.
+
 type Bond struct {
 	DayMaster    dayMasterCross    `json:"ri_zhu"`
 	SpousePalace spousePalaceCross `json:"pei_ou_gong"`
@@ -164,6 +166,7 @@ func ComputeBond(aCore, bCore Core) Bond {
 // computeBondFromFacts is the pure composition layer: lean charts and their
 // bond-specific projections go in, and a complete Bond value comes out. It
 // neither reads nor writes request/session state.
+
 func computeBondFromFacts(aCore, bCore Core, aFacts, bFacts bondChartFacts) Bond {
 	return Bond{
 		DayMaster:    computeDayMasterCross(aCore, bCore),
@@ -179,19 +182,19 @@ func computeBondFromFacts(aCore, bCore Core, aFacts, bFacts bondChartFacts) Bond
 
 type bondChartFacts struct {
 	counts     WuxingCounts
-	fuYi       FuYiResult
+	FuYi       FuYiResult
 	spouseStar spouseStarFact
 }
 
 func computeBondChartFacts(core Core) bondChartFacts {
 	bz := core.ToBazi()
-	analysis := AnalyzePillars(bz, core.Gender)
-	counts := WuxingCountsAt(bz, analysis.HiddenStems)
-	strength := AnalyzeDayMasterStrength(bz, analysis.HiddenStems)
+	analysis := analyzePillars(bz, core.Gender)
+	counts := computeWuxingCounts(bz, analysis.HiddenStems)
+	strength := analyzeDayMasterStrength(bz, analysis.HiddenStems)
 	relations := computeNatalRelations(bz)
 	return bondChartFacts{
 		counts:     counts,
-		fuYi:       FuYi(bz, counts, SeasonStrengthAt(bz.Yue.Zhi), strength, relations),
+		FuYi:       fuYi(bz, counts, seasonStrengthOf(bz.Yue.Zhi), strength, relations),
 		spouseStar: buildSpouseStarFactFromAnalysis(core, bz, analysis),
 	}
 }
@@ -235,8 +238,8 @@ func computeElementCross(aFacts, bFacts bondChartFacts) elementCross {
 		}
 	}
 	cross := elementCross{A: aCount, B: bCount, Combined: combined}
-	cross.FuYi.A = yongShenFit(aFacts.fuYi, bCount)
-	cross.FuYi.B = yongShenFit(bFacts.fuYi, aCount)
+	cross.FuYi.A = yongShenFit(aFacts.FuYi, bCount)
+	cross.FuYi.B = yongShenFit(bFacts.FuYi, aCount)
 	return cross
 }
 
@@ -294,7 +297,7 @@ func buildSpouseStarFactFromAnalysis(
 	}
 	for i, pillar := range bz.Slice() {
 		isVoid := false
-		for _, voidPillar := range analysis.VoidPalaces {
+		for _, voidPillar := range analysis.voidPalaces {
 			if voidPillar == i {
 				isVoid = true
 				break
@@ -384,6 +387,7 @@ func computeNaYinCross(a, b Core) nayinCross {
 	nc := nayinCross{Pairs: pairs}
 
 	// 纳音五行分布（四柱计数）
+
 	countElems := func(ny [4]string) map[string]int {
 		m := map[string]int{}
 		for _, s := range ny {
@@ -452,7 +456,7 @@ func zhiLookup(bz ganzhi.Bazi, m map[ganzhi.Zhi]ganzhi.Zhi) []ganzhi.Zhi {
 }
 func kongwangZhi(bz ganzhi.Bazi) []ganzhi.Zhi {
 	ps := bz.Slice()
-	vh := VoidPalaces(bz)
+	vh := voidPalaces(bz)
 	bs := make([]ganzhi.Zhi, 0, len(vh))
 	for _, idx := range vh {
 		bs = append(bs, ps[idx].Zhi)

@@ -64,19 +64,24 @@ decode: 符号 → 文本   （系统解码出人类语言；输出边界）
 
 ## 5. 时间与数据
 
-时间是天文事实，不是产品约定。`tianwen` 提供标准时/真太阳时的**投影函数与边界解析**、节气精确时刻与农历投影，以及 `JieQi`/`LunarBasis` 符号（四个时间尺度本身是 `time.Time` + 命名约定，不是 Go 符号类型）；八字等域只消费这些事实。所有需要出生时刻的入口用 `Compute*At`（标准时），时间解析先走 `tianwen.ResolveStandard`。
+时间是天文事实，不是产品约定。`tianwen` 提供标准时/真太阳时的**投影函数与边界解析**、节气精确时刻与农历投影，以及 `JieQi`/`LunarBasis` 符号（四个时间尺度本身是 `time.Time` + 命名约定，不是 Go 符号类型）；八字等域只消费这些事实。所有需要出生时刻的入口用 `Compute*`（标准时），时间解析先走 `tianwen.ResolveStandard`。
 
-对外只需标准时 + 经度：`Compute*At(standard, longitude, ...)` 内部完成真太阳时投影（年/月按标准时定节气，日/时按真太阳时定日界与时辰）。接收已投影 `gt, st` 的双时间原语不导出，仅是内部实现细节——调用方不需要、也不应自行提供真太阳时。例外：`tianwen.ComputeBazi(gt, st)` 是投影函数本身（四柱原子算子），保留导出。
+对外只需标准时 + 经度：`Compute*(standard, longitude, ...)` 内部完成真太阳时投影（年/月按标准时定节气，日/时按真太阳时定日界与时辰）。接收已投影 `gt, st` 的双时间原语不导出，仅是内部实现细节——调用方不需要、也不应自行提供真太阳时。例外：`tianwen.ComputeBazi(gt, st)` 是投影函数本身（四柱原子算子），保留导出。
 
 ## 6. 输出与适配器
 
-- MCP 是**官方 Go SDK 的 typed 示例适配器**，不是内核：内核是领域事实层，传输层只是它的一个消费者。换 REST 等其他适配器不需要改领域层。
+- HTTP API 是 MingliGo 的产品适配器，不是内核：内核是领域事实层，传输层只是它的一个消费者。agent-facing MCP 由 Counsel 拥有，不在 MingliGo 内。
 - domain 输出**结构化 object**，字段该 string 就 string、该 int 就 int，**不产出 JSON**。
 - 每个领域提供 `XxxView`（Go struct，按命理子域聚合 + `json` 字段名 + `jsonschema` 描述惰性元数据）和 `Chart.View()` 方法：把计算形态（Chart）的碎片按领域语义归位到输出契约。View 是唯一的领域输出模型。
-- MCP 等适配器**只透传领域 View**，输出 schema 从 View 类型反射生成（`jsonschema.For[XxxView]()`）；序列/oneOf 等协议包装用少量传输 DTO（`liuyao_chart`/`bazi_liupan`/`ziwei_liupan`/`qimen_chart`），**不新增命理事实、不改名领域键**。符号类型通过 `TypeSchemas` 注册 enum，`MarshalJSON` 负责边界 decode。
+- `examples/mingligo-api/internal/apicontract` 拥有 HTTP input/output schema；领域包只拥有原子命理方法与 View。适配器不得 patch、reshape、重命名或重复定义命理事实。
+- domain 是可独立组合的 Go 库；`mingligo-api` 是官方 HTTP 适配器。agent-facing MCP 属于 Counsel，可作为消费方聚合多个 atomic API capability，但 MingliGo 不为 MCP 保持 aggregate contract。
+- contract 只拥有 wire 类型、约束和 schema；不承载 series loop、用例编排或领域计算。泛型执行器不得放在 contract 包，领域序列推进由对应 domain 包提供确定性算子。
+- HTTP 等适配器**只透传领域 View**；常规 View schema 从 View 类型反射生成，序列/oneOf 等协议包装由 API contract 层显式定义。适配器**不新增命理事实、不改名领域键**，`MarshalJSON` 只负责边界 decode。
 - **View 与 Chart 解耦**：Chart 保持最适计算的形态（可平行数组/内部符号），View 定义稳定的输出契约（可读字段、领域聚合）。填充分次序自由，但同一实体的碎片必须归位到同一对象。
-- **适配器不约束 domain**：schema 推断所需的符号枚举在适配器侧注册，绝不回退 domain 的符号化。
-- 注：bond（合婚）、liupan（流盘序列）、liuyao_qigua（起卦）工具均已 View 化——合婚用 `bazi.BondView`/`ziwei.BondView`，流盘用 `bazi.LiuNianOutputView` 等系列 View，起卦用 `liuyao.QiguaView`（领域系列/事件对象以**显式映射为主**（关键命理事实不经 roundtrip）；少数结构同构的辅助对象（如 `bond` 的交叉表、`liupan` 的时间界）仍用 JSON roundtrip 映射到 View，但输出键由 View tag 决定；schema 从 View 反射，enum 约束在适配器侧 patch）。time_now/city_info 是纯 MCP 适配层的信息工具（当前时间、地点候选），无领域对象映射，其输出 DTO 属于适配器产物，不属于领域 View。
+- **API contract 是唯一 wire 约束来源**：符号类型由 domain 拥有，其 wire enum、长度、范围和 oneOf 分支统一登记在 API contract；不得在 adapter 侧再造第二套命理契约。
+- **命名规则：标准时主入口 = 对外统一接口 = 裸名**（`ComputeChart` / `ComputeLiuNianSeries`），不带任何锚后缀；变体一律显式后缀——`ForYear`（按年粗锚）、`FromTime`/`FromCore`（已解析锚）、`With*`（带选项）、`Series`（批量）。`At` 后缀已全仓废弃。流层对外导出面只含 series 与 chart/bond 等非序列方法；单项、resolve、next、变体一律非导出。
+- **值语义：必选锚参数一律值传递**（`Chart` / `LongitudeRange` / `Yuan` 等值入值出，全仓零就地修改）；可选锚/可选事实用指针编码（nil = 不存在或不适用，如流年超出大运、无宅盘叠加模式、可选互动基准），由入口 nil 守卫消化。
+- 注：bond（合婚）、atomic 流盘序列、liuyao_qigua（起卦）能力均已 View 化——合婚用 `bazi.BondView`/`ziwei.BondView`，流盘按流年/月/日/时/小运发布独立 series View，起卦输出用 `liuyao.QiguaView`，六爻 request/output schema 由 `examples/mingligo-api/internal/apicontract/liuyao` 拥有。领域系列/事件对象以显式映射为主，关键命理事实不经 roundtrip；time_now/city_info 是领域边界信息能力，其 wire contract 由 API contract 层拥有。
 
 ### 流盘骨架（四层一致性）
 

@@ -45,11 +45,13 @@ func TestFlowStarsAgainstIz(t *testing.T) {
 		}
 
 		// 流月天干地支
+
 		liuYearGan := nianGan(flowYear)
 		monthGan := Gan(((int(yinGan(liuYearGan))-1+tc.FlowLM-1)%10+10)%10 + 1)
 		yueZhi := Zhi((tc.FlowLM+1)%12 + 1) // 正月寅起，不依赖命宫
 
 		// 流日天干地支
+
 		lunarDate := tianwen.LunarDate{Year: flowYear, Month: tc.FlowLM, Day: tc.FlowLD}
 		date, err := tianwen.ShanghaiLunarReference().DateFromLunar(lunarDate)
 		if err != nil {
@@ -59,13 +61,16 @@ func TestFlowStarsAgainstIz(t *testing.T) {
 		riGan, riZhi := Gan(dayZhu.Gan), Zhi(dayZhu.Zhi)
 
 		// 流时天干地支(iztro默认用流日时辰=子时)
+
 		shiZhi := ganzhi.Zhi(1) // 子时
 		shiGan := shiGanCalc(riGan, shiZhi)
 
 		// 计算Mingli expected star positions
+
 		engineStars := starZhiIdxMap(monthGan, yueZhi, riGan, riZhi, shiGan, shiZhi)
 
 		// 对比iztro golden
+
 		for sName, goldenZhiIdx := range tc.FlowStars {
 			total++
 			engineZhiIdx, ok := engineStars[sName]
@@ -102,6 +107,7 @@ func starZhiIdxMap(mg Gan, mz Zhi, dg Gan, dz Zhi, sg Gan, sz Zhi) map[string]in
 	dchg, dqu := liuChangQuByGan(dg)
 	schg, squ := liuChangQuByGan(sg)
 	// monthly
+
 	for _, s := range []string{"月禄", "月羊", "月陀", "月魁", "月钺", "月马", "月鸾", "月喜", "月昌", "月曲"} {
 		switch s {
 		case "月禄":
@@ -127,6 +133,7 @@ func starZhiIdxMap(mg Gan, mz Zhi, dg Gan, dz Zhi, sg Gan, sz Zhi) map[string]in
 		}
 	}
 	// daily
+
 	for _, s := range []string{"日禄", "日羊", "日陀", "日魁", "日钺", "日马", "日鸾", "日喜", "日昌", "日曲"} {
 		switch s {
 		case "日禄":
@@ -152,6 +159,7 @@ func starZhiIdxMap(mg Gan, mz Zhi, dg Gan, dz Zhi, sg Gan, sz Zhi) map[string]in
 		}
 	}
 	// hourly
+
 	for _, s := range []string{"时禄", "时羊", "时陀", "时魁", "时钺", "时马", "时鸾", "时喜", "时昌", "时曲"} {
 		switch s {
 		case "时禄":

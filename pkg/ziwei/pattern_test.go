@@ -115,7 +115,7 @@ func TestXingJiJiaYinNoTianXing(t *testing.T) {
 func encodeShenShaList(names []string) []ShenSha {
 	out := make([]ShenSha, 0, len(names))
 	for _, n := range names {
-		if v, ok := EncodeShenSha(n); ok {
+		if v, ok := encodeShenSha(n); ok {
 			out = append(out, v)
 		}
 	}

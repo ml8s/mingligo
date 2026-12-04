@@ -17,7 +17,7 @@ func TestOracleComparison_19810826(t *testing.T) {
 	}
 	chart := canonicalChart(bz, ganzhi.Male, 1981)
 	full := ComputeChartFromCore(chart.Core())
-	detection := DetectRelations(chart.ToBazi())
+	detection := detectRelations(chart.ToBazi())
 	pillars := [4]Pillar{full.Nian, full.Yue, full.Ri, full.Shi}
 
 	// 1. Pillars

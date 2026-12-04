@@ -26,7 +26,7 @@ order is shared by annual and 玄空 calculations.
 ### 命卦
 
 ```go
-chart, err := bazhai.ComputeChartAtStandard(standardTime, gender)
+chart, err := bazhai.ComputeChart(standardTime, gender)
 ```
 
 The standard time is reduced to the exact 立春 year. The birth year and gender
@@ -61,7 +61,7 @@ Invalid trigrams fail closed instead of producing an empty match.
 ## `pkg/xuankong` — 玄空飞星
 
 ```go
-chart, err := xuankong.ComputeChartAtStandard(
+chart, err := xuankong.ComputeChart(
     standardTime,
     sitMountainIndex,
     faceMountainIndex,

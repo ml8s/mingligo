@@ -31,7 +31,7 @@ type LiuShi struct {
 }
 
 // computeLiuShi analyzes a resolved LAST hour pillar against the bazi chart.
-func computeLiuShi(bz ganzhi.Bazi, t LiuShiTime, refs flowRefs) (*LiuShi, error) {
+func computeLiuShi(bz ganzhi.Bazi, t LiuShiTime, refs flowRefs) *LiuShi {
 	riYuan := bz.Ri.Gan
 	shiGan := t.ShiGan
 	shiZhi := t.ShiZhi
@@ -63,5 +63,5 @@ func computeLiuShi(bz ganzhi.Bazi, t LiuShiTime, refs flowRefs) (*LiuShi, error)
 		DaYunInteraction:   daYunRel,
 		LiuNianInteraction: liuNianRel,
 		LiuRiInteraction:   liuRiRel,
-	}, nil
+	}
 }

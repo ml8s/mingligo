@@ -3,7 +3,8 @@ package qimen
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // ArrangePan builds a chart from its table-driven plates and method geometry.
-func ArrangePan(ju juShu, bz ganzhi.Bazi) Board {
+
+func arrangePan(ju juShu, bz ganzhi.Bazi) Board {
 	dipan := placeDiPan(ju.Number, ju.YinDun)
 	leadZhu := leadPillar(bz, ju)
 	duty := findDuty(leadZhu, dipan)
@@ -72,7 +73,7 @@ func ArrangePan(ju juShu, bz ganzhi.Bazi) Board {
 		}
 		if shenSpirits[i] != 0 {
 			result.GongWei[i].Shen = spiritDisplayName(shenSpirits[i], ju.YinDun, ju.Method.School)
-			result.GongWei[i].ShenSymbol = DecodeSpiritKey(shenSpirits[i])
+			result.GongWei[i].ShenSymbol = decodeSpiritKey(shenSpirits[i])
 		}
 		result.GongWei[i].HiddenPillar = hiddenPillars[i]
 	}
@@ -106,6 +107,7 @@ func palacesFromTianPan(items [9][]TianPanSymbol) [9]Gong {
 }
 
 // isWuBuYuShi marks an hour gan controlling the day gan with the same polarity.
+
 func isWuBuYuShi(dayGan, hourGan ganzhi.Gan) bool {
 	return wuBuYuShiTable[[2]ganzhi.Gan{dayGan, hourGan}]
 }

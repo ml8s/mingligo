@@ -67,22 +67,22 @@ func TestFacts_DayClashClassifiesStrongAndWeak(t *testing.T) {
 		}
 	}
 	syntheticChart := synthetic(ganzhi.WSWang, false, false)
-	facts := computeDayClashFacts(&syntheticChart)
+	facts := computeDayClashFacts(syntheticChart)
 	if len(facts) != 1 || facts[0].Kind != "暗动" {
 		t.Fatalf("strong fixture = %+v, want 暗动", facts)
 	}
 	syntheticChart = synthetic(ganzhi.WSSi, false, false)
-	facts = computeDayClashFacts(&syntheticChart)
+	facts = computeDayClashFacts(syntheticChart)
 	if len(facts) != 1 || facts[0].Kind != "日破" {
 		t.Fatalf("weak fixture = %+v, want 日破", facts)
 	}
 	syntheticChart = synthetic(ganzhi.WSWang, true, false)
-	facts = computeDayClashFacts(&syntheticChart)
+	facts = computeDayClashFacts(syntheticChart)
 	if len(facts) != 1 || facts[0].Kind != "冲散" {
 		t.Fatalf("moving fixture = %+v, want 冲散", facts)
 	}
 	syntheticChart = synthetic(ganzhi.WSWang, false, true)
-	facts = computeDayClashFacts(&syntheticChart)
+	facts = computeDayClashFacts(syntheticChart)
 	if len(facts) != 1 || facts[0].Kind != "冲空" {
 		t.Fatalf("void fixture = %+v, want 冲空", facts)
 	}

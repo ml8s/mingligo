@@ -10,6 +10,7 @@ import (
 )
 
 // TestMinorBrightnessInChart：验证 chart 输出层给文昌/文曲赋的亮度 == iztro golden（覆盖 complete_test 150 用例）
+
 func TestMinorBrightnessInChart(t *testing.T) {
 	data, err := os.ReadFile(filepath.Join("testdata", "minor_brightness_golden.json"))
 	if err != nil {
@@ -45,8 +46,8 @@ func TestMinorBrightnessInChart(t *testing.T) {
 					continue
 				}
 				checked++
-				if DecodeBrightness(s.Brightness) != want {
-					t.Errorf("%s %s宫: got %s want %s", starName(s.Star), zhi, DecodeBrightness(s.Brightness), want)
+				if decodeBrightness(s.Brightness) != want {
+					t.Errorf("%s %s宫: got %s want %s", starName(s.Star), zhi, decodeBrightness(s.Brightness), want)
 					fail++
 				}
 			}

@@ -18,7 +18,7 @@ type XiaoYunSet struct {
 	Zhus   []XiaoYunZhu `json:"zhus"`
 }
 
-// ComputeXiaoYun computes minor fortune (小运) by multiple schools, each as its own set
+// computeXiaoYun computes minor fortune (小运) by multiple schools, each as its own set
 // (like 用神 by school). Returns up to maxAge zhus per school (typically 12 for childhood).
 func computeXiaoYun(bz ganzhi.Bazi, gender ganzhi.Gender, maxAge int) []XiaoYunSet {
 	riYuan := bz.Ri.Gan

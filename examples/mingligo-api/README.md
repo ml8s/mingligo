@@ -1,7 +1,6 @@
 # mingligo-api
 
-独立的 HTTP 示例应用：17 个领域方法一对一映射为 `POST /{方法名}`。
-- 与 `mingligo-mcp` 完全独立（代码复制，不共享包）
+独立的 HTTP 产品适配器：每个领域能力映射为 `POST /{能力名}`。
 - API 层只做协议：JSON 解码、调用领域 handler、写回 View；零命理逻辑
 - 每个 200 响应先按反射生成的 OpenAPI schema 校验；契约漂移返回 500，而不是静默外泄坏结构
 - 无 URL 版本前缀；服务命名空间为 `/mingligo/api`；REST-ish（计算动作用 POST）。
@@ -19,15 +18,6 @@ go run ./examples/mingligo-api
 ```
 go test ./examples/mingligo-api/...
 ```
-
-发布前可同时启动 `mingligo-api` 与 `mingligo-mcp`，执行一次全量双跑对照：
-```
-go run ./examples/mingligo-api/scripts/compare_api_mcp.py \
-  --api-url http://127.0.0.1:18082/mingligo/api \
-  --mcp-url http://127.0.0.1:8081
-```
-`--api-url` 需要包含 `/mingligo/api`。`time_now` 只比较结构和字段存在性；其余 16 个方法（含链式 `liuyao_chart`）
-比较完整 JSON。
 
 ## 传输压缩
 

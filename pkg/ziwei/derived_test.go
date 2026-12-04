@@ -16,7 +16,7 @@ func TestBrightnessGroupOf(t *testing.T) {
 	}
 	for _, c := range cases {
 		if got := brightnessGroupOf(c.brightness); got != c.want {
-			t.Errorf("brightness %s: group = %q, want %q", DecodeBrightness(c.brightness), got, c.want)
+			t.Errorf("brightness %s: group = %q, want %q", decodeBrightness(c.brightness), got, c.want)
 		}
 	}
 }

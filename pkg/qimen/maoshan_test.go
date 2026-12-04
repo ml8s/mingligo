@@ -6,10 +6,10 @@ import (
 )
 
 func TestMaoShanCatalogAndResolver(t *testing.T) {
-	if DecodeDingjuMethod(DingjuMaoShan) != "maoshan" {
+	if decodeDingjuMethod(DingjuMaoShan) != "maoshan" {
 		t.Fatalf("Mao Shan dingju method = %s", DingjuMaoShan)
 	}
-	got, err := ResolveMethod("hour", "zhuanpan", "maoshan", "")
+	got, err := resolveMethod("hour", "zhuanpan", "maoshan", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,8 +25,8 @@ func TestMaoShanCatalogAndResolver(t *testing.T) {
 		{"hour", "mingfa_feipan", "maoshan"},
 	}
 	for _, item := range invalid {
-		if _, err := ResolveMethod(item[0], item[1], item[2], ""); err == nil {
-			t.Fatalf("ResolveMethod(%+v) should reject", item)
+		if _, err := resolveMethod(item[0], item[1], item[2], ""); err == nil {
+			t.Fatalf("resolveMethod(%+v) should reject", item)
 		}
 	}
 }

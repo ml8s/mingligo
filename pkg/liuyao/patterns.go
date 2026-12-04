@@ -3,6 +3,7 @@ package liuyao
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // Pattern 特殊格局
+
 type Pattern struct {
 	Type     PatternType    `json:"ge_ju_kind"` // 格局类型
 	SubType  PatternSubType `json:"sub_type"`   // 子类型（如真空/假空）
@@ -11,6 +12,7 @@ type Pattern struct {
 }
 
 // jinShenTable 固定进神同五行地支顺行；不用五行生克近似。
+
 var jinShenTable = map[ganzhi.Zhi]ganzhi.Zhi{
 	ganzhi.ZhiHai:  ganzhi.ZhiZi,  // 亥化子：进
 	ganzhi.ZhiYin:  ganzhi.ZhiMao, // 寅化卯：进
@@ -23,6 +25,7 @@ var jinShenTable = map[ganzhi.Zhi]ganzhi.Zhi{
 }
 
 // tuiShenTable 固定退神同五行地支逆行；不用五行生克近似。
+
 var tuiShenTable = map[ganzhi.Zhi]ganzhi.Zhi{
 	ganzhi.ZhiZi:   ganzhi.ZhiHai,  // 子化亥：退
 	ganzhi.ZhiMao:  ganzhi.ZhiYin,  // 卯化寅：退
@@ -35,50 +38,63 @@ var tuiShenTable = map[ganzhi.Zhi]ganzhi.Zhi{
 }
 
 // ComputePatterns 计算所有特殊格局
-func ComputePatterns(p *Chart, yongShen YongShen) []Pattern {
+
+func computePatterns(p Chart, yongShen YongShen) []Pattern {
 	patterns := []Pattern{}
 
 	// 旬空
+
 	patterns = append(patterns, computeXunKong(p, yongShen)...)
 
 	// 月破
+
 	patterns = append(patterns, computeYuePo(p, yongShen)...)
 
 	// 飞伏
+
 	patterns = append(patterns, computeFeiFu(p, yongShen)...)
 
 	// 进退神
+
 	patterns = append(patterns, computeJinTui(p, yongShen)...)
 
 	// 六冲/六合
+
 	patterns = append(patterns, computeChongHe(p, yongShen)...)
 
 	// 反吟/伏吟
+
 	patterns = append(patterns, computeFanFuYin(p, yongShen)...)
 
 	// 随鬼入墓
+
 	patterns = append(patterns, computeSuiGuiRuMu(p, yongShen)...)
 
 	// 独发/独静
+
 	patterns = append(patterns, computeDuFaDuJing(p, yongShen)...)
 
 	// 用神两现
+
 	patterns = append(patterns, computeLiangXian(p, yongShen)...)
 
 	return patterns
 }
 
 // computeXunKong 计算旬空格局
-func computeXunKong(p *Chart, yongShen YongShen) []Pattern {
+
+func computeXunKong(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
 	// 用神爻位
+
 	yongPos := p.findYongShen(yongShen)
 	if yongPos == 0 {
 		return patterns
 	}
 
 	// 检查用神是否旬空
+
 	isXunKong := false
 	for _, z := range p.XunKong {
 		if p.Lines[yongPos-1].Zhi == z {
@@ -123,16 +139,17 @@ func computeXunKong(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // computeYuePo 计算月破格局
-func computeYuePo(p *Chart, yongShen YongShen) []Pattern {
+
+func computeYuePo(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
-	// 用神爻位
 	yongPos := p.findYongShen(yongShen)
 	if yongPos == 0 {
 		return patterns
 	}
 
 	// 检查用神是否月破
+
 	if !p.Lines[yongPos-1].YuePo {
 		return patterns
 	}
@@ -146,6 +163,7 @@ func computeYuePo(p *Chart, yongShen YongShen) []Pattern {
 	}
 
 	// 判断真假破：仅「休囚静爻月破」为真破，其余（旺相动爻/旺相得生/有救应）为假破。
+
 	isTruePo := false
 	subType := "假破"
 	if !isWang && !isDong && !deSheng {
@@ -164,13 +182,14 @@ func computeYuePo(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // computeFeiFu 计算飞伏格局
-func computeFeiFu(p *Chart, yongShen YongShen) []Pattern {
+
+func computeFeiFu(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
-	// 用神爻位
 	yongPos := p.findYongShen(yongShen)
 	if yongPos != 0 {
 		// 用神在本卦，无飞伏
+
 		return patterns
 	}
 
@@ -184,7 +203,7 @@ func computeFeiFu(p *Chart, yongShen YongShen) []Pattern {
 		relation := feiFuRelation(flying.Wuxing, ganzhi.ZhiWuxing(fuZhi))
 		patterns = append(patterns, Pattern{
 			Type:     PatternFeiFu,
-			SubType:  PatternSubType(DecodeFeiFuRelation(relation)),
+			SubType:  PatternSubType(decodeFeiFuRelation(relation)),
 			Position: fuShen.Position,
 			IsTrue:   true,
 		})
@@ -194,21 +213,23 @@ func computeFeiFu(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // computeJinTui 计算进退神
-func computeJinTui(p *Chart, yongShen YongShen) []Pattern {
+
+func computeJinTui(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
-	// 用神爻位
 	yongPos := p.findYongShen(yongShen)
 	if yongPos == 0 {
 		return patterns
 	}
 
 	// 检查是否动爻
+
 	if !p.Lines[yongPos-1].Type.IsChanging() {
 		return patterns
 	}
 
 	// 检查变爻
+
 	if len(p.BianLines) == 0 {
 		return patterns
 	}
@@ -217,6 +238,7 @@ func computeJinTui(p *Chart, yongShen YongShen) []Pattern {
 	benLine := p.Lines[yongPos-1]
 
 	// 进退神只认同一五行地支的顺行 / 逆行；其他变爻不构成候选。
+
 	subType := ""
 	if next, ok := jinShenTable[benLine.Zhi]; ok && next == bianLine.Zhi {
 		subType = "进神"
@@ -237,14 +259,17 @@ func computeJinTui(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // computeChongHe 计算六冲/六合
-func computeChongHe(p *Chart, yongShen YongShen) []Pattern {
+
+func computeChongHe(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
 	// 检查卦体六冲
+
 	isLiuChong := false
 	isLiuHe := false
 
 	// 本卦六冲检查
+
 	if p.BenGua.isLiuChong() {
 		isLiuChong = true
 		patterns = append(patterns, Pattern{
@@ -256,6 +281,7 @@ func computeChongHe(p *Chart, yongShen YongShen) []Pattern {
 	}
 
 	// 本卦六合检查
+
 	if p.BenGua.isLiuHe() {
 		isLiuHe = true
 		patterns = append(patterns, Pattern{
@@ -286,8 +312,10 @@ func computeChongHe(p *Chart, yongShen YongShen) []Pattern {
 	}
 
 	// 冲合不同时出现
+
 	if isLiuChong && isLiuHe {
 		// 冲合并见，按六冲处理
+
 		patterns = patterns[:len(patterns)-1]
 	}
 
@@ -298,7 +326,8 @@ func computeChongHe(p *Chart, yongShen YongShen) []Pattern {
 // 《增删卜易·反伏章》分别论述“内卦反伏”“外卦反伏”“内外反伏”，并以
 // “反吟有冲有克”“伏吟……忧郁呻吟”区分二类：反吟取动爻变支六冲，
 // 伏吟取动爻变支同支。静爻保留本支，不构成动变反伏。
-func computeFanFuYin(p *Chart, yongShen YongShen) []Pattern {
+
+func computeFanFuYin(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
 	if len(p.BianLines) > 0 {
@@ -326,6 +355,7 @@ func computeFanFuYin(p *Chart, yongShen YongShen) []Pattern {
 
 	// 卦变反伏必须以本卦范围内的动爻为准。静爻虽在变卦里保留原支，
 	// 但不能拿来补足内卦、外卦或全卦的范围。
+
 	innerFuYin := fanFuYinScope(p, 0, 3, PatternFuYin)
 	outerFuYin := fanFuYinScope(p, 3, 6, PatternFuYin)
 	innerFanYin := fanFuYinScope(p, 0, 3, PatternFanYin)
@@ -357,7 +387,8 @@ func computeFanFuYin(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // fanFuYinScope 判断一个经卦是否整段发动且统一构成伏吟或反吟。
-func fanFuYinScope(p *Chart, start, end int, kind PatternType) bool {
+
+func fanFuYinScope(p Chart, start, end int, kind PatternType) bool {
 	if len(p.BianLines) == 0 {
 		return false
 	}
@@ -380,10 +411,10 @@ func fanFuYinScope(p *Chart, start, end int, kind PatternType) bool {
 }
 
 // computeSuiGuiRuMu 计算随鬼入墓
-func computeSuiGuiRuMu(p *Chart, yongShen YongShen) []Pattern {
+
+func computeSuiGuiRuMu(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
-	// 用神爻位
 	yongPos := p.findYongShen(yongShen)
 	if yongPos == 0 {
 		return patterns
@@ -406,12 +437,14 @@ func computeSuiGuiRuMu(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // computeDuFaDuJing 计算独发/独静
-func computeDuFaDuJing(p *Chart, yongShen YongShen) []Pattern {
+
+func computeDuFaDuJing(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
 	dongCount := len(p.DongYao)
 
 	// 独发：五静一动
+
 	if dongCount == 1 {
 		patterns = append(patterns, Pattern{
 			Type:     PatternDuFa,
@@ -422,8 +455,10 @@ func computeDuFaDuJing(p *Chart, yongShen YongShen) []Pattern {
 	}
 
 	// 独静：五动一静
+
 	if dongCount == 5 {
 		// 找静爻
+
 		for i := 1; i <= 6; i++ {
 			isDong := false
 			for _, pos := range p.DongYao {
@@ -448,10 +483,12 @@ func computeDuFaDuJing(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // computeLiangXian 计算用神两现
-func computeLiangXian(p *Chart, yongShen YongShen) []Pattern {
+
+func computeLiangXian(p Chart, yongShen YongShen) []Pattern {
 	var patterns []Pattern
 
 	// 统计用神爻数
+
 	count := 0
 	for _, line := range p.Lines {
 		if line.LiuQin == yongShenToLiuQinInternal(yongShen) {
@@ -472,6 +509,7 @@ func computeLiangXian(p *Chart, yongShen YongShen) []Pattern {
 }
 
 // yongShenToLiuQin 将用神类型转换为六亲类型（内部使用）
+
 func yongShenToLiuQinInternal(ys YongShen) LiuQin {
 	switch ys {
 	case YongFumu:

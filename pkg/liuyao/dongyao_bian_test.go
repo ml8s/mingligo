@@ -12,6 +12,7 @@ import (
 //   - 乾为天初爻老阳发动 → 变天风姤（乾宫一世卦）
 //   - 变卦纳甲按卦体上下经卦（天风姤上乾下巽：内卦巽 → 辛丑辛亥辛酉），非按本宫
 //   - 变爻六亲以本卦（主卦）宫五行论：辛丑土 生 乾宫金 → 父母
+
 func TestDongYao_BianGua_Anchors(t *testing.T) {
 	cases := []struct {
 		name     string
@@ -53,6 +54,7 @@ func TestDongYao_BianGua_Anchors(t *testing.T) {
 				t.Errorf("dong_yao = %v, want %v", chart.DongYao, c.wantDong)
 			}
 			// 变卦纳甲 + 六亲（《增删卜易》：变卦纳甲按变卦所属宫，六亲以本卦宫五行论）。
+
 			b0 := chart.BianLines[0]
 			if b0.Gan == 0 || b0.Zhi == 0 {
 				t.Fatal("bian_yao[0] 无纳甲")
@@ -62,8 +64,8 @@ func TestDongYao_BianGua_Anchors(t *testing.T) {
 					t.Errorf("bian_yao[0] 纳甲 = %s%s, want %s%s",
 						ganzhi.GanName(b0.Gan), ganzhi.ZhiName(b0.Zhi), c.bian1Gan, c.bian1Zhi)
 				}
-				if DecodeLiuQin(b0.LiuQin) != c.bian1Qin {
-					t.Errorf("bian_yao[0] 六亲 = %s, want %s（乾金生水→子孙）", DecodeLiuQin(b0.LiuQin), c.bian1Qin)
+				if decodeLiuQin(b0.LiuQin) != c.bian1Qin {
+					t.Errorf("bian_yao[0] 六亲 = %s, want %s（乾金生水→子孙）", decodeLiuQin(b0.LiuQin), c.bian1Qin)
 				}
 			}
 		})
@@ -71,6 +73,7 @@ func TestDongYao_BianGua_Anchors(t *testing.T) {
 }
 
 // 引擎层防御：非法爻数（非 6-9）返回空盘，不产出错卦。
+
 func TestComputeChart_InvalidYaos_EmptyChart(t *testing.T) {
 	stgt := time.Time(time.Date(2024, 2, 2, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)))
 	st := tianwen.ApparentSolarFromCivil(

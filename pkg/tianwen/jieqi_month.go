@@ -8,6 +8,7 @@ import (
 // JieqiMonthWindow is the solar-term month (节气月) containing a civil date.
 // A month starts at a 节 (立春, 惊蛰, ...) and ends at the next 节. Start is
 // inclusive and End is exclusive. Index is 0=寅 .. 11=丑.
+
 type JieqiMonthWindow struct {
 	Index        int
 	Start        Date
@@ -17,9 +18,11 @@ type JieqiMonthWindow struct {
 	BoundaryDay  bool
 }
 
-// JieqiMonthAt resolves the solar-term month containing an absolute instant.
+// JieqiMonth resolves the solar-term month containing an absolute instant.
 // The 节 boundary is compared as an instant; Start/End are local civil dates.
-func JieqiMonthAt(instant time.Time, loc *time.Location) (JieqiMonthWindow, error) {
+
+// JieqiMonth resolves the solar-term month containing an absolute instant.
+func JieqiMonth(instant time.Time, loc *time.Location) (JieqiMonthWindow, error) {
 	if loc == nil {
 		loc = cstLocation
 	}
@@ -41,13 +44,13 @@ func JieqiMonthAt(instant time.Time, loc *time.Location) (JieqiMonthWindow, erro
 	if start < 0 || end < 0 {
 		return JieqiMonthWindow{}, fmt.Errorf("jieqi month: no 节 around %s", instant)
 	}
-	startDate := StandardDateAt(terms[start].At, loc)
+	startDate := StandardDate(terms[start].At, loc)
 	return JieqiMonthWindow{
 		Index:        terms[start].Index / 2,
 		Start:        startDate,
-		End:          StandardDateAt(terms[end].At, loc),
+		End:          StandardDate(terms[end].At, loc),
 		StartInstant: terms[start].At,
 		EndInstant:   terms[end].At,
-		BoundaryDay:  StandardDateAt(instant, loc) == startDate,
+		BoundaryDay:  StandardDate(instant, loc) == startDate,
 	}, nil
 }

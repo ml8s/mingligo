@@ -4,9 +4,13 @@ import (
 	"encoding/json"
 
 	"github.com/google/jsonschema-go/jsonschema"
+	bazicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/bazi"
+	huanglicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/huangli"
+	qimencontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/qimen"
+	tianwencontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/tianwen"
+	ziwicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/ziwei"
 	"github.com/ml8s/mingligo/pkg/bazhai"
 	"github.com/ml8s/mingligo/pkg/bazi"
-	"github.com/ml8s/mingligo/pkg/liuyao"
 	"github.com/ml8s/mingligo/pkg/xuankong"
 	"github.com/ml8s/mingligo/pkg/ziwei"
 )
@@ -32,22 +36,62 @@ var methodSchemaRegistry = []struct {
 	pair schemaPair
 }{
 	{"time_now", schemaPair{inSchema[TimeNowInput], outSchema[TimeNowOutput]}},
-	{"subject_candidates", schemaPair{inSchema[TianwenSubjectCandidatesInput], outSchema[TianwenSubjectCandidatesOutput]}},
+	{"subject_candidates", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return tianwencontract.CandidatesInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return tianwencontract.CandidatesOutputSchema() },
+	}},
 	{"city_info", schemaPair{inSchema[CityInfoInput], outSchema[CityInfoOutput]}},
-	{"huangli_days", schemaPair{inSchema[HuangliDaysInput], outSchema[huangliDaysResult]}},
+	{"huangli_days", schemaPair{inSchema[HuangliDaysInput], outSchema[huanglicontract.DaysOutput]}},
 	{"bazi_chart", schemaPair{inSchema[BaziChartInput], outSchema[bazi.ChartView]}},
 	{"bazi_bond", schemaPair{inSchema[BaziBondInput], outSchema[bazi.BondView]}},
-	{"bazi_liupan", schemaPair{inSchema[BaziLiupanInput], outSchema[BaziLiupanOutput]}},
+	{"bazi_liunian", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiunianInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiunianOutputSchema() },
+	}},
+	{"bazi_liuyue", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiuyueInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiuyueOutputSchema() },
+	}},
+	{"bazi_liuri", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiuriInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiuriOutputSchema() },
+	}},
+	{"bazi_liushi", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiushiInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.LiushiOutputSchema() },
+	}},
+	{"bazi_xiaoyun", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.XiaoyunInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return bazicontract.XiaoyunOutputSchema() },
+	}},
 	{"bazhai_chart", schemaPair{inSchema[BazhaiChartInput], outSchema[bazhai.BaZhaiMingGuaPanView]}},
 	{"bazhai_layout", schemaPair{inSchema[BazhaiLayoutInput], outSchema[bazhai.MenZhuZaoView]}},
 	{"xuankong_chart", schemaPair{inSchema[XuankongChartInput], outSchema[xuankong.ChartView]}},
 	{"xuankong_liunian", schemaPair{inSchema[XuankongLiunianInput], outSchema[XuankongLiuNianSeries]}},
-	{"liuyao_qigua", schemaPair{inSchema[LiuyaoQiguaInput], outSchema[liuyao.QiguaView]}},
-	{"liuyao_chart", schemaPair{inSchema[LiuyaoChartInput], outSchema[LiuyaoChartResultOutput]}},
+	{"liuyao_qigua", schemaPair{qiguaInputSchema, qiguaOutputSchema}},
+	{"liuyao_chart", schemaPair{liuyaoChartInputSchema, liuyaoChartOutputSchema}},
 	{"ziwei_chart", schemaPair{inSchema[ZiweiChartInput], outSchema[ziwei.ChartView]}},
-	{"ziwei_liupan", schemaPair{inSchema[ZiweiLiupanInput], outSchema[ZiweiLiupanOutput]}},
+	{"ziwei_liunian", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiunianInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiunianOutputSchema() },
+	}},
+	{"ziwei_liuyue", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiuyueInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiuyueOutputSchema() },
+	}},
+	{"ziwei_liuri", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiuriInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiuriOutputSchema() },
+	}},
+	{"ziwei_liushi", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiushiInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiushiOutputSchema() },
+	}},
 	{"ziwei_bond", schemaPair{inSchema[ZiweiBondInput], outSchema[ziwei.BondView]}},
-	{"qimen_chart", schemaPair{inSchema[QimenChartInput], qimenChartOutputSchema}},
+	{"qimen_chart", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return qimencontract.ChartInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return qimencontract.ChartOutputSchema() },
+	}},
 }
 
 func MethodSchemas() ([]MethodSchema, error) {

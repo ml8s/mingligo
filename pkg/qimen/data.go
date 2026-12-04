@@ -13,42 +13,55 @@ import (
 )
 
 //go:embed data/gan_interaction.json
+
 var ganInteractionJSON []byte
 
 //go:embed data/jushu.json
+
 var jushuJSON []byte
 
 //go:embed data/men_interaction.json
+
 var menInteractionJSON []byte
 
 //go:embed data/catalog.json
+
 var catalogJSON []byte
 
 //go:embed data/plate.json
+
 var plateJSON []byte
 
 //go:embed data/patterns.json
+
 var patternsJSON []byte
 
 //go:embed data/xing_interaction.json
+
 var xingInteractionJSON []byte
 
 //go:embed data/yingqi.json
+
 var yingqiJSON []byte
 
 //go:embed data/zhirun.json
+
 var zhirunJSON []byte
 
 //go:embed data/maoshan.json
+
 var maoshanJSON []byte
 
 //go:embed data/jinhan.json
+
 var jinhanJSON []byte
 
 //go:embed data/quarter.json
+
 var quarterJSON []byte
 
 //go:embed data/gong_facts.json
+
 var gongFactsJSON []byte
 
 type wuxingRelationEntry struct {
@@ -336,6 +349,7 @@ var (
 )
 
 // Load parses the embedded qimen tables. Idempotent; call from main/TestMain.
+
 func Load() error {
 	loadOnce.Do(func() {
 		if err := ganzhi.Load(); err != nil {
@@ -473,11 +487,11 @@ func loadMenInteractions() error {
 	entries := document.Entries
 	menGongTable = make(map[[2]int]doorEntry, len(entries))
 	for _, entry := range entries {
-		door, err := EncodeDoorIndex(entry.Door)
+		door, err := encodeDoorIndex(entry.Door)
 		if err != nil {
 			return err
 		}
-		palace, err := EncodePalaceIndex(entry.Gong)
+		palace, err := encodePalaceIndex(entry.Gong)
 		if err != nil {
 			return err
 		}
@@ -502,11 +516,11 @@ func loadXingInteractions() error {
 	entries := document.Entries
 	xingGongTable = make(map[[2]int]XingInteraction, len(entries))
 	for _, e := range entries {
-		s, err := EncodeStarIndex(e.Star)
+		s, err := encodeStarIndex(e.Star)
 		if err != nil {
 			return err
 		}
-		p, err := EncodePalaceIndex(e.Gong)
+		p, err := encodePalaceIndex(e.Gong)
 		if err != nil {
 			return err
 		}
@@ -585,16 +599,16 @@ func loadCatalog() error {
 		return fmt.Errorf("load catalog: unsupported day boundary")
 	}
 	qimenDayBoundary = DayBoundaryKind(table.DayBoundary)
-	parsedDefaultScope, err := EncodeScope(table.Default.Scope)
+	parsedDefaultScope, err := encodeScope(table.Default.Scope)
 	if err != nil {
 		return fmt.Errorf("load catalog: default scope: %w", err)
 	}
-	parsedDefaultSchool, err := EncodeSchool(table.Default.School)
+	parsedDefaultSchool, err := encodeSchool(table.Default.School)
 	if err != nil {
 		return fmt.Errorf("load catalog: default school: %w", err)
 	}
 	defaultScope, defaultSchool = parsedDefaultScope, parsedDefaultSchool
-	defaultDingju, err := EncodeDingjuMethod(table.Default.DingjuMethod)
+	defaultDingju, err := encodeDingjuMethod(table.Default.DingjuMethod)
 	if err != nil {
 		return fmt.Errorf("load catalog: default dingju method: %w", err)
 	}
@@ -605,7 +619,7 @@ func loadCatalog() error {
 
 	dingjuMethodNames = make(map[DingjuMethod]string, len(table.DingjuMethods))
 	for _, entry := range table.DingjuMethods {
-		method, err := EncodeDingjuMethod(entry.DingjuMethod)
+		method, err := encodeDingjuMethod(entry.DingjuMethod)
 		if err != nil {
 			return fmt.Errorf("load catalog: %w", err)
 		}
@@ -621,7 +635,7 @@ func loadCatalog() error {
 	}
 	quarterRuleNames = make(map[QuarterRule]string, len(table.QuarterRules))
 	for _, entry := range table.QuarterRules {
-		rule, err := EncodeQuarterRule(entry.QuarterRule)
+		rule, err := encodeQuarterRule(entry.QuarterRule)
 		if err != nil {
 			return fmt.Errorf("load catalog: %w", err)
 		}
@@ -638,14 +652,14 @@ func loadCatalog() error {
 
 	scopeMethods = make(map[Scope]scopeEntry, len(table.Scopes))
 	for _, entry := range table.Scopes {
-		scope, err := EncodeScope(entry.Scope)
+		scope, err := encodeScope(entry.Scope)
 		if err != nil {
 			return fmt.Errorf("load catalog: %w", err)
 		}
 		if _, exists := scopeMethods[scope]; exists {
 			return fmt.Errorf("load catalog: duplicate scope %q", entry.Scope)
 		}
-		if entry.Name == "" || entry.LeadPillar != LeadPillarKind(DecodeScope(scope)) {
+		if entry.Name == "" || entry.LeadPillar != LeadPillarKind(decodeScope(scope)) {
 			return fmt.Errorf("load catalog: invalid scope %q", entry.Scope)
 		}
 		switch entry.MethodSource {
@@ -658,7 +672,7 @@ func loadCatalog() error {
 			MethodSource: MethodSourceKind(entry.MethodSource),
 		}
 		for _, name := range entry.DingjuMethods {
-			method, err := EncodeDingjuMethod(name)
+			method, err := encodeDingjuMethod(name)
 			if err != nil {
 				return fmt.Errorf("load catalog: scope %q: %w", entry.Scope, err)
 			}
@@ -668,7 +682,7 @@ func loadCatalog() error {
 			loaded.DingjuMethods = append(loaded.DingjuMethods, method)
 		}
 		if entry.DefaultDingju != "" {
-			method, err := EncodeDingjuMethod(entry.DefaultDingju)
+			method, err := encodeDingjuMethod(entry.DefaultDingju)
 			if err != nil || !loaded.allowsDingju(method) {
 				return fmt.Errorf("load catalog: scope %q has invalid default dingju method %q", entry.Scope, entry.DefaultDingju)
 			}
@@ -677,7 +691,7 @@ func loadCatalog() error {
 			return fmt.Errorf("load catalog: scope %q lacks a default dingju method", entry.Scope)
 		}
 		for _, name := range entry.QuarterRules {
-			rule, err := EncodeQuarterRule(name)
+			rule, err := encodeQuarterRule(name)
 			if err != nil {
 				return fmt.Errorf("load catalog: scope %q: %w", entry.Scope, err)
 			}
@@ -687,7 +701,7 @@ func loadCatalog() error {
 			loaded.QuarterRules = append(loaded.QuarterRules, rule)
 		}
 		if entry.DefaultQuarterRule != "" {
-			rule, err := EncodeQuarterRule(entry.DefaultQuarterRule)
+			rule, err := encodeQuarterRule(entry.DefaultQuarterRule)
 			if err != nil || !loaded.allowsQuarterRule(rule) {
 				return fmt.Errorf("load catalog: scope %q has invalid default quarter rule %q", entry.Scope, entry.DefaultQuarterRule)
 			}
@@ -702,7 +716,7 @@ func loadCatalog() error {
 			loaded.Features = append(loaded.Features, FeatureKind(feature))
 		}
 		for _, name := range entry.NoDingjuSchools {
-			school, err := EncodeSchool(name)
+			school, err := encodeSchool(name)
 			if err != nil || loaded.allowsNoDingjuSchool(school) {
 				return fmt.Errorf("load catalog: scope %q has invalid no-dingju school %q", entry.Scope, name)
 			}
@@ -718,7 +732,7 @@ func loadCatalog() error {
 
 	schoolMethods = make(map[School]schoolEntry, len(table.Schools))
 	for _, entry := range table.Schools {
-		school, err := EncodeSchool(entry.School)
+		school, err := encodeSchool(entry.School)
 		if err != nil {
 			return fmt.Errorf("load catalog: %w", err)
 		}
@@ -732,21 +746,21 @@ func loadCatalog() error {
 			DoorMode: entry.DoorMode, SpiritFlight: entry.SpiritFlight,
 		}
 		for _, name := range entry.AllowedScopes {
-			allowedScope, err := EncodeScope(name)
+			allowedScope, err := encodeScope(name)
 			if err != nil || loadedSchool.allowsScope(allowedScope) {
 				return fmt.Errorf("load catalog: school %q has invalid scope %q", entry.School, name)
 			}
 			loadedSchool.AllowedScopes = append(loadedSchool.AllowedScopes, allowedScope)
 		}
 		for _, name := range entry.AllowedDingjuMethods {
-			method, err := EncodeDingjuMethod(name)
+			method, err := encodeDingjuMethod(name)
 			if err != nil || loadedSchool.allowsDingju(method) {
 				return fmt.Errorf("load catalog: school %q has invalid dingju method %q", entry.School, name)
 			}
 			loadedSchool.AllowedDingjuMethods = append(loadedSchool.AllowedDingjuMethods, method)
 		}
 		for _, name := range entry.AllowedQuarterRules {
-			rule, err := EncodeQuarterRule(name)
+			rule, err := encodeQuarterRule(name)
 			if err != nil || loadedSchool.allowsQuarterRule(rule) {
 				return fmt.Errorf("load catalog: school %q has invalid quarter rule %q", entry.School, name)
 			}
@@ -788,7 +802,7 @@ func loadCatalog() error {
 		if group.LeadingJu < 1 || group.LeadingJu > 9 || group.Yuan == "" {
 			return fmt.Errorf("load catalog: invalid month group")
 		}
-		yuan, ok := EncodeYuan(group.Yuan)
+		yuan, ok := encodeYuan(group.Yuan)
 		if !ok {
 			return fmt.Errorf("load catalog: invalid month yuan %q", group.Yuan)
 		}
@@ -813,7 +827,7 @@ func loadCatalog() error {
 		if entry.Ju < 1 || entry.Ju > 9 || entry.Yuan == "" {
 			return fmt.Errorf("load catalog: invalid year dingju entry")
 		}
-		yuan, ok := EncodeYuan(entry.Yuan)
+		yuan, ok := encodeYuan(entry.Yuan)
 		if !ok {
 			return fmt.Errorf("load catalog: invalid year yuan %q", entry.Yuan)
 		}
@@ -875,7 +889,7 @@ func loadQuarter() error {
 
 	quarterRules = make(map[QuarterRule]quarterVariant, len(table.Methods))
 	for _, entry := range table.Methods {
-		rule, err := EncodeQuarterRule(entry.Rule)
+		rule, err := encodeQuarterRule(entry.Rule)
 		if err != nil {
 			return fmt.Errorf("load quarter: %w", err)
 		}
@@ -952,7 +966,7 @@ func loadTenMinuteQuarter(entry quarterJSONEntry) error {
 			group.YangJu < 1 || group.YangJu > 9 || group.YinJu < 1 || group.YinJu > 9 {
 			return fmt.Errorf("load quarter: invalid dingju group %+v", group)
 		}
-		yuan, ok := EncodeYuan(group.Yuan)
+		yuan, ok := encodeYuan(group.Yuan)
 		if !ok {
 			return fmt.Errorf("load quarter: invalid yuan %q", group.Yuan)
 		}
@@ -978,23 +992,23 @@ func loadTenMinuteQuarter(entry quarterJSONEntry) error {
 func loadTwelveMinuteQuarter(entry quarterJSONEntry, variant quarterVariant) (quarterVariant, error) {
 	if len(entry.BaseDingjuMethods) != 3 || entry.JuShift == nil ||
 		entry.Minutes != 12 || entry.Count != 10 || entry.LeadPillarMode != "hour" ||
-		entry.BaseScope != DecodeScope(ScopeHour) || entry.BaseSchool != DecodeSchool(SchoolZhuanPan) ||
+		entry.BaseScope != decodeScope(ScopeHour) || entry.BaseSchool != decodeSchool(SchoolZhuanPan) ||
 		len(entry.DunSources) != 2 || len(entry.HourBoundaries) != 2 ||
 		entry.JuShift.Cycle != 9 || entry.JuShift.YangStep != 1 || entry.JuShift.YinStep != -1 {
 		return variant, fmt.Errorf("load quarter: invalid twelve-minute rule")
 	}
-	baseScope, err := EncodeScope(entry.BaseScope)
+	baseScope, err := encodeScope(entry.BaseScope)
 	if err != nil {
 		return variant, fmt.Errorf("load quarter: twelve-minute base scope: %w", err)
 	}
-	baseSchool, err := EncodeSchool(entry.BaseSchool)
+	baseSchool, err := encodeSchool(entry.BaseSchool)
 	if err != nil {
 		return variant, fmt.Errorf("load quarter: twelve-minute base school: %w", err)
 	}
 	variant.BaseScope, variant.BaseSchool = baseScope, baseSchool
 	variant.BaseDingjuMethods = make(map[DingjuMethod]bool, len(entry.BaseDingjuMethods))
 	for _, name := range entry.BaseDingjuMethods {
-		method, err := EncodeDingjuMethod(name)
+		method, err := encodeDingjuMethod(name)
 		if err != nil || variant.BaseDingjuMethods[method] {
 			return variant, fmt.Errorf("load quarter: invalid base dingju method %q", name)
 		}
@@ -1011,7 +1025,7 @@ func loadTwelveMinuteQuarter(entry quarterJSONEntry, variant quarterVariant) (qu
 	variant.DunSources = make(map[DunSource]bool, len(entry.DunSources))
 	defaultDunCount := 0
 	for _, option := range entry.DunSources {
-		ds, ok := EncodeDunSource(option.Source)
+		ds, ok := encodeDunSource(option.Source)
 		if !ok {
 			return variant, fmt.Errorf("load quarter: invalid dun source %q", option.Source)
 		}
@@ -1030,7 +1044,7 @@ func loadTwelveMinuteQuarter(entry quarterJSONEntry, variant quarterVariant) (qu
 	variant.HourBoundaries = make(map[HourBoundary]int, len(entry.HourBoundaries))
 	defaultBoundaryCount := 0
 	for _, option := range entry.HourBoundaries {
-		hb, ok := EncodeHourBoundary(option.Boundary)
+		hb, ok := encodeHourBoundary(option.Boundary)
 		if !ok {
 			return variant, fmt.Errorf("load quarter: invalid hour boundary %q", option.Boundary)
 		}
@@ -1129,7 +1143,7 @@ func loadPlate() error {
 	}
 
 	for i, name := range table.OuterRing {
-		palace, err := EncodePalaceIndex(name)
+		palace, err := encodePalaceIndex(name)
 		if err != nil {
 			return err
 		}
@@ -1143,21 +1157,21 @@ func loadPlate() error {
 		earthGanOrder[i] = gan
 	}
 	for i, name := range table.StarOrder {
-		star, err := EncodeStarIndex(name)
+		star, err := encodeStarIndex(name)
 		if err != nil {
 			return err
 		}
 		starOrder8[i] = star
 	}
 	for i, name := range table.DoorOrder {
-		door, err := EncodeDoorIndex(name)
+		door, err := encodeDoorIndex(name)
 		if err != nil {
 			return err
 		}
 		doorOrder[i] = door
 	}
 	for i, name := range table.MingFaDoorOrder {
-		door, err := EncodeDoorIndex(name)
+		door, err := encodeDoorIndex(name)
 		if err != nil {
 			return fmt.Errorf("load plate: Ming Fa door %q: %w", name, err)
 		}
@@ -1183,7 +1197,7 @@ func loadPlate() error {
 		if name == "太常" {
 			spirit = SpiritTaiChang
 		} else {
-			parsed, err := EncodeSpiritIndex(name)
+			parsed, err := encodeSpiritIndex(name)
 			if err != nil {
 				return fmt.Errorf("load plate: fly spirit %q: %w", name, err)
 			}
@@ -1194,7 +1208,7 @@ func loadPlate() error {
 	}
 	for i, name := range table.MingFaSpiritOrder {
 		var spirit SpiritIndex
-		parsed, err := EncodeSpiritIndex(name)
+		parsed, err := encodeSpiritIndex(name)
 		if err != nil {
 			return fmt.Errorf("load plate: Ming Fa spirit %q: %w", name, err)
 		}
@@ -1203,7 +1217,7 @@ func loadPlate() error {
 		mingfaSpiritNames[int(spirit)] = name
 	}
 	for _, entry := range table.StarWuxing {
-		star, err := EncodeStarIndex(entry.Star)
+		star, err := encodeStarIndex(entry.Star)
 		if err != nil {
 			return err
 		}
@@ -1217,7 +1231,7 @@ func loadPlate() error {
 		starWuxingTable[int(star)-1] = element
 	}
 	for _, entry := range table.DoorWuxing {
-		door, err := EncodeDoorIndex(entry.Door)
+		door, err := encodeDoorIndex(entry.Door)
 		if err != nil {
 			return err
 		}
@@ -1232,7 +1246,7 @@ func loadPlate() error {
 	}
 	wuxingRelations = make(map[WuxingRelation]wuxingRelationEntry, len(table.WuxingRelations))
 	for _, entry := range table.WuxingRelations {
-		rel, ok := EncodeWuxingRelation(entry.Relation)
+		rel, ok := encodeWuxingRelation(entry.Relation)
 		if !ok {
 			return fmt.Errorf("load plate: unknown wuxing relation %q", entry.Relation)
 		}
@@ -1245,7 +1259,7 @@ func loadPlate() error {
 	}
 	riShiRelations = make(map[WuxingRelation]string, len(table.RiShiRelations))
 	for _, entry := range table.RiShiRelations {
-		rel, ok := EncodeWuxingRelation(entry.Relation)
+		rel, ok := encodeWuxingRelation(entry.Relation)
 		if !ok {
 			return fmt.Errorf("load plate: unknown ri-shi relation %q", entry.Relation)
 		}
@@ -1259,7 +1273,7 @@ func loadPlate() error {
 		if err != nil {
 			return err
 		}
-		palace, err := EncodePalaceIndex(palaceName)
+		palace, err := encodePalaceIndex(palaceName)
 		if err != nil {
 			return err
 		}
@@ -1362,22 +1376,22 @@ func loadPlate() error {
 			fuTouYuanTable[zhi] = yuan
 		}
 	}
-	lodgingPalace, err := EncodePalaceIndex(table.TianQin.LodgingGong)
+	lodgingPalace, err := encodePalaceIndex(table.TianQin.LodgingGong)
 	if err != nil {
 		return fmt.Errorf("load plate: tian_qin lodging_gong: %w", err)
 	}
 	if lodgingPalace == GongZhong {
 		return fmt.Errorf("load plate: tian_qin lodging_gong cannot be 中")
 	}
-	homePalace, err := EncodePalaceIndex(table.TianQin.HomeGong)
+	homePalace, err := encodePalaceIndex(table.TianQin.HomeGong)
 	if err != nil {
 		return fmt.Errorf("load plate: tian_qin home_gong: %w", err)
 	}
-	follows, err := EncodeStarIndex(table.TianQin.Follows)
+	follows, err := encodeStarIndex(table.TianQin.Follows)
 	if err != nil {
 		return fmt.Errorf("load plate: tian_qin follows: %w", err)
 	}
-	star, err := EncodeStarIndex(table.TianQin.Star)
+	star, err := encodeStarIndex(table.TianQin.Star)
 	if err != nil {
 		return fmt.Errorf("load plate: tian_qin star: %w", err)
 	}
@@ -1581,7 +1595,7 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 		var dsp DutyStarPosition
 		if rule.DutyStarPosition != "" {
 			var ok bool
-			dsp, ok = EncodeDutyStarPosition(rule.DutyStarPosition)
+			dsp, ok = encodeDutyStarPosition(rule.DutyStarPosition)
 			if !ok {
 				return nil, fmt.Errorf("load patterns: %q has invalid duty star position %q", rule.Name, rule.DutyStarPosition)
 			}
@@ -1638,7 +1652,7 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 				loadedCondition.EarthGan = append(loadedCondition.EarthGan, gan)
 			}
 			for _, name := range condition.Doors {
-				door, err := EncodeDoorIndex(name)
+				door, err := encodeDoorIndex(name)
 				if err != nil {
 					return nil, err
 				}
@@ -1648,7 +1662,7 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 				loadedCondition.Doors = append(loadedCondition.Doors, door)
 			}
 			for _, name := range condition.Spirits {
-				spirit, err := EncodeSpiritIndex(name)
+				spirit, err := encodeSpiritIndex(name)
 				if err != nil {
 					return nil, err
 				}
@@ -1658,7 +1672,7 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 				loadedCondition.Spirits = append(loadedCondition.Spirits, spirit)
 			}
 			for _, name := range condition.Palaces {
-				palace, err := EncodePalaceIndex(name)
+				palace, err := encodePalaceIndex(name)
 				if err != nil {
 					return nil, err
 				}
@@ -1787,7 +1801,7 @@ func loadZhiRun() error {
 		if state.State == "" || state.Name == "" || state.Condition == "" {
 			return fmt.Errorf("load zhirun: incomplete state %+v", state)
 		}
-		zs, ok := EncodeZhiRunState(state.State)
+		zs, ok := encodeZhiRunState(state.State)
 		if !ok {
 			return fmt.Errorf("load zhirun: unknown state %q", state.State)
 		}
@@ -1860,7 +1874,7 @@ func loadJinhan() error {
 	if err := json.Unmarshal(jinhanJSON, &table); err != nil {
 		return err
 	}
-	if table.Method != DecodeSchool(SchoolJinhanYuJing) || dingjuMethodNames[DingjuNone] == "" ||
+	if table.Method != decodeSchool(SchoolJinhanYuJing) || dingjuMethodNames[DingjuNone] == "" ||
 		table.MethodSource == "" || table.DunSource == "" || table.Basis == "" || table.DoorDays != 3 {
 		return fmt.Errorf("load jinhan: invalid rule")
 	}
@@ -1896,7 +1910,7 @@ func loadJinhan() error {
 	}
 	doors := make([]DoorIndex, 0, len(table.DoorOrder))
 	for _, name := range table.DoorOrder {
-		door, err := EncodeDoorIndex(name)
+		door, err := encodeDoorIndex(name)
 		if err != nil || door == DoorZhong {
 			return fmt.Errorf("load jinhan: invalid door %q", name)
 		}
@@ -1920,7 +1934,7 @@ func loadJinhan() error {
 			if err != nil {
 				return fmt.Errorf("load jinhan: invalid day spirit %s/%s", ganName, branchName)
 			}
-			spirit, err := EncodeJinhanSpirit(spiritName)
+			spirit, err := encodeJinhanSpirit(spiritName)
 			if err != nil {
 				return fmt.Errorf("load jinhan: %w", err)
 			}
@@ -1951,7 +1965,7 @@ func parseJinhanPalaces(names []string, want int) ([]GongIndex, error) {
 	result := make([]GongIndex, 0, len(names))
 	seen := make(map[GongIndex]bool, len(names))
 	for _, name := range names {
-		palace, err := EncodePalaceIndex(name)
+		palace, err := encodePalaceIndex(name)
 		if err != nil {
 			return nil, err
 		}
@@ -2002,7 +2016,7 @@ func loadGongFacts() error {
 		return fmt.Errorf("load gong facts: invalid table sizes %d/%d/%d", len(table.Gong), len(table.Men), len(table.Xing))
 	}
 	for _, e := range table.Gong {
-		g, err := EncodePalaceIndex(e.Gong)
+		g, err := encodePalaceIndex(e.Gong)
 		if err != nil {
 			return fmt.Errorf("load gong facts: %w", err)
 		}
@@ -2015,14 +2029,14 @@ func loadGongFacts() error {
 		}
 	}
 	for _, e := range table.Men {
-		d, err := EncodeDoorIndex(e.Men + "门")
+		d, err := encodeDoorIndex(e.Men + "门")
 		if err != nil {
 			return fmt.Errorf("load gong facts: %w", err)
 		}
 		doorJiXiongTable[d] = jiXiongFact{JiXiong: e.JiXiong, YingShi: e.YingShi}
 	}
 	for _, e := range table.Xing {
-		s, err := EncodeStarIndex(e.Xing)
+		s, err := encodeStarIndex(e.Xing)
 		if err != nil {
 			return fmt.Errorf("load gong facts: %w", err)
 		}

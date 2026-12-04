@@ -33,13 +33,13 @@ func TestLiuNian_DaYunInteraction(t *testing.T) {
 	}
 
 	// 2026: 虚岁 = 2026-1984+1 = 43 → step3 庚午(36-45)
-	liuNianTime1, err := ResolveLiuNianTime(tianwen.NewDate(2026, 6, 15))
+	liuNianTime1, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2026: %v", err)
 	}
-	ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime1)
+	ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime1)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2026: %v", err)
+		t.Fatalf("computeLiuNian 2026: %v", err)
 	}
 	if len(ln.DaYunInteractions) < 1 {
 		t.Fatal("DaYunInteractions should have 1 entry for 2026 (庚午运)")
@@ -49,13 +49,13 @@ func TestLiuNian_DaYunInteraction(t *testing.T) {
 	}
 
 	// 1999: 1984-02-15 起运 1990-08-04 → step0 丁卯(1990-2000) 覆盖 1999
-	liuNianTime2, err := ResolveLiuNianTime(tianwen.NewDate(1999, 6, 15))
+	liuNianTime2, err := resolveLiuNianTimeForDate(tianwen.NewDate(1999, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 1999: %v", err)
 	}
-	ln99, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime2)
+	ln99, err := computeLiuNianFromTime(chart.Core(), liuNianTime2)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 1999: %v", err)
+		t.Fatalf("computeLiuNian 1999: %v", err)
 	}
 	if len(ln99.DaYunInteractions) < 1 {
 		t.Fatal("DaYunInteractions should have 1 entry for 1999 (丁卯运)")
@@ -65,13 +65,13 @@ func TestLiuNian_DaYunInteraction(t *testing.T) {
 	}
 
 	// 1985: 虚岁 2，未起运 → 空
-	liuNianTime3, err := ResolveLiuNianTime(tianwen.NewDate(1985, 6, 15))
+	liuNianTime3, err := resolveLiuNianTimeForDate(tianwen.NewDate(1985, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 1985: %v", err)
 	}
-	ln85, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime3)
+	ln85, err := computeLiuNianFromTime(chart.Core(), liuNianTime3)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 1985: %v", err)
+		t.Fatalf("computeLiuNian 1985: %v", err)
 	}
 	if len(ln85.DaYunInteractions) != 0 {
 		t.Errorf("1985 未起运: DaYunInteractions = %v, want empty", ln85.DaYunInteractions)
@@ -145,13 +145,13 @@ func TestLiuNian_DaYunInteraction_NegativeIndex(t *testing.T) {
 		t.Fatal("DaYun is nil")
 	}
 
-	liuNianTime4, err := ResolveLiuNianTime(tianwen.NewDate(2023, 6, 15))
+	liuNianTime4, err := resolveLiuNianTimeForDate(tianwen.NewDate(2023, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2023: %v", err)
 	}
-	ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime4)
+	ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime4)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2023: %v", err)
+		t.Fatalf("computeLiuNian 2023: %v", err)
 	}
 
 	if len(ln.DaYunInteractions) != 0 {
@@ -168,16 +168,16 @@ func TestLiuNian_ShenSha(t *testing.T) {
 	)
 	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
 
-	liuNianTime5, err := ResolveLiuNianTime(tianwen.NewDate(2026, 6, 15))
+	liuNianTime5, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2026: %v", err)
 	}
-	ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime5)
+	ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime5)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2026: %v", err)
+		t.Fatalf("computeLiuNian 2026: %v", err)
 	} // 丙午年
 	if err != nil {
-		t.Fatalf("ComputeLiuNian(2026): %v", err)
+		t.Fatalf("computeLiuNian(2026): %v", err)
 	}
 
 	// 2026 丙午年对 1984 甲子命：值年煞——吊客（太岁后二位为辰，时支辰临命；丧门前二位为申，本造无申）、大耗（午对冲子，年/日支子临命）
@@ -196,13 +196,13 @@ func TestLiuNian_ShenSha(t *testing.T) {
 	}
 
 	// 2025 乙巳年：己为阴干无经典羊刃；年支子见巳 → 劫煞。
-	liuNianTime6, err := ResolveLiuNianTime(tianwen.NewDate(2025, 6, 15))
+	liuNianTime6, err := resolveLiuNianTimeForDate(tianwen.NewDate(2025, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2025: %v", err)
 	}
-	ln2025, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime6)
+	ln2025, err := computeLiuNianFromTime(chart.Core(), liuNianTime6)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2025: %v", err)
+		t.Fatalf("computeLiuNian 2025: %v", err)
 	}
 	names := map[ShenShaName]bool{}
 	for _, s := range ln2025.ShenSha {
@@ -231,13 +231,13 @@ func TestLiuNian_FuYinFanYin_Exists(t *testing.T) {
 	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
 
 	// 甲子日 → 2044 甲子年 should have 伏吟 on 日柱
-	liuNianTime7, err := ResolveLiuNianTime(tianwen.NewDate(2044, 6, 15))
+	liuNianTime7, err := resolveLiuNianTimeForDate(tianwen.NewDate(2044, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2044: %v", err)
 	}
-	ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime7)
+	ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime7)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2044: %v", err)
+		t.Fatalf("computeLiuNian 2044: %v", err)
 	}
 
 	if len(ln.FuYinFanYin) > 0 {
@@ -255,16 +255,16 @@ func TestLiuNian_FuYinFanYin_Nil(t *testing.T) {
 	)
 	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
 
-	liuNianTime8, err := ResolveLiuNianTime(tianwen.NewDate(2026, 6, 15))
+	liuNianTime8, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2026: %v", err)
 	}
-	ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime8)
+	ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime8)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2026: %v", err)
+		t.Fatalf("computeLiuNian 2026: %v", err)
 	} // 丙午, no relation to 甲子
 	if err != nil {
-		t.Fatalf("ComputeLiuNian(2026): %v", err)
+		t.Fatalf("computeLiuNian(2026): %v", err)
 	}
 
 	if ln.FuYinFanYin == nil {
@@ -281,13 +281,13 @@ func TestLiuNian_YearFields(t *testing.T) {
 	)
 	chart := computeChartFromTimes(stgt, st, ganzhi.Male)
 
-	liuNianTime9, err := ResolveLiuNianTime(tianwen.NewDate(2026, 6, 15))
+	liuNianTime9, err := resolveLiuNianTimeForDate(tianwen.NewDate(2026, 6, 15))
 	if err != nil {
 		t.Fatalf("resolve liunian time 2026: %v", err)
 	}
-	ln, err := ComputeLiuNianAtTime(chart.Core(), liuNianTime9)
+	ln, err := computeLiuNianFromTime(chart.Core(), liuNianTime9)
 	if err != nil {
-		t.Fatalf("ComputeLiuNian 2026: %v", err)
+		t.Fatalf("computeLiuNian 2026: %v", err)
 	}
 
 	if ln.Year != 2026 {

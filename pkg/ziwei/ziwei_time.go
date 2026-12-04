@@ -10,6 +10,7 @@ import (
 
 // LiuNianTime is the resolved lunar-year period for 流年. Start is the civil
 // date of 正月初一; End is the next lunar year's 正月初一 (exclusive).
+
 type LiuNianTime struct {
 	LunarYear   int          `json:"lunar_year"`
 	Start       tianwen.Date `json:"start"`
@@ -19,6 +20,7 @@ type LiuNianTime struct {
 
 // LiuYueTime is the resolved lunar-month period for 流月. It keeps the target
 // lunar date because the flow-month projection distinguishes month halves.
+
 type LiuYueTime struct {
 	Date        tianwen.Date      `json:"date"`
 	Lunar       tianwen.LunarDate `json:"lunar"`
@@ -29,6 +31,7 @@ type LiuYueTime struct {
 
 // LiuRiTime is the resolved lunar day for 流日. Date is the selector date for
 // the chosen basis; StandardDate is echoed projection.
+
 type LiuRiTime struct {
 	Standard     time.Time         `json:"-"`
 	Location     *time.Location    `json:"-"`
@@ -39,7 +42,8 @@ type LiuRiTime struct {
 
 // ResolveLiuNianTime resolves the lunar year containing date. The 正月初一
 // boundary date belongs to the new year.
-func ResolveLiuNianTimeWith(p tianwen.LunarProjector, date tianwen.Date) (LiuNianTime, error) {
+
+func resolveLiuNianTimeForDate(p tianwen.LunarProjector, date tianwen.Date) (LiuNianTime, error) {
 	if err := date.Validate(); err != nil {
 		return LiuNianTime{}, err
 	}
@@ -62,13 +66,15 @@ func ResolveLiuNianTimeWith(p tianwen.LunarProjector, date tianwen.Date) (LiuNia
 
 // NextLiuNianTimeWith returns the next lunar year's resolved period using an
 // explicit projector.
-func NextLiuNianTimeWith(p tianwen.LunarProjector, t LiuNianTime) (LiuNianTime, error) {
-	return ResolveLiuNianTimeWith(p, t.End)
+
+func nextLiuNianTimeWith(p tianwen.LunarProjector, t LiuNianTime) (LiuNianTime, error) {
+	return resolveLiuNianTimeForDate(p, t.End)
 }
 
 // ResolveLiuYueTime resolves the lunar month containing date. The lunar month
 // start date belongs to the new month.
-func ResolveLiuYueTimeWith(p tianwen.LunarProjector, date tianwen.Date) (LiuYueTime, error) {
+
+func resolveLiuYueTimeForDate(p tianwen.LunarProjector, date tianwen.Date) (LiuYueTime, error) {
 	if err := date.Validate(); err != nil {
 		return LiuYueTime{}, err
 	}
@@ -107,7 +113,8 @@ func resolveLiuYueTimeWith(p tianwen.LunarProjector, lunar tianwen.LunarDate) (L
 
 // NextLiuYueTime returns the next lunar month's resolved period. The target
 // day is preserved and clamped to the next month's length.
-func NextLiuYueTimeWith(p tianwen.LunarProjector, t LiuYueTime) (LiuYueTime, error) {
+
+func nextLiuYueTimeWith(p tianwen.LunarProjector, t LiuYueTime) (LiuYueTime, error) {
 	next, err := p.NextLunarMonth(t.Lunar.Year, t.Lunar.Month, t.Lunar.Leap)
 	if err != nil {
 		return LiuYueTime{}, err
@@ -134,8 +141,9 @@ func NextLiuYueTimeWith(p tianwen.LunarProjector, t LiuYueTime) (LiuYueTime, err
 	return resolved, nil
 }
 
-// ResolveLiuRiTime resolves the lunar day containing date.
-func ResolveLiuRiTimeWith(p tianwen.LunarProjector, date tianwen.Date) (LiuRiTime, error) {
+// resolveLiuRiTime resolves the lunar day containing date.
+
+func resolveLiuRiTimeForDate(p tianwen.LunarProjector, date tianwen.Date) (LiuRiTime, error) {
 	if err := date.Validate(); err != nil {
 		return LiuRiTime{}, err
 	}
@@ -146,13 +154,13 @@ func ResolveLiuRiTimeWith(p tianwen.LunarProjector, date tianwen.Date) (LiuRiTim
 	}, nil
 }
 
-// ResolveLiuRiTimeAtWith resolves the lunar day for a standard time using an
-// explicit projector.
-func ResolveLiuRiTimeAtWith(p tianwen.LunarProjector, standard time.Time, loc *time.Location) (LiuRiTime, error) {
+// resolveLiuRiTime resolves the lunar day for a standard time using an
+
+func resolveLiuRiTime(p tianwen.LunarProjector, standard time.Time, loc *time.Location) (LiuRiTime, error) {
 	if loc == nil {
 		loc = time.UTC
 	}
-	standardDate := tianwen.StandardDateAt(standard, loc)
+	standardDate := tianwen.StandardDate(standard, loc)
 	selectorDate := p.SelectorDate(standard)
 	return LiuRiTime{
 		Standard:     standard,
@@ -165,12 +173,13 @@ func ResolveLiuRiTimeAtWith(p tianwen.LunarProjector, standard time.Time, loc *t
 
 // NextLiuRiTime returns the next civil day's lunar date. Converting through
 // the civil date handles 29/30-day months and leap months.
-func NextLiuRiTimeWith(p tianwen.LunarProjector, t LiuRiTime) (LiuRiTime, error) {
+
+func nextLiuRiTimeWith(p tianwen.LunarProjector, t LiuRiTime) (LiuRiTime, error) {
 	if !t.Standard.IsZero() {
 		if t.Location == nil {
 			return LiuRiTime{}, fmt.Errorf("liuri: location is required for series")
 		}
-		return ResolveLiuRiTimeAtWith(p, t.Standard.Add(24*time.Hour), t.Location)
+		return resolveLiuRiTime(p, t.Standard.Add(24*time.Hour), t.Location)
 	}
 	if _, err := p.ValidateLunarDate(t.Lunar); err != nil {
 		return LiuRiTime{}, err
@@ -180,7 +189,7 @@ func NextLiuRiTimeWith(p tianwen.LunarProjector, t LiuRiTime) (LiuRiTime, error)
 		return LiuRiTime{}, err
 	}
 	nextDate = nextDate.AddDays(1)
-	return ResolveLiuRiTimeWith(p, nextDate)
+	return resolveLiuRiTimeForDate(p, nextDate)
 }
 
 func lunarDayDateWith(p tianwen.LunarProjector, year, month, day int, leap bool) (tianwen.Date, error) {
@@ -197,6 +206,7 @@ func lunarDayDateWith(p tianwen.LunarProjector, year, month, day int, leap bool)
 
 // LiuShiTime is the resolved hour-level time for 流时. Standard, Location and
 // Longitude are retained so the series can advance one 时辰 at a time.
+
 type LiuShiTime struct {
 	Standard     time.Time         `json:"-"`
 	Location     *time.Location    `json:"-"`
@@ -206,8 +216,9 @@ type LiuShiTime struct {
 	Shichen      ganzhi.Zhi        `json:"shichen"`
 }
 
-// ResolveLiuShiTime derives the lunar day and LAST shichen from a standard time.
-func ResolveLiuShiTimeWith(p tianwen.LunarProjector, standard time.Time, loc *time.Location, longitude float64) (LiuShiTime, error) {
+// resolveLiuShiTime derives the lunar day and LAST shichen from a standard time.
+
+func resolveLiuShiTime(p tianwen.LunarProjector, standard time.Time, loc *time.Location, longitude float64) (LiuShiTime, error) {
 	if longitude < -180 || longitude > 180 {
 		return LiuShiTime{}, fmt.Errorf("liushi: longitude must be within [-180,180], got %v", longitude)
 	}
@@ -219,14 +230,15 @@ func ResolveLiuShiTimeWith(p tianwen.LunarProjector, standard time.Time, loc *ti
 		Standard:     standard,
 		Location:     loc,
 		Longitude:    longitude,
-		StandardDate: tianwen.StandardDateAt(standard, loc),
-		Lunar:        p.LunarAt(standard),
+		StandardDate: tianwen.StandardDate(standard, loc),
+		Lunar:        p.Lunar(standard),
 		Shichen:      shichen,
 	}, nil
 }
 
 // NextLiuShiTime advances one apparent-solar 时辰.
-func NextLiuShiTimeWith(p tianwen.LunarProjector, t LiuShiTime) (LiuShiTime, error) {
+
+func nextLiuShiTimeWith(p tianwen.LunarProjector, t LiuShiTime) (LiuShiTime, error) {
 	if t.Location == nil {
 		return LiuShiTime{}, fmt.Errorf("liushi: location is required for series")
 	}
@@ -234,11 +246,12 @@ func NextLiuShiTimeWith(p tianwen.LunarProjector, t LiuShiTime) (LiuShiTime, err
 	if err != nil {
 		return LiuShiTime{}, fmt.Errorf("liushi: %w", err)
 	}
-	return ResolveLiuShiTimeWith(p, next, t.Location, t.Longitude)
+	return resolveLiuShiTime(p, next, t.Location, t.Longitude)
 }
 
-// ComputeLiuShiAtTimeWith projects a resolved flow-hour time using an explicit
+// ComputeLiuShiFromTimeWith projects a resolved flow-hour time using an explicit
 // projector.
-func ComputeLiuShiAtTimeWith(ctx FlowContext, t LiuShiTime, p tianwen.LunarProjector) (LiuShi, error) {
-	return ComputeLiuShiWith(ctx, t.Lunar, t.Shichen, p)
+
+func computeLiuShiFromTimeWith(ctx FlowContext, t LiuShiTime, p tianwen.LunarProjector) (LiuShi, error) {
+	return computeLiuShiWith(ctx, t.Lunar, t.Shichen, p)
 }

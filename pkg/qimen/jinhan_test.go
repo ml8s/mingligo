@@ -11,7 +11,7 @@ import (
 )
 
 func TestJinhanCatalogAndResolver(t *testing.T) {
-	got, err := ResolveMethod("day", "jinhan_yujing", "", "")
+	got, err := resolveMethod("day", "jinhan_yujing", "", "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -29,8 +29,8 @@ func TestJinhanCatalogAndResolver(t *testing.T) {
 		{"day", "jinhan_yujing", "none"},
 	}
 	for _, item := range invalid {
-		if _, err := ResolveMethod(item[0], item[1], item[2], ""); err == nil {
-			t.Fatalf("ResolveMethod(%+v) should reject", item)
+		if _, err := resolveMethod(item[0], item[1], item[2], ""); err == nil {
+			t.Fatalf("resolveMethod(%+v) should reject", item)
 		}
 	}
 

@@ -7,6 +7,7 @@ import (
 
 // JinhanChartMethod projects the closed method and the domain rules that are
 // specific to the Golden Mirror daily chart.
+
 type JinhanChartMethod struct {
 	Scope        Scope        `json:"scope"`
 	School       School       `json:"school"`
@@ -25,6 +26,7 @@ type JinhanChartMethod struct {
 
 // JinhanPalace is one Golden Mirror palace. It deliberately does not reuse the
 // standard three-odd/six-instrument palace fields.
+
 type JinhanPalace struct {
 	Gong       PalaceIdentity `json:"gong"`
 	Xing       string         `json:"xing"`
@@ -34,6 +36,7 @@ type JinhanPalace struct {
 
 // JinhanDaySpirit maps one branch to the twelve-spirit table selected by the
 // current day stem.
+
 type JinhanDaySpirit struct {
 	Zhi        ganzhi.Zhi   `json:"zhi"`
 	Shen       string       `json:"shen"`
@@ -41,6 +44,7 @@ type JinhanDaySpirit struct {
 }
 
 // JinhanBoard is the complete Golden Mirror daily plate.
+
 type JinhanBoard struct {
 	YinDun     bool                `json:"yin_dun"`
 	RiGan      ganzhi.Gan          `json:"ri_gan"`
@@ -50,6 +54,7 @@ type JinhanBoard struct {
 }
 
 // JinhanChart is the public result of qimen.chart for school=jinhan_yujing.
+
 type JinhanChart struct {
 	Method JinhanChartMethod `json:"method"`
 	Board  JinhanBoard       `json:"pan"`
@@ -58,6 +63,7 @@ type JinhanChart struct {
 // computeJinhanChart computes the Golden Mirror daily chart from civil time
 // (节气判定) and true solar time (日柱). The method dimensions are closed by
 // the catalog and do not need a dingju selection.
+
 func computeJinhanChart(gt time.Time, st time.Time) JinhanChart {
 	bz, termTime, _ := chartInputs(gt, st)
 	term := currentSolarTermInfo(termTime)
@@ -119,7 +125,7 @@ func withJinhanDoors(plate JinhanBoard, dayZhu ganzhi.Zhu, yinDun bool) JinhanBo
 	sequence := rotatePalaces(ring, start)
 	for i, door := range jinhanDoorOrder {
 		palace := sequence[i]
-		plate.GongWei[int(palace)-1].Men = DecodeDoorIndex(door)
+		plate.GongWei[int(palace)-1].Men = decodeDoorIndex(door)
 		plate.GongWei[int(palace)-1].MenPresent = true
 	}
 	return plate
@@ -130,7 +136,7 @@ func withJinhanDaySpirits(plate JinhanBoard, dayZhu ganzhi.Zhu) JinhanBoard {
 	for branch := ganzhi.ZhiZi; branch <= ganzhi.ZhiHai; branch++ {
 		symbol := spirits[int(branch)-1]
 		plate.DaySpirits[int(branch)-1] = JinhanDaySpirit{
-			Zhi: branch, Shen: DecodeJinhanSpirit(symbol), ShenSymbol: symbol,
+			Zhi: branch, Shen: decodeJinhanSpirit(symbol), ShenSymbol: symbol,
 		}
 	}
 	return plate

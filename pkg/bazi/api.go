@@ -27,8 +27,8 @@ func computeChartFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) Cha
 	return ComputeChartFromCore(computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender))
 }
 
-// ComputeChartAt is the standard-time entry for new callers.
-func ComputeChartAt(
+// ComputeChart is the standard-time entry for new callers.
+func ComputeChart(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
@@ -37,8 +37,8 @@ func ComputeChartAt(
 	return computeChartFromTimes(standard, solar, gender)
 }
 
-// ComputeCoreAt is the standard-time entry for derived-method callers.
-func ComputeCoreAt(
+// ComputeCore is the standard-time entry for derived-method callers.
+func ComputeCore(
 	standard time.Time,
 	longitude float64,
 	gender ganzhi.Gender,
@@ -55,7 +55,7 @@ func computeCoreFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) Core
 // ComputeChartFromCore fills the complete chart from a narrow natal core.
 func ComputeChartFromCore(core Core) Chart {
 	bz := core.ToBazi()
-	analysis := AnalyzePillars(bz, core.Gender)
+	analysis := analyzePillars(bz, core.Gender)
 	chart := assembleChart(core, bz, analysis)
 	chart = withDaYunRoots(chart, bz)
 	chart = withChartExtra(chart, core)
@@ -75,12 +75,12 @@ func withChartExtra(chart Chart, core Core) Chart {
 
 // applyInteractions derives the complete stem/branch interaction groups.
 func withInteractions(chart Chart, bz ganzhi.Bazi) Chart {
-	detection := DetectRelations(bz)
+	detection := detectRelations(bz)
 	chart.GuanXi = buildNatalRelationsFromDetection(bz, detection)
 	return chart
 }
 
-// applyYongshenEvidence derives FuYi/TiaoHou candidates and GeJu structure.
+// applyYongshenEvidence derives fuYi/TiaoHou candidates and GeJu structure.
 func withYongshenEvidence(chart Chart, core Core, analysis PillarAnalysis) Chart {
 	chart.FuYi, chart.TiaoHou, chart.GeJu = computeYongShenEvidenceFromAnalysis(core, analysis, chart.GuanXi)
 	chart.ShenShaSchool = ShenShaSchool{
@@ -122,12 +122,12 @@ func withDaYunRoots(chart Chart, bz ganzhi.Bazi) Chart {
 	return chart
 }
 
-// ComputeLiuNianAtTime computes the year pillar from a resolved 立春 year.
+// computeLiuNianFromTime computes the year pillar from a resolved 立春 year.
 // ComputeLiuNianAt computes the flow year directly from a standard time. It
 // resolves the 立春 year boundary internally and fills the NianJie location
 // facts, so callers only pass the standard time.
 func ComputeLiuNianAt(core Core, standard time.Time, loc *time.Location) (*LiuNian, error) {
-	t, err := ResolveLiuNianTimeAt(standard, loc)
+	t, err := resolveLiuNianTime(standard, loc)
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuNian: resolve: %w", err)
 	}
@@ -141,7 +141,7 @@ func ComputeLiuNianAt(core Core, standard time.Time, loc *time.Location) (*LiuNi
 	}
 	result.NianJie = LiuNianJie{
 		StandardTime: standard.In(loc).Format(time.RFC3339Nano),
-		StartDate:    tianwen.StandardDateAt(standard, loc).String(),
+		StartDate:    tianwen.StandardDate(standard, loc).String(),
 		LichunYear:   t.LichunYear,
 		LichunStart:  t.Start.String(),
 		LichunEnd:    t.End.String(),
@@ -150,19 +150,35 @@ func ComputeLiuNianAt(core Core, standard time.Time, loc *time.Location) (*LiuNi
 	return result, nil
 }
 
-func ComputeLiuNianAtTime(core Core, t LiuNianTime) (*LiuNian, error) {
+func computeLiuNianFromTime(core Core, t LiuNianTime) (*LiuNian, error) {
+	loc := t.Location
+	if loc == nil {
+		loc = time.UTC
+	}
 	cd := dayunStepForYear(core.DaYun, core.BirthYear, t.LichunYear)
-	return computeLiuNian(core.ToBazi(), t, cd)
+	result, err := computeLiuNian(core.ToBazi(), t, cd)
+	if err != nil {
+		return nil, err
+	}
+	result.NianJie = LiuNianJie{
+		StandardTime: t.Standard.In(loc).Format(time.RFC3339Nano),
+		StartDate:    tianwen.StandardDate(t.Standard, loc).String(),
+		LichunYear:   t.LichunYear,
+		LichunStart:  t.Start.String(),
+		LichunEnd:    t.End.String(),
+		BoundaryDay:  t.BoundaryDay,
+	}
+	return result, nil
 }
 
 // ComputeLiuYueAt computes the flow month directly from a standard time. It
 // resolves the solar-term boundary internally and fills the JieQi facts.
 func ComputeLiuYueAt(core Core, standard time.Time, loc *time.Location) (*LiuYue, error) {
-	t, err := ResolveLiuYueTimeAt(standard, loc)
+	t, err := resolveLiuYueTime(standard, loc)
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuYue: resolve: %w", err)
 	}
-	nianForRefs, err := ResolveLiuNianTimeAt(standard, loc)
+	nianForRefs, err := resolveLiuNianTime(standard, loc)
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuYue: refs nian: %w", err)
 	}
@@ -188,9 +204,13 @@ func ComputeLiuYueAt(core Core, standard time.Time, loc *time.Location) (*LiuYue
 	return result, nil
 }
 
-// ComputeLiuYueAtTime computes the month pillar from a resolved solar-term month.
-func ComputeLiuYueAtTime(core Core, t LiuYueTime) (*LiuYue, error) {
-	nianForRefs, err := ResolveLiuNianTime(tianwen.NewDate(t.LichunYear, 6, 15))
+// computeLiuYueFromTime computes the month pillar from a resolved solar-term month.
+func computeLiuYueFromTime(core Core, t LiuYueTime) (*LiuYue, error) {
+	loc := t.Location
+	if loc == nil {
+		loc = time.UTC
+	}
+	nianForRefs, err := resolveLiuNianTimeForDate(tianwen.NewDate(t.LichunYear, 6, 15))
 	if err != nil {
 		return nil, err
 	}
@@ -199,19 +219,30 @@ func ComputeLiuYueAtTime(core Core, t LiuYueTime) (*LiuYue, error) {
 	if err != nil {
 		return nil, err
 	}
-	return computeLiuYue(core.ToBazi(), t, refs)
+	result, err := computeLiuYue(core.ToBazi(), t, refs)
+	if err != nil {
+		return nil, err
+	}
+	result.JieQi = LiuYueJieQi{
+		StandardTime: t.Standard.In(loc).Format(time.RFC3339Nano),
+		StartDate:    tianwen.StandardDate(t.Standard, loc).String(),
+		JieqiStart:   t.Start.String(),
+		JieqiEnd:     t.End.String(),
+		BoundaryDay:  t.BoundaryDay,
+	}
+	return result, nil
 }
 
 // ComputeLiuRiAt computes the flow day directly from a standard time. It
 // resolves the true-solar day boundary internally and fills the RiJie location
 // facts, so callers only pass the standard time.
 func ComputeLiuRiAt(core Core, standard time.Time, loc *time.Location, longitude float64) (*LiuRi, error) {
-	t, err := ResolveLiuRiTimeAt(standard, loc, longitude)
+	t, err := resolveLiuRiTime(standard, loc, longitude)
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuRi: resolve: %w", err)
 	}
 	// 流日的流年/大运按该日所属的立春年取，而不是公历年。
-	nianTime, err := ResolveLiuNianTime(t.Date)
+	nianTime, err := resolveLiuNianTimeForDate(t.Date)
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuRi: liunian time: %w", err)
 	}
@@ -233,13 +264,60 @@ func ComputeLiuRiAt(core Core, standard time.Time, loc *time.Location, longitude
 	return result, nil
 }
 
+func computeLiuRiFromStandard(core Core, standard time.Time, loc *time.Location, longitude float64) (*LiuRi, error) {
+	t, err := resolveLiuRiTime(standard, loc, longitude)
+	if err != nil {
+		return nil, fmt.Errorf("computeLiuRi: resolve: %w", err)
+	}
+	nianTime, err := resolveLiuNianTimeForDate(t.Date)
+	if err != nil {
+		return nil, fmt.Errorf("computeLiuRi: liunian time: %w", err)
+	}
+	dayForRefs := tianwen.RiZhu(t.Date.Time())
+	refs, err := resolveFlowRefs(core, nianTime, ganzhi.Zhu{Gan: dayForRefs.Gan, Zhi: dayForRefs.Zhi})
+	if err != nil {
+		return nil, err
+	}
+	result, err := computeLiuRi(core.ToBazi(), t, refs.dayun, refs.liunian)
+	if err != nil {
+		return nil, err
+	}
+	loc2 := t.Location
+	if loc2 == nil {
+		loc2 = time.UTC
+	}
+	result.RiJie = LiuRiJie{
+		StandardTime: t.Standard.In(loc2).Format(time.RFC3339Nano),
+		StandardDate: t.StandardDate.String(),
+	}
+	return result, nil
+}
+
+func computeLiuShiFromStandard(core Core, standard time.Time, loc *time.Location, longitude float64) (*LiuShi, error) {
+	t, err := resolveLiuShiTime(standard, loc, longitude)
+	if err != nil {
+		return nil, fmt.Errorf("computeLiuShi: resolve: %w", err)
+	}
+	refs, err := liuShiRefs(core, t)
+	if err != nil {
+		return nil, fmt.Errorf("computeLiuShi: refs: %w", err)
+	}
+	result := computeLiuShi(core.ToBazi(), t, refs)
+	result.ShiChen = LiuShiChen{
+		StandardTime: t.Standard.In(loc).Format(time.RFC3339Nano),
+		StandardDate: t.StandardDate.String(),
+		Shichen:      ganzhi.ZhiName(t.Shichen),
+	}
+	return result, nil
+}
+
 func liuRiDayunLiunian(core Core, nianTime LiuNianTime) (*ganzhi.Zhu, *ganzhi.Zhu, error) {
 	ds := dayunStepForYear(core.DaYun, core.BirthYear, nianTime.LichunYear)
 	var dzZhu *ganzhi.Zhu
 	if ds != nil {
 		dzZhu = &ganzhi.Zhu{Gan: ds.Gan, Zhi: ds.Zhi}
 	}
-	ln, err := ComputeLiuNianAtTime(core, nianTime)
+	ln, err := computeLiuNianFromTime(core, nianTime)
 	if err != nil {
 		return nil, nil, fmt.Errorf("computeLiuRi: liunian: %w", err)
 	}
@@ -250,34 +328,16 @@ func liuRiDayunLiunian(core Core, nianTime LiuNianTime) (*ganzhi.Zhu, *ganzhi.Zh
 	return dzZhu, lnZhu, nil
 }
 
-// ComputeLiuRi computes the day pillar and its interactions with the bazi chart.
-func ComputeLiuRi(core Core, t LiuRiTime) (*LiuRi, error) {
-	nianTime, err := ResolveLiuNianTime(t.Date)
-	if err != nil {
-		return nil, fmt.Errorf("computeLiuRi: liunian time: %w", err)
-	}
-	dzZhu, lnZhu, err := liuRiDayunLiunian(core, nianTime)
-	if err != nil {
-		return nil, err
-	}
-	return computeLiuRi(core.ToBazi(), t, dzZhu, lnZhu)
-}
+// computeLiuRi computes the day pillar and its interactions with the bazi chart.
 
-// ComputeLiuShi computes the hour pillar and its interactions with the bazi chart.
-func ComputeLiuShi(core Core, t LiuShiTime) (*LiuShi, error) {
-	refs, err := liuShiRefs(core, t)
-	if err != nil {
-		return nil, err
-	}
-	return computeLiuShi(core.ToBazi(), t, refs)
-}
+// computeLiuShi computes the hour pillar and its interactions with the bazi chart.
 
 // ComputeLiuShiAt computes the flow hour directly from a standard time. It
 // resolves the true-solar hour boundary internally and fills the ShiChen
 // location facts, so callers only pass the standard time and need not
 // pre-resolve a LiuShiTime or assemble boundary fields themselves.
 func ComputeLiuShiAt(core Core, standard time.Time, loc *time.Location, longitude float64) (*LiuShi, error) {
-	t, err := ResolveLiuShiTime(standard, loc, longitude)
+	t, err := resolveLiuShiTime(standard, loc, longitude)
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuShi: resolve: %w", err)
 	}
@@ -285,10 +345,8 @@ func ComputeLiuShiAt(core Core, standard time.Time, loc *time.Location, longitud
 	if err != nil {
 		return nil, fmt.Errorf("computeLiuShi: refs: %w", err)
 	}
-	result, err := computeLiuShi(core.ToBazi(), t, refs)
-	if err != nil {
-		return nil, err
-	}
+	result := computeLiuShi(core.ToBazi(), t, refs)
+
 	if loc == nil {
 		loc = time.UTC
 	}
@@ -317,10 +375,7 @@ func dayunStepForYear(dy *DaYun, birthYear, year int) *DaYunStep {
 	return nil
 }
 
-// ComputeXiaoYun computes the minor fortune (小运) by multiple schools.
-func ComputeXiaoYun(core Core, maxAge int) []XiaoYunSet {
-	return computeXiaoYun(core.ToBazi(), core.Gender, maxAge)
-}
+// computeXiaoYun computes the minor fortune (小运) by multiple schools.
 
 func liuShiRefs(core Core, t LiuShiTime) (flowRefs, error) {
 	dayDate := t.LastDate
@@ -329,7 +384,7 @@ func liuShiRefs(core Core, t LiuShiTime) (flowRefs, error) {
 	}
 	dayPillar := tianwen.RiZhu(dayDate.Time())
 	// 大运/流年按真太阳日所属立春年（与流日同权威）。
-	nianForRefs, err := ResolveLiuNianTime(dayDate)
+	nianForRefs, err := resolveLiuNianTimeForDate(dayDate)
 	if err != nil {
 		return flowRefs{}, err
 	}

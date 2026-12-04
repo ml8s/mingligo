@@ -32,7 +32,7 @@ func TestYongShen_TiaoHouVsFuYi_Conflict(t *testing.T) {
 		t.Error("GeJu.Pattern 不应为空")
 	}
 	if fuYi.Strength == "" {
-		t.Error("FuYi.Strength 不应为空")
+		t.Error("fuYi.Strength 不应为空")
 	}
 	// 记录用神候选与格局证据供人工审核
 	t.Logf("扶抑: yong=%s xi=%s ji=%s (strength=%s)",

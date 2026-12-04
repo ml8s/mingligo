@@ -6,9 +6,11 @@ import (
 )
 
 // cosDeg converts degrees to radians and applies cosine.
+
 func cosDeg(d float64) float64 { return math.Cos(d * math.Pi / 180.0) }
 
 // Meeus full EoT (Astronomical Algorithms, Ch.28)
+
 func meeusEoT(jd float64) float64 {
 	T := (jd - 2451545.0) / 36525.0
 

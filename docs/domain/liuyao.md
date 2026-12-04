@@ -42,7 +42,7 @@ The receipt recomputes moving lines and rejects inconsistent source facts.
 ## Standard-time entry
 
 ```go
-chart := liuyao.ComputeChartAt(
+chart := liuyao.ComputeChart(
     standardTime,
     longitude,
     liuyao.YongQiCai,

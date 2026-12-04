@@ -28,7 +28,7 @@ func TestAnHe(t *testing.T) {
 				Ri:   ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: tt.zhi[2]},
 				Shi:  ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: tt.zhi[3]},
 			}
-			detection := DetectRelations(canonicalChart(bz, ganzhi.Male, 2000).ToBazi())
+			detection := detectRelations(canonicalChart(bz, ganzhi.Male, 2000).ToBazi())
 
 			if tt.wantA == 0 {
 				if len(detection.AnHe) > 0 {

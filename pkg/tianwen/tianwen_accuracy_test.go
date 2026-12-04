@@ -9,6 +9,7 @@ import (
 
 func TestNianZhu_Basic(t *testing.T) {
 	// 年柱公式：(year-3)%10=干, (year-3)%12=支
+
 	tests := []struct {
 		name    string
 		year    int
@@ -26,6 +27,7 @@ func TestNianZhu_Basic(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// 用6月15日确保已过立春
+
 			zhu := NianZhu(time.Time(time.Date(tt.year, 6, 15, 0, 0, 0, 0, time.UTC)))
 			if zhu.Gan != tt.wantGan {
 				t.Errorf("Gan = %s(%d), want %s(%d)", ganzhi.GanName(zhu.Gan), zhu.Gan, ganzhi.GanName(tt.wantGan), tt.wantGan)
@@ -40,6 +42,7 @@ func TestNianZhu_Basic(t *testing.T) {
 func TestNianZhu_LiChunBoundary(t *testing.T) {
 	// 立春前用上一年年柱，立春后用新年年柱。
 	// 1984年立春约 2月4日。
+
 	tests := []struct {
 		name    string
 		year    int
@@ -49,12 +52,16 @@ func TestNianZhu_LiChunBoundary(t *testing.T) {
 		wantZhi ganzhi.Zhi
 	}{
 		// 1984-02-03 立春前 → 1983年 癸亥
+
 		{"1984-02-03-before-lichun", 1984, 2, 3, ganzhi.GanGui, ganzhi.ZhiHai},
 		// 1984-02-05 立春后 → 1984年 甲子
+
 		{"1984-02-05-after-lichun", 1984, 2, 5, ganzhi.GanJia, ganzhi.ZhiZi},
 		// 2020-02-03 立春前 → 2019年 己亥
+
 		{"2020-02-03-before-lichun", 2020, 2, 3, ganzhi.GanJi, ganzhi.ZhiHai},
 		// 2020-02-05 立春后 → 2020年 庚子
+
 		{"2020-02-05-after-lichun", 2020, 2, 5, ganzhi.GanGeng, ganzhi.ZhiZi},
 	}
 
@@ -73,6 +80,7 @@ func TestNianZhu_LiChunBoundary(t *testing.T) {
 
 // TestNianZhu_LiChunExactTime 验证立春换年按精确时刻（非日期）：
 // 立春当天立春时刻之前出生仍算上一年（2026 立春 ≈ 02-04 07:42 +08:00）。
+
 func TestNianZhu_LiChunExactTime(t *testing.T) {
 	cases := []struct {
 		name string
@@ -100,6 +108,8 @@ func TestNianZhu_LiChunExactTime(t *testing.T) {
 
 func TestYueZhu_Basic(t *testing.T) {
 	// 用五虎遁独立计算月柱
+	// ── 月柱 ──
+
 	tests := []struct {
 		name    string
 		nianGan ganzhi.Gan
@@ -108,26 +118,34 @@ func TestYueZhu_Basic(t *testing.T) {
 		wantZhi ganzhi.Zhi
 	}{
 		// 甲年：正月丙寅, 二月丁卯, ..., 十一月丙子, 十二月丁丑
+
 		{"甲年-正月-丙寅", ganzhi.GanJia, 1, ganzhi.GanBing, ganzhi.ZhiYin},
 		{"甲年-五月-庚午", ganzhi.GanJia, 5, ganzhi.GanGeng, ganzhi.ZhiWu},
 		{"甲年-十一月-丙子", ganzhi.GanJia, 11, ganzhi.GanBing, ganzhi.ZhiZi},
 		// 乙年：正月戊寅
+
 		{"乙年-正月-戊寅", ganzhi.GanYi, 1, ganzhi.GanWu, ganzhi.ZhiYin},
 		// 丙年：正月庚寅
+
 		{"丙年-正月-庚寅", ganzhi.GanBing, 1, ganzhi.GanGeng, ganzhi.ZhiYin},
 		// 丁年：正月壬寅
+
 		{"丁年-正月-壬寅", ganzhi.GanDing, 1, ganzhi.GanRen, ganzhi.ZhiYin},
 		// 戊年：正月甲寅
+
 		{"戊年-正月-甲寅", ganzhi.GanWu, 1, ganzhi.GanJia, ganzhi.ZhiYin},
 		// 庚年：正月戊寅（乙庚同）
+
 		{"庚年-正月-戊寅", ganzhi.GanGeng, 1, ganzhi.GanWu, ganzhi.ZhiYin},
 		// 庚年六月：癸未
+
 		{"庚年-六月-癸未", ganzhi.GanGeng, 6, ganzhi.GanGui, ganzhi.ZhiWei},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			// 直接用五虎遁公式：月干 = (正月干 + 月数 - 1) % 10
+
 			janGan := wuhudun(tt.nianGan)
 			monthNum := tt.zhi // 1=寅月
 			wantMonthGan := ganzhi.Gan((int(janGan) + monthNum - 1) % 10)
@@ -141,6 +159,7 @@ func TestYueZhu_Basic(t *testing.T) {
 			// 月支=(monthNum+1)%12+1 → 寅(1)→寅(3), 丑(12)→丑(2)...
 			// 实际：寅月=支3(寅), 卯月=支4(卯), ...
 			// 我们这里的 zhi 1=寅... 地支值 = (zhi+1)%12+1
+
 			wantZhi := ganzhi.Zhi((tt.zhi+1)%12 + 1)
 			if wantZhi == 0 {
 				wantZhi = 12
@@ -157,6 +176,8 @@ func TestYueZhu_Basic(t *testing.T) {
 
 func TestRiZhu_BaseReference(t *testing.T) {
 	// 基准日: 1900-01-01 = 甲戌日
+	// ── 日柱 ──
+
 	zhu := RiZhu(time.Time(time.Date(1900, 1, 1, 0, 0, 0, 0, time.UTC)))
 	if zhu.Gan != ganzhi.GanJia {
 		t.Errorf("1900-01-01 Gan = %s(%d), want 甲(1)", ganzhi.GanName(zhu.Gan), zhu.Gan)
@@ -165,6 +186,7 @@ func TestRiZhu_BaseReference(t *testing.T) {
 		t.Errorf("1900-01-01 Zhi = %s(%d), want 戌(11)", ganzhi.ZhiName(zhu.Zhi), zhu.Zhi)
 	}
 	// 验证 甲戌 = 六十甲子序号 10
+
 	idx := ganzhi.SixtyCycleIndex(zhu.Gan, zhu.Zhi)
 	if idx != 10 {
 		t.Errorf("1900-01-01 甲戌 index = %d, want 10", idx)
@@ -173,6 +195,7 @@ func TestRiZhu_BaseReference(t *testing.T) {
 
 func TestRiZhu_KnownDates(t *testing.T) {
 	// 基于1900-01-01=甲戌(序号10)推算出以下日柱
+
 	tests := []struct {
 		name    string
 		year    int
@@ -182,13 +205,17 @@ func TestRiZhu_KnownDates(t *testing.T) {
 		wantZhi ganzhi.Zhi
 	}{
 		// 1900-01-02 = 乙亥 (序号11)
+
 		{"1900-01-02-乙亥", 1900, 1, 2, ganzhi.GanYi, ganzhi.ZhiHai},
 		// 1900-01-03 = 丙子 (序号12)
+
 		{"1900-01-03-丙子", 1900, 1, 3, ganzhi.GanBing, ganzhi.ZhiZi},
 		// 1900-01-11 = 甲申 (序号20)
+
 		{"1900-01-11-甲申", 1900, 1, 11, ganzhi.GanJia, ganzhi.ZhiShen},
 		// 1900-02-01 = 乙巳 (序号41): 1月31天, Jan 31=甲辰(29), Feb 1=乙巳
 		// 1900-01-01=甲戌(10), Jan有31天 → Jan 31 = (10+30)%60=40=甲辰, Feb 1 = 41=乙巳
+
 		{"1900-02-01-乙巳", 1900, 2, 1, ganzhi.GanYi, ganzhi.ZhiSi},
 	}
 
@@ -207,9 +234,11 @@ func TestRiZhu_KnownDates(t *testing.T) {
 
 // helper: daysBetween computes days between two dates (both inclusive if startInclusive).
 // Uses the standard algorithm for verification.
+
 func daysFrom1900(y, m, d int) int {
 	// Count days from 1900-01-01 to y-m-d
 	// Years
+
 	days := 0
 	for yr := 1900; yr < y; yr++ {
 		if isLeapYear(yr) {
@@ -219,6 +248,7 @@ func daysFrom1900(y, m, d int) int {
 		}
 	}
 	// Months in current year
+
 	monthDays := []int{31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}
 	if isLeapYear(y) {
 		monthDays[1] = 29
@@ -232,6 +262,7 @@ func daysFrom1900(y, m, d int) int {
 
 func TestRiZhu_JiaoChaCheck(t *testing.T) {
 	// 对几个重要日期，用独立算法（天数累加）验证日柱
+
 	tests := []struct {
 		name    string
 		year    int
@@ -240,8 +271,10 @@ func TestRiZhu_JiaoChaCheck(t *testing.T) {
 		wantIdx int // 六十甲子序号 0-59, 0=甲子
 	}{
 		// 1900-01-01=甲戌, index=10
+
 		{"base-1900-01-01", 1900, 1, 1, 10},
 		// 1901-01-01: 1900年365天 (1900不是闰年), 365天后 = (10+365)%60=375%60=15
+
 		{"1901-01-01", 1901, 1, 1, 15},
 		// 1984-02-15: 从1900-01-01到1984-02-15
 		// 84年 + 1月 + 14天
@@ -263,6 +296,7 @@ func TestRiZhu_JiaoChaCheck(t *testing.T) {
 		// 30725/60 = 512 remainder 5. So (10+5)%60 = 15.
 		// Wait: 512*60 = 30720. 30725-30720=5. 10+5=15.
 		// Index 15: Gan=15%10+1=5+1=6=己, Zhi=15%12+1=3+1=4=卯
+
 		{"1984-02-15", 1984, 2, 15, 15},
 	}
 
@@ -284,6 +318,7 @@ func TestRiZhu_JiaoChaCheck(t *testing.T) {
 
 func TestRiZhu_DifferentTimezoneSameDay(t *testing.T) {
 	// 同一天不同时区，日柱应相同
+
 	dates := []struct{ y, m, d int }{
 		{2024, 1, 1},
 		{2024, 6, 15},
@@ -292,6 +327,7 @@ func TestRiZhu_DifferentTimezoneSameDay(t *testing.T) {
 	for _, d := range dates {
 		zhu := RiZhu(time.Time(time.Date(d.y, time.Month(d.m), d.d, 0, 0, 0, 0, time.UTC)))
 		// 日柱仅取决于公历日期，不涉及时区
+
 		if zhu.Gan < 1 || zhu.Gan > 10 {
 			t.Errorf("RiZhu(%d,%d,%d) invalid gan: %d", d.y, d.m, d.d, zhu.Gan)
 		}
@@ -303,6 +339,8 @@ func TestRiZhu_DifferentTimezoneSameDay(t *testing.T) {
 func TestShiZhu_KnownCases(t *testing.T) {
 	// 1900-01-01=甲日, 01-02=乙日, 01-03=丙日, 01-04=丁日,
 	// 01-05=戊日, 01-07=庚日, 01-10=癸日
+	// ── 时柱 ──
+
 	tests := []struct {
 		name    string
 		st      time.Time
@@ -310,22 +348,29 @@ func TestShiZhu_KnownCases(t *testing.T) {
 		wantZhi ganzhi.Zhi
 	}{
 		// 甲日：子=甲子, 丑=乙丑, 寅=丙寅, 卯=丁卯, 辰=戊辰, 巳=己巳, ...
+
 		{"甲日-子时(0:00)", time.Time(time.Date(1900, 1, 1, 0, 0, 0, 0, time.UTC)), ganzhi.GanJia, ganzhi.ZhiZi},
 		{"甲日-卯时(6:00)", time.Time(time.Date(1900, 1, 1, 6, 0, 0, 0, time.UTC)), ganzhi.GanDing, ganzhi.ZhiMao},
 		{"甲日-午时(12:00)", time.Time(time.Date(1900, 1, 1, 12, 0, 0, 0, time.UTC)), ganzhi.GanGeng, ganzhi.ZhiWu},
 		{"甲日-酉时(18:00)", time.Time(time.Date(1900, 1, 1, 18, 0, 0, 0, time.UTC)), ganzhi.GanGui, ganzhi.ZhiYou},
 		// 乙日：子=丙子
+
 		{"乙日-子时(0:00)", time.Time(time.Date(1900, 1, 2, 0, 0, 0, 0, time.UTC)), ganzhi.GanBing, ganzhi.ZhiZi},
 		{"乙日-午时(12:00)", time.Time(time.Date(1900, 1, 2, 12, 0, 0, 0, time.UTC)), ganzhi.GanRen, ganzhi.ZhiWu},
 		// 丙日：子=戊子
+
 		{"丙日-子时(0:00)", time.Time(time.Date(1900, 1, 3, 0, 0, 0, 0, time.UTC)), ganzhi.GanWu, ganzhi.ZhiZi},
 		// 丁日：子=庚子
+
 		{"丁日-子时(0:00)", time.Time(time.Date(1900, 1, 4, 0, 0, 0, 0, time.UTC)), ganzhi.GanGeng, ganzhi.ZhiZi},
 		// 戊日：子=壬子
+
 		{"戊日-子时(0:00)", time.Time(time.Date(1900, 1, 5, 0, 0, 0, 0, time.UTC)), ganzhi.GanRen, ganzhi.ZhiZi},
 		// 庚日：子=丙子（乙庚同）
+
 		{"庚日-子时(0:00)", time.Time(time.Date(1900, 1, 7, 0, 0, 0, 0, time.UTC)), ganzhi.GanBing, ganzhi.ZhiZi},
 		// 癸日：子=壬子（戊癸同）
+
 		{"癸日-子时(0:00)", time.Time(time.Date(1900, 1, 10, 0, 0, 0, 0, time.UTC)), ganzhi.GanRen, ganzhi.ZhiZi},
 	}
 
@@ -346,6 +391,7 @@ func TestShiZhu_ZhiRanges(t *testing.T) {
 	// 验证时辰边界
 	// 子时 23:00-01:00 → zhi=子(1), 丑时 01:00-03:00 → zhi=丑(2), ...
 	// 用1900-01-01(甲日)消除时干干扰
+
 	tests := []struct {
 		name    string
 		st      time.Time
@@ -388,6 +434,7 @@ func TestComputeBazi_BeijingNoon(t *testing.T) {
 	//     46%10=6, gan=7=庚. 46%12=10, zhi=11=戌. → 庚戌
 	// 时: 12:00 → 午时。庚日午时：庚日子=丙子...午=壬午
 	//     时干=(7*2+7-2)%10=19%10=9→壬 ✓
+
 	stgt := time.Time(time.Date(2024, time.Month(6), 15, 12, 0, 0, 0, time.FixedZone("", int(8*3600))))
 	st := ApparentSolarFromCivil(time.Date(2024, time.Month(6), 15, 12, 0, 0, 0, time.FixedZone("", int(8*3600))), 120, 8)
 	bz := ComputeBazi(stgt, st)
@@ -396,14 +443,17 @@ func TestComputeBazi_BeijingNoon(t *testing.T) {
 		t.Errorf("年柱 = %s%s, want 甲辰", ganzhi.GanName(bz.Nian.Gan), ganzhi.ZhiName(bz.Nian.Zhi))
 	}
 	// 月柱：2024年6月 → 庚午月
+
 	if bz.Yue.Zhi != ganzhi.ZhiWu {
 		t.Errorf("月支 = %s(%d), want 午(7)", ganzhi.ZhiName(bz.Yue.Zhi), bz.Yue.Zhi)
 	}
 	// 时支: 午时
+
 	if bz.Shi.Zhi != ganzhi.ZhiWu {
 		t.Errorf("時支 = %s(%d), want 午(7)", ganzhi.ZhiName(bz.Shi.Zhi), bz.Shi.Zhi)
 	}
 	// 验证日主存在
+
 	if bz.Ri.Gan < 1 || bz.Ri.Gan > 10 {
 		t.Errorf("日主无效: %d", bz.Ri.Gan)
 	}
@@ -415,6 +465,8 @@ func TestApparentSolarProjection_BeijingNoon(t *testing.T) {
 	// 北京经度约116.4°E，时区UTC+8(120°E)
 	// 经度修正 ≈ 4*(116.4-120) = -14.4分钟
 	// 但这里用120°E，修正=0。配合均时差(equ of time)，真太阳时≈12:00附近。
+	// ── 真太阳时 ──
+
 	st := ApparentSolarFromCivil(time.Date(2024, time.Month(6), 15, 12, 0, 0, 0, time.FixedZone("", int(8*3600))), 120, 8)
 	tm := st
 	if tm.Hour() < 11 || tm.Hour() > 13 {
@@ -426,6 +478,7 @@ func TestApparentSolarProjection_UrumqiOffset(t *testing.T) {
 	// 乌鲁木齐约87.6°E，时区UTC+8(120°E)
 	// 经度差 ≈ 4*(87.6-120) = -129.6分钟 ≈ -2小时10分钟
 	// 正午12:00的真太阳时 ≈ 09:50 左右
+
 	st := ApparentSolarFromCivil(time.Date(2024, time.Month(6), 15, 12, 0, 0, 0, time.FixedZone("", int(8*3600))), 87.6, 8)
 	ast := float64(st.Hour()*60 + st.Minute())
 	if ast > 11*60 {
@@ -438,9 +491,11 @@ func TestApparentSolarProjection_LateNightDayShift(t *testing.T) {
 	// 新疆喀什 (75°E, UTC+8)，晚上22:30
 	// 经度修正 = 4*(75-120) = -180分钟 = -3小时
 	// 真太阳时 ≈ 22:30 - 3:00 = 19:30
+
 	st := ApparentSolarFromCivil(time.Date(2024, time.Month(6), 15, 22, 30, 0, 0, time.FixedZone("", int(8*3600))), 75, 8)
 	ast := float64(st.Hour()*60 + st.Minute())
 	// 应在19:00-20:00区间（戌时）
+
 	if ast < 18*60 || ast > 20*60+30 {
 		t.Errorf("喀什22:30真太阳时 = %02d:%02d, 预期在戌时(19:00-21:00)",
 			st.Hour(), st.Minute())
@@ -492,6 +547,7 @@ func TestComputeBazi_ApparentSolarProjectionAffectsRiZhu(t *testing.T) {
 	// 更极端：黑龙江抚远 134°E + UTC+8，23:30
 	// 经度修正 = 4*(134-120) = +56分钟
 	// 真太阳时 ≈ 00:26 → 跨越到次日！
+
 	st := ApparentSolarFromCivil(time.Date(2024, time.Month(6), 15, 23, 30, 0, 0, time.FixedZone("", int(8*3600))), 134, 8)
 	if st.Day() != 16 {
 		t.Errorf("抚远23:30真太阳时应跨日到6月16日，实际=%d日", st.Day())
@@ -502,6 +558,7 @@ func isLeapYear(y int) bool { return y%4 == 0 && (y%100 != 0 || y%400 != 0) }
 
 func TestApparentSolarFromCivil_ZeroLongitudeIsNotReplaced(t *testing.T) {
 	// 0° 是合法经度（格林尼治），不得被静默替换为默认城市经度（120/北京）。
+
 	cst := time.FixedZone("", 8*3600)
 	moment := time.Date(2025, 1, 1, 12, 0, 0, 0, cst)
 	greenwich := ApparentSolarFromCivil(moment, 0, 8)
@@ -517,6 +574,8 @@ func TestComputeBazi_TermBoundaryIsLongitudeIndependent(t *testing.T) {
 	// 2024 立春 ≈ 2024-02-04 16:26:53 CST。年/月柱按 Gregorian time判定：
 	// 立春后（17:00）→ 甲辰年 丙寅月；立春前（16:00）→ 癸卯年 乙丑月。
 	// 经度只影响日柱/时柱，不应改变年/月柱。
+	// ── 时间基回归：年/月柱按 Gregorian time（与经度无关）；农历按公历日期 ──
+
 	cst := time.FixedZone("CST", 8*3600)
 	after := time.Date(2024, 2, 4, 17, 0, 0, 0, cst)
 	before := time.Date(2024, 2, 4, 16, 0, 0, 0, cst)

@@ -21,17 +21,13 @@ func fixtureTool(name string) string {
 	if domain == "qimen" {
 		return "qimen_chart"
 	}
+	name = strings.TrimSuffix(name, "_atomic")
 	rest := name[len(domain)+1:]
 	tokens := strings.Split(rest, "_")
 	for i := len(tokens) - 1; i >= 0; i-- {
 		switch tokens[i] {
 		case "liunian", "liuyue", "liuri", "liushi", "xiaoyun", "bond", "chart":
-			switch tokens[i] {
-			case "liunian", "liuyue", "liuri", "liushi", "xiaoyun":
-				return domain + "_liupan"
-			default:
-				return domain + "_" + tokens[i]
-			}
+			return domain + "_" + tokens[i]
 		}
 	}
 	return ""
@@ -43,15 +39,22 @@ func TestOpenAPIMatchesCode(t *testing.T) {
 		t.Fatal(err)
 	}
 	var doc struct {
+		Components struct {
+			Schemas map[string]json.RawMessage `json:"schemas"`
+		} `json:"components"`
 		Paths map[string]map[string]struct {
 			RequestBody struct {
 				Content map[string]struct {
-					Schema json.RawMessage `json:"schema"`
+					Schema struct {
+						Ref string `json:"$ref"`
+					} `json:"schema"`
 				} `json:"content"`
 			} `json:"requestBody"`
 			Responses map[string]struct {
 				Content map[string]struct {
-					Schema json.RawMessage `json:"schema"`
+					Schema struct {
+						Ref string `json:"$ref"`
+					} `json:"schema"`
 				} `json:"content"`
 			} `json:"responses"`
 		} `json:"paths"`
@@ -69,15 +72,35 @@ func TestOpenAPIMatchesCode(t *testing.T) {
 			t.Errorf("openapi missing /mingligo/api/%s", ms.Name)
 			continue
 		}
-		in := p["post"].RequestBody.Content["application/json"].Schema
-		out := p["post"].Responses["200"].Content["application/json"].Schema
-		if !bytes.Equal(compact(in), compact(ms.Input)) {
+		inRef := p["post"].RequestBody.Content["application/json"].Schema.Ref
+		outRef := p["post"].Responses["200"].Content["application/json"].Schema.Ref
+		inputName, outputName := namedComponentNames(ms.Name)
+		if inRef != "#/components/schemas/"+inputName {
+			t.Errorf("%s input schema ref = %q, want %q", ms.Name, inRef, "#/components/schemas/"+inputName)
+		}
+		if outRef != "#/components/schemas/"+outputName {
+			t.Errorf("%s output schema ref = %q, want %q", ms.Name, outRef, "#/components/schemas/"+outputName)
+		}
+		if !bytes.Equal(compact(doc.Components.Schemas[inputName]), compact(ms.Input)) {
 			t.Errorf("%s input schema drift: openapi vs code", ms.Name)
 		}
-		if !bytes.Equal(compact(out), compact(ms.Output)) {
+		if !bytes.Equal(compact(doc.Components.Schemas[outputName]), compact(ms.Output)) {
 			t.Errorf("%s output schema drift: openapi vs code", ms.Name)
 		}
 	}
+}
+
+func namedComponentNames(operationID string) (string, string) {
+	parts := strings.Split(operationID, "_")
+	name := make([]byte, 0, len(operationID))
+	for _, part := range parts {
+		if part == "" {
+			continue
+		}
+		name = append(name, []byte(strings.ToUpper(part[:1])+part[1:])...)
+	}
+	pascal := string(name)
+	return pascal + "Input", pascal + "Output"
 }
 
 func compact(b json.RawMessage) []byte {

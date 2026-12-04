@@ -93,11 +93,13 @@ func TestComplete(t *testing.T) {
 			fc := chart
 
 			// 五行局
+
 			if fc.JuShuName != tc.Ju {
 				t.Error("局:", fc.JuShuName, "want", tc.Ju)
 			}
 
 			// 命主身主
+
 			if fc.MingZhu != tc.YSoul {
 				t.Error("命主:", fc.MingZhu, "want", tc.YSoul)
 			}
@@ -106,6 +108,7 @@ func TestComplete(t *testing.T) {
 			}
 
 			// 四化
+
 			for sidStr, stype := range tc.SiHua {
 				var sid int
 				_, _ = fmt.Sscanf(sidStr, "%d", &sid)
@@ -120,7 +123,8 @@ func TestComplete(t *testing.T) {
 			}
 
 			// 大限(通过ComputeDaXian获取)
-			dxResult := ComputeDaXian(fc.Core())
+
+			dxResult := computeDaXian(fc.Core())
 			for _, dx := range tc.DaXian {
 				var found bool
 				for _, s := range dxResult {
@@ -138,28 +142,31 @@ func TestComplete(t *testing.T) {
 			}
 
 			// 流年盘（命主特定）
-			ln := ComputeLiuNian(fc.FlowContext(), 2026)
+
+			ln := ComputeLiuNianForYear(fc.FlowContext(), 2026)
 			assertFlowPalaces(t, "流年", ln.GongWei, tc.YFlow, &pass, &fail)
 			// 流月/日/时盘共用目标农历日。
-			tgtM := tianwen.ShanghaiLunarReference().SolarDateToLunar(tianwen.BeijingDateAt(time.Time(time.Date(2026, 6, 4, 0, 0, 0, 0, time.FixedZone("CST", 8*3600)))))
+
+			tgtM := tianwen.ShanghaiLunarReference().SolarDateToLunar(tianwen.BeijingDate(time.Time(time.Date(2026, 6, 4, 0, 0, 0, 0, time.FixedZone("CST", 8*3600)))))
 			lyTarget := tianwen.LunarDate{Year: tgtM.Year, Month: tgtM.Month, Day: tgtM.Day, Leap: tgtM.Leap}
-			ly2, err := ComputeLiuYueWith(fc.FlowContext(), lyTarget, tianwen.LocalLabelProjector())
+			ly2, err := computeLiuYueWith(fc.FlowContext(), lyTarget, tianwen.LocalLabelProjector())
 			if err != nil {
-				t.Fatalf("ComputeLiuYue: %v", err)
+				t.Fatalf("computeLiuYue: %v", err)
 			}
 			assertFlowPalaces(t, "流月", ly2.GongWei, tc.MFlow, &pass, &fail)
 			lrTarget := tianwen.LunarDate{Year: tgtM.Year, Month: tgtM.Month, Day: tgtM.Day, Leap: tgtM.Leap}
-			lr2, err := ComputeLiuRiWith(fc.FlowContext(), lrTarget, tianwen.LocalLabelProjector())
+			lr2, err := computeLiuRiWith(fc.FlowContext(), lrTarget, tianwen.LocalLabelProjector())
 			if err != nil {
-				t.Fatalf("ComputeLiuRi: %v", err)
+				t.Fatalf("ComputeLiuRiFromTime: %v", err)
 			}
 			assertFlowPalaces(t, "流日", lr2.GongWei, tc.DFlow, &pass, &fail)
-			ls2, err := ComputeLiuShiWith(fc.FlowContext(), lrTarget, ganzhi.Zhi(1), tianwen.LocalLabelProjector())
+			ls2, err := computeLiuShiWith(fc.FlowContext(), lrTarget, ganzhi.Zhi(1), tianwen.LocalLabelProjector())
 			if err != nil {
-				t.Fatalf("ComputeLiuShi: %v", err)
+				t.Fatalf("ComputeLiuShiFromTime: %v", err)
 			}
 			assertFlowPalaces(t, "流时", ls2.GongWei, tc.HFlow, &pass, &fail)
 			// 流年四化+zhi
+
 			lnZhi := []string{"", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}[ln.Zhi]
 			if lnZhi != tc.Yzhi && tc.Yzhi != "" {
 				t.Errorf("流年zhi: got %s want %s", lnZhi, tc.Yzhi)
@@ -170,9 +177,10 @@ func TestComplete(t *testing.T) {
 				}
 			}
 			// 流月四化+zhi+星
-			ly, err := ComputeLiuYueWith(fc.FlowContext(), lyTarget, tianwen.LocalLabelProjector())
+
+			ly, err := computeLiuYueWith(fc.FlowContext(), lyTarget, tianwen.LocalLabelProjector())
 			if err != nil {
-				t.Fatalf("ComputeLiuYue: %v", err)
+				t.Fatalf("computeLiuYue: %v", err)
 			}
 			lyZhi := []string{"", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}[ly.Zhi]
 			if lyZhi != tc.Mzhi && tc.Mzhi != "" {
@@ -184,9 +192,10 @@ func TestComplete(t *testing.T) {
 				}
 			}
 			// 流日四化+zhi+星
-			lr, err := ComputeLiuRiWith(fc.FlowContext(), lrTarget, tianwen.LocalLabelProjector())
+
+			lr, err := computeLiuRiWith(fc.FlowContext(), lrTarget, tianwen.LocalLabelProjector())
 			if err != nil {
-				t.Fatalf("ComputeLiuRi: %v", err)
+				t.Fatalf("ComputeLiuRiFromTime: %v", err)
 			}
 			lrZhi := []string{"", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}[lr.Zhi]
 			if lrZhi != tc.Dzhi && tc.Dzhi != "" {
@@ -198,9 +207,10 @@ func TestComplete(t *testing.T) {
 				}
 			}
 			// 流时四化+zhi+星
-			ls, err := ComputeLiuShiWith(fc.FlowContext(), lrTarget, ganzhi.Zhi(1), tianwen.LocalLabelProjector())
+
+			ls, err := computeLiuShiWith(fc.FlowContext(), lrTarget, ganzhi.Zhi(1), tianwen.LocalLabelProjector())
 			if err != nil {
-				t.Fatalf("ComputeLiuShi: %v", err)
+				t.Fatalf("ComputeLiuShiFromTime: %v", err)
 			}
 			lsZhi := []string{"", "子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}[ls.Zhi]
 			if lsZhi != tc.Hzhi && tc.Hzhi != "" {
@@ -212,6 +222,7 @@ func TestComplete(t *testing.T) {
 				}
 			}
 			// 每宫
+
 			for _, nm := range gongLabels {
 				ref, ok := tc.Palaces[nm]
 				if !ok {
@@ -224,6 +235,7 @@ func TestComplete(t *testing.T) {
 				}
 
 				// 主星
+
 				gotM := starsToNames(got.Stars, true)
 				if !setEq(gotM, ref.Major) {
 					t.Errorf("[%s]主星: got%v want%v", nm, gotM, ref.Major)
@@ -232,6 +244,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 辅星
+
 				gotN := starsToNames(got.Stars, false)
 				if !setEq(gotN, ref.Minor) {
 					t.Errorf("[%s]辅星: got%v want%v", nm, gotN, ref.Minor)
@@ -240,6 +253,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 长生
+
 				if string(got.ChangSheng) != ref.Cs {
 					t.Errorf("[%s]长生: got%s want%s", nm, got.ChangSheng, ref.Cs)
 					fail++
@@ -247,6 +261,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 亮度
+
 				gotB := starBrNames(got.Stars, true)
 				if !setEq(gotB, ref.MajorBright) {
 					t.Errorf("[%s]亮度: got%v want%v", nm, gotB, ref.MajorBright)
@@ -255,6 +270,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 博士
+
 				if string(got.BoShi) != ref.Bs {
 					t.Errorf("[%s]博士: got%s want%s", nm, got.BoShi, ref.Bs)
 					fail++
@@ -262,6 +278,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 将前/岁前
+
 				if string(got.JiangQian) != ref.Jq {
 					t.Errorf("[%s]将前: got%s want%s", nm, got.JiangQian, ref.Jq)
 					fail++
@@ -275,6 +292,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 小限
+
 				ga := got.Ages
 				if len(ga) > 3 {
 					ga = ga[:3]
@@ -286,6 +304,7 @@ func TestComplete(t *testing.T) {
 					pass++
 				}
 				// 杂曜
+
 				if !setEq(decodeShenShaList(got.ZaYao), ref.Adj) {
 					t.Errorf("[%s]杂曜: got%v want%v", nm, got.ZaYao, ref.Adj)
 					fail++
@@ -375,7 +394,7 @@ func starBrNames(stars []StarInfo, major bool) []string {
 	var r []string
 	for _, s := range stars {
 		if s.IsMajor == major {
-			r = append(r, s.Name+":"+DecodeBrightness(s.Brightness))
+			r = append(r, s.Name+":"+decodeBrightness(s.Brightness))
 		}
 	}
 	sortS(r)
@@ -438,6 +457,7 @@ func parseLT(tc testCaseRef) tianwen.LunarTime {
 	leap := false
 	s := tc.Lunar
 	// 闰月标记: "Y-M-D闰"
+
 	if strings.HasSuffix(s, "闰") {
 		leap = true
 		s = strings.TrimSuffix(s, "闰")
@@ -457,7 +477,7 @@ func parseLT(tc testCaseRef) tianwen.LunarTime {
 func decodeShenShaList(values []ShenSha) []string {
 	out := make([]string, 0, len(values))
 	for _, v := range values {
-		out = append(out, DecodeShenSha(v))
+		out = append(out, decodeShenSha(v))
 	}
 	return out
 }
