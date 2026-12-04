@@ -9,7 +9,7 @@
 > **英語版 README が正本です。**
 > このページは日本語の概要であり、全文翻訳ではありません。
 
-MingliGo は、中国命理計算のための汎用オープンソース Go ライブラリです。明示的な時間・地点・占い・流派の入力から再現可能な命盤や盤面を計算します。ドメインパッケージは直接利用でき、MCP adapter は例でありライブラリ API には含まれません。
+MingliGo は、中国命理計算のための汎用オープンソース Go ライブラリです。明示的な時間・地点・占い・流派の入力から再現可能な命盤や盤面を計算します。ドメインパッケージは直接利用でき、HTTP API adapter（examples/mingligo-api）はライブラリ API には含まれません。
 
 ## 設計境界
 
@@ -17,7 +17,7 @@ MingliGo は、中国命理計算のための汎用オープンソース Go ラ�
 | --- | --- |
 | `pkg/*` | ドメイン計算、テーブル、検証 |
 
-ライブラリコアは MCP、transport、プロダクト、デプロイのコードを import しません。MCP DTO と wire mapping はリファレンス adapter 内にだけ置きます。
+ライブラリコアは MCP、transport、プロダクト、デプロイのコードを import しません。HTTP wire contracts and output views are owned by the API contract layer。
 
 ## ドメインパッケージ
 

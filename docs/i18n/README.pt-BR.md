@@ -9,7 +9,7 @@
 > **O README em inglês é a documentação canônica.**
 > Esta página é um resumo em português do Brasil, não uma tradução completa.
 
-MingliGo é uma biblioteca Go de código aberto e uso geral para cálculos de metafísica chinesa. Ela calcula cartas, tabuleiros e disposições reproduzíveis a partir de entradas explícitas de tempo, localidade, lançamento e escola. Os pacotes de domínio podem ser usados diretamente; o adapter MCP é apenas um exemplo e não faz parte da API.
+MingliGo é uma biblioteca Go de código aberto e uso geral para cálculos de metafísica chinesa. Ela calcula cartas, tabuleiros e disposições reproduzíveis a partir de entradas explícitas de tempo, localidade, lançamento e escola. Os pacotes de domínio podem ser usados diretamente; o adapter HTTP API (examples/mingligo-api) não faz parte da API.
 
 ## Limites de design
 
@@ -17,7 +17,7 @@ MingliGo é uma biblioteca Go de código aberto e uso geral para cálculos de me
 | --- | --- |
 | `pkg/*` | Cálculos de domínio, tabelas e validação |
 
-O núcleo da biblioteca nunca importa código de MCP, transporte, produto ou implantação. Os DTOs de MCP e o mapeamento de transporte permanecem no adapter de referência.
+O núcleo da biblioteca nunca importa código de MCP, transporte, produto ou implantação. Os wire contracts e output views pertencem à camada de contratos da API.
 
 ## Pacotes de domínio
 
@@ -44,5 +44,5 @@ Chame `tables.Load()` primeiro para criar uma barreira fail-closed; depois use a
 ## Documentação principal
 
 - [README em inglês](../../README.md)
-- [Decisão do adapter MCP](../ARCHITECTURE.md)
+- [Architecture](../ARCHITECTURE.md)
 - [Licença MIT](../../LICENSE)

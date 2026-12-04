@@ -9,7 +9,7 @@
 > **英文 README 是权威文档。**
 > 本页是中文概览，不是完整翻译。
 
-MingliGo 是一个开源、通用的中文命理计算 Go 库。它从显式的时间、地点、起卦和流派输入计算可复现的排盘与规则数据，领域包可直接使用；MCP adapter 只是示例，不属于库 API。
+MingliGo 是一个开源、通用的中文命理计算 Go 库。它从显式的时间、地点、起卦和流派输入计算可复现的排盘与规则数据，领域包可直接使用；HTTP API adapter（examples/mingligo-api）不属于库 API。
 
 ## 设计边界
 
@@ -17,7 +17,7 @@ MingliGo 是一个开源、通用的中文命理计算 Go 库。它从显式的�
 | --- | --- |
 | `pkg/*` | 领域计算、内嵌数据表和校验 |
 
-库核心不会导入 MCP、transport、产品或部署代码；MCP DTO 和 wire mapping 只保留在参考 adapter 中。
+库核心不会导入 MCP、transport、产品或部署代码；HTTP wire contracts 和 output views 保留在 API contract 层中。
 
 ## 领域包
 
