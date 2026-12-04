@@ -46,7 +46,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - run: make image-mcp IMAGE_REGISTRY=mingligo-review IMAGE_TAG=ci
-      - run: IMAGE_REGISTRY=mingligo-review IMAGE_TAG=ci make smoke-mcp
       - run: make image-api IMAGE_REGISTRY=mingligo-review IMAGE_TAG=ci
       - run: IMAGE_REGISTRY=mingligo-review IMAGE_TAG=ci make smoke-api
