@@ -20093,22 +20093,8 @@
               "additionalProperties": false,
               "properties": {
                 "gong_idx": {
-                  "description": "小限落宫的本命宫序坐标。",
-                  "enum": [
-                    "命宫",
-                    "兄弟",
-                    "夫妻",
-                    "子女",
-                    "财帛",
-                    "疾厄",
-                    "迁移",
-                    "仆役",
-                    "官禄",
-                    "田宅",
-                    "福德",
-                    "父母"
-                  ],
-                  "type": "string"
+                  "description": "小限落宫的本命宫序坐标：命宫为零。",
+                  "type": "integer"
                 },
                 "gong_ming": {
                   "description": "小限落宫的宫名。",
