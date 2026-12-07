@@ -34,6 +34,8 @@ type (
 	LiuriInput = natalcontract.SubjectSeriesInput
 	// LiushiInput is the request input of the ziwei_liushi capability.
 	LiushiInput = natalcontract.LocatedSubjectSeriesInput
+	// XiaoxianInput is the request input of the ziwei_xiaoxian capability.
+	XiaoxianInput = natalcontract.SubjectSeriesInput
 )
 
 // LiunianOutput and the sibling outputs publish one domain-owned root each.
@@ -52,5 +54,9 @@ type (
 	// LiushiOutput is the wire output of the ziwei_liushi capability.
 	LiushiOutput struct {
 		LiuShi []ziwei.LiuShiOutputView `json:"liu_shi"`
+	}
+	// XiaoxianOutput is the wire output of the ziwei_xiaoxian capability.
+	XiaoxianOutput struct {
+		XiaoXian []ziwei.XiaoXianOutputView `json:"xiao_xian"`
 	}
 )

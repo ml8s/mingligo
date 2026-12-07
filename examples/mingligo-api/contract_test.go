@@ -26,7 +26,7 @@ func fixtureTool(name string) string {
 	tokens := strings.Split(rest, "_")
 	for i := len(tokens) - 1; i >= 0; i-- {
 		switch tokens[i] {
-		case "liunian", "liuyue", "liuri", "liushi", "xiaoyun", "bond", "chart":
+		case "liunian", "liuyue", "liuri", "liushi", "xiaoyun", "xiaoxian", "bond", "chart":
 			return domain + "_" + tokens[i]
 		}
 	}

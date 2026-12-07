@@ -79,6 +79,7 @@ func routes() []route {
 		typedRoute("ziwei_liuyue", apicontract.ZiweiLiuyue),
 		typedRoute("ziwei_liuri", apicontract.ZiweiLiuri),
 		typedRoute("ziwei_liushi", apicontract.ZiweiLiushi),
+		typedRoute("ziwei_xiaoxian", apicontract.ZiweiXiaoxian),
 		typedRoute("ziwei_bond", apicontract.ZiweiBond),
 		typedRoute("qimen_chart", apicontract.QimenChart),
 	}

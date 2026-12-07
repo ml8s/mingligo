@@ -1642,6 +1642,74 @@
         },
         "summary": "Execute ziwei_liuyue (domain fact computation)"
       }
+    },
+    "/mingligo/api/ziwei_xiaoxian": {
+      "post": {
+        "operationId": "ziwei_xiaoxian",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZiweiXiaoxianInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZiweiXiaoxianOutput"
+                }
+              }
+            },
+            "description": "Domain View"
+          },
+          "400": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid JSON"
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unsupported media type"
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Invalid input"
+          },
+          "500": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Internal error"
+          }
+        },
+        "summary": "Execute ziwei_xiaoxian (domain fact computation)"
+      }
     }
   },
   "components": {
@@ -19956,6 +20024,155 @@
         },
         "required": [
           "liu_yue"
+        ],
+        "type": "object"
+      },
+      "ZiweiXiaoxianInput": {
+        "additionalProperties": false,
+        "properties": {
+          "count": {
+            "default": 1,
+            "description": "连续序列数量；缺省为 1。",
+            "maximum": 50,
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ]
+          },
+          "standard_time": {
+            "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
+            "format": "date-time",
+            "type": "string"
+          },
+          "subject": {
+            "additionalProperties": false,
+            "description": "已归一化出生主体。",
+            "properties": {
+              "gender": {
+                "description": "性别；来自用户明确事实。",
+                "enum": [
+                  "male",
+                  "female"
+                ],
+                "type": "string"
+              },
+              "longitude": {
+                "description": "地点经度（-180..180）；来自用户确认地点、地点检索结果或既有事实。",
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              "standard_time": {
+                "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
+                "format": "date-time",
+                "type": "string"
+              }
+            },
+            "required": [
+              "standard_time",
+              "longitude",
+              "gender"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "subject",
+          "standard_time"
+        ],
+        "type": "object"
+      },
+      "ZiweiXiaoxianOutput": {
+        "additionalProperties": false,
+        "maxProperties": 1,
+        "minProperties": 1,
+        "properties": {
+          "xiao_xian": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "gong_idx": {
+                  "description": "小限落宫的本命宫序坐标。",
+                  "enum": [
+                    "命宫",
+                    "兄弟",
+                    "夫妻",
+                    "子女",
+                    "财帛",
+                    "疾厄",
+                    "迁移",
+                    "仆役",
+                    "官禄",
+                    "田宅",
+                    "福德",
+                    "父母"
+                  ],
+                  "type": "string"
+                },
+                "gong_ming": {
+                  "description": "小限落宫的宫名。",
+                  "type": "string"
+                },
+                "gong_zhi": {
+                  "description": "小限落宫的宫支。",
+                  "type": "string"
+                },
+                "nian_jie": {
+                  "additionalProperties": false,
+                  "description": "农历年界。",
+                  "properties": {
+                    "lunar_year": {
+                      "description": "该日期所在的农历年。",
+                      "type": "integer"
+                    },
+                    "lunar_year_end": {
+                      "description": "下一正月初一公历日（不含）。",
+                      "type": "string"
+                    },
+                    "lunar_year_start": {
+                      "description": "正月初一公历日（含）。",
+                      "type": "string"
+                    },
+                    "standard_time": {
+                      "description": "小限选择器时区标准时间（无 DST）。",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "standard_time",
+                    "lunar_year",
+                    "lunar_year_start",
+                    "lunar_year_end"
+                  ],
+                  "type": "object"
+                },
+                "xu_sui": {
+                  "description": "虚岁。",
+                  "type": "integer"
+                },
+                "year": {
+                  "description": "农历年（与年界一致）。",
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "xu_sui",
+                "year",
+                "gong_idx",
+                "gong_ming",
+                "gong_zhi",
+                "nian_jie"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "xiao_xian"
         ],
         "type": "object"
       }

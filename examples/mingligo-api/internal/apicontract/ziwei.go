@@ -100,6 +100,23 @@ func ZiweiLiushi(_ context.Context, input ziwicontract.LiushiInput) (ziwicontrac
 	return out, nil
 }
 
+// ZiweiXiaoxian is the atomic xiao-xian domain capability.
+func ZiweiXiaoxian(_ context.Context, input ziwicontract.XiaoxianInput) (ziwicontract.XiaoxianOutput, error) {
+	chart, at, loc, count, err := ziweiSeriesInput(input.Subject, input.StandardTime, input.Count)
+	if err != nil {
+		return ziwicontract.XiaoxianOutput{}, fmt.Errorf("ziwei.xiaoxian: %w", err)
+	}
+	items, err := ziwei.ComputeXiaoXianSeries(chart.FlowContext(), at, loc, count)
+	if err != nil {
+		return ziwicontract.XiaoxianOutput{}, fmt.Errorf("ziwei.xiaoxian: %w", err)
+	}
+	out := ziwicontract.XiaoxianOutput{XiaoXian: make([]ziwei.XiaoXianOutputView, 0, len(items))}
+	for _, item := range items {
+		out.XiaoXian = append(out.XiaoXian, item.View())
+	}
+	return out, nil
+}
+
 func ziweiSeriesInput(
 	subject shared.NatalSubject,
 	standardTime shared.StandardTime,

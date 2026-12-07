@@ -8,6 +8,7 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 type Core struct {
 	Gender    ganzhi.Gender
 	NianGan   Gan
+	NianZhi   Zhi
 	JuShu     JuShu
 	BirthYear int
 }
@@ -17,6 +18,7 @@ func (c Chart) Core() Core {
 	return Core{
 		Gender:    c.Gender,
 		NianGan:   c.NianGan,
+		NianZhi:   c.NianZhi,
 		JuShu:     c.JuShu,
 		BirthYear: c.BirthYear,
 	}

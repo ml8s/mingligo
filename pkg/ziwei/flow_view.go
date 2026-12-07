@@ -259,3 +259,36 @@ func (v LiuShi) View() LiuShiOutputView {
 		ShiChen: shiChenView(v.ShiChen),
 	}
 }
+
+// XiaoXianResolvedView pairs the resolved 小限 facts with its selector.
+type XiaoXianResolvedView struct {
+	StandardTime   string `json:"standard_time" jsonschema:"小限选择器时区标准时间（无 DST）。"`
+	LunarYear      int    `json:"lunar_year" jsonschema:"该日期所在的农历年。"`
+	LunarYearStart string `json:"lunar_year_start" jsonschema:"正月初一公历日（含）。"`
+	LunarYearEnd   string `json:"lunar_year_end" jsonschema:"下一正月初一公历日（不含）。"`
+}
+
+// XiaoXianOutputView is the wire output of one 小限 year.
+type XiaoXianOutputView struct {
+	XuSui    int                  `json:"xu_sui" jsonschema:"虚岁。"`
+	Year     int                  `json:"year" jsonschema:"农历年（与年界一致）。"`
+	GongIdx  GongIndex            `json:"gong_idx" jsonschema:"小限落宫的本命宫序坐标。"`
+	GongName string               `json:"gong_ming" jsonschema:"小限落宫的宫名。"`
+	GongZhi  string               `json:"gong_zhi" jsonschema:"小限落宫的宫支。"`
+	NianJie  XiaoXianResolvedView `json:"nian_jie" jsonschema:"农历年界。"`
+}
+
+// View projects a XiaoXianItem onto its output view.
+func (v XiaoXianItem) View() XiaoXianOutputView {
+	return XiaoXianOutputView{
+		XuSui: v.XuSui, Year: v.NianJie.LunarYear,
+		GongIdx: v.GongIdx, GongName: gongLabels[v.GongIdx],
+		GongZhi: ganzhi.DecodeZhi(v.GongZhi),
+		NianJie: XiaoXianResolvedView{
+			StandardTime:   v.NianJie.StandardTime,
+			LunarYear:      v.NianJie.LunarYear,
+			LunarYearStart: v.NianJie.LunarYearStart,
+			LunarYearEnd:   v.NianJie.LunarYearEnd,
+		},
+	}
+}

@@ -46,3 +46,11 @@ func LiushiInputSchema() (json.RawMessage, error) { return atomicInputSchema[Liu
 func LiushiOutputSchema() (json.RawMessage, error) {
 	return atomicOutputSchema[LiushiOutput]("liu_shi")
 }
+
+// XiaoxianInputSchema returns the canonical ziwei_xiaoxian input contract.
+func XiaoxianInputSchema() (json.RawMessage, error) { return atomicInputSchema[XiaoxianInput]() }
+
+// XiaoxianOutputSchema returns the canonical ziwei_xiaoxian output contract.
+func XiaoxianOutputSchema() (json.RawMessage, error) {
+	return atomicOutputSchema[XiaoxianOutput]("xiao_xian")
+}

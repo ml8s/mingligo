@@ -16,6 +16,7 @@ func TestZiweiAtomicInputContractMatrix(t *testing.T) {
 		{"liuyue", LiuyueInputSchema, []string{"subject", "standard_time"}, []string{"longitude", "scope"}},
 		{"liuri", LiuriInputSchema, []string{"subject", "standard_time"}, []string{"longitude", "scope"}},
 		{"liushi", LiushiInputSchema, []string{"subject", "standard_time", "longitude"}, []string{"scope"}},
+		{"xiaoxian", XiaoxianInputSchema, []string{"subject", "standard_time"}, []string{"longitude", "scope"}},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

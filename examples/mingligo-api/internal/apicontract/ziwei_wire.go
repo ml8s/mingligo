@@ -12,4 +12,6 @@ type (
 	ZiweiBondSide = ziwicontract.BondSide
 	// ZiweiBondInput is the request input of the ziwei_bond capability.
 	ZiweiBondInput = ziwicontract.BondInput
+	// ZiweiXiaoxianInput is the request input of the ziwei_xiaoxian capability.
+	ZiweiXiaoxianInput = ziwicontract.XiaoxianInput
 )

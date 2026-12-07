@@ -1,6 +1,11 @@
 package ziwei
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"time"
+
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+	"github.com/ml8s/mingligo/pkg/tianwen"
+)
 
 // xiaoXianStartIndex 小限起宫：生年支三合局定起宫索引（xiaoxian_rules.json）。
 func xiaoXianStartIndex(nianZhi Zhi) int {
@@ -14,6 +19,89 @@ func xiaoXianStartIndex(nianZhi Zhi) int {
 // mingZhi needed for iztro→Mingli gong conversion.
 func allPalaceXiaoXian(nianZhi Zhi, gender ganzhi.Gender, count int, mingZhi Zhi) [12][]int {
 	return anXingXiaoXian(nianZhi, gender, count, mingZhi)
+}
+
+// XiaoXianJie locates the flow lunar year for 小限.
+type XiaoXianJie struct {
+	StandardTime   string
+	LunarYear      int
+	LunarYearStart string
+	LunarYearEnd   string
+}
+
+// XiaoXianItem is one year's 小限 palace fact. Machine coordinates
+// (GongIdx/Zhi) and display projections (GongName via View) are separated;
+// the resolved year boundary carries the lunar-year facts.
+type XiaoXianItem struct {
+	XuSui   int
+	GongIdx GongIndex
+	GongZhi Zhi
+	NianJie XiaoXianJie
+}
+
+// ComputeXiaoXianSeries computes a sequence of 小限 palace facts, one per
+// lunar year starting from the resolved lunar year of standard.
+func ComputeXiaoXianSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]XiaoXianItem, error) {
+	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return nil, err
+	}
+	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	p, err := tianwen.NewLunarProjector(tianwen.LunarBasisLocalAstronomical, loc)
+	if err != nil {
+		return nil, err
+	}
+	items := make([]XiaoXianItem, 0, count)
+	cursor := standard
+	for range count {
+		resolved, err := resolveLiuNianTimeForDate(p, p.SelectorDate(cursor))
+		if err != nil {
+			return nil, err
+		}
+		xuSui := resolved.LunarYear - ctx.Core.BirthYear + 1
+		gongIdx := xiaoXianPalace(xuSui, ctx.Core.NianZhi, ctx.Core.Gender, ctx.MingGongZhi)
+		items = append(items, XiaoXianItem{
+			XuSui:   xuSui,
+			GongIdx: gongIdx,
+			GongZhi: palaceZhi(gongIdx, ctx.MingGongZhi),
+			NianJie: XiaoXianJie{
+				StandardTime:   resolved.Start.String(),
+				LunarYear:      resolved.LunarYear,
+				LunarYearStart: resolved.Start.String(),
+				LunarYearEnd:   resolved.End.String(),
+			},
+		})
+		next, err := nextLiuNianTimeWith(p, resolved)
+		if err != nil {
+			return nil, err
+		}
+		cursor = p.SelectorInstant(next.Start)
+	}
+	return items, nil
+}
+
+// xiaoXianPalace returns the GongIndex for a virtual age, given the natal
+// year branch, gender, and ming palace branch. This is the inverse of the
+// palace→ages mapping produced by anXingXiaoXian.
+func xiaoXianPalace(xuSui int, nianZhi Zhi, gender ganzhi.Gender, mingZhi Zhi) GongIndex {
+	ageIdx := xiaoXianStartIndex(nianZhi)
+	i := (xuSui - 1) % 12
+	var anXingIdx int
+	if gender == Male {
+		anXingIdx = (ageIdx + i) % 12
+	} else {
+		anXingIdx = (ageIdx - i + 12) % 12
+	}
+	return anXingIdxToPalace(anXingIdx, mingZhi)
+}
+
+// palaceZhi returns the earth branch of a GongIndex anchored at the ming
+// palace branch.
+func palaceZhi(gongIdx GongIndex, mingZhi Zhi) Zhi {
+	mingZhiIdx := zhiToZhiIdx(mingZhi)
+	zhiIdx := ((mingZhiIdx-int(gongIdx))%12 + 12) % 12
+	return Zhi(zhiIdx + 1)
 }
 
 func anXingXiaoXian(nianZhi Zhi, gender ganzhi.Gender, count int, mingZhi Zhi) [12][]int {

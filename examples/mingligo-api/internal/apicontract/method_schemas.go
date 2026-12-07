@@ -88,6 +88,10 @@ var methodSchemaRegistry = []struct {
 		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiushiInputSchema() },
 		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.LiushiOutputSchema() },
 	}},
+	{"ziwei_xiaoxian", schemaPair{
+		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.XiaoxianInputSchema() },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return ziwicontract.XiaoxianOutputSchema() },
+	}},
 	{"ziwei_bond", schemaPair{inSchema[ZiweiBondInput], outSchema[ziwei.BondView]}},
 	{"qimen_chart", schemaPair{
 		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return qimencontract.ChartInputSchema() },
