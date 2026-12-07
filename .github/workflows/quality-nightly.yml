@@ -32,24 +32,28 @@ jobs:
       - name: Fuzz each target for a bounded time
         run: |
           set -euo pipefail
+          # Each entry is "<package>|<pattern>"; the pipe delimiter avoids
+          # word-splitting issues when the package and pattern are recombined.
           targets=(
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseGender$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseGan$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseZhi$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseWuxing$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzNayinWuxing$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseShiShen$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzShiShenUnmarshalJSON$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzParseYinYang$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzWuxingUnmarshalJSON$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzGanUnmarshalJSON$'"
-            "./pkg/ganzhi -run '^$' -fuzz '^FuzzZhiUnmarshalJSON$'"
-            "./pkg/liuyao -run '^$' -fuzz '^FuzzShakeCoins$'"
-            "./pkg/tianwen -run '^$' -fuzz '^FuzzLunarDateAt$'"
+            "./pkg/ganzhi|^FuzzParseGender$"
+            "./pkg/ganzhi|^FuzzParseGan$"
+            "./pkg/ganzhi|^FuzzParseZhi$"
+            "./pkg/ganzhi|^FuzzParseWuxing$"
+            "./pkg/ganzhi|^FuzzNayinWuxing$"
+            "./pkg/ganzhi|^FuzzParseShiShen$"
+            "./pkg/ganzhi|^FuzzShiShenUnmarshalJSON$"
+            "./pkg/ganzhi|^FuzzParseYinYang$"
+            "./pkg/ganzhi|^FuzzWuxingUnmarshalJSON$"
+            "./pkg/ganzhi|^FuzzGanUnmarshalJSON$"
+            "./pkg/ganzhi|^FuzzZhiUnmarshalJSON$"
+            "./pkg/liuyao|^FuzzShakeCoins$"
+            "./pkg/tianwen|^FuzzLunarDateAt$"
           )
           for t in "${targets[@]}"; do
+            pkg="${t%%|*}"
+            pattern="${t##*|}"
             echo "::group::fuzz $t"
-            go test "$t" -fuzztime=60s
+            go test "$pkg" -run '^$' -fuzz "$pattern" -fuzztime=60s
             echo "::endgroup::"
           done
 
