@@ -16710,134 +16710,861 @@
       "ZiweiBondOutput": {
         "additionalProperties": false,
         "properties": {
+          "cai_bo_gong": {
+            "additionalProperties": false,
+            "description": "双方财帛宫。",
+            "properties": {
+              "a": {
+                "additionalProperties": false,
+                "description": "甲方此宫读数。",
+                "properties": {
+                  "gan": {
+                    "description": "宫干。",
+                    "type": "string"
+                  },
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
+                ],
+                "type": "object"
+              },
+              "b": {
+                "additionalProperties": false,
+                "description": "乙方此宫读数。",
+                "properties": {
+                  "gan": {
+                    "description": "宫干。",
+                    "type": "string"
+                  },
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
+                ],
+                "type": "object"
+              },
+              "guan_xi": {
+                "description": "宫支结构关系：同宫/对冲/三合/异位。",
+                "type": "string"
+              },
+              "status": {
+                "description": "派生判读。",
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "guan_xi",
+              "status"
+            ],
+            "type": "object"
+          },
+          "fu_de_gong": {
+            "additionalProperties": false,
+            "description": "双方福德宫。",
+            "properties": {
+              "a": {
+                "additionalProperties": false,
+                "description": "甲方此宫读数。",
+                "properties": {
+                  "gan": {
+                    "description": "宫干。",
+                    "type": "string"
+                  },
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
+                ],
+                "type": "object"
+              },
+              "b": {
+                "additionalProperties": false,
+                "description": "乙方此宫读数。",
+                "properties": {
+                  "gan": {
+                    "description": "宫干。",
+                    "type": "string"
+                  },
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
+                ],
+                "type": "object"
+              },
+              "guan_xi": {
+                "description": "宫支结构关系：同宫/对冲/三合/异位。",
+                "type": "string"
+              },
+              "status": {
+                "description": "派生判读。",
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "guan_xi",
+              "status"
+            ],
+            "type": "object"
+          },
           "fu_qi_gong": {
             "additionalProperties": false,
             "description": "双方夫妻宫。",
             "properties": {
               "a": {
                 "additionalProperties": false,
-                "description": "甲方宫位事实。",
+                "description": "甲方此宫读数。",
                 "properties": {
-                  "gong": {
-                    "description": "宫位。",
+                  "gan": {
+                    "description": "宫干。",
                     "type": "string"
                   },
-                  "major_xing": {
-                    "description": "主星列表。",
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
                     "items": {
-                      "type": "string"
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
                     },
                     "type": [
                       "null",
                       "array"
                     ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "gong",
-                  "major_xing"
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
                 ],
                 "type": "object"
               },
               "b": {
                 "additionalProperties": false,
-                "description": "乙方宫位事实。",
+                "description": "乙方此宫读数。",
                 "properties": {
-                  "gong": {
-                    "description": "宫位。",
+                  "gan": {
+                    "description": "宫干。",
                     "type": "string"
                   },
-                  "major_xing": {
-                    "description": "主星列表。",
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
                     "items": {
-                      "type": "string"
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
                     },
                     "type": [
                       "null",
                       "array"
                     ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "gong",
-                  "major_xing"
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
                 ],
                 "type": "object"
               },
+              "guan_xi": {
+                "description": "宫支结构关系：同宫/对冲/三合/异位。",
+                "type": "string"
+              },
               "status": {
-                "description": "宫位关系状态。",
+                "description": "派生判读。",
                 "type": "string"
               }
             },
             "required": [
               "a",
               "b",
+              "guan_xi",
               "status"
             ],
             "type": "object"
           },
-          "ming_gong": {
+          "guan_lu_gong": {
             "additionalProperties": false,
-            "description": "双方本命宫。",
+            "description": "双方官禄宫。",
             "properties": {
               "a": {
                 "additionalProperties": false,
-                "description": "甲方宫位事实。",
+                "description": "甲方此宫读数。",
                 "properties": {
-                  "gong": {
-                    "description": "宫位。",
+                  "gan": {
+                    "description": "宫干。",
                     "type": "string"
                   },
-                  "major_xing": {
-                    "description": "主星列表。",
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
                     "items": {
-                      "type": "string"
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
                     },
                     "type": [
                       "null",
                       "array"
                     ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "gong",
-                  "major_xing"
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
                 ],
                 "type": "object"
               },
               "b": {
                 "additionalProperties": false,
-                "description": "乙方宫位事实。",
+                "description": "乙方此宫读数。",
                 "properties": {
-                  "gong": {
-                    "description": "宫位。",
+                  "gan": {
+                    "description": "宫干。",
                     "type": "string"
                   },
-                  "major_xing": {
-                    "description": "主星列表。",
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
                     "items": {
-                      "type": "string"
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
                     },
                     "type": [
                       "null",
                       "array"
                     ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "gong",
-                  "major_xing"
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
                 ],
                 "type": "object"
               },
+              "guan_xi": {
+                "description": "宫支结构关系：同宫/对冲/三合/异位。",
+                "type": "string"
+              },
               "status": {
-                "description": "宫位关系状态。",
+                "description": "派生判读。",
                 "type": "string"
               }
             },
             "required": [
               "a",
               "b",
+              "guan_xi",
+              "status"
+            ],
+            "type": "object"
+          },
+          "jiao_hu_si_hua": {
+            "description": "交叉四化列表。",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "cong": {
+                  "description": "来源方：a 或 b。",
+                  "type": "string"
+                },
+                "hua": {
+                  "description": "四化类型：禄/权/科/忌。",
+                  "type": "string"
+                },
+                "ru_gong": {
+                  "description": "落入对方宫名。",
+                  "type": "string"
+                },
+                "ru_liang_du": {
+                  "description": "落点亮度（主星）。",
+                  "type": "string"
+                },
+                "ru_zhi": {
+                  "description": "落入对方宫支。",
+                  "type": "string"
+                },
+                "xing": {
+                  "description": "被化的星名。",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "cong",
+                "hua",
+                "xing",
+                "ru_gong",
+                "ru_zhi"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
+          "ming_gong": {
+            "additionalProperties": false,
+            "description": "双方命宫。",
+            "properties": {
+              "a": {
+                "additionalProperties": false,
+                "description": "甲方此宫读数。",
+                "properties": {
+                  "gan": {
+                    "description": "宫干。",
+                    "type": "string"
+                  },
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
+                ],
+                "type": "object"
+              },
+              "b": {
+                "additionalProperties": false,
+                "description": "乙方此宫读数。",
+                "properties": {
+                  "gan": {
+                    "description": "宫干。",
+                    "type": "string"
+                  },
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
+                ],
+                "type": "object"
+              },
+              "guan_xi": {
+                "description": "宫支结构关系：同宫/对冲/三合/异位。",
+                "type": "string"
+              },
+              "status": {
+                "description": "派生判读。",
+                "type": "string"
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "guan_xi",
               "status"
             ],
             "type": "object"
@@ -16848,62 +17575,159 @@
             "properties": {
               "a": {
                 "additionalProperties": false,
-                "description": "甲方宫位事实。",
+                "description": "甲方此宫读数。",
                 "properties": {
-                  "gong": {
-                    "description": "宫位。",
+                  "gan": {
+                    "description": "宫干。",
                     "type": "string"
                   },
-                  "major_xing": {
-                    "description": "主星列表。",
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
                     "items": {
-                      "type": "string"
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
                     },
                     "type": [
                       "null",
                       "array"
                     ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "gong",
-                  "major_xing"
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
                 ],
                 "type": "object"
               },
               "b": {
                 "additionalProperties": false,
-                "description": "乙方宫位事实。",
+                "description": "乙方此宫读数。",
                 "properties": {
-                  "gong": {
-                    "description": "宫位。",
+                  "gan": {
+                    "description": "宫干。",
                     "type": "string"
                   },
-                  "major_xing": {
-                    "description": "主星列表。",
+                  "gong_ming": {
+                    "description": "宫名。",
+                    "type": "string"
+                  },
+                  "shen_gong": {
+                    "description": "是否身宫落此宫。",
+                    "type": "boolean"
+                  },
+                  "xing_yao": {
+                    "description": "宫内星曜，含主星和辅星。",
                     "items": {
-                      "type": "string"
+                      "additionalProperties": false,
+                      "properties": {
+                        "liang_du": {
+                          "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
+                          "type": "string"
+                        },
+                        "liang_du_zu": {
+                          "description": "亮度分组：庙旺/落陷/平。",
+                          "type": "string"
+                        },
+                        "ming": {
+                          "description": "星名。",
+                          "type": "string"
+                        },
+                        "si_hua": {
+                          "description": "四化：禄/权/科/忌。空表示无化。",
+                          "type": "string"
+                        },
+                        "zhu_xing": {
+                          "description": "是否主星。",
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "ming",
+                        "zhu_xing"
+                      ],
+                      "type": "object"
                     },
                     "type": [
                       "null",
                       "array"
                     ]
+                  },
+                  "zhi": {
+                    "description": "宫位地支。",
+                    "type": "string"
+                  },
+                  "zhu_xing_state": {
+                    "description": "主星配置：无主星/唯一主星/多主星。",
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "gong",
-                  "major_xing"
+                  "gong_ming",
+                  "zhi",
+                  "gan",
+                  "xing_yao",
+                  "zhu_xing_state"
                 ],
                 "type": "object"
               },
+              "guan_xi": {
+                "description": "宫支结构关系：同宫/对冲/三合/异位。",
+                "type": "string"
+              },
               "status": {
-                "description": "宫位关系状态。",
+                "description": "派生判读。",
                 "type": "string"
               }
             },
             "required": [
               "a",
               "b",
+              "guan_xi",
               "status"
             ],
             "type": "object"
@@ -16912,7 +17736,11 @@
         "required": [
           "ming_gong",
           "fu_qi_gong",
-          "zi_nv_gong"
+          "zi_nv_gong",
+          "cai_bo_gong",
+          "fu_de_gong",
+          "guan_lu_gong",
+          "jiao_hu_si_hua"
         ],
         "type": "object"
       },

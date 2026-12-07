@@ -55,34 +55,3 @@ func (c Chart) FlowContext() FlowContext {
 		SiHuaPalaces:    siHuaPalaces,
 	}
 }
-
-// BondPalaceFacts carries only the palace facts consumed by bond output.
-type BondPalaceFacts struct {
-	Palace     string      `json:"gong"`
-	MajorStars []StarIndex `json:"major_xing"`
-}
-
-// BondSideFacts carries only the natal palace facts consumed by bond.
-type BondSideFacts struct {
-	MingGong BondPalaceFacts `json:"-"`
-	FuQiGong BondPalaceFacts `json:"-"`
-	ZiNvGong BondPalaceFacts `json:"-"`
-}
-
-// BondSideFacts extracts the palace facts consumed by bond.
-func (c Chart) BondSideFacts() BondSideFacts {
-	facts := func(idx int) BondPalaceFacts {
-		majorStars := make([]StarIndex, 0, len(c.GongWei[idx].Stars))
-		for _, star := range c.GongWei[idx].Stars {
-			if star.IsMajor {
-				majorStars = append(majorStars, star.Star)
-			}
-		}
-		return BondPalaceFacts{Palace: c.GongWei[idx].Name, MajorStars: majorStars}
-	}
-	return BondSideFacts{
-		MingGong: facts(int(c.MingGong)),
-		FuQiGong: facts(2),
-		ZiNvGong: facts(3),
-	}
-}

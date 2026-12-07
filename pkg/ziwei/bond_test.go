@@ -8,7 +8,7 @@ import (
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
-func TestBond_SideBySideFacts(t *testing.T) {
+func TestBond_SixPalacePairs(t *testing.T) {
 	cases := []struct {
 		a, b   string
 		at, bt int
@@ -27,23 +27,33 @@ func TestBond_SideBySideFacts(t *testing.T) {
 			cb := chartFrom(t, tc.b, tc.bt, tc.bg)
 			bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
 
-			if bd.MingGong.A.Palace != ca.GongWei[int(ca.MingGong)].Name {
-				t.Fatalf("A ming gong = %q", bd.MingGong.A.Palace)
+			pairs := [6]BondPalacePair{
+				bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
+				bd.CaiBoGong, bd.FuDeGong, bd.GuanLuGong,
 			}
-			if bd.MingGong.B.Palace != cb.GongWei[int(cb.MingGong)].Name {
-				t.Fatalf("B ming gong = %q", bd.MingGong.B.Palace)
-			}
-			for _, ref := range []BondPalacePair{bd.FuQiGong, bd.ZiNvGong, bd.MingGong} {
-				if ref.A.Palace == "" || ref.B.Palace == "" {
-					t.Fatalf("incomplete pair reference: %+v", ref)
+			for j, ref := range pairs {
+				if ref.A.Label == "" || ref.B.Label == "" {
+					t.Fatalf("pair %d: incomplete label: %+v", j, ref)
 				}
-			}
-			for _, ref := range []BondPalacePair{bd.FuQiGong, bd.ZiNvGong} {
+				if ref.A.Zhi == "" || ref.B.Zhi == "" {
+					t.Fatalf("pair %d: incomplete zhi: %+v", j, ref)
+				}
+				if ref.Relation == "" {
+					t.Fatalf("pair %d: missing relation: %+v", j, ref)
+				}
 				if ref.Status == "" {
-					t.Fatalf("incomplete pair reference: %+v", ref)
+					t.Fatalf("pair %d: missing status: %+v", j, ref)
 				}
-				if ref.A.Palace != ref.B.Palace {
-					t.Fatalf("same palace label expected: %+v", ref)
+			}
+			if len(bd.CrossSiHua) != 8 {
+				t.Fatalf("cross sihua count = %d, want 8", len(bd.CrossSiHua))
+			}
+			for _, cs := range bd.CrossSiHua {
+				if cs.From != "a" && cs.From != "b" {
+					t.Fatalf("invalid cross-sihua source: %q", cs.From)
+				}
+				if cs.Hua == "" || cs.Star == "" {
+					t.Fatalf("incomplete cross sihua: %+v", cs)
 				}
 			}
 		})
@@ -51,15 +61,80 @@ func TestBond_SideBySideFacts(t *testing.T) {
 }
 
 func TestBond_EmptySpousePalaceStatus(t *testing.T) {
-	// Fixture selected so that A's spouse palace has no major star.
+	// Fixture selected so that at least one side's spouse palace has no
+	// major star.
 	ca := chartFrom(t, "1994-6-25", 11, "男")
 	cb := chartFrom(t, "1997-5-8", 2, "女")
 	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
-	if len(bd.FuQiGong.A.MajorStars) != 0 && len(bd.FuQiGong.B.MajorStars) != 0 {
+	if bd.FuQiGong.A.MajorState != string(majorStarNone) &&
+		bd.FuQiGong.B.MajorState != string(majorStarNone) {
 		t.Fatalf("fixture expected at least one empty spouse palace: %+v", bd.FuQiGong)
 	}
 	if bd.FuQiGong.Status == "" {
 		t.Fatal("empty spouse status missing")
+	}
+}
+
+func TestBond_PalaceRelationSameZhi(t *testing.T) {
+	// Same birth data → all six palaces must be 同宫.
+	ca := chartFrom(t, "2000-7-17", 2, "女")
+	bd := ComputeBond(ca.BondSideFacts(), ca.BondSideFacts())
+	for _, ref := range [6]BondPalacePair{
+		bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
+		bd.CaiBoGong, bd.FuDeGong, bd.GuanLuGong,
+	} {
+		if ref.Relation != BondSameGong {
+			t.Fatalf("same chart relation = %q, want 同宫", ref.Relation)
+		}
+	}
+}
+
+func TestBond_CrossSiHuaDirectional(t *testing.T) {
+	ca := chartFrom(t, "2000-7-17", 2, "女")
+	cb := chartFrom(t, "1983-11-29", 5, "男")
+	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	var fromA, fromB int
+	for _, cs := range bd.CrossSiHua {
+		switch cs.From {
+		case "a":
+			fromA++
+		case "b":
+			fromB++
+		}
+		if cs.ToLabel == "" {
+			t.Fatalf("cross sihua missing target palace: %+v", cs)
+		}
+	}
+	if fromA != 4 || fromB != 4 {
+		t.Fatalf("cross sihua counts: fromA=%d fromB=%d, want 4+4", fromA, fromB)
+	}
+}
+
+func TestBond_StarFactsCarryBrightnessAndSiHua(t *testing.T) {
+	ca := chartFrom(t, "2000-7-17", 2, "女")
+	cb := chartFrom(t, "1983-11-29", 5, "男")
+	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	var foundBrightness, foundSiHua bool
+	for _, pair := range [6]BondPalacePair{
+		bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
+		bd.CaiBoGong, bd.FuDeGong, bd.GuanLuGong,
+	} {
+		for _, side := range []BondPalace{pair.A, pair.B} {
+			for _, s := range side.Stars {
+				if s.IsMajor && s.Brightness != "" {
+					foundBrightness = true
+				}
+				if s.SiHua != "" {
+					foundSiHua = true
+				}
+			}
+		}
+	}
+	if !foundBrightness {
+		t.Fatal("no star carried brightness")
+	}
+	if !foundSiHua {
+		t.Fatal("no star carried sihua")
 	}
 }
 
