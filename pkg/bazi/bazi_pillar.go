@@ -60,6 +60,10 @@ func assembleChart(core Core, bz ganzhi.Bazi, analysis PillarAnalysis) Chart {
 		}
 		pi.IsSelfHe = isSelfHe(ps[i])
 		pi.SelfHeName = selfHeName(ps[i])
+		if pi.IsSelfHe {
+			basis := selfHeEvidence
+			pi.SelfHeBasis = &basis
+		}
 		pi.IsKuiGang = isKuiGang(ps[i])
 		return pi
 	}

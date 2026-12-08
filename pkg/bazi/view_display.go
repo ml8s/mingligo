@@ -96,6 +96,7 @@ type PillarView struct {
 	IsSelfHe       bool                   `json:"is_self_he"`
 	IsKuiGang      bool                   `json:"is_kui_gang"`
 	SelfHeName     string                 `json:"self_he_name"`
+	SelfHeBasis    *ClassicEvidence       `json:"self_he_basis,omitempty"`
 }
 
 func pillarView(p Pillar) PillarView {
@@ -103,7 +104,7 @@ func pillarView(p Pillar) PillarView {
 		Zhu: p.Zhu, DayMasterTrend: p.DayMasterTrend, Xun: p.Xun, XunKong: p.XunKong,
 		NaYin: p.NaYin, CangGan: p.CangGan, SelfSitting: p.SelfSitting,
 		ShenSha: p.ShenSha, IsVoid: p.IsVoid, IsSelfHe: p.IsSelfHe,
-		IsKuiGang: p.IsKuiGang, SelfHeName: p.SelfHeName,
+		IsKuiGang: p.IsKuiGang, SelfHeName: p.SelfHeName, SelfHeBasis: p.SelfHeBasis,
 	}
 	if p.ShiShens != nil {
 		v.ShiShens = make([]TenGodProjectionView, 0, len(p.ShiShens))

@@ -138,11 +138,11 @@ verified book, chapter, and quote; each series item exposes that citation in
 
 ### Classical day-pillar provenance
 
-日德, 日贵, and 魁罡 are no longer hard-coded boolean lists. Their pair tables
-are embedded data with `classic_core` citations from 《三命通会》卷六. Loaders
-check the source, chapter, quoted text, exact pair count, validity, uniqueness,
-and (for 日德/日贵) non-overlap. The bond view attaches the citation to each
-matching fact.
+日德, 日贵, 魁罡, and 座下自化 are no longer hard-coded boolean lists. Their
+pair tables are embedded data with `classic_core` citations from 《三命通会》.
+Loaders check the source, chapter, quoted text, exact pair count, validity,
+uniqueness, and (for 日德/日贵) non-overlap. Bond views attach citations to
+日德/日贵/魁罡; pillar views attach a citation when 座下自化 fires.
 
 ## Policies
 

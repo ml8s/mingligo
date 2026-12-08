@@ -2,32 +2,10 @@ package bazi
 
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
-// selfHePillars records the pillar self-transformation groups explicitly named
-// in 《三命通会·卷二·论十干化气》: 壬午、丁亥、戊子、甲午、辛巳、癸巳. The
-// text explains the rule as the day stem combining with the matching hidden
-// stem in its own 禄 branch. Modern hidden-stem extrapolations are deliberately
-// not mixed into this classical set.
-var selfHePillars = map[ganzhi.Gan][]ganzhi.Zhi{
-	ganzhi.GanJia:  {ganzhi.ZhiWu},  // 甲午
-	ganzhi.GanDing: {ganzhi.ZhiHai}, // 丁亥
-	ganzhi.GanWu:   {ganzhi.ZhiZi},  // 戊子
-	ganzhi.GanXin:  {ganzhi.ZhiSi},  // 辛巳
-	ganzhi.GanRen:  {ganzhi.ZhiWu},  // 壬午
-	ganzhi.GanGui:  {ganzhi.ZhiSi},  // 癸巳
-}
-
 // isSelfHe returns true if the pillar is one of the 干支自合 pillars.
 func isSelfHe(p ganzhi.Zhu) bool {
-	zhis, ok := selfHePillars[p.Gan]
-	if !ok {
-		return false
-	}
-	for _, z := range zhis {
-		if z == p.Zhi {
-			return true
-		}
-	}
-	return false
+	_, ok := selfHeSet[[2]int{int(p.Gan), int(p.Zhi)}]
+	return ok
 }
 
 // selfHeName returns the 干支自合 description string (e.g. "甲己合").

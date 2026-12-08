@@ -29,6 +29,7 @@ type Pillar struct {
 	IsSelfHe       bool                 `json:"is_self_he"`
 	IsKuiGang      bool                 `json:"is_kui_gang"`
 	SelfHeName     string               `json:"self_he_name"`
+	SelfHeBasis    *ClassicEvidence     `json:"self_he_basis,omitempty"`
 }
 
 // TenGodProjection is a hidden stem's ten-god reading relative to the day master.

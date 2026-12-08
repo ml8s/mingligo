@@ -32,6 +32,10 @@ var rideRiguiJSON []byte
 
 var kuiGangJSON []byte
 
+//go:embed data/self_he.json
+
+var selfHeJSON []byte
+
 //go:embed data/ten_god_strength_rules.json
 
 var tenGodStrengthRulesJSON []byte
@@ -88,6 +92,7 @@ func Load() error {
 			{"shensha", loadShensha},
 			{"ride_rigui", loadRideRigui},
 			{"kui_gang", loadKuiGang},
+			{"self_he", loadSelfHe},
 			{"ten_god_strength_rules", loadTenGodStrengthRules},
 			{"yongji_rules", loadYongJiRules},
 			{"geju_rules", loadGeJuRules},
@@ -127,6 +132,8 @@ var (
 	riGuiEvidence   ClassicEvidence
 	kuiGangEvidence ClassicEvidence
 	kuiGangSet      map[[2]int]bool
+	selfHeEvidence  ClassicEvidence
+	selfHeSet       map[[2]int]bool
 )
 
 type classicDayPairTable struct {
@@ -185,6 +192,16 @@ func loadKuiGang() error {
 	}
 	kuiGangSet = pairs
 	kuiGangEvidence = evidence
+	return nil
+}
+
+func loadSelfHe() error {
+	pairs, evidence, err := loadClassicDayPairs("self_he", selfHeJSON, 6)
+	if err != nil {
+		return err
+	}
+	selfHeSet = pairs
+	selfHeEvidence = evidence
 	return nil
 }
 

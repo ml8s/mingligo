@@ -138,7 +138,14 @@
     "is_void": false,
     "is_self_he": true,
     "is_kui_gang": false,
-    "self_he_name": "辛丙合"
+    "self_he_name": "辛丙合",
+    "self_he_basis": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论十干化气",
+      "basis_quote": "有座下自化，乃壬午、丁亥、戊子、甲午、辛巳、癸巳。",
+      "review_status": "verified"
+    }
   },
   "ri": {
     "gan": "乙",

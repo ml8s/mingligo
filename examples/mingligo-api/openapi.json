@@ -4138,6 +4138,37 @@
                   "ri_zhu_trend": {
                     "type": "string"
                   },
+                  "self_he_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
+                  },
                   "self_he_name": {
                     "type": "string"
                   },
@@ -4375,6 +4406,37 @@
                   },
                   "ri_zhu_trend": {
                     "type": "string"
+                  },
+                  "self_he_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
                   },
                   "self_he_name": {
                     "type": "string"
@@ -4614,6 +4676,37 @@
                   "ri_zhu_trend": {
                     "type": "string"
                   },
+                  "self_he_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
+                  },
                   "self_he_name": {
                     "type": "string"
                   },
@@ -4851,6 +4944,37 @@
                   },
                   "ri_zhu_trend": {
                     "type": "string"
+                  },
+                  "self_he_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
                   },
                   "self_he_name": {
                     "type": "string"

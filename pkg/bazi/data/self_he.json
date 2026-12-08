@@ -1,0 +1,15 @@
+{
+  "pairs": [
+    ["壬", "午"],
+    ["丁", "亥"],
+    ["戊", "子"],
+    ["甲", "午"],
+    ["辛", "巳"],
+    ["癸", "巳"]
+  ],
+  "basis_kind": "classic_core",
+  "basis_source": "《三命通会》",
+  "basis_chapter": "卷二·论十干化气",
+  "basis_quote": "有座下自化，乃壬午、丁亥、戊子、甲午、辛巳、癸巳。",
+  "review_status": "verified"
+}
