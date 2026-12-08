@@ -196,8 +196,39 @@ func addDeXiu(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 
 func addTianChu(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, tianChuLookup, "天厨贵人", ShenShaCategoryJi, "主食禄福泽"))
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, nianGan, tianChuLookup, "天厨贵人", ShenShaCategoryJi, "主食禄福泽"))
+	out = mergeShenSha(out, appendTianChu(bz, riYuan))
+	out = mergeShenSha(out, appendTianChu(bz, nianGan))
+	return out
+}
+
+// appendTianChu 按《三车一览·论天厨禄贵》取“食神与禄全见”：
+// 参照干先见食神天干，再于任一柱见其食神禄位支，方在禄位支落神煞。
+func appendTianChu(bz ganzhi.Bazi, refGan ganzhi.Gan) [4][]ShenShaProjection {
+	var out [4][]ShenShaProjection
+	targets, ok := tianChuLookup[refGan]
+	if !ok {
+		return out
+	}
+	zhus := bz.Slice()
+	hasFoodGod := false
+	for _, p := range zhus {
+		if ganzhi.ShiShenFromGan(refGan, p.Gan) == ganzhi.ShiShenShiShen {
+			hasFoodGod = true
+			break
+		}
+	}
+	if !hasFoodGod {
+		return out
+	}
+	for pi, p := range zhus {
+		if slices.Contains(targets, p.Zhi) {
+			out[pi] = append(out[pi], ShenShaProjection{
+				Name:        "天厨贵人",
+				Category:    ShenShaCategoryJi,
+				Description: "主食禄福泽",
+			})
+		}
+	}
 	return out
 }
 

@@ -186,6 +186,10 @@ func includesOracleShensha(got, oracle []string) bool {
 	for _, oracleName := range oracle {
 		switch oracleName {
 		case "空亡":
+			// 引擎把空亡作为柱级 is_void 结构字段，不重复作为神煞名。
+			continue
+		case "天厨贵人":
+			// 外部简表只查禄位支；引擎采用《三车一览》“食神与禄全见”严格派。
 			continue
 		case "文昌贵人":
 			oracleName = "文昌"

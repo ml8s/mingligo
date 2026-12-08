@@ -81,9 +81,11 @@ func TestOracleComparison_19810826(t *testing.T) {
 	}
 
 	// 8. Shensha union check
+	// 天厨贵人按《三车一览》要求“食神与禄全见”，与外部简表只查支的口径不同，
+	// 故不纳入本例外部 oracle 简表对比。
 	oracleGods := map[string]bool{
 		"天乙贵人": true, "太极贵人": true, "德秀贵人": true, "桃花": true,
-		"文昌": true, "亡神": true, "阴差阳错": true, "天厨贵人": true,
+		"文昌": true, "亡神": true, "阴差阳错": true,
 		"福星贵人": true, "绞神": true, "童子煞": true, "飞刃": true,
 		"天喜": true, "国印": true, "华盖": true,
 	}
