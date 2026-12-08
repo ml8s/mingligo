@@ -44,6 +44,11 @@ standardization passes complete.
   relation-kind contract. It was a modern hidden-stem heuristic without a
   direct classical enumeration; MingliGo now keeps only evidence-backed
   relation families in the official domain.
+- **Breaking (v0 policy):** reduced pillar 自合 (`self_he`) to the six groups
+  explicitly listed by 《三命通会·卷二·论十干化气》: 甲午、丁亥、戊子、辛巳、
+  壬午、癸巳. Six modern hidden-stem extrapolations were removed from the
+  official output to avoid presenting a modern school convention as a classical
+  rule.
 - **Breaking (v0 policy):** `bazi.ComputeChart`, `bazi.ComputeCore`, and
   `bazi.ComputeChartFromCore` now return errors instead of panicking and
   validate supported time range and longitude like every other domain entry.

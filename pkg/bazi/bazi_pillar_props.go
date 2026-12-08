@@ -2,26 +2,18 @@ package bazi
 
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
-// selfHePillars 干支自合（12 组，现代命理共识：天干与地支藏干构成五合）：
-//
-//	甲午（甲+午中己→甲己合）、乙巳（乙+巳中庚→乙庚合）、丙戌（丙+戌中辛→丙辛合）、
-//	丁亥（丁+亥中壬→丁壬合）、戊子（戊+子中癸→戊癸合）、己亥（己+亥中甲→甲己合）、
-//	庚辰（庚+辰中乙→乙庚合）、辛巳（辛+巳中丙→丙辛合）、壬午（壬+午中丁→丁壬合）、
-//	壬戌（壬+戌中丁→丁壬合）、癸巳（癸+巳中戊→戊癸合）、戊辰（戊+辰中癸→戊癸合）。
-//
-// 含《三命通会》9 组（甲午乙巳丙戌丁亥戊子庚辰辛巳壬戌癸巳）及主流扩展
-// 己亥、壬午、戊辰；排除仅中余气可推导合的非主流组合（如甲丑、戊丑、丙丑、甲未、乙申）。
+// selfHePillars records the pillar self-transformation groups explicitly named
+// in 《三命通会·卷二·论十干化气》: 壬午、丁亥、戊子、甲午、辛巳、癸巳. The
+// text explains the rule as the day stem combining with the matching hidden
+// stem in its own 禄 branch. Modern hidden-stem extrapolations are deliberately
+// not mixed into this classical set.
 var selfHePillars = map[ganzhi.Gan][]ganzhi.Zhi{
-	ganzhi.GanJia:  {ganzhi.ZhiWu},                 // 甲午
-	ganzhi.GanYi:   {ganzhi.ZhiSi},                 // 乙巳
-	ganzhi.GanBing: {ganzhi.ZhiXu},                 // 丙戌
-	ganzhi.GanDing: {ganzhi.ZhiHai},                // 丁亥
-	ganzhi.GanWu:   {ganzhi.ZhiZi, ganzhi.ZhiChen}, // 戊子、戊辰
-	ganzhi.GanJi:   {ganzhi.ZhiHai},                // 己亥
-	ganzhi.GanGeng: {ganzhi.ZhiChen},               // 庚辰
-	ganzhi.GanXin:  {ganzhi.ZhiSi},                 // 辛巳
-	ganzhi.GanRen:  {ganzhi.ZhiWu, ganzhi.ZhiXu},   // 壬午、壬戌
-	ganzhi.GanGui:  {ganzhi.ZhiSi},                 // 癸巳
+	ganzhi.GanJia:  {ganzhi.ZhiWu},  // 甲午
+	ganzhi.GanDing: {ganzhi.ZhiHai}, // 丁亥
+	ganzhi.GanWu:   {ganzhi.ZhiZi},  // 戊子
+	ganzhi.GanXin:  {ganzhi.ZhiSi},  // 辛巳
+	ganzhi.GanRen:  {ganzhi.ZhiWu},  // 壬午
+	ganzhi.GanGui:  {ganzhi.ZhiSi},  // 癸巳
 }
 
 // isSelfHe returns true if the pillar is one of the 干支自合 pillars.

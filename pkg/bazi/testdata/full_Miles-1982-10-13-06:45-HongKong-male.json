@@ -51,9 +51,9 @@
       }
     ],
     "is_void": true,
-    "is_self_he": true,
+    "is_self_he": false,
     "is_kui_gang": false,
-    "self_he_name": "壬丁合"
+    "self_he_name": "无自合"
   },
   "yue": {
     "gan": "庚",

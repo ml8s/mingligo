@@ -240,9 +240,9 @@
       }
     ],
     "is_void": false,
-    "is_self_he": true,
+    "is_self_he": false,
     "is_kui_gang": false,
-    "self_he_name": "戊癸合"
+    "self_he_name": "无自合"
   },
   "da_yun": {
     "start_date": "1990-08-04",
