@@ -144,6 +144,11 @@ Loaders check the source, chapter, quoted text, exact pair count, validity,
 uniqueness, and (for 日德/日贵) non-overlap. Bond views attach citations to
 日德/日贵/魁罡; pillar views attach a citation when 座下自化 fires.
 
+三奇 is likewise data-driven from 《渊海子平·论三奇贵人》. The three stem
+sequences are cited, the matched output carries that citation, and only the
+canonical forward order matches; reverse or scattered gatherings are not
+invented as another 三奇 school.
+
 ## Policies
 
 ### Year, month, day, and hour boundaries

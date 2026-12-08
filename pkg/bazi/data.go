@@ -36,6 +36,10 @@ var kuiGangJSON []byte
 
 var selfHeJSON []byte
 
+//go:embed data/san_qi.json
+
+var sanQiJSON []byte
+
 //go:embed data/ten_god_strength_rules.json
 
 var tenGodStrengthRulesJSON []byte
@@ -93,6 +97,7 @@ func Load() error {
 			{"ride_rigui", loadRideRigui},
 			{"kui_gang", loadKuiGang},
 			{"self_he", loadSelfHe},
+			{"san_qi", loadSanQi},
 			{"ten_god_strength_rules", loadTenGodStrengthRules},
 			{"yongji_rules", loadYongJiRules},
 			{"geju_rules", loadGeJuRules},
@@ -135,6 +140,64 @@ var (
 	selfHeEvidence  ClassicEvidence
 	selfHeSet       map[[2]int]bool
 )
+
+var (
+	sanQiEvidence    ClassicEvidence
+	sanQiPatternSets map[SanQiKind][3]ganzhi.Gan
+)
+
+func loadSanQi() error {
+	var raw struct {
+		Patterns []struct {
+			Kind string   `json:"kind"`
+			Gans []string `json:"gans"`
+		} `json:"patterns"`
+		ClassicEvidence
+	}
+	if err := json.Unmarshal(sanQiJSON, &raw); err != nil {
+		return fmt.Errorf("unmarshal san_qi.json: %w", err)
+	}
+	if raw.Kind != "classic_core" || raw.ReviewStatus != "verified" {
+		return fmt.Errorf("san qi kind/status=%q/%q", raw.Kind, raw.ReviewStatus)
+	}
+	if raw.Source != "《渊海子平》" || raw.Chapter == "" || raw.Quote == "" {
+		return fmt.Errorf("san qi evidence incomplete: %+v", raw.ClassicEvidence)
+	}
+	if len(raw.Patterns) != 3 {
+		return fmt.Errorf("san qi patterns=%d, want 3", len(raw.Patterns))
+	}
+	wantKinds := map[string]SanQiKind{
+		"天上": sanQiTianShang,
+		"地下": sanQiDiXia,
+		"人中": sanQiRenZhong,
+	}
+	seenKinds := make(map[SanQiKind]bool, 3)
+	sanQiPatternSets = make(map[SanQiKind][3]ganzhi.Gan, 3)
+	for _, item := range raw.Patterns {
+		kind, ok := wantKinds[item.Kind]
+		if !ok || seenKinds[kind] {
+			return fmt.Errorf("san qi pattern kind %q missing or duplicated", item.Kind)
+		}
+		if len(item.Gans) != 3 {
+			return fmt.Errorf("san qi pattern %s has %d gans, want 3", item.Kind, len(item.Gans))
+		}
+		var gans [3]ganzhi.Gan
+		for i, value := range item.Gans {
+			gan, err := ganzhi.EncodeGan(value)
+			if err != nil {
+				return fmt.Errorf("san qi pattern %s gan %q: %w", item.Kind, value, err)
+			}
+			gans[i] = gan
+		}
+		sanQiPatternSets[kind] = gans
+		seenKinds[kind] = true
+	}
+	if len(seenKinds) != 3 {
+		return fmt.Errorf("san qi patterns=%d, want 3 kinds", len(seenKinds))
+	}
+	sanQiEvidence = raw.ClassicEvidence
+	return nil
+}
 
 type classicDayPairTable struct {
 	Pairs [][]string `json:"pairs"`

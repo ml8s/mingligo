@@ -95,6 +95,7 @@ type Chart struct {
 	NayinRel   []NayinRelEntry     `json:"na_yin_rel"`
 	ChangSheng [12]ChangShengStage `json:"chang_sheng"`
 	SanQiName  string              `json:"san_qi_name,omitempty"`
+	SanQiBasis *ClassicEvidence    `json:"san_qi_basis,omitempty"`
 	// 生肖（年支对应动物，如酉→鸡）。
 	Zodiac string `json:"sheng_xiao"`
 

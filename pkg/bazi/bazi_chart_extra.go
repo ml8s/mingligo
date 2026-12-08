@@ -55,5 +55,9 @@ func withChartExtraFields(chart Chart, core Core) Chart {
 	chart.NayinRel = nayinRels
 	chart.ChangSheng = stages
 	chart.SanQiName = decodeSanQiKind(sanQiType(bz))
+	if sanQi := sanQiType(bz); sanQi != sanQiNone {
+		basis := sanQiEvidence
+		chart.SanQiBasis = &basis
+	}
 	return chart
 }

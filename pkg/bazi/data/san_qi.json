@@ -1,0 +1,12 @@
+{
+  "patterns": [
+    {"kind": "天上", "gans": ["甲", "戊", "庚"]},
+    {"kind": "地下", "gans": ["乙", "丙", "丁"]},
+    {"kind": "人中", "gans": ["壬", "癸", "辛"]}
+  ],
+  "basis_kind": "classic_core",
+  "basis_source": "《渊海子平》",
+  "basis_chapter": "卷一·论三奇贵人",
+  "basis_quote": "天上三奇甲戊庚，地下三奇乙丙丁，人中三奇壬癸辛。",
+  "review_status": "verified"
+}

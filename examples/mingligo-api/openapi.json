@@ -5278,6 +5278,38 @@
                 "description": "日支取象（由日支神煞/墓库派生）。",
                 "type": "string"
               },
+              "san_qi_basis": {
+                "additionalProperties": false,
+                "description": "三奇经典出处。",
+                "properties": {
+                  "basis_chapter": {
+                    "type": "string"
+                  },
+                  "basis_kind": {
+                    "type": "string"
+                  },
+                  "basis_quote": {
+                    "type": "string"
+                  },
+                  "basis_source": {
+                    "type": "string"
+                  },
+                  "review_status": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "basis_kind",
+                  "basis_source",
+                  "basis_chapter",
+                  "basis_quote",
+                  "review_status"
+                ],
+                "type": [
+                  "null",
+                  "object"
+                ]
+              },
               "san_qi_name": {
                 "description": "三奇名称。",
                 "type": "string"

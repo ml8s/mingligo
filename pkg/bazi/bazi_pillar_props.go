@@ -29,32 +29,19 @@ func isKuiGang(p ganzhi.Zhu) bool {
 	return ok
 }
 
-// sanQiType checks if the four-pillar gan sequence contains a 三奇贵人 pattern.
-// 三奇要求三干在年-月-日-时（或时-日-月-年）中顺次/逆次连续排列：
-// 天上三奇（甲戊庚）、地下三奇（乙丙丁）、人中三奇（壬癸辛）。
-// 仅"集齐"而不连续（如甲年庚月戊日）不构成三奇。
 func sanQiType(bz ganzhi.Bazi) SanQiKind {
 	zhus := bz.Slice()
-	gan := [4]int{}
-	for i, p := range zhus {
-		if s := int(p.Gan); s >= 1 && s <= 10 {
-			gan[i] = s
-		}
+	gan := [4]ganzhi.Gan{}
+	for i, zhu := range zhus {
+		gan[i] = zhu.Gan
 	}
-	patterns := []struct {
-		kind    SanQiKind
-		a, b, c int
-	}{
-		{sanQiTianShang, 1, 5, 7}, // 甲戊庚
-		{sanQiDiXia, 2, 3, 4},     // 乙丙丁
-		{sanQiRenZhong, 9, 10, 8}, // 壬癸辛
-	}
-	for _, pat := range patterns {
+	for _, kind := range []SanQiKind{sanQiTianShang, sanQiDiXia, sanQiRenZhong} {
+		pattern := sanQiPatternSets[kind]
 		for start := 0; start <= 1; start++ { // 年-月-日 或 月-日-时 两个三元组
 			s0, s1, s2 := gan[start], gan[start+1], gan[start+2]
-			if (s0 == pat.a && s1 == pat.b && s2 == pat.c) || // 顺次
-				(s0 == pat.c && s1 == pat.b && s2 == pat.a) { // 逆次
-				return pat.kind
+			// 《渊海子平·论三奇贵人》以三干次序为准；倒乱不另立逆三奇。
+			if s0 == pattern[0] && s1 == pattern[1] && s2 == pattern[2] {
+				return kind
 			}
 		}
 	}

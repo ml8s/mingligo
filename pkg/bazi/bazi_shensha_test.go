@@ -1074,7 +1074,7 @@ func TestSelfHe_Authoritative(t *testing.T) {
 	}
 }
 
-// ── 三奇贵人（顺/逆次连续）数据驱动 ──
+// ── 三奇贵人（按《渊海子平》三干次序连续）数据驱动 ──
 func TestSanQi_Order(t *testing.T) {
 	tests := []struct {
 		name string
@@ -1083,7 +1083,7 @@ func TestSanQi_Order(t *testing.T) {
 	}{
 		{"天上顺次年月日", [4]ganzhi.Gan{ganzhi.GanJia, ganzhi.GanWu, ganzhi.GanGeng, ganzhi.GanBing}, "天上"},
 		{"天上顺次月日时", [4]ganzhi.Gan{ganzhi.GanBing, ganzhi.GanJia, ganzhi.GanWu, ganzhi.GanGeng}, "天上"},
-		{"天上逆次", [4]ganzhi.Gan{ganzhi.GanGeng, ganzhi.GanWu, ganzhi.GanJia, ganzhi.GanBing}, "天上"},
+		{"天上倒乱不算", [4]ganzhi.Gan{ganzhi.GanGeng, ganzhi.GanWu, ganzhi.GanJia, ganzhi.GanBing}, ""},
 		{"地下顺次", [4]ganzhi.Gan{ganzhi.GanYi, ganzhi.GanBing, ganzhi.GanDing, ganzhi.GanJia}, "地下"},
 		{"人中顺次", [4]ganzhi.Gan{ganzhi.GanRen, ganzhi.GanGui, ganzhi.GanXin, ganzhi.GanJia}, "人中"},
 		{"集齐不连续（乱序）", [4]ganzhi.Gan{ganzhi.GanJia, ganzhi.GanGeng, ganzhi.GanWu, ganzhi.GanBing}, ""},

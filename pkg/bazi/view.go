@@ -99,9 +99,10 @@ type ChangShengStageView struct {
 
 // ShenShaView groups 胎息/三奇 (盘面神煞事实).
 type ShenShaView struct {
-	TaiXi      ganzhi.Zhu      `json:"tai_xi" jsonschema:"胎息。"`
-	SanQiName  string          `json:"san_qi_name,omitempty" jsonschema:"三奇名称。"`
-	RiZhiXiang BranchImageKind `json:"ri_zhi_xiang" jsonschema:"日支取象（由日支神煞/墓库派生）。"`
+	TaiXi      ganzhi.Zhu       `json:"tai_xi" jsonschema:"胎息。"`
+	SanQiName  string           `json:"san_qi_name,omitempty" jsonschema:"三奇名称。"`
+	SanQiBasis *ClassicEvidence `json:"san_qi_basis,omitempty" jsonschema:"三奇经典出处。"`
+	RiZhiXiang BranchImageKind  `json:"ri_zhi_xiang" jsonschema:"日支取象（由日支神煞/墓库派生）。"`
 }
 
 // LiFaView groups历法事实 only.
@@ -162,7 +163,7 @@ func (c Chart) View() ChartView {
 			TaiYuan: c.SanYuan.TaiYuan, MingGong: c.SanYuan.MingGong, ShenGong: c.SanYuan.ShenGong,
 		},
 		ChangSheng: stages,
-		ShenSha:    ShenShaView{TaiXi: c.TaiXi, SanQiName: c.SanQiName, RiZhiXiang: c.DayBranchType},
+		ShenSha:    ShenShaView{TaiXi: c.TaiXi, SanQiName: c.SanQiName, SanQiBasis: c.SanQiBasis, RiZhiXiang: c.DayBranchType},
 		LiFa: LiFaView{
 			Zodiac: c.Zodiac, RiXun: c.DayXun, RiXunKong: c.DayXunKong, BirthYear: c.BirthYear,
 			YueLingSegment: c.YueLingSegment,
