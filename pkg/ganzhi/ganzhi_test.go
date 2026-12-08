@@ -11,9 +11,6 @@ var lunarMonths = [13]string{
 	"五月", "六月", "七月", "八月", "九月", "十月",
 }
 
-// =============================================================================
-// IsAnHe — 暗合
-
 func IsTripleHe(a, b Zhi) bool {
 	for _, tr := range TripleHeList {
 		if inZhiList(tr.Zhi, a) && inZhiList(tr.Zhi, b) {
@@ -61,47 +58,6 @@ func zhiHourRange(z Zhi) (string, bool) {
 // ZhiHourRangeLabel returns the two-hour range for a zhi, or "未知" if invalid.
 
 func ZhiHourRangeLabel(z Zhi) string { s, ok := zhiHourRange(z); return zhiLabel(s, ok) }
-
-func TestIsAnHe_AllPairs(t *testing.T) {
-	// 地支暗合: 寅丑, 卯申, 午亥, 子戌
-
-	pairs := []ZhiPair{
-		{A: ZhiYin, B: ZhiChou}, // 寅丑
-		{A: ZhiMao, B: ZhiShen}, // 卯申
-		{A: ZhiWu, B: ZhiHai},   // 午亥
-		{A: ZhiZi, B: ZhiXu},    // 子戌
-	}
-	for _, p := range pairs {
-		a, b := p.A, p.B
-		if !IsAnHe(a, b) {
-			t.Errorf("IsAnHe(%s,%s)=false, want true", ZhiName(a), ZhiName(b))
-		}
-		if !IsAnHe(b, a) {
-			t.Errorf("IsAnHe(%s,%s)=false, want true (reversed)", ZhiName(b), ZhiName(a))
-		}
-	}
-}
-
-func TestIsAnHe_NonPairs(t *testing.T) {
-	nonPairs := []ZhiPair{
-		{A: ZhiZi, B: ZhiChou}, // 子丑合不是暗合
-		{A: ZhiYin, B: ZhiMao}, // 寅卯会不是暗合
-		{A: ZhiZi, B: ZhiWu},   // 子午冲不是暗合
-	}
-	for _, p := range nonPairs {
-		if IsAnHe(p.A, p.B) {
-			t.Errorf("IsAnHe(%s,%s)=true, want false", ZhiName(p.A), ZhiName(p.B))
-		}
-	}
-}
-
-func TestIsAnHe_SameZhi(t *testing.T) {
-	for _, z := range []Zhi{ZhiZi, ZhiYin, ZhiWu} {
-		if IsAnHe(z, z) {
-			t.Errorf("IsAnHe(%s,%s)=true, same zhi should be false", ZhiName(z), ZhiName(z))
-		}
-	}
-}
 
 // IsPo — 相破
 

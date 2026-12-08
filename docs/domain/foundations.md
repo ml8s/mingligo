@@ -46,7 +46,7 @@ board: time, astronomy, stems/branches, palace tables, and places.
 - 五行, yin/yang, and zodiac mappings;
 - 60 甲子;
 - 天干五合, 地支六合, 三合, 三会;
-- 六冲, 相刑, 六害, 破, 暗合, and stem clashes;
+- 六冲, 相刑, 六害, 破, and stem clashes;
 - 藏干;
 - 纳音;
 - 十二长生;

@@ -10,7 +10,7 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 //	壬戌（壬+戌中丁→丁壬合）、癸巳（癸+巳中戊→戊癸合）、戊辰（戊+辰中癸→戊癸合）。
 //
 // 含《三命通会》9 组（甲午乙巳丙戌丁亥戊子庚辰辛巳壬戌癸巳）及主流扩展
-// 己亥、壬午、戊辰；排除仅中余气暗合的非主流组合（如甲丑、戊丑、丙丑、甲未、乙申）。
+// 己亥、壬午、戊辰；排除仅中余气可推导合的非主流组合（如甲丑、戊丑、丙丑、甲未、乙申）。
 var selfHePillars = map[ganzhi.Gan][]ganzhi.Zhi{
 	ganzhi.GanJia:  {ganzhi.ZhiWu},                 // 甲午
 	ganzhi.GanYi:   {ganzhi.ZhiSi},                 // 乙巳

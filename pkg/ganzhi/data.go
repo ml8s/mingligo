@@ -93,7 +93,7 @@ type ZhiHe struct {
 	Result Wuxing
 }
 
-// ZhiPair describes a pair of zhi (used for 六冲, 六害, 暗合, 破).
+// ZhiPair describes a pair of zhi (used for 六冲, 六害, 破).
 type ZhiPair struct {
 	A, B Zhi
 }

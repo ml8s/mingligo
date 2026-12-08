@@ -453,7 +453,7 @@ func canonicalRelationReference(value TargetedRelationEvidence) (NatalRelationFa
 			{Pillar: value.Pillars[0], Gan: value.Stems[0]},
 			{Pillar: value.Pillars[1], Gan: value.Stems[1]},
 		}
-	case relationKindZhiLiuHe, relationKindLiuChong, relationKindLiuHai, relationKindLiuPo, relationKindAnHe:
+	case relationKindZhiLiuHe, relationKindLiuChong, relationKindLiuHai, relationKindLiuPo:
 		if len(value.Branches) != 2 || len(value.Pillars) != 2 {
 			return NatalRelationFact{}, false
 		}

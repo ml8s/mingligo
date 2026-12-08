@@ -38,7 +38,6 @@ const (
 	relLiuChong     GanZhiRelationKind = "六冲"
 	relXing         GanZhiRelationKind = "相刑"
 	relLiuHai       GanZhiRelationKind = "六害"
-	relAnHe         GanZhiRelationKind = "暗合"
 	relPo           GanZhiRelationKind = "破"
 )
 
@@ -154,12 +153,6 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 
 	if rel, ok := pairTripleHuiRelation(a, b); ok {
 		return rel
-	}
-
-	if ganzhi.IsAnHe(a, b) {
-		r.Kind = relAnHe
-		r.Detail = fmt.Sprintf("%s%s暗合", ganzhi.ZhiName(a), ganzhi.ZhiName(b))
-		return r
 	}
 
 	if ganzhi.IsPo(a, b) {

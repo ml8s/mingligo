@@ -113,10 +113,6 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 			for _, relation := range detection.LiuPo {
 				pair("liu_po", relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, wuxingOutput(relation.Element))
 			}
-			for _, relation := range detection.AnHe {
-				pair("an_he", relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, wuxingOutput(relation.Element))
-			}
-
 			triple := func(kind string, relations []TripleRelationDetection) {
 				t.Helper()
 				for _, relation := range relations {

@@ -39,6 +39,11 @@ standardization passes complete.
 
 ### Changed
 
+- **Breaking (v0 policy):** removed the modern “地支暗合” (`an_he`) relation from
+  Bazi relations, canonical `guan_xi`, flow interaction output, and the API
+  relation-kind contract. It was a modern hidden-stem heuristic without a
+  direct classical enumeration; MingliGo now keeps only evidence-backed
+  relation families in the official domain.
 - **Breaking (v0 policy):** `bazi.ComputeChart`, `bazi.ComputeCore`, and
   `bazi.ComputeChartFromCore` now return errors instead of panicking and
   validate supported time range and longitude like every other domain entry.

@@ -233,7 +233,6 @@ const (
 	relationKindLiuChong                            // liu_chong
 	relationKindLiuHai                              // liu_hai
 	relationKindLiuPo                               // liu_po
-	relationKindAnHe                                // an_he
 	relationKindLiuXing                             // liu_xing
 	relationKindGanHe                               // gan_he
 	relationKindGanHeCandidate                      // gan_he_candidate
@@ -245,7 +244,7 @@ const (
 )
 
 var relationKindCodes = [...]string{
-	"", "zhi_liu_he", "liu_chong", "liu_hai", "liu_po", "an_he", "liu_xing",
+	"", "zhi_liu_he", "liu_chong", "liu_hai", "liu_po", "liu_xing",
 	"gan_he", "gan_he_candidate", "gan_chong", "gan_chong_candidate",
 	"san_he", "san_he_partial", "san_hui",
 }

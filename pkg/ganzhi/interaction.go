@@ -2,14 +2,6 @@ package ganzhi
 
 import "slices"
 
-// AnHePairs lists 地支暗合 pairs (寅丑, 卯申, 午亥, 子戌).
-var AnHePairs = []ZhiPair{
-	{A: 3, B: 2},  // 寅丑
-	{A: 4, B: 9},  // 卯申
-	{A: 7, B: 12}, // 午亥
-	{A: 1, B: 11}, // 子戌
-}
-
 // PoPairs lists 地支相破 pairs (子酉, 寅亥, 辰丑, 午卯, 申巳, 戌未).
 var PoPairs = []ZhiPair{
 	{A: 1, B: 10}, // 子酉
@@ -102,16 +94,6 @@ func IsXing(a, b Zhi) bool {
 // IsHai returns true if the two zhi form a 六害 pair.
 func IsHai(a, b Zhi) bool {
 	for _, p := range HaiPairs {
-		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
-			return true
-		}
-	}
-	return false
-}
-
-// IsAnHe returns true if the two zhi form a 暗合 pair.
-func IsAnHe(a, b Zhi) bool {
-	for _, p := range AnHePairs {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return true
 		}

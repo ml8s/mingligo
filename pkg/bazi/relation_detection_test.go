@@ -339,7 +339,7 @@ func TestZhiRelation_Xing_Authoritative(t *testing.T) {
 	}
 	// 反例：自刑组内不同支不构成刑（午亥、辰酉、午辰等）
 	neg := [][2]ganzhi.Zhi{
-		{ganzhi.ZhiWu, ganzhi.ZhiHai},   // 午亥（实为暗合）
+		{ganzhi.ZhiWu, ganzhi.ZhiHai},   // 午亥（跨支藏干可推导干合，但不作正式暗合）
 		{ganzhi.ZhiChen, ganzhi.ZhiYou}, // 辰酉
 		{ganzhi.ZhiWu, ganzhi.ZhiChen},  // 午辰
 		{ganzhi.ZhiYou, ganzhi.ZhiHai},  // 酉亥

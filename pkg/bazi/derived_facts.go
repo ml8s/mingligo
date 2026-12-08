@@ -435,10 +435,6 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 		group := canonicalZhiPairGroup(relationKindLiuPo, relation.ZhiA, relation.ZhiB)
 		add(newZhiPairFact(relationKindLiuPo, group, relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, relation.Element))
 	}
-	for _, relation := range detection.AnHe {
-		group := canonicalZhiPairGroup(relationKindAnHe, relation.ZhiA, relation.ZhiB)
-		add(newZhiPairFact(relationKindAnHe, group, relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, relation.Element))
-	}
 	sort.Slice(facts, func(i, j int) bool {
 		if facts[i].Kind != facts[j].Kind {
 			return decodeNatalRelationKind(facts[i].Kind) < decodeNatalRelationKind(facts[j].Kind)
@@ -523,12 +519,6 @@ func canonicalZhiPairGroup(kind NatalRelationKind, a, b ganzhi.Zhi) string {
 		}
 	case relationKindLiuPo:
 		for _, relation := range ganzhi.PoPairs {
-			if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
-				return ganzhi.ZhiName(relation.A) + ganzhi.ZhiName(relation.B)
-			}
-		}
-	case relationKindAnHe:
-		for _, relation := range ganzhi.AnHePairs {
 			if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
 				return ganzhi.ZhiName(relation.A) + ganzhi.ZhiName(relation.B)
 			}

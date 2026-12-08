@@ -18,7 +18,7 @@ func Add(options *jsonschema.ForOptions) {
 		"阴差阳错", "飞刃", "驿马", "病符", "丧门", "吊客", "大耗",
 	))
 	schema.Add[bazi.NatalRelationKind](options, schema.Enum(
-		"zhi_liu_he", "liu_chong", "liu_hai", "liu_po", "an_he", "liu_xing",
+		"zhi_liu_he", "liu_chong", "liu_hai", "liu_po", "liu_xing",
 		"gan_he", "gan_he_candidate", "gan_chong", "gan_chong_candidate",
 		"san_he", "san_he_partial", "san_hui",
 	))

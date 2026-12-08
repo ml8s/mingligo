@@ -7,7 +7,7 @@ import (
 )
 
 // RelationDetection holds complete relation detection evidence for a Bazi
-// chart: 合冲刑害破暗合 are detector-owned facts before canonical projection.
+// chart: 合冲刑害破 are detector-owned facts before canonical projection.
 type RelationDetection struct {
 	GanHe        []GanHeDetection
 	GanChong     []GanChongDetection
@@ -18,7 +18,6 @@ type RelationDetection struct {
 	LiuHai       []ZhiPairDetection
 	LiuXing      []ZhiPairDetection
 	LiuPo        []ZhiPairDetection
-	AnHe         []ZhiPairDetection
 	SanHePartial []TripleRelationDetection
 }
 
@@ -44,7 +43,7 @@ type GanChongDetection struct {
 	Position RelationPosition
 }
 
-// ZhiPairDetection describes a paired zhi relationship (六合/六冲/六害/相刑/六破/暗合)
+// ZhiPairDetection describes a paired zhi relationship (六合/六冲/六害/相刑/六破)
 // between two pillars.
 type ZhiPairDetection struct {
 	ZhiA    ganzhi.Zhi
@@ -76,7 +75,6 @@ func detectRelations(bz ganzhi.Bazi) RelationDetection {
 		LiuHai:       detectZhiPairs(bz, ganzhi.IsHai, false),
 		LiuXing:      detectZhiPairs(bz, ganzhi.IsXing, false),
 		LiuPo:        detectZhiPairs(bz, ganzhi.IsPo, false),
-		AnHe:         detectZhiPairs(bz, ganzhi.IsAnHe, false),
 		SanHePartial: detectPartialTriple(bz),
 	}
 }
