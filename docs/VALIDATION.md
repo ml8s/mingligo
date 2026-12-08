@@ -175,7 +175,7 @@ and hashes are embedded in fixtures.
 | `jinhan_golden.json` | `kentang2017/kinqimen`, MIT declared by README | 9 | 金函玉镜 |
 | `quarter_golden.json` | proprietary web execution facts | 5 | 十分钟三元刻家 |
 | `twelve_minute_quarter_golden.json` | Horosa AGPL-3.0 execution facts | 8 | 十二分钟十分局刻家 |
-| `pattern_golden.json` | Curated classical pattern definitions | 25 | Pattern definitions |
+| `pattern_golden.json` | Audited classical/engine-model pattern definitions | 25 | Pattern definitions |
 
 Provenance rules recorded in the fixtures:
 
@@ -213,7 +213,8 @@ File: `pkg/huangli/testdata/query_date_matrix_golden.json`
 - 15 event types;
 - all 12 建除 states;
 - day pillar and 节月 sources: `lunar-python` 1.4.8 and `sxtwl` 2.0.7;
-- rule basis: 《协纪辨方书》 建除 and 青龙黄道起例.
+- audited sequence basis: 《协纪辨方书》 建除十二神;
+- modern event mappings: `product_projection`, disclosed in `event_reason`.
 
 Dates with date-level solar-term disagreement between oracles are skipped rather
 than forced into consensus.

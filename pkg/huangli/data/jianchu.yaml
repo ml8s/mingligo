@@ -1,8 +1,25 @@
-# 建除十二神宜忌表
-# 传统公知数据，用于择日标注
+# 建除分层证据表：sequence 是经典核心；宜忌和现代事件映射是产品投影。
 
 jianchu:
   sequence: ["建", "除", "满", "平", "定", "执", "破", "危", "成", "收", "开", "闭"]
+
+  provenance:
+    sequence:
+      basis_kind: classic_core
+      source: "《钦定协纪辨方书·卷四·义例二·建除十二神》"
+      quote: "历家以建除满平定执破危成收开闭凡十二日周而复始……其法从月建上起建……如正月建寅则寅日起建顺行十二辰是也。"
+    suitable:
+      basis_kind: product_projection
+      source: "MingliGo 产品事件简表"
+      quote: ""
+    forbidden:
+      basis_kind: product_projection
+      source: "MingliGo 产品事件简表"
+      quote: ""
+    event_rules:
+      basis_kind: product_projection
+      source: "MingliGo 产品事件简表"
+      quote: ""
 
   suitable:
     建: ["出行"]

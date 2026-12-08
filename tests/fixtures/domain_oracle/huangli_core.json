@@ -1,7 +1,10 @@
 {
-  "basis": "建除十二神、月建起例、青龙黄道起例与二十八宿通行口径。",
+  "basis": {
+    "sequence": "《钦定协纪辨方书·卷四·义例二·建除十二神》",
+    "event_rules": "MingliGo product projection; no classical event mapping source"
+  },
   "sources": [
-    "《协纪辨方书》建除与黄黑道起例",
+    "《钦定协纪辨方书·卷四·义例二·建除十二神》",
     "通行二十八宿序"
   ],
   "jianchu_sequence": [

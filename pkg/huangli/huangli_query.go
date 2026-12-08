@@ -110,13 +110,13 @@ func withEventRule(entry Day, event string) (Day, error) {
 	switch {
 	case containsJianChu(rule.Suitable, entry.JianChu):
 		entry.Suitability = "宜"
-		entry.EventReason = "建除「" + decodeJianChu(entry.JianChu) + "」适合" + rule.Label + "。"
+		entry.EventReason = "产品投影：建除「" + decodeJianChu(entry.JianChu) + "」适合" + rule.Label + "。"
 	case containsJianChu(rule.Forbidden, entry.JianChu):
 		entry.Suitability = "忌"
-		entry.EventReason = "建除「" + decodeJianChu(entry.JianChu) + "」忌" + rule.Label + "。"
+		entry.EventReason = "产品投影：建除「" + decodeJianChu(entry.JianChu) + "」忌" + rule.Label + "。"
 	default:
 		entry.Suitability = "两可"
-		entry.EventReason = "建除「" + decodeJianChu(entry.JianChu) + "」无明确适配或冲突。"
+		entry.EventReason = "产品投影：建除「" + decodeJianChu(entry.JianChu) + "」无明确适配或冲突。"
 	}
 	return entry, nil
 }

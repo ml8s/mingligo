@@ -59,7 +59,13 @@ func loadJianchu() error {
 
 	var raw struct {
 		Jianchu struct {
-			Sequence   []string            `yaml:"sequence"`
+			Sequence   []string `yaml:"sequence"`
+			Provenance struct {
+				Sequence   evidence `yaml:"sequence"`
+				Suitable   evidence `yaml:"suitable"`
+				Forbidden  evidence `yaml:"forbidden"`
+				EventRules evidence `yaml:"event_rules"`
+			} `yaml:"provenance"`
 			Suitable   map[string][]string `yaml:"suitable"`
 			Forbidden  map[string][]string `yaml:"forbidden"`
 			EventRules map[string]struct {
@@ -75,6 +81,30 @@ func loadJianchu() error {
 
 	cfg := raw.Jianchu
 	c := &jianChuCfg
+	if cfg.Provenance.Sequence.BasisKind != "classic_core" {
+		return fmt.Errorf("jianchu sequence basis_kind = %q, want classic_core", cfg.Provenance.Sequence.BasisKind)
+	}
+	if cfg.Provenance.Sequence.Source == "" || cfg.Provenance.Sequence.Quote == "" {
+		return fmt.Errorf("jianchu sequence classic_core evidence is incomplete")
+	}
+	for name, ev := range map[string]evidence{
+		"suitable":    cfg.Provenance.Suitable,
+		"forbidden":   cfg.Provenance.Forbidden,
+		"event_rules": cfg.Provenance.EventRules,
+	} {
+		if ev.BasisKind != "product_projection" {
+			return fmt.Errorf("jianchu %s basis_kind = %q, want product_projection", name, ev.BasisKind)
+		}
+		if ev.Source == "" {
+			return fmt.Errorf("jianchu %s product_projection source is empty", name)
+		}
+	}
+	c.Provenance = provenance{
+		Sequence:   cfg.Provenance.Sequence,
+		Suitable:   cfg.Provenance.Suitable,
+		Forbidden:  cfg.Provenance.Forbidden,
+		EventRules: cfg.Provenance.EventRules,
+	}
 	seq, err := encodeJianChuList(cfg.Sequence)
 	if err != nil {
 		return err

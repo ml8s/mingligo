@@ -38,19 +38,14 @@ records the event, label, suitability, and reason.
 
 ## Rule basis
 
-Core rules come from:
-
-- 干支 day and solar-term month calculations;
-- 建除 rules;
-- 青龙/黄道 rules;
-- Peng Zu stem/branch taboos;
-- 28 mansions;
-- 人元司令分野;
-- embedded event-to-建除 mappings.
+The audited classic core is the 建除 sequence:
+`《钦定协纪辨方书·卷四·义例二·建除十二神》`. Modern event-to-建除 mappings are
+`product_projection`, not classical assertions. Event reasons therefore start
+with `产品投影：`. Other rule tables retain their own source boundaries.
 
 ## Validation
 
 A 90-case golden matrix verifies `QueryDate` across 15 events and all 12 建除
 states. Calendar pillars and 建月 use `lunar-python` 1.4.8 and `sxtwl` 2.0.7
-consensus; event rules follow 《协纪辨方书》. See
+consensus; event mappings are explicitly product projections. See
 [`../VALIDATION.md`](../VALIDATION.md#huangli).

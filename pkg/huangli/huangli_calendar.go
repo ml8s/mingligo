@@ -25,6 +25,21 @@ type eventRule struct {
 	Forbidden []JianChu
 }
 
+// evidence separates classic facts from modern product projections.
+type evidence struct {
+	BasisKind string `json:"basis_kind" yaml:"basis_kind"`
+	Source    string `json:"source" yaml:"source"`
+	Quote     string `json:"quote" yaml:"quote"`
+}
+
+// provenance is the row/table-level evidence layer for jianchu rules.
+type provenance struct {
+	Sequence   evidence `json:"sequence"`
+	Suitable   evidence `json:"suitable"`
+	Forbidden  evidence `json:"forbidden"`
+	EventRules evidence `json:"event_rules"`
+}
+
 // JianChuConfig holds the parsed jianchu (建除) calendar rules: sequences,
 // suitable/forbidden activities and event-type rules.
 type jianchuConfig struct {
@@ -32,6 +47,7 @@ type jianchuConfig struct {
 	Suitable   map[JianChu][]string
 	Forbidden  map[JianChu][]string
 	EventRules map[string]eventRule
+	Provenance provenance
 }
 
 // --- Engine Functions ---

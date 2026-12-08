@@ -1,6 +1,9 @@
 {
   "version": 1,
-  "basis": "《协纪辨方书》建除、青龙黄道起例；日柱与节月由 lunar-python/sxtwl 共识。",
+  "basis": {
+    "sequence": "《钦定协纪辨方书·卷四·义例二·建除十二神》",
+    "event_rules": "MingliGo product projection; no classical event mapping source"
+  },
   "policy": {
     "day_boundary": "local_midnight_utc8",
     "consensus": "all_oracles_must_agree"

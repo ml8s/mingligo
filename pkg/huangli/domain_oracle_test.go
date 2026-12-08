@@ -3,6 +3,7 @@ package huangli
 import (
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -98,5 +99,28 @@ func TestQueryDate_EventClassificationComesFromEngineTable(t *testing.T) {
 	}
 	if got.EventReason == "" {
 		t.Fatal("event reason is empty")
+	}
+	if !strings.HasPrefix(got.EventReason, "产品投影：") {
+		t.Fatalf("event reason = %q, want product projection disclosure", got.EventReason)
+	}
+}
+
+func TestJianChuEvidenceIsLayered(t *testing.T) {
+	if got := jianChuCfg.Provenance.Sequence; got.BasisKind != "classic_core" ||
+		!strings.Contains(got.Source, "《钦定协纪辨方书·卷四·义例二·建除十二神》") ||
+		!strings.Contains(got.Quote, "建除满平定执破危成收开闭") {
+		t.Fatalf("sequence evidence = %+v, want exact classic core", got)
+	}
+	for name, got := range map[string]evidence{
+		"suitable":    jianChuCfg.Provenance.Suitable,
+		"forbidden":   jianChuCfg.Provenance.Forbidden,
+		"event_rules": jianChuCfg.Provenance.EventRules,
+	} {
+		if got.BasisKind != "product_projection" || got.Source != "MingliGo 产品事件简表" || got.Quote != "" {
+			t.Fatalf("%s evidence = %+v, want disclosed product projection", name, got)
+		}
+		if strings.Contains(got.Source, "协纪辨方书") {
+			t.Fatalf("%s product projection claims classic source", name)
+		}
 	}
 }
