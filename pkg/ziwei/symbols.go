@@ -119,7 +119,9 @@ func encodeFlowStarKind(name string) (FlowStarKind, bool) {
 	return fskNone, false
 }
 
-// Brightness level: 0=庙 1=旺 2=利 3=平 4=陷.
+// Brightness is the iztro-compatible seven-level brightness: 庙、旺、得、利、
+// 平、陷、不. This is an external compatibility convention, not the
+// 《紫微斗数全书》 brightness table.
 type Brightness int
 
 // Miao..Xian enumerate the brightness stages (庙旺得利平陷) in decay order.
