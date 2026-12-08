@@ -1137,3 +1137,38 @@ func TestGuChenGuaSu_AllYearZhi(t *testing.T) {
 		})
 	}
 }
+
+// 飞刃命理回归锁：飞刃 = 阳刃之冲位（经典口径：甲酉 丙子 戊子 庚卯 壬午，
+// 与阳干胎位同）。规则按命理推演硬编码，不照抄数据表，防止数据与规则漂移。
+// 阴干按「阴阳同论、飞刃即胎」民间派取胎位（乙申 丁申 己申 辛寅 癸寅），
+// 该口径已在 shensha.json fei_ren_school 披露。
+func TestFeiRenMatchesYangBladeClashRule(t *testing.T) {
+	if feiRenLookup == nil {
+		t.Skip("feiRenLookup not loaded")
+	}
+	want := map[ganzhi.Gan]ganzhi.Zhi{
+		ganzhi.Gan(1): ganzhi.Zhi(10), // 甲 → 酉
+		ganzhi.Gan(3): ganzhi.Zhi(1),  // 丙 → 子
+		ganzhi.Gan(5): ganzhi.Zhi(1),  // 戊 → 子
+		ganzhi.Gan(7): ganzhi.Zhi(4),  // 庚 → 卯
+		ganzhi.Gan(9): ganzhi.Zhi(7),  // 壬 → 午
+	}
+	blade := map[ganzhi.Gan]ganzhi.Zhi{
+		ganzhi.Gan(1): ganzhi.Zhi(4),  // 甲刃卯
+		ganzhi.Gan(3): ganzhi.Zhi(7),  // 丙刃午
+		ganzhi.Gan(5): ganzhi.Zhi(7),  // 戊刃午
+		ganzhi.Gan(7): ganzhi.Zhi(10), // 庚刃酉
+		ganzhi.Gan(9): ganzhi.Zhi(1),  // 壬刃子
+	}
+	for gan, wantZhi := range want {
+		if got := feiRenLookup[gan]; got != wantZhi {
+			t.Errorf("%s 飞刃 = %s, want %s（刃冲位）", ganzhi.GanName(gan), ganzhi.ZhiName(got), ganzhi.ZhiName(wantZhi))
+		}
+		// 领域一致性自检：飞刃与阳刃必须互为对冲（地支序差 6）。
+		bladeIdx := int(blade[gan]) - 1
+		feiIdx := int(feiRenLookup[gan]) - 1
+		if (bladeIdx-feiIdx+12)%12 != 6 {
+			t.Errorf("%s: 飞刃 %s 与阳刃 %s 不构成对冲", ganzhi.GanName(gan), ganzhi.ZhiName(feiRenLookup[gan]), ganzhi.ZhiName(blade[gan]))
+		}
+	}
+}
