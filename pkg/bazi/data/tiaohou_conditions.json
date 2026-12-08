@@ -59,6 +59,30 @@
     "review_status": "verified"
   },
   {
+    "id": "乙酉-支成金局暗藏丁",
+    "ri_yuan": "乙",
+    "month_branch": "酉",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "金"
+      },
+      "hidden_gans": {
+        "all": [
+          "丁"
+        ]
+      }
+    },
+    "primary": "癸",
+    "secondary": "丁",
+    "secondary_condition": "支成金局，宜暗藏丁以制金",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋乙木",
+    "basis_quote": "或支成金局，宜暗藏丁，無丁制金，恐木被金傷。",
+    "review_status": "verified"
+  },
+  {
     "id": "乙酉-秋分後丙先癸次",
     "ri_yuan": "乙",
     "month_branch": "酉",
@@ -73,6 +97,31 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三秋乙木",
     "basis_quote": "若秋分後，桂花已開，卻喜向陽，又宜用丙，癸水次之，丙癸兩透，科甲名臣。",
+    "review_status": "verified"
+  },
+  {
+    "id": "乙亥-支成木局癸出丙透用戊",
+    "ri_yuan": "乙",
+    "month_branch": "亥",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "木"
+      },
+      "transparent_gans": {
+        "all": [
+          "丙",
+          "癸"
+        ]
+      }
+    },
+    "primary": "戊",
+    "secondary": "丙",
+    "secondary_condition": "支成木局；癸出则取戊为尊，加以丙透",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬乙木",
+    "basis_quote": "支成木局，時值小陽，此又如春木同旺，若有癸出，須取戊為尊，加以丙透，科甲之人。",
     "review_status": "verified"
   },
   {
@@ -170,6 +219,33 @@
     "review_status": "verified"
   },
   {
+    "id": "丁辰-支成木局庚透丁癸不透",
+    "ri_yuan": "丁",
+    "month_branch": "辰",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "木"
+      },
+      "transparent_gans": {
+        "all": [
+          "庚"
+        ],
+        "none": [
+          "丁",
+          "癸"
+        ],
+        "scope": "non_self"
+      }
+    },
+    "primary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丁火",
+    "basis_quote": "或支成木局，取庚為先。得庚透，丁癸不透，亦有異路功名。",
+    "review_status": "verified"
+  },
+  {
     "id": "丁午-支成火局非自火出庚壬兩透",
     "ri_yuan": "丁",
     "month_branch": "午",
@@ -222,6 +298,30 @@
     "review_status": "verified"
   },
   {
+    "id": "己卯-支成木局庚透",
+    "ri_yuan": "己",
+    "month_branch": "卯",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "木"
+      },
+      "transparent_gans": {
+        "all": [
+          "庚"
+        ]
+      }
+    },
+    "primary": "庚",
+    "secondary": "癸",
+    "secondary_condition": "支成木局，庚透",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春己土",
+    "basis_quote": "或支成木局，庚透富貴",
+    "review_status": "verified"
+  },
+  {
     "id": "己戌-土盛甲疏",
     "ri_yuan": "己",
     "month_branch": "戌",
@@ -239,6 +339,30 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三秋己土",
     "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之",
+    "review_status": "verified"
+  },
+  {
+    "id": "庚寅-支成火局壬透",
+    "ri_yuan": "庚",
+    "month_branch": "寅",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "火"
+      },
+      "transparent_gans": {
+        "all": [
+          "壬"
+        ]
+      }
+    },
+    "primary": "壬",
+    "secondary": "甲",
+    "secondary_condition": "支成火局，壬透有根",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春庚金",
+    "basis_quote": "或支成火局，壬透、有根者，大富貴。",
     "review_status": "verified"
   },
   {
@@ -320,6 +444,30 @@
     "review_status": "verified"
   },
   {
+    "id": "庚戌-支成水局丙透",
+    "ri_yuan": "庚",
+    "month_branch": "戌",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "水"
+      },
+      "transparent_gans": {
+        "all": [
+          "丙"
+        ]
+      }
+    },
+    "primary": "丙",
+    "secondary": "壬",
+    "secondary_condition": "支成水局，丙透救之",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋庚金",
+    "basis_quote": "或支成水局，丙透救之，此人才高邁眾，名重鄉閭，不見癸水，一榜可許。",
+    "review_status": "verified"
+  },
+  {
     "id": "辛酉-支成金局無壬用丁",
     "ri_yuan": "辛",
     "month_branch": "酉",
@@ -364,6 +512,59 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三春壬水",
     "basis_quote": "或支成木局，有庚透者，金榜題名。庚在支者，異途之仕。",
+    "review_status": "verified"
+  },
+  {
+    "id": "壬酉-天干壬支見申亥",
+    "ri_yuan": "壬",
+    "month_branch": "酉",
+    "priority": 100,
+    "condition": {
+      "transparent_gans": {
+        "all": [
+          "壬"
+        ]
+      },
+      "branches": {
+        "all": [
+          "申",
+          "亥"
+        ]
+      }
+    },
+    "primary": "戊",
+    "secondary_condition": "天干壬，支见申亥，此非用甲，戊土作用",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋壬水",
+    "basis_quote": "或天干有壬，支見申亥，此非用甲，戊土作用。",
+    "review_status": "verified"
+  },
+  {
+    "id": "壬亥-支成木局甲乙出干庚透",
+    "ri_yuan": "壬",
+    "month_branch": "亥",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "木"
+      },
+      "transparent_gans": {
+        "any": [
+          "甲",
+          "乙"
+        ],
+        "all": [
+          "庚"
+        ]
+      }
+    },
+    "primary": "庚",
+    "secondary_condition": "支成木局，甲乙出干，得庚透",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬壬水",
+    "basis_quote": "或支成木局，有甲乙出干，得庚透者，富貴。",
     "review_status": "verified"
   },
   {
@@ -463,6 +664,28 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三夏癸水",
     "basis_quote": "上半月金神衰弱，火氣炎烈，宜比劫助身，可雲富貴。",
+    "review_status": "verified"
+  },
+  {
+    "id": "癸申-丁透有甲",
+    "ri_yuan": "癸",
+    "month_branch": "申",
+    "priority": 100,
+    "condition": {
+      "transparent_gans": {
+        "all": [
+          "丁",
+          "甲"
+        ]
+      }
+    },
+    "primary": "丁",
+    "secondary": "甲",
+    "secondary_condition": "丁透有甲，名有焰之火",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋癸水",
+    "basis_quote": "必取丁火為用。或丁透有甲，名有燄之火，必主科甲。",
     "review_status": "verified"
   }
 ]

@@ -16,6 +16,8 @@ type tiaohouConditionSpec struct {
 	minBranchElement   *tiaohouBranchMinimum
 	monthSegment       YueLingSegmentKind
 	transparent        tiaohouTransparentSpec
+	branches           tiaohouBranchSpec
+	hidden             tiaohouHiddenSpec
 }
 
 // tiaohouBranchMinimum requires the given number of branches of one element.
@@ -42,6 +44,19 @@ type tiaohouTransparentMinimum struct {
 	count int
 }
 
+type tiaohouBranchSpec struct {
+	any  []ganzhi.Zhi
+	all  []ganzhi.Zhi
+	none []ganzhi.Zhi
+}
+
+type tiaohouHiddenSpec struct {
+	any     []ganzhi.Gan
+	all     []ganzhi.Gan
+	none    []ganzhi.Gan
+	minimum []tiaohouTransparentMinimum
+}
+
 type tiaohouConditionRule struct {
 	id                 string
 	priority           int
@@ -63,6 +78,7 @@ type TiaoHouConditionMatch struct {
 	AbsentBranchGroups []string        `json:"absent_branch_groups,omitempty"`
 	MatchedBranches    []string        `json:"matched_branches,omitempty"`
 	MatchedStems       []string        `json:"matched_stems"`
+	MatchedHiddenStems []string        `json:"matched_hidden_stems,omitempty"`
 	MatchedMonth       *YueLingSegment `json:"matched_month_segment,omitempty"`
 	Evidence           TiaoHouEvidence `json:"basis"`
 }
@@ -94,6 +110,20 @@ type rawTiaohouCondition struct {
 				Count int      `json:"count"`
 			} `json:"min_counts,omitempty"`
 		} `json:"transparent_gans"`
+		Branches struct {
+			Any  []string `json:"any,omitempty"`
+			All  []string `json:"all,omitempty"`
+			None []string `json:"none,omitempty"`
+		} `json:"branches"`
+		HiddenGans struct {
+			Any       []string `json:"any,omitempty"`
+			All       []string `json:"all,omitempty"`
+			None      []string `json:"none,omitempty"`
+			MinCounts []struct {
+				Gans  []string `json:"gans"`
+				Count int      `json:"count"`
+			} `json:"min_counts,omitempty"`
+		} `json:"hidden_gans"`
 		MonthSegment string `json:"month_segment,omitempty"`
 	} `json:"condition"`
 	Primary            string `json:"primary"`
@@ -152,6 +182,66 @@ func decodeTiaohouConditionSpec(raw rawTiaohouCondition) (tiaohouConditionSpec, 
 			return spec, fmt.Errorf("invalid month_segment %q", raw.Condition.MonthSegment)
 		}
 		spec.monthSegment = segment
+	}
+
+	for _, group := range []struct {
+		name string
+		src  []string
+		dst  *[]ganzhi.Zhi
+	}{
+		{"any", raw.Condition.Branches.Any, &spec.branches.any},
+		{"all", raw.Condition.Branches.All, &spec.branches.all},
+		{"none", raw.Condition.Branches.None, &spec.branches.none},
+	} {
+		for _, branchName := range group.src {
+			branch, err := ganzhi.EncodeZhi(branchName)
+			if err != nil {
+				return spec, fmt.Errorf("invalid branches.%s branch %q: %w", group.name, branchName, err)
+			}
+			*group.dst = append(*group.dst, branch)
+		}
+	}
+	if err := spec.branches.validate(); err != nil {
+		return spec, fmt.Errorf("branches: %w", err)
+	}
+
+	hiddenGroups := []struct {
+		name string
+		src  []string
+		dst  *[]ganzhi.Gan
+	}{
+		{"any", raw.Condition.HiddenGans.Any, &spec.hidden.any},
+		{"all", raw.Condition.HiddenGans.All, &spec.hidden.all},
+		{"none", raw.Condition.HiddenGans.None, &spec.hidden.none},
+	}
+	for _, group := range hiddenGroups {
+		for _, stemName := range group.src {
+			stem, err := ganzhi.EncodeGan(stemName)
+			if err != nil {
+				return spec, fmt.Errorf("invalid hidden_gans.%s stem %q: %w", group.name, stemName, err)
+			}
+			*group.dst = append(*group.dst, stem)
+		}
+	}
+	for _, minimum := range raw.Condition.HiddenGans.MinCounts {
+		if minimum.Count <= 0 {
+			return spec, fmt.Errorf("invalid hidden_gans.min_counts.count %d", minimum.Count)
+		}
+		item := tiaohouTransparentMinimum{count: minimum.Count}
+		for _, stemName := range minimum.Gans {
+			stem, err := ganzhi.EncodeGan(stemName)
+			if err != nil {
+				return spec, fmt.Errorf("invalid hidden_gans.min_counts stem %q: %w", stemName, err)
+			}
+			item.gans = append(item.gans, stem)
+		}
+		if len(item.gans) == 0 {
+			return spec, fmt.Errorf("hidden_gans.min_counts requires stems")
+		}
+		spec.hidden.minimum = append(spec.hidden.minimum, item)
+	}
+	if err := spec.hidden.validate(); err != nil {
+		return spec, fmt.Errorf("hidden_gans: %w", err)
 	}
 
 	stemGroups := []struct {
@@ -229,11 +319,73 @@ func (s tiaohouTransparentSpec) validate() error {
 
 func (s tiaohouConditionSpec) hasConstraint() bool {
 	return s.branchGroupElement != 0 || s.absentBranchGroup != 0 || s.minBranchElement != nil ||
-		s.monthSegment != "" || s.transparent.hasConstraint()
+		s.monthSegment != "" || s.transparent.hasConstraint() || s.branches.hasConstraint() ||
+		s.hidden.hasConstraint()
 }
 
 func (s tiaohouTransparentSpec) hasConstraint() bool {
 	return s.minSame > 0 || len(s.any) > 0 || len(s.all) > 0 || len(s.none) > 0 || len(s.minimum) > 0
+}
+
+func (s tiaohouBranchSpec) validate() error {
+	seen := make(map[ganzhi.Zhi]string)
+	add := func(kind string, branches []ganzhi.Zhi) error {
+		for _, branch := range branches {
+			if previous := seen[branch]; previous != "" {
+				return fmt.Errorf("branch %s appears in both %s and %s", ganzhi.ZhiName(branch), previous, kind)
+			}
+			seen[branch] = kind
+		}
+		return nil
+	}
+	for _, group := range []struct {
+		kind     string
+		branches []ganzhi.Zhi
+	}{
+		{"any", s.any}, {"all", s.all}, {"none", s.none},
+	} {
+		if err := add(group.kind, group.branches); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s tiaohouBranchSpec) hasConstraint() bool {
+	return len(s.any) > 0 || len(s.all) > 0 || len(s.none) > 0
+}
+
+func (s tiaohouHiddenSpec) validate() error {
+	seen := make(map[ganzhi.Gan]string)
+	add := func(kind string, stems []ganzhi.Gan) error {
+		for _, stem := range stems {
+			if previous := seen[stem]; previous != "" {
+				return fmt.Errorf("stem %s appears in both %s and %s", ganzhi.GanName(stem), previous, kind)
+			}
+			seen[stem] = kind
+		}
+		return nil
+	}
+	for _, group := range []struct {
+		kind  string
+		stems []ganzhi.Gan
+	}{
+		{"any", s.any}, {"all", s.all}, {"none", s.none},
+	} {
+		if err := add(group.kind, group.stems); err != nil {
+			return err
+		}
+	}
+	for _, minimum := range s.minimum {
+		if err := add("min_counts", minimum.gans); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s tiaohouHiddenSpec) hasConstraint() bool {
+	return len(s.any) > 0 || len(s.all) > 0 || len(s.none) > 0 || len(s.minimum) > 0
 }
 
 func branchGroupFacts(relations []NatalRelationFact, element ganzhi.Wuxing) []NatalRelationFact {
@@ -269,6 +421,35 @@ func branchNamesByElement(bz ganzhi.Bazi, element ganzhi.Wuxing) []ganzhi.Zhi {
 		}
 	}
 	return branches
+}
+
+func branchCounts(bz ganzhi.Bazi) map[ganzhi.Zhi]int {
+	counts := make(map[ganzhi.Zhi]int)
+	for _, pillar := range bz.Slice() {
+		if pillar.Zhi != 0 {
+			counts[pillar.Zhi]++
+		}
+	}
+	return counts
+}
+
+func hiddenStemCounts(bz ganzhi.Bazi) map[ganzhi.Gan]int {
+	counts := make(map[ganzhi.Gan]int)
+	for _, hidden := range hiddenStemFacts(bz) {
+		for _, stem := range []ganzhi.Gan{hidden.Main, valueOrZero(hidden.Mid), valueOrZero(hidden.Minor)} {
+			if stem != 0 {
+				counts[stem]++
+			}
+		}
+	}
+	return counts
+}
+
+func valueOrZero(value *ganzhi.Gan) ganzhi.Gan {
+	if value == nil {
+		return 0
+	}
+	return *value
 }
 
 // matchTiaohouConditions returns every fired rule and its matched evidence.
@@ -388,12 +569,103 @@ func matchTiaohouConditions(
 			continue
 		}
 
+		branchCounts := branchCounts(bz)
+		if condition.branches.hasConstraint() {
+			if len(condition.branches.all) > 0 {
+				for _, branch := range condition.branches.all {
+					if branchCounts[branch] == 0 {
+						ok = false
+						break
+					}
+					branchNames = append(branchNames, ganzhi.ZhiName(branch))
+				}
+			}
+			if ok && len(condition.branches.any) > 0 {
+				anyMatched := false
+				for _, branch := range condition.branches.any {
+					if branchCounts[branch] > 0 {
+						anyMatched = true
+						branchNames = append(branchNames, ganzhi.ZhiName(branch))
+						break
+					}
+				}
+				ok = anyMatched
+			}
+			if ok {
+				for _, branch := range condition.branches.none {
+					if branchCounts[branch] > 0 {
+						ok = false
+						break
+					}
+				}
+			}
+			if !ok {
+				continue
+			}
+		}
+
+		hiddenCounts := hiddenStemCounts(bz)
+		matchedHidden := make(map[ganzhi.Gan]bool)
+		if condition.hidden.hasConstraint() {
+			for _, stem := range condition.hidden.all {
+				if hiddenCounts[stem] == 0 {
+					ok = false
+					break
+				}
+				matchedHidden[stem] = true
+			}
+			if ok && len(condition.hidden.any) > 0 {
+				anyMatched := false
+				for _, stem := range condition.hidden.any {
+					if hiddenCounts[stem] > 0 {
+						anyMatched = true
+						matchedHidden[stem] = true
+						break
+					}
+				}
+				ok = anyMatched
+			}
+			if ok {
+				for _, stem := range condition.hidden.none {
+					if hiddenCounts[stem] > 0 {
+						ok = false
+						break
+					}
+				}
+			}
+			if ok {
+				for _, minimum := range condition.hidden.minimum {
+					count := 0
+					for _, stem := range minimum.gans {
+						count += hiddenCounts[stem]
+					}
+					if count < minimum.count {
+						ok = false
+						break
+					}
+					for _, stem := range minimum.gans {
+						if hiddenCounts[stem] > 0 {
+							matchedHidden[stem] = true
+						}
+					}
+				}
+			}
+			if !ok {
+				continue
+			}
+		}
+
 		stemNames := make([]string, 0, len(matchedStems))
 		for stem := range matchedStems {
 			stemNames = append(stemNames, ganzhi.GanName(stem))
 		}
+		hiddenNames := make([]string, 0, len(matchedHidden))
+		for stem := range matchedHidden {
+			hiddenNames = append(hiddenNames, ganzhi.GanName(stem))
+		}
 		sort.Strings(stemNames)
 		sort.Strings(branchNames)
+		sort.Strings(hiddenNames)
 		matches = append(matches, TiaoHouConditionMatch{
 			ID:                 rule.id,
 			Primary:            ganzhi.GanName(rule.primary),
@@ -403,6 +675,7 @@ func matchTiaohouConditions(
 			AbsentBranchGroups: absentBranchGroups,
 			MatchedBranches:    branchNames,
 			MatchedStems:       stemNames,
+			MatchedHiddenStems: hiddenNames,
 			MatchedMonth:       matchedMonth,
 			Evidence:           rule.evidence,
 		})

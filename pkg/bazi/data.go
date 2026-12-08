@@ -385,7 +385,7 @@ func loadTiaohouConditions() error {
 		}
 		if !spec.transparent.includeSelf {
 			for _, stems := range [][]ganzhi.Gan{
-				spec.transparent.any, spec.transparent.all, spec.transparent.none,
+				spec.transparent.any, spec.transparent.all,
 			} {
 				for _, stem := range stems {
 					if stem == dm {

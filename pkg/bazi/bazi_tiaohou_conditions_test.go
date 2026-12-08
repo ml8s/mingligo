@@ -35,15 +35,15 @@ func tiaohouConditionChart(pillars [4]string) Chart {
 }
 
 func TestTiaoHou_ConditionRulesAreLoaded(t *testing.T) {
-	if len(lookupTiaohouConditions) != 18 {
-		t.Fatalf("condition keys = %d, want 18", len(lookupTiaohouConditions))
+	if len(lookupTiaohouConditions) != 26 {
+		t.Fatalf("condition keys = %d, want 26", len(lookupTiaohouConditions))
 	}
 	rules := 0
 	for _, items := range lookupTiaohouConditions {
 		rules += len(items)
 	}
-	if rules != 23 {
-		t.Fatalf("condition rules = %d, want 23", rules)
+	if rules != 32 {
+		t.Fatalf("condition rules = %d, want 32", rules)
 	}
 }
 
@@ -265,5 +265,52 @@ func TestTiaoHou_AbsentBranchGroupCondition(t *testing.T) {
 	}
 	if len(got.Conditions) != 1 || got.Conditions[0].AbsentBranchGroups == nil {
 		t.Fatalf("condition matches = %#v", got.Conditions)
+	}
+}
+
+func TestTiaoHou_HiddenStemAndBranchConditions(t *testing.T) {
+	tests := []struct {
+		name        string
+		pillars     [4]string
+		wantRule    string
+		wantPrimary string
+	}{
+		{
+			name:        "ding-chen-other-ding-and-gui-absent",
+			pillars:     [4]string{"戊寅", "丙辰", "丁卯", "庚戌"},
+			wantRule:    "丁辰-支成木局庚透丁癸不透",
+			wantPrimary: "金",
+		},
+		{
+			name:        "yi-you-metal-group-with-hidden-ding",
+			pillars:     [4]string{"乙巳", "乙酉", "乙丑", "丙戌"},
+			wantRule:    "乙酉-支成金局暗藏丁",
+			wantPrimary: "水",
+		},
+		{
+			name:        "ren-you-shen-and-hai-present",
+			pillars:     [4]string{"壬申", "壬酉", "壬辰", "辛亥"},
+			wantRule:    "壬酉-天干壬支見申亥",
+			wantPrimary: "土",
+		},
+		{
+			name:        "ren-hai-wood-group-with-jia-and-geng",
+			pillars:     [4]string{"乙亥", "辛亥", "壬卯", "庚未"},
+			wantRule:    "壬亥-支成木局甲乙出干庚透",
+			wantPrimary: "金",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			chart := tiaohouConditionChart(tt.pillars)
+			bz := chart.ToBazi()
+			got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+			if got.SelectedConditionID != tt.wantRule {
+				t.Fatalf("selected rule = %q, want %q; matches=%#v", got.SelectedConditionID, tt.wantRule, got.Conditions)
+			}
+			if got.PrimaryWuxing != tt.wantPrimary {
+				t.Fatalf("primary = %s, want %s", got.PrimaryWuxing, tt.wantPrimary)
+			}
+		})
 	}
 }

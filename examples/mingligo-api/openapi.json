@@ -5872,6 +5872,15 @@
                             "array"
                           ]
                         },
+                        "matched_hidden_stems": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "null",
+                            "array"
+                          ]
+                        },
                         "matched_month_segment": {
                           "additionalProperties": false,
                           "properties": {
