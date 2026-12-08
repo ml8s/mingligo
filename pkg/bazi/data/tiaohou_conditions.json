@@ -161,6 +161,9 @@
             ],
             "count": 2
           }
+        ],
+        "all": [
+          "戊"
         ]
       }
     },
@@ -206,6 +209,9 @@
             ],
             "count": 2
           }
+        ],
+        "all": [
+          "戊"
         ]
       }
     },
@@ -298,6 +304,90 @@
     "review_status": "verified"
   },
   {
+    "id": "丁亥-時月壬爭合有戊破之",
+    "ri_yuan": "丁",
+    "month_branch": "亥",
+    "priority": 100,
+    "condition": {
+      "positions": {
+        "month": [
+          "壬"
+        ],
+        "hour": [
+          "壬"
+        ]
+      },
+      "transparent_gans": {
+        "all": [
+          "戊"
+        ]
+      }
+    },
+    "primary": "戊",
+    "secondary_condition": "时月二壬争合，有戊破之",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丁火",
+    "basis_quote": "或時月二壬爭合，取戊破之。有戊稍有富貴。無戊常人。設戊藏得所，不失衣衿。",
+    "review_status": "verified"
+  },
+  {
+    "id": "丁子-時月壬爭合有戊破之",
+    "ri_yuan": "丁",
+    "month_branch": "子",
+    "priority": 100,
+    "condition": {
+      "positions": {
+        "month": [
+          "壬"
+        ],
+        "hour": [
+          "壬"
+        ]
+      },
+      "transparent_gans": {
+        "all": [
+          "戊"
+        ]
+      }
+    },
+    "primary": "戊",
+    "secondary_condition": "时月二壬争合，有戊破之",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丁火",
+    "basis_quote": "或時月二壬爭合，取戊破之。有戊稍有富貴。無戊常人。設戊藏得所，不失衣衿。",
+    "review_status": "verified"
+  },
+  {
+    "id": "丁丑-時月壬爭合有戊破之",
+    "ri_yuan": "丁",
+    "month_branch": "丑",
+    "priority": 100,
+    "condition": {
+      "positions": {
+        "month": [
+          "壬"
+        ],
+        "hour": [
+          "壬"
+        ]
+      },
+      "transparent_gans": {
+        "all": [
+          "戊"
+        ]
+      }
+    },
+    "primary": "戊",
+    "secondary_condition": "时月二壬争合，有戊破之",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丁火",
+    "basis_quote": "或時月二壬爭合，取戊破之。有戊稍有富貴。無戊常人。設戊藏得所，不失衣衿。",
+    "review_status": "verified"
+  },
+  {
     "id": "己卯-支成木局庚透",
     "ri_yuan": "己",
     "month_branch": "卯",
@@ -352,6 +442,9 @@
       },
       "transparent_gans": {
         "all": [
+          "壬"
+        ],
+        "rooted": [
           "壬"
         ]
       }
@@ -455,6 +548,9 @@
       "transparent_gans": {
         "all": [
           "丙"
+        ],
+        "none": [
+          "癸"
         ]
       }
     },

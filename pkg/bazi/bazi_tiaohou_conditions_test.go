@@ -35,15 +35,15 @@ func tiaohouConditionChart(pillars [4]string) Chart {
 }
 
 func TestTiaoHou_ConditionRulesAreLoaded(t *testing.T) {
-	if len(lookupTiaohouConditions) != 26 {
-		t.Fatalf("condition keys = %d, want 26", len(lookupTiaohouConditions))
+	if len(lookupTiaohouConditions) != 29 {
+		t.Fatalf("condition keys = %d, want 29", len(lookupTiaohouConditions))
 	}
 	rules := 0
 	for _, items := range lookupTiaohouConditions {
 		rules += len(items)
 	}
-	if rules != 32 {
-		t.Fatalf("condition rules = %d, want 32", rules)
+	if rules != 35 {
+		t.Fatalf("condition rules = %d, want 35", rules)
 	}
 }
 
@@ -71,7 +71,7 @@ func TestTiaoHou_ConditionMatches(t *testing.T) {
 		},
 		{
 			name:          "bing-mao-many-ren",
-			pillars:       [4]string{"壬寅", "壬卯", "丙午", "壬申"},
+			pillars:       [4]string{"戊子", "壬卯", "丙午", "壬申"},
 			wantRule:      "丙卯-壬多取戊制",
 			wantPrimary:   "水",
 			wantSecondary: "土",
@@ -268,6 +268,33 @@ func TestTiaoHou_AbsentBranchGroupCondition(t *testing.T) {
 	}
 }
 
+func TestTiaoHou_PositionCondition(t *testing.T) {
+	// 时月二壬争合，取戊破之。缺戊时不命中。
+	chart := tiaohouConditionChart([4]string{"戊子", "壬子", "丁巳", "壬寅"})
+	bz := chart.ToBazi()
+	got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+	if got.SelectedConditionID != "丁子-時月壬爭合有戊破之" {
+		t.Fatalf("selected rule = %q; matches=%#v", got.SelectedConditionID, got.Conditions)
+	}
+	if got.PrimaryWuxing != "土" {
+		t.Fatalf("primary = %s, want 土", got.PrimaryWuxing)
+	}
+	if len(got.Conditions) != 1 || got.Conditions[0].MatchedPositions == nil {
+		t.Fatalf("condition matches = %#v", got.Conditions)
+	}
+}
+
+func TestTiaoHou_PositionConditionRequiresWu(t *testing.T) {
+	chart := tiaohouConditionChart([4]string{"甲子", "壬子", "丁巳", "壬寅"})
+	bz := chart.ToBazi()
+	got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+	for _, match := range got.Conditions {
+		if match.ID == "丁子-時月壬爭合有戊破之" {
+			t.Fatalf("Wu rule fired without transparent Wu; matches=%#v", got.Conditions)
+		}
+	}
+}
+
 func TestTiaoHou_HiddenStemAndBranchConditions(t *testing.T) {
 	tests := []struct {
 		name        string
@@ -313,4 +340,30 @@ func TestTiaoHou_HiddenStemAndBranchConditions(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestTiaoHou_RootedAndExcludedStems(t *testing.T) {
+	t.Run("geng-yin-ren-rooted", func(t *testing.T) {
+		chart := tiaohouConditionChart([4]string{"丙戌", "甲寅", "庚午", "壬申"})
+		bz := chart.ToBazi()
+		got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+		if got.SelectedConditionID != "庚寅-支成火局壬透" {
+			t.Fatalf("selected rule = %q; matches=%#v", got.SelectedConditionID, got.Conditions)
+		}
+		if got.PrimaryWuxing != "水" {
+			t.Fatalf("primary = %s, want 水", got.PrimaryWuxing)
+		}
+	})
+
+	t.Run("geng-xu-water-group-with-bing-no-gui", func(t *testing.T) {
+		chart := tiaohouConditionChart([4]string{"丙申", "甲戌", "庚子", "壬辰"})
+		bz := chart.ToBazi()
+		got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+		if got.SelectedConditionID != "庚戌-支成水局丙透" {
+			t.Fatalf("selected rule = %q; matches=%#v", got.SelectedConditionID, got.Conditions)
+		}
+		if got.PrimaryWuxing != "火" {
+			t.Fatalf("primary = %s, want 火", got.PrimaryWuxing)
+		}
+	})
 }

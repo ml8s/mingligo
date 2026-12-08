@@ -5916,6 +5916,15 @@
                             "object"
                           ]
                         },
+                        "matched_positions": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "null",
+                            "array"
+                          ]
+                        },
                         "matched_relations": {
                           "items": {
                             "type": "string"
