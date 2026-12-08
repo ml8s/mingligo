@@ -24,6 +24,7 @@ type FuYiView struct {
 	Strength    string          `json:"qiang_ruo" jsonschema:"身强身弱。"`
 	Pattern     string          `json:"ge_ju,omitempty" jsonschema:"特殊格局。"`
 	Basis       FuYiBasisView   `json:"basis" jsonschema:"扶抑推导线索。"`
+	RuleBasis   RuleProvenance  `json:"rule_basis" jsonschema:"扶抑或从格规则证据。"`
 }
 
 // TiaoHouAvailabilityView is the readable调候 availability. Pointer fields
@@ -182,6 +183,7 @@ func fuyiView(f FuYiResult) FuYiView {
 		Strength:    f.Strength,
 		Pattern:     f.Pattern,
 		Basis:       fuYiBasisView(f.Basis),
+		RuleBasis:   f.RuleBasis,
 	}
 }
 

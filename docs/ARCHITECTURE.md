@@ -122,7 +122,7 @@ fail-closed 处理，绝不静默降级。
 
 **规则表来源与流派口径声明（深度评审 C6 修订）**：
 
-- 现代工程规则（非古籍原文）：`strength_rules.json`、`ten_god_strength_rules.json`、`congge_rules.json` 的 `source` 已改为"MingliGo 现代规则（…，非《…》原文）"。其中数值阈值（印比≥2、透干≥2 等）与布尔组合均为工程设定，仅借古典概念命名，古籍并无对应条文。
+- 现代工程规则（非古籍原文）：`strength_rules.json`、`ten_god_strength_rules.json`、`congge_rules.json` 和扶抑喜忌摘要规则均已携带 `basis_kind=engine_model`、`review_status=disclosed`。`source` / `basis_source` 以 `MingliGo engine_model` 开头。数值阈值（印比≥2、透干≥2 等）与布尔组合均为工程设定，仅借古典概念命名，古籍并无对应条文。loader 拒绝缺少该合同的规则；运行结果暴露选中的 `rule_basis`。
 - 紫微亮度：`miao_wang.json` 采用 iztro 现代七级表（庙/旺/得/利/平/不/陷），不是《紫微斗数全书》原表；至少 6 宫与全书不同。
 - 紫微壬干四化：数据用左辅化科（北派口径），《紫微斗数全书》作天府化科。这是派别差异而非计算错误，当前实现固定采用北派。
 - 八宅伏位：四吉星之末，等级"小吉"（第四吉星），不是"平"。

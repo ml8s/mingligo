@@ -5140,6 +5140,27 @@
                     "rooted": {
                       "type": "boolean"
                     },
+                    "rule_basis": {
+                      "additionalProperties": false,
+                      "description": "十神强弱规则证据。",
+                      "properties": {
+                        "basis_kind": {
+                          "type": "string"
+                        },
+                        "basis_source": {
+                          "type": "string"
+                        },
+                        "review_status": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "basis_kind",
+                        "basis_source",
+                        "review_status"
+                      ],
+                      "type": "object"
+                    },
                     "shi_shen": {
                       "type": "string"
                     },
@@ -5164,7 +5185,8 @@
                     "rooted",
                     "timely",
                     "count",
-                    "strength"
+                    "strength",
+                    "rule_basis"
                   ],
                   "type": "object"
                 },
@@ -5371,6 +5393,27 @@
                     "description": "身强身弱。",
                     "type": "string"
                   },
+                  "rule_basis": {
+                    "additionalProperties": false,
+                    "description": "扶抑或从格规则证据。",
+                    "properties": {
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "review_status"
+                    ],
+                    "type": "object"
+                  },
                   "wuxing_count": {
                     "additionalProperties": {
                       "type": "integer"
@@ -5393,7 +5436,8 @@
                   "xi",
                   "ji",
                   "qiang_ruo",
-                  "basis"
+                  "basis",
+                  "rule_basis"
                 ],
                 "type": "object"
               },

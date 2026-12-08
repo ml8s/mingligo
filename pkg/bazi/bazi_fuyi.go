@@ -17,7 +17,7 @@ func fuYi(
 
 	// Try congGe rules first (qualitative rule chain, not percentages).
 
-	pat, congYong, congXi, congJi := lookupCongGe(bz)
+	pat, congYong, congXi, congJi, congRule := lookupCongGeWithRule(bz)
 	if pat != congGeUnknown {
 		return FuYiResult{
 			WuxingCount: counts.StringCount(),
@@ -27,14 +27,15 @@ func fuYi(
 			Ji:          congJi,
 			Strength:    decodeStrengthLevel(strength.Label),
 			Pattern:     string(pat),
-			ModelID:     "support_control_with_day_master_strength",
+			ModelID:     "mingligo_congge_engine_model",
 			Basis:       basis,
+			RuleBasis:   congRule.Provenance,
 		}
 	}
 
 	// Normal扶抑 (qualitative, no element count comparison).
 
-	yong, xi, ji := computeNormalYongJi(riYuan, strength.Label)
+	yong, xi, ji, ruleBasis := computeNormalYongJi(riYuan, strength.Label)
 
 	return FuYiResult{
 		WuxingCount: counts.StringCount(),
@@ -43,18 +44,23 @@ func fuYi(
 		Xi:          xi,
 		Ji:          ji,
 		Strength:    decodeStrengthLevel(strength.Label),
-		ModelID:     "support_control_with_day_master_strength",
+		ModelID:     "mingligo_fuyi_engine_model",
 		Basis:       basis,
+		RuleBasis:   ruleBasis,
 	}
 }
 
 // computeNormalYongJi determines yong/xi/ji by strength (qualitative, no scoring).
 
-func computeNormalYongJi(riYuan ganzhi.Gan, strength StrengthLevel) (CandidateWuxing, CandidateWuxing, CandidateWuxing) {
+func computeNormalYongJi(riYuan ganzhi.Gan, strength StrengthLevel) (CandidateWuxing, CandidateWuxing, CandidateWuxing, RuleProvenance) {
 	dmElem := ganzhi.GanWuxing(riYuan)
 	rule, ok := yongJiRules[strength]
 	if !ok {
-		return candidateNone, candidateNone, candidateNone
+		return candidateNone, candidateNone, candidateNone, RuleProvenance{
+			Kind:         "engine_model",
+			Source:       "MingliGo engine_model：扶抑规则未命中兜底判定",
+			ReviewStatus: "disclosed",
+		}
 	}
 	// 五行关系 → 具体五行：克我者官杀、生我者印、同我者比劫、生克我者财生官杀。
 
@@ -73,5 +79,6 @@ func computeNormalYongJi(riYuan ganzhi.Gan, strength StrengthLevel) (CandidateWu
 	}
 	return candidateFromWuxing(resolve(rule.Yong)),
 		candidateFromWuxing(resolve(rule.Xi)),
-		candidateFromWuxing(resolve(rule.Ji))
+		candidateFromWuxing(resolve(rule.Ji)),
+		rule.RuleBasis
 }

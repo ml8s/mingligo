@@ -119,14 +119,15 @@ func pillarView(p Pillar) PillarView {
 
 // TenGodStateView is one ten god's strength state in display terms.
 type TenGodStateView struct {
-	ShiShen     string `json:"shi_shen"`
-	Wuxing      string `json:"wuxing"`
-	Transparent bool   `json:"transparent"`
-	Hidden      bool   `json:"hidden"`
-	Rooted      bool   `json:"rooted"`
-	Timely      bool   `json:"timely"`
-	Count       int    `json:"count"`
-	Strength    string `json:"strength"`
+	ShiShen     string         `json:"shi_shen"`
+	Wuxing      string         `json:"wuxing"`
+	Transparent bool           `json:"transparent"`
+	Hidden      bool           `json:"hidden"`
+	Rooted      bool           `json:"rooted"`
+	Timely      bool           `json:"timely"`
+	Count       int            `json:"count"`
+	Strength    string         `json:"strength"`
+	RuleBasis   RuleProvenance `json:"rule_basis" jsonschema:"十神强弱规则证据。"`
 }
 
 // ElementStateView is one element's season/strength state in display terms.
@@ -152,7 +153,8 @@ func tenGodStateViews(src []TenGodState) []TenGodStateView {
 		out = append(out, TenGodStateView{
 			ShiShen: s.ShiShen, Wuxing: s.Wuxing, Transparent: s.Transparent,
 			Hidden: s.Hidden, Rooted: s.Rooted, Timely: s.Timely, Count: s.Count,
-			Strength: displayFromBazi(strengthDisplay, s.Strength),
+			Strength:  displayFromBazi(strengthDisplay, s.Strength),
+			RuleBasis: s.RuleBasis,
 		})
 	}
 	return out

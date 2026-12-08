@@ -179,20 +179,24 @@ func loadGeJuRules() error {
 // yongJiRule 扶抑喜忌规则（《子平真诠》）：身强/身弱 → 用/喜/忌的五行关系。
 
 type yongJiRule struct {
-	Yong RelationKind
-	Xi   RelationKind
-	Ji   RelationKind
+	Yong      RelationKind
+	Xi        RelationKind
+	Ji        RelationKind
+	RuleBasis RuleProvenance
 }
 
 var yongJiRules map[StrengthLevel]yongJiRule
 
 func loadYongJiRules() error {
 	var raw []struct {
-		Strength string `json:"strength"`
-		Yong     string `json:"yong"`
-		Xi       string `json:"xi"`
-		Ji       string `json:"ji"`
-		Basis    string `json:"basis"`
+		Strength     string `json:"strength"`
+		Yong         string `json:"yong"`
+		Xi           string `json:"xi"`
+		Ji           string `json:"ji"`
+		Basis        string `json:"basis"`
+		BasisKind    string `json:"basis_kind"`
+		BasisSource  string `json:"basis_source"`
+		ReviewStatus string `json:"review_status"`
 	}
 	if err := json.Unmarshal(yongjiRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal yongji_rules.json: %w", err)
@@ -215,7 +219,11 @@ func loadYongJiRules() error {
 		if !ok {
 			return fmt.Errorf("invalid yongji ji %q", r.Ji)
 		}
-		yongJiRules[strength] = yongJiRule{Yong: yong, Xi: xi, Ji: ji}
+		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		if err := validateRuleProvenance(provenance); err != nil {
+			return fmt.Errorf("yongji strength %q: %w", r.Strength, err)
+		}
+		yongJiRules[strength] = yongJiRule{Yong: yong, Xi: xi, Ji: ji, RuleBasis: provenance}
 	}
 	return nil
 }
@@ -224,30 +232,39 @@ func loadYongJiRules() error {
 // 省略的字段为任意；season 取 element 的季节旺弱（strong/weak）。
 
 type tenGodStrengthRule struct {
+	Rule        int
 	Kind        string
 	Season      *bool
 	Transparent *bool
 	Rooted      *bool
 	Source      string
+	RuleBasis   RuleProvenance
 }
 
 var tenGodStrengthRules []tenGodStrengthRule
 
 func loadTenGodStrengthRules() error {
 	var raw []struct {
-		Rule        int    `json:"rule"`
-		Kind        string `json:"kind"`
-		Season      string `json:"season,omitempty"`
-		Transparent bool   `json:"transparent,omitempty"`
-		Rooted      bool   `json:"rooted,omitempty"`
-		Source      string `json:"source"`
+		Rule         int    `json:"rule"`
+		Kind         string `json:"kind"`
+		Season       string `json:"season,omitempty"`
+		Transparent  bool   `json:"transparent,omitempty"`
+		Rooted       bool   `json:"rooted,omitempty"`
+		Source       string `json:"source"`
+		BasisKind    string `json:"basis_kind"`
+		BasisSource  string `json:"basis_source"`
+		ReviewStatus string `json:"review_status"`
 	}
 	if err := json.Unmarshal(tenGodStrengthRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal ten_god_strength_rules.json: %w", err)
 	}
 	tenGodStrengthRules = make([]tenGodStrengthRule, 0, len(raw))
 	for _, r := range raw {
-		rule := tenGodStrengthRule{Kind: r.Kind, Source: r.Source}
+		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		if err := validateRuleProvenance(provenance); err != nil {
+			return fmt.Errorf("ten god strength rule %d: %w", r.Rule, err)
+		}
+		rule := tenGodStrengthRule{Rule: r.Rule, Kind: r.Kind, Source: r.Source, RuleBasis: provenance}
 		switch r.Season {
 		case "strong":
 			rule.Season = boolPtr(true)

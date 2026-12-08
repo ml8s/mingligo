@@ -1,10 +1,43 @@
 [
-  {"rule": 1, "kind": "strong", "season": "strong", "transparent": true,
-   "source": "MingliGo 现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得时为旺、党众为强——得令且透干为强"},
-  {"rule": 2, "kind": "strong", "season": "strong", "rooted": true,
-   "source": "MingliGo 现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）"},
-  {"rule": 3, "kind": "strong", "transparent": true, "rooted": true,
-   "source": "MingliGo 现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）"},
-  {"rule": 4, "kind": "weak", "season": "weak", "transparent": false, "rooted": false,
-   "source": "MingliGo 现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：失令且不透不根为弱（失地失势）"}
+  {
+    "rule": 1,
+    "kind": "strong",
+    "season": "strong",
+    "transparent": true,
+    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得时为旺、党众为强——得令且透干为强",
+    "basis_kind": "engine_model",
+    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得时为旺、党众为强——得令且透干为强",
+    "review_status": "disclosed"
+  },
+  {
+    "rule": 2,
+    "kind": "strong",
+    "season": "strong",
+    "rooted": true,
+    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
+    "basis_kind": "engine_model",
+    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
+    "review_status": "disclosed"
+  },
+  {
+    "rule": 3,
+    "kind": "strong",
+    "transparent": true,
+    "rooted": true,
+    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
+    "basis_kind": "engine_model",
+    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
+    "review_status": "disclosed"
+  },
+  {
+    "rule": 4,
+    "kind": "weak",
+    "season": "weak",
+    "transparent": false,
+    "rooted": false,
+    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：失令且不透不根为弱（失地失势）",
+    "basis_kind": "engine_model",
+    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：失令且不透不根为弱（失地失势）",
+    "review_status": "disclosed"
+  }
 ]

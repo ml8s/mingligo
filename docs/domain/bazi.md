@@ -88,6 +88,16 @@ boundaries themselves.
 The core does not pretend that these always agree. A judgment product can consume
 the evidence and choose its school.
 
+### Engine-rule provenance
+
+The current day-master strength, ten-god strength, 扶抑喜忌 summary, and 从格
+tables are disclosed engine models, not classical quotations. Each row carries
+`basis_kind=engine_model`, a `MingliGo engine_model` source, and
+`review_status=disclosed`; the loader rejects rows without that contract. The
+chart exposes the selected rule in `fu_yi.rule_basis` and each ten-god state in
+`rule_basis`, so consumers can distinguish a canonical quote from an explicit
+engineering approximation.
+
 ### 调候 provenance
 
 Every `tiaohou.json` row carries row-level provenance. `classic_core` means the

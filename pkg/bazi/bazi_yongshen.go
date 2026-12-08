@@ -27,6 +27,7 @@ type FuYiResult struct {
 	Pattern     string            `json:"ge_ju,omitempty"`
 	ModelID     string            `json:"fu_yi_model_id"`
 	Basis       FuYiBasis         `json:"basis"`
+	RuleBasis   RuleProvenance    `json:"rule_basis"`
 }
 
 // TiaoHouResult is the TiaoHou (调候) yongshen analysis based on climate.

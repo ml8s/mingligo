@@ -5,6 +5,7 @@ import _ "embed"
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
@@ -14,13 +15,14 @@ import (
 // strengthRule is the symbol-typed strength classification rule.
 
 type strengthRule struct {
-	Rule      int
-	Root      RootKind
-	Season    []ganzhi.WangShuai
-	Strength  StrengthLevel
-	Upgrade   *StrengthLevel
-	NeedYinBi int
-	Note      string
+	Rule       int
+	Root       RootKind
+	Season     []ganzhi.WangShuai
+	Strength   StrengthLevel
+	Upgrade    *StrengthLevel
+	NeedYinBi  int
+	Note       string
+	Provenance RuleProvenance
 }
 
 // congGeRule is the symbol-typed 从格 detection rule.
@@ -33,6 +35,7 @@ type congGeRule struct {
 	Xi         YongXiJiKind
 	Ji         YongXiJiKind
 	Source     string
+	Provenance RuleProvenance
 }
 
 type congGeConditions struct {
@@ -67,21 +70,55 @@ var (
 	congGeRules   []congGeRule
 )
 
+// RuleProvenance marks machine logic as a disclosed engine model or a verified
+// classic projection. Runtime rules without this contract must not load.
+type RuleProvenance struct {
+	Kind         string `json:"basis_kind"`
+	Source       string `json:"basis_source"`
+	ReviewStatus string `json:"review_status"`
+}
+
+func validateRuleProvenance(p RuleProvenance) error {
+	switch p.Kind {
+	case "engine_model":
+		if !strings.HasPrefix(p.Source, "MingliGo engine_model") {
+			return fmt.Errorf("engine source %q", p.Source)
+		}
+		if p.ReviewStatus != "disclosed" {
+			return fmt.Errorf("engine review status %q, want disclosed", p.ReviewStatus)
+		}
+	case "classic_projection":
+		if p.ReviewStatus != "verified" {
+			return fmt.Errorf("classic projection review status %q, want verified", p.ReviewStatus)
+		}
+	default:
+		return fmt.Errorf("invalid basis_kind %q", p.Kind)
+	}
+	return nil
+}
+
 func loadStrengthRules() error {
 	var raw []struct {
-		Rule      int      `json:"rule"`
-		Root      string   `json:"root"`
-		Season    []string `json:"season"`
-		Strength  string   `json:"strength"`
-		Upgrade   *string  `json:"upgrade,omitempty"`
-		NeedYinBi int      `json:"need_yinbi,omitempty"`
-		Note      string   `json:"note"`
+		Rule         int      `json:"rule"`
+		Root         string   `json:"root"`
+		Season       []string `json:"season"`
+		Strength     string   `json:"strength"`
+		Upgrade      *string  `json:"upgrade,omitempty"`
+		NeedYinBi    int      `json:"need_yinbi,omitempty"`
+		Note         string   `json:"note"`
+		BasisKind    string   `json:"basis_kind"`
+		BasisSource  string   `json:"basis_source"`
+		ReviewStatus string   `json:"review_status"`
 	}
 	if err := json.Unmarshal(strengthRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal: %w", err)
 	}
 	for _, r := range raw {
-		rule := strengthRule{Rule: r.Rule, NeedYinBi: r.NeedYinBi, Note: r.Note}
+		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		if err := validateRuleProvenance(provenance); err != nil {
+			return fmt.Errorf("strength rule %d: %w", r.Rule, err)
+		}
+		rule := strengthRule{Rule: r.Rule, NeedYinBi: r.NeedYinBi, Note: r.Note, Provenance: provenance}
 		var ok bool
 		if rule.Root, ok = encodeRootKind(r.Root); !ok {
 			return fmt.Errorf("strength rule %d: invalid root %q", r.Rule, r.Root)
@@ -121,10 +158,13 @@ func loadCongGeRules() error {
 			Gan        ganConditions `json:"gan"`
 			RootDetail []string      `json:"root_detail,omitempty"`
 		} `json:"conditions"`
-		Yong   string `json:"yong"`
-		Xi     string `json:"xi"`
-		Ji     string `json:"ji"`
-		Source string `json:"source"`
+		Yong         string `json:"yong"`
+		Xi           string `json:"xi"`
+		Ji           string `json:"ji"`
+		Source       string `json:"source"`
+		BasisKind    string `json:"basis_kind"`
+		BasisSource  string `json:"basis_source"`
+		ReviewStatus string `json:"review_status"`
 	}
 	if err := json.Unmarshal(congGeRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal: %w", err)
@@ -134,7 +174,11 @@ func loadCongGeRules() error {
 		if !ok {
 			return fmt.Errorf("invalid congge type %q", r.Type)
 		}
-		rule := congGeRule{Rule: r.Rule, Type: congKind, Source: r.Source}
+		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		if err := validateRuleProvenance(provenance); err != nil {
+			return fmt.Errorf("congge rule %d: %w", r.Rule, err)
+		}
+		rule := congGeRule{Rule: r.Rule, Type: congKind, Source: r.Source, Provenance: provenance}
 		if rule.Conditions.Root, ok = encodeRootKind(r.Conditions.Root); !ok {
 			return fmt.Errorf("congge rule %d: invalid root %q", r.Rule, r.Conditions.Root)
 		}
@@ -229,6 +273,7 @@ type DayMasterStrength struct {
 	Season     ganzhi.WangShuai
 	Label      StrengthLevel
 	YinBiCount int
+	RuleBasis  RuleProvenance
 }
 
 // AnalyzeDayMasterStrength derives the data-driven day-master strength facts.
@@ -242,7 +287,7 @@ func analyzeDayMasterStrength(
 		Season:     classifySeason(bz.Ri.Gan, bz.Yue.Zhi),
 		YinBiCount: countYinBi(bz),
 	}
-	strength.Label = lookupStrength(strength.RootType, strength.Season, strength.YinBiCount)
+	strength.Label, strength.RuleBasis = lookupStrength(strength.RootType, strength.Season, strength.YinBiCount)
 	return strength
 }
 
@@ -302,7 +347,7 @@ func countYinBi(bz ganzhi.Bazi) int {
 // lookupStrength returns the day master's strength by matching
 // root type, season, and 印比 against the strength rules JSON.
 
-func lookupStrength(rootType RootKind, season ganzhi.WangShuai, yinBiCount int) StrengthLevel {
+func lookupStrength(rootType RootKind, season ganzhi.WangShuai, yinBiCount int) (StrengthLevel, RuleProvenance) {
 	for _, rule := range strengthRules {
 		if rule.Root != rootType {
 			continue
@@ -318,16 +363,25 @@ func lookupStrength(rootType RootKind, season ganzhi.WangShuai, yinBiCount int) 
 			continue
 		}
 		if rule.Upgrade != nil && rule.NeedYinBi > 0 && yinBiCount >= rule.NeedYinBi {
-			return *rule.Upgrade
+			return *rule.Upgrade, rule.Provenance
 		}
-		return rule.Strength
+		return rule.Strength, rule.Provenance
 	}
-	return strengthWeak
+	return strengthWeak, RuleProvenance{
+		Kind:         "engine_model",
+		Source:       "MingliGo engine_model：未命中显式强弱规则的兜底判定",
+		ReviewStatus: "disclosed",
+	}
 }
 
 // lookupCongGe checks the day master against 从格 rules in priority order.
 
 func lookupCongGe(bz ganzhi.Bazi) (CongGeKind, CandidateWuxing, CandidateWuxing, CandidateWuxing) {
+	pattern, yong, xi, ji, _ := lookupCongGeWithRule(bz)
+	return pattern, yong, xi, ji
+}
+
+func lookupCongGeWithRule(bz ganzhi.Bazi) (CongGeKind, CandidateWuxing, CandidateWuxing, CandidateWuxing, congGeRule) {
 	riYuan := bz.Ri.Gan
 	dmElem := ganzhi.GanWuxing(riYuan)
 	rootType := classifyRoot(riYuan, bz.Yue.Zhi, hiddenStemFacts(bz))
@@ -345,9 +399,9 @@ func lookupCongGe(bz ganzhi.Bazi) (CongGeKind, CandidateWuxing, CandidateWuxing,
 			continue
 		}
 		yong, xi, ji := resolveCongGeYongXiJi(rule, dmElem)
-		return rule.Type, yong, xi, ji
+		return rule.Type, yong, xi, ji, rule
 	}
-	return congGeUnknown, candidateNone, candidateNone, candidateNone
+	return congGeUnknown, candidateNone, candidateNone, candidateNone, congGeRule{}
 }
 
 // ── Helpers ──

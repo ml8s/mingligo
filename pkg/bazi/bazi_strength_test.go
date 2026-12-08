@@ -24,7 +24,7 @@ func TestStrength_AllRules_FirstHit(t *testing.T) {
 			}
 			rt := classifyRoot(ganzhi.GanJia, s, cg)
 			season := classifySeason(ganzhi.GanJia, s)
-			strength := lookupStrength(rt, season, 1)
+			strength, _ := lookupStrength(rt, season, 1)
 			if strength != strengthStrong {
 				t.Errorf("%s(season=%s) = %q, want 身强", decodeRootKind(rt), season, strength)
 			}
@@ -45,7 +45,7 @@ func TestStrength_AllRules_FirstHit(t *testing.T) {
 			t.Fatalf("classifyRoot = %q, want month_mid", rt)
 		}
 		season := classifySeason(ganzhi.GanJia, ganzhi.ZhiHai) // 亥=水→木, 相
-		str := lookupStrength(rt, season, 1)
+		str, _ := lookupStrength(rt, season, 1)
 		if str != strengthStrong {
 			t.Errorf("month_mid+相 = %q, want 身强", str)
 		}
@@ -62,12 +62,12 @@ func TestStrength_AllRules_FirstHit(t *testing.T) {
 		}
 		rt := classifyRoot(ganzhi.GanJia, ganzhi.ZhiShen, cg)
 		season := classifySeason(ganzhi.GanJia, ganzhi.ZhiShen)
-		str := lookupStrength(rt, season, 0)
+		str, _ := lookupStrength(rt, season, 0)
 		if str != strengthWeak {
 			t.Errorf("month_mid+死+yinBi=0 = %q, want 身弱", str)
 		}
 		// 印比≥2 → 中和
-		str2 := lookupStrength(rt, season, 2)
+		str2, _ := lookupStrength(rt, season, 2)
 		if str2 != strengthBalance {
 			t.Errorf("month_mid+死+yinBi=2 = %q, want 中和", str2)
 		}
@@ -81,10 +81,34 @@ func TestStrength_All25Combos_NoGaps(t *testing.T) {
 
 	for _, r := range roots {
 		for _, s := range seasons {
-			result := decodeStrengthLevel(lookupStrength(r, s, 0))
+			strength, _ := lookupStrength(r, s, 0)
+			result := decodeStrengthLevel(strength)
 			if result != "身强" && result != "中和" && result != "身弱" {
 				t.Errorf("root=%q, season=%q → result=%q (invalid)", decodeRootKind(r), ganzhi.DecodeWangShuai(s), result)
 			}
+		}
+	}
+}
+
+func TestStrengthAndCongGeRulesHaveDisclosedProvenance(t *testing.T) {
+	for _, rule := range strengthRules {
+		if err := validateRuleProvenance(rule.Provenance); err != nil {
+			t.Errorf("strength rule %d: %v", rule.Rule, err)
+		}
+	}
+	for _, rule := range congGeRules {
+		if err := validateRuleProvenance(rule.Provenance); err != nil {
+			t.Errorf("congge rule %d: %v", rule.Rule, err)
+		}
+	}
+	for strength, rule := range yongJiRules {
+		if err := validateRuleProvenance(rule.RuleBasis); err != nil {
+			t.Errorf("yongji strength %s: %v", string(strength), err)
+		}
+	}
+	for _, rule := range tenGodStrengthRules {
+		if err := validateRuleProvenance(rule.RuleBasis); err != nil {
+			t.Errorf("ten god strength rule %d: %v", rule.Rule, err)
 		}
 	}
 }

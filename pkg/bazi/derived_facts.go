@@ -39,14 +39,15 @@ type NatalRelationFact struct {
 // Rooted, timely and strength follow the underlying element; transparent and
 // hidden describe this specific ten god.
 type TenGodState struct {
-	ShiShen     string `json:"shi_shen"`
-	Wuxing      string `json:"wuxing"`
-	Transparent bool   `json:"transparent"`
-	Hidden      bool   `json:"hidden"`
-	Rooted      bool   `json:"rooted"`
-	Timely      bool   `json:"timely"`
-	Count       int    `json:"count"`
-	Strength    string `json:"strength"`
+	ShiShen     string         `json:"shi_shen"`
+	Wuxing      string         `json:"wuxing"`
+	Transparent bool           `json:"transparent"`
+	Hidden      bool           `json:"hidden"`
+	Rooted      bool           `json:"rooted"`
+	Timely      bool           `json:"timely"`
+	Count       int            `json:"count"`
+	Strength    string         `json:"strength"`
+	RuleBasis   RuleProvenance `json:"rule_basis"`
 }
 
 // ElementState records engine-owned seasonal, rooted and control facts for one
@@ -122,6 +123,7 @@ func computeTenGodStates(c Chart) ([]TenGodState, map[ganzhi.Wuxing]ElementState
 		// 得令且透/根为强，失令且不透不根为弱；旺而不强判 neutral）。
 
 		strength := "neutral"
+		strengthBasis := RuleProvenance{}
 		seasonStrong := element.SeasonStrength == "strong"
 		for _, rule := range tenGodStrengthRules {
 			if rule.Season != nil && *rule.Season != seasonStrong {
@@ -134,7 +136,15 @@ func computeTenGodStates(c Chart) ([]TenGodState, map[ganzhi.Wuxing]ElementState
 				continue
 			}
 			strength = rule.Kind
+			strengthBasis = rule.RuleBasis
 			break
+		}
+		if strengthBasis.Kind == "" {
+			strengthBasis = RuleProvenance{
+				Kind:         "engine_model",
+				Source:       "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+				ReviewStatus: "disclosed",
+			}
 		}
 		states = append(states, TenGodState{
 			ShiShen:     ganzhi.DecodeShiShen(shiShen),
@@ -145,6 +155,7 @@ func computeTenGodStates(c Chart) ([]TenGodState, map[ganzhi.Wuxing]ElementState
 			Timely:      element.SeasonStrength == "strong",
 			Count:       accumulator.count,
 			Strength:    strength,
+			RuleBasis:   strengthBasis,
 		})
 	}
 	return states, elements

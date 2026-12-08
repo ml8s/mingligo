@@ -467,7 +467,7 @@
     "xi": "水",
     "ji": "火",
     "qiang_ruo": "身强",
-    "fu_yi_model_id": "support_control_with_day_master_strength",
+    "fu_yi_model_id": "mingligo_fuyi_engine_model",
     "basis": {
       "ri_gan_gen": "month_mid",
       "yin_bi_shu_liang": 0,
@@ -532,6 +532,11 @@
           ]
         }
       ]
+    },
+    "rule_basis": {
+      "basis_kind": "engine_model",
+      "basis_source": "MingliGo engine_model：取《子平真诠》扶抑思想，非原文逐条；《子平真诠》扶抑：身强用官杀克身、财生官杀为喜、印生我为忌（防过旺）",
+      "review_status": "disclosed"
     }
   },
   "tiao_hou": {
@@ -857,7 +862,12 @@
       "rooted": true,
       "timely": true,
       "count": 3,
-      "strength": "strong"
+      "strength": "strong",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "劫财",
@@ -867,7 +877,12 @@
       "rooted": true,
       "timely": true,
       "count": 1,
-      "strength": "strong"
+      "strength": "strong",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "食神",
@@ -877,7 +892,12 @@
       "rooted": true,
       "timely": false,
       "count": 2,
-      "strength": "neutral"
+      "strength": "neutral",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "伤官",
@@ -887,7 +907,12 @@
       "rooted": true,
       "timely": false,
       "count": 1,
-      "strength": "strong"
+      "strength": "strong",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "偏财",
@@ -897,7 +922,12 @@
       "rooted": true,
       "timely": false,
       "count": 2,
-      "strength": "neutral"
+      "strength": "neutral",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "正财",
@@ -907,7 +937,12 @@
       "rooted": true,
       "timely": false,
       "count": 1,
-      "strength": "strong"
+      "strength": "strong",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "正官",
@@ -917,7 +952,12 @@
       "rooted": false,
       "timely": false,
       "count": 1,
-      "strength": "neutral"
+      "strength": "neutral",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "review_status": "disclosed"
+      }
     },
     {
       "shi_shen": "偏印",
@@ -927,7 +967,12 @@
       "rooted": true,
       "timely": true,
       "count": 2,
-      "strength": "strong"
+      "strength": "strong",
+      "rule_basis": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
+        "review_status": "disclosed"
+      }
     }
   ],
   "wuxing_states": [
