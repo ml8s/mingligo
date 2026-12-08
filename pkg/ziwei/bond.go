@@ -110,8 +110,10 @@ func (c Chart) BondSideFacts() BondSideFacts {
 			if s.BrightnessGroup != "" {
 				bs.BrightnessGroup = string(s.BrightnessGroup)
 			}
-			if s.Brightness >= 0 {
-				bs.Brightness = decodeBrightness(s.Brightness)
+			// Brightness 的零值是庙（Miao=0）：未计算亮度的辅星上它没有
+			// 意义。真实亮度只伴随 BrightnessGroup 出现（主星与文昌/文曲）。
+			if s.BrightnessGroup != "" {
+				bs.Brightness = decodeBrightness(*s.Brightness)
 			}
 			if s.SiHua != "" {
 				bs.SiHua = string(s.SiHua)
@@ -295,10 +297,9 @@ func ganzhiDecodeGan(g Gan) string { return ganzhi.DecodeGan(g) }
 
 // ganzhiZhiIndex returns the 0-based index of a zhi display string.
 func ganzhiZhiIndex(s string) int {
-	for i := 0; i < 12; i++ {
-		if ganzhi.DecodeZhi(Zhi(i)) == s {
-			return i
-		}
+	z, err := ganzhi.EncodeZhi(s)
+	if err != nil {
+		return -1
 	}
-	return -1
+	return int(z) - 1
 }

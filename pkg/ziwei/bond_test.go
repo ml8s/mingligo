@@ -154,3 +154,26 @@ func chartFrom(t *testing.T, lunar string, ti int, gender string) Chart {
 	chart := computeChartFromLunarTime(tianwen.LunarTime{Year: y, Month: m, Day: d, Shichen: ganzhi.Zhi(sz)}, g)
 	return chart
 }
+
+// 亮度零值是庙（Miao=0）：未计算亮度的辅星不得伪造亮度文本。
+// 真实亮度只出现在主星和文昌/文曲（其 BrightnessGroup 非空）。
+func TestBond_MinorStarsWithoutComputedBrightnessHaveNoLiDu(t *testing.T) {
+	ca := chartFrom(t, "2000-7-17", 2, "女")
+	cb := chartFrom(t, "1983-11-29", 5, "男")
+	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	for _, pair := range []BondPalacePair{
+		bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
+		bd.CaiBoGong, bd.FuDeGong, bd.GuanLuGong,
+	} {
+		for side, palace := range map[string]BondPalace{"a": pair.A, "b": pair.B} {
+			for _, s := range palace.Stars {
+				if !s.IsMajor && s.Name != "文昌" && s.Name != "文曲" && s.Brightness != "" {
+					t.Errorf("%s(%s) %s %s: 辅星 %s 伪造亮度 %q", pair.A.Label, pair.A.Zhi, side, palace.Label, s.Name, s.Brightness)
+				}
+				if s.IsMajor && s.Brightness == "" {
+					t.Errorf("%s(%s) %s %s: 主星 %s 缺少亮度", pair.A.Label, pair.A.Zhi, side, palace.Label, s.Name)
+				}
+			}
+		}
+	}
+}

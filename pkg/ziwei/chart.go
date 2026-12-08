@@ -141,7 +141,7 @@ func applyBrightnessAndSiHua(chart Chart) Chart {
 		for _, star := range chart.GongWei[i].Stars {
 			if star.IsMajor || star.Star == WenChang || star.Star == WenQu {
 				brightness := miaoWang(star.Star, chart.GongWei[i].Zhi)
-				star.Brightness = brightness
+				star.Brightness = &brightness
 				star.BrightnessGroup = brightnessGroupOf(brightness)
 			}
 			if transformation, ok := siHua[star.Star]; ok {

@@ -51,7 +51,9 @@ func buildPatternSemanticChart(t *testing.T, input []patternSemanticPalace) Char
 			}
 			item := newStarInfo(star, int(star) < 14)
 			item.SiHua = SiHua(semantic.SiHua)
-			item.Brightness, _ = encodeBrightness(semantic.Brightness)
+			if brightness, ok := encodeBrightness(semantic.Brightness); ok {
+				item.Brightness = &brightness
+			}
 			stars = append(stars, item)
 		}
 		palaces[index].Zhi = zhi

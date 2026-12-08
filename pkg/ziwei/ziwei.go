@@ -62,7 +62,9 @@ type StarInfo struct {
 	IsMajor         bool            `json:"-"`
 	Lei             []StarLei       `json:"lei,omitempty"`
 	SiHua           SiHua           `json:"si_hua,omitempty"`         // 禄/权/科/忌 or empty
-	Brightness      Brightness      `json:"liang_du,omitempty"`       // 亮度符号，边界输出文本
+	// Brightness 为指针以区分「未计算亮度」（nil，辅星默认）与「庙级亮度」
+	//（&Miao）：庙是零值，值语义加 omitempty 会把它从 wire 输出里吞掉。
+	Brightness      *Brightness     `json:"liang_du,omitempty"`       // 亮度符号，边界输出文本
 	BrightnessGroup BrightnessGroup `json:"liang_du_group,omitempty"` // 庙旺/落陷/平
 }
 

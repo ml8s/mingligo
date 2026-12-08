@@ -1,6 +1,7 @@
 package ziwei
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -13,12 +14,6 @@ func xiaoXianStartIndex(nianZhi Zhi) int {
 		return idx
 	}
 	return 0
-}
-
-// allPalaceXiaoXian computes XiaoXian ages for all 12 palaces.
-// mingZhi needed for iztro→Mingli gong conversion.
-func allPalaceXiaoXian(nianZhi Zhi, gender ganzhi.Gender, count int, mingZhi Zhi) [12][]int {
-	return anXingXiaoXian(nianZhi, gender, count, mingZhi)
 }
 
 // XiaoXianJie locates the flow lunar year for 小限.
@@ -60,13 +55,17 @@ func ComputeXiaoXianSeries(ctx FlowContext, standard time.Time, loc *time.Locati
 			return nil, err
 		}
 		xuSui := resolved.LunarYear - ctx.Core.BirthYear + 1
+		if xuSui < 1 {
+			return nil, fmt.Errorf("xiaoxian: selector lunar year %d precedes birth year %d",
+				resolved.LunarYear, ctx.Core.BirthYear)
+		}
 		gongIdx := xiaoXianPalace(xuSui, ctx.Core.NianZhi, ctx.Core.Gender, ctx.MingGongZhi)
 		items = append(items, XiaoXianItem{
 			XuSui:   xuSui,
 			GongIdx: gongIdx,
 			GongZhi: palaceZhi(gongIdx, ctx.MingGongZhi),
 			NianJie: XiaoXianJie{
-				StandardTime:   resolved.Start.String(),
+				StandardTime:   cursor.In(loc).Format(time.RFC3339Nano),
 				LunarYear:      resolved.LunarYear,
 				LunarYearStart: resolved.Start.String(),
 				LunarYearEnd:   resolved.End.String(),

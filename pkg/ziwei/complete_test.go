@@ -394,7 +394,11 @@ func starBrNames(stars []StarInfo, major bool) []string {
 	var r []string
 	for _, s := range stars {
 		if s.IsMajor == major {
-			r = append(r, s.Name+":"+decodeBrightness(s.Brightness))
+			if s.Brightness == nil {
+				r = append(r, s.Name+":")
+				continue
+			}
+			r = append(r, s.Name+":"+decodeBrightness(*s.Brightness))
 		}
 	}
 	sortS(r)
@@ -480,4 +484,25 @@ func decodeShenShaList(values []ShenSha) []string {
 		out = append(out, decodeShenSha(v))
 	}
 	return out
+}
+
+// 庙是零值（Miao=0）：wire 输出不得用 omitempty 把庙级主星的亮度吞掉；
+// 辅星（文昌/文曲除外）不得伪造亮度。
+func TestChartBrightnessPresenceContract(t *testing.T) {
+	standard, _ := time.Parse(time.RFC3339, "1984-02-15T00:00:00Z")
+	chart, err := ComputeChart(standard, 116.4, ganzhi.Male)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range chart.GongWei {
+		for _, s := range chart.GongWei[i].Stars {
+			computed := s.IsMajor || s.Star == WenChang || s.Star == WenQu
+			if computed && s.Brightness == nil {
+				t.Errorf("%s.%s: 亮度已计算但 wire 输出缺失", chart.GongWei[i].Name, s.Name)
+			}
+			if !computed && s.Brightness != nil {
+				t.Errorf("%s.%s: 辅星伪造亮度 %s", chart.GongWei[i].Name, s.Name, decodeBrightness(*s.Brightness))
+			}
+		}
+	}
 }

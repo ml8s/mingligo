@@ -46,8 +46,13 @@ func TestMinorBrightnessInChart(t *testing.T) {
 					continue
 				}
 				checked++
-				if decodeBrightness(s.Brightness) != want {
-					t.Errorf("%s %s宫: got %s want %s", starName(s.Star), zhi, decodeBrightness(s.Brightness), want)
+				if s.Brightness == nil {
+					t.Errorf("%s %s宫: brightness not computed, want %s", starName(s.Star), zhi, want)
+					fail++
+					continue
+				}
+				if decodeBrightness(*s.Brightness) != want {
+					t.Errorf("%s %s宫: got %s want %s", starName(s.Star), zhi, decodeBrightness(*s.Brightness), want)
 					fail++
 				}
 			}

@@ -18,7 +18,7 @@ func fillChartAreas(chart Chart) Chart {
 }
 
 func fillXiaoXian(chart Chart) Chart {
-	ages := allPalaceXiaoXian(chart.NianZhi, chart.Gender, 10, chart.GongWei[chart.MingGong].Zhi)
+	ages := anXingXiaoXian(chart.NianZhi, chart.Gender, 10, chart.GongWei[chart.MingGong].Zhi)
 	for i := range chart.GongWei {
 		chart.GongWei[i].Ages = ages[i]
 	}

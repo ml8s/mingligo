@@ -18240,7 +18240,10 @@
                           "陷",
                           "不"
                         ],
-                        "type": "string"
+                        "type": [
+                          "null",
+                          "string"
+                        ]
                       },
                       "liang_du_group": {
                         "type": "string"
