@@ -105,10 +105,11 @@ type ShenShaView struct {
 
 // LiFaView groups历法事实 only.
 type LiFaView struct {
-	Zodiac    string `json:"sheng_xiao" jsonschema:"生肖。"`
-	RiXun     string `json:"ri_xun" jsonschema:"日柱所在旬。"`
-	RiXunKong string `json:"ri_xun_kong" jsonschema:"日柱旬空。"`
-	BirthYear int    `json:"birth_year" jsonschema:"出生公历年份。"`
+	Zodiac         string         `json:"sheng_xiao" jsonschema:"生肖。"`
+	RiXun          string         `json:"ri_xun" jsonschema:"日柱所在旬。"`
+	RiXunKong      string         `json:"ri_xun_kong" jsonschema:"日柱旬空。"`
+	BirthYear      int            `json:"birth_year" jsonschema:"出生公历年份。"`
+	YueLingSegment YueLingSegment `json:"yue_ling_segment" jsonschema:"月令上下半与中气分界。"`
 }
 
 // FangFaKouJingView groups 方法/模型口径 separately from历法事实. Model IDs
@@ -163,6 +164,7 @@ func (c Chart) View() ChartView {
 		ShenSha:    ShenShaView{TaiXi: c.TaiXi, SanQiName: c.SanQiName, RiZhiXiang: c.DayBranchType},
 		LiFa: LiFaView{
 			Zodiac: c.Zodiac, RiXun: c.DayXun, RiXunKong: c.DayXunKong, BirthYear: c.BirthYear,
+			YueLingSegment: c.YueLingSegment,
 		},
 		FangFaKouJing: FangFaKouJingView{
 			ZiShiRule: c.ZiShiRule, ShenShaSchool: shenShaSchoolView(c.ShenShaSchool),

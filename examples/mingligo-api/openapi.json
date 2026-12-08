@@ -3894,13 +3894,47 @@
               "sheng_xiao": {
                 "description": "生肖。",
                 "type": "string"
+              },
+              "yue_ling_segment": {
+                "additionalProperties": false,
+                "description": "月令上下半与中气分界。",
+                "properties": {
+                  "boundary_term": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "zhi": {
+                    "enum": [
+                      "子",
+                      "丑",
+                      "寅",
+                      "卯",
+                      "辰",
+                      "巳",
+                      "午",
+                      "未",
+                      "申",
+                      "酉",
+                      "戌",
+                      "亥"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "zhi"
+                ],
+                "type": "object"
               }
             },
             "required": [
               "sheng_xiao",
               "ri_xun",
               "ri_xun_kong",
-              "birth_year"
+              "birth_year",
+              "yue_ling_segment"
             ],
             "type": "object"
           },
@@ -5789,6 +5823,15 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
+                        "absent_branch_groups": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "null",
+                            "array"
+                          ]
+                        },
                         "basis": {
                           "additionalProperties": false,
                           "properties": {
@@ -5827,6 +5870,41 @@
                           "type": [
                             "null",
                             "array"
+                          ]
+                        },
+                        "matched_month_segment": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "boundary_term": {
+                              "type": "string"
+                            },
+                            "kind": {
+                              "type": "string"
+                            },
+                            "zhi": {
+                              "enum": [
+                                "子",
+                                "丑",
+                                "寅",
+                                "卯",
+                                "辰",
+                                "巳",
+                                "午",
+                                "未",
+                                "申",
+                                "酉",
+                                "戌",
+                                "亥"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "zhi"
+                          ],
+                          "type": [
+                            "null",
+                            "object"
                           ]
                         },
                         "matched_relations": {

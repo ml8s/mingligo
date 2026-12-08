@@ -452,6 +452,11 @@
     ]
   },
   "birth_year": 2000,
+  "yue_ling_segment": {
+    "zhi": "子",
+    "kind": "second",
+    "boundary_term": "冬至"
+  },
   "fu_yi": {
     "wuxing_count": {
       "土": 3,

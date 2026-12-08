@@ -12,7 +12,9 @@ import (
 // transparent-stem counts. It never parses prose at runtime.
 type tiaohouConditionSpec struct {
 	branchGroupElement ganzhi.Wuxing
+	absentBranchGroup  ganzhi.Wuxing
 	minBranchElement   *tiaohouBranchMinimum
+	monthSegment       YueLingSegmentKind
 	transparent        tiaohouTransparentSpec
 }
 
@@ -58,8 +60,10 @@ type TiaoHouConditionMatch struct {
 	Secondary          string          `json:"secondary"`
 	SecondaryCondition string          `json:"secondary_condition,omitempty"`
 	MatchedRelations   []string        `json:"matched_relations"`
+	AbsentBranchGroups []string        `json:"absent_branch_groups,omitempty"`
 	MatchedBranches    []string        `json:"matched_branches,omitempty"`
 	MatchedStems       []string        `json:"matched_stems"`
+	MatchedMonth       *YueLingSegment `json:"matched_month_segment,omitempty"`
 	Evidence           TiaoHouEvidence `json:"basis"`
 }
 
@@ -72,6 +76,9 @@ type rawTiaohouCondition struct {
 		BranchGroup struct {
 			Element string `json:"element"`
 		} `json:"branch_group"`
+		BranchGroupAbsent struct {
+			Element string `json:"element"`
+		} `json:"branch_group_absent"`
 		MinBranchElement struct {
 			Element string `json:"element"`
 			Count   int    `json:"count"`
@@ -87,6 +94,7 @@ type rawTiaohouCondition struct {
 				Count int      `json:"count"`
 			} `json:"min_counts,omitempty"`
 		} `json:"transparent_gans"`
+		MonthSegment string `json:"month_segment,omitempty"`
 	} `json:"condition"`
 	Primary            string `json:"primary"`
 	Secondary          string `json:"secondary"`
@@ -102,6 +110,13 @@ func decodeTiaohouConditionSpec(raw rawTiaohouCondition) (tiaohouConditionSpec, 
 			return spec, fmt.Errorf("invalid branch group element %q: %w", raw.Condition.BranchGroup.Element, err)
 		}
 		spec.branchGroupElement = element
+	}
+	if raw.Condition.BranchGroupAbsent.Element != "" {
+		element, err := ganzhi.EncodeWuxing(raw.Condition.BranchGroupAbsent.Element)
+		if err != nil {
+			return spec, fmt.Errorf("invalid absent branch group element %q: %w", raw.Condition.BranchGroupAbsent.Element, err)
+		}
+		spec.absentBranchGroup = element
 	}
 	if raw.Condition.MinBranchElement.Element != "" {
 		element, err := ganzhi.EncodeWuxing(raw.Condition.MinBranchElement.Element)
@@ -131,6 +146,13 @@ func decodeTiaohouConditionSpec(raw rawTiaohouCondition) (tiaohouConditionSpec, 
 		return spec, fmt.Errorf("invalid transparent_gans.min_same_count %d", raw.Condition.TransparentGans.MinSameCount)
 	}
 	spec.transparent.minSame = raw.Condition.TransparentGans.MinSameCount
+	if raw.Condition.MonthSegment != "" {
+		segment := YueLingSegmentKind(raw.Condition.MonthSegment)
+		if segment != YueLingFirstHalf && segment != YueLingSecondHalf {
+			return spec, fmt.Errorf("invalid month_segment %q", raw.Condition.MonthSegment)
+		}
+		spec.monthSegment = segment
+	}
 
 	stemGroups := []struct {
 		name string
@@ -206,7 +228,8 @@ func (s tiaohouTransparentSpec) validate() error {
 }
 
 func (s tiaohouConditionSpec) hasConstraint() bool {
-	return s.branchGroupElement != 0 || s.minBranchElement != nil || s.transparent.hasConstraint()
+	return s.branchGroupElement != 0 || s.absentBranchGroup != 0 || s.minBranchElement != nil ||
+		s.monthSegment != "" || s.transparent.hasConstraint()
 }
 
 func (s tiaohouTransparentSpec) hasConstraint() bool {
@@ -252,7 +275,7 @@ func branchNamesByElement(bz ganzhi.Bazi, element ganzhi.Wuxing) []ganzhi.Zhi {
 // Rules are pre-sorted by priority and ID, so the first entry is the selected
 // projection.
 func matchTiaohouConditions(
-	bz ganzhi.Bazi, relations []NatalRelationFact, key tiaohouKey,
+	bz ganzhi.Bazi, month YueLingSegment, relations []NatalRelationFact, key tiaohouKey,
 ) ([]TiaoHouConditionMatch, []tiaohouConditionRule) {
 	rules := lookupTiaohouConditions[key]
 	if len(rules) == 0 {
@@ -262,6 +285,12 @@ func matchTiaohouConditions(
 	matchedRules := make([]tiaohouConditionRule, 0, len(rules))
 	for _, rule := range rules {
 		condition := rule.condition
+		if condition.monthSegment != "" && !month.Valid(bz.Yue.Zhi) {
+			continue
+		}
+		if condition.monthSegment != "" && condition.monthSegment != month.Kind {
+			continue
+		}
 		stems := transparentStemCounts(bz, condition.transparent.includeSelf)
 		relationIDs := make([]string, 0)
 		if condition.branchGroupElement != 0 {
@@ -272,6 +301,13 @@ func matchTiaohouConditions(
 			for _, fact := range facts {
 				relationIDs = append(relationIDs, fact.ID)
 			}
+		}
+		absentBranchGroups := make([]string, 0)
+		if condition.absentBranchGroup != 0 {
+			if len(branchGroupFacts(relations, condition.absentBranchGroup)) != 0 {
+				continue
+			}
+			absentBranchGroups = append(absentBranchGroups, ganzhi.DecodeWuxing(condition.absentBranchGroup))
 		}
 
 		branchNames := make([]string, 0)
@@ -287,6 +323,11 @@ func matchTiaohouConditions(
 
 		matchedStems := make(map[ganzhi.Gan]bool)
 		ok := true
+		var matchedMonth *YueLingSegment
+		if condition.monthSegment != "" {
+			value := month
+			matchedMonth = &value
+		}
 		if condition.transparent.minSame > 0 {
 			dayElement := ganzhi.GanWuxing(bz.Ri.Gan)
 			sameCount := 0
@@ -359,8 +400,10 @@ func matchTiaohouConditions(
 			Secondary:          ganzhi.GanName(rule.secondary),
 			SecondaryCondition: rule.secondaryCondition,
 			MatchedRelations:   relationIDs,
+			AbsentBranchGroups: absentBranchGroups,
 			MatchedBranches:    branchNames,
 			MatchedStems:       stemNames,
+			MatchedMonth:       matchedMonth,
 			Evidence:           rule.evidence,
 		})
 		matchedRules = append(matchedRules, rule)

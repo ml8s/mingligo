@@ -102,7 +102,7 @@ func computeYongShenEvidenceFromAnalysis(
 	strength := analyzeDayMasterStrength(bz, analysis.HiddenStems)
 
 	return fuYi(bz, counts, seasonStrength, strength, relations),
-		computeTiaoHou(bz, relations),
+		computeTiaoHou(bz, core.YueLingSegment, relations),
 		GeJu(bz, analysis, relations)
 }
 

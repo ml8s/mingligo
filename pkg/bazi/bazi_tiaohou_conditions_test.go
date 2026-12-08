@@ -2,8 +2,10 @@ package bazi
 
 import (
 	"testing"
+	"time"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
+	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
 func tiaohouConditionChart(pillars [4]string) Chart {
@@ -33,15 +35,15 @@ func tiaohouConditionChart(pillars [4]string) Chart {
 }
 
 func TestTiaoHou_ConditionRulesAreLoaded(t *testing.T) {
-	if len(lookupTiaohouConditions) != 13 {
-		t.Fatalf("condition keys = %d, want 13", len(lookupTiaohouConditions))
+	if len(lookupTiaohouConditions) != 18 {
+		t.Fatalf("condition keys = %d, want 18", len(lookupTiaohouConditions))
 	}
 	rules := 0
 	for _, items := range lookupTiaohouConditions {
 		rules += len(items)
 	}
-	if rules != 15 {
-		t.Fatalf("condition rules = %d, want 15", rules)
+	if rules != 23 {
+		t.Fatalf("condition rules = %d, want 23", rules)
 	}
 }
 
@@ -94,7 +96,7 @@ func TestTiaoHou_ConditionMatches(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			chart := tiaohouConditionChart(tt.pillars)
 			bz := chart.ToBazi()
-			got := computeTiaoHou(bz, computeNatalRelations(bz))
+			got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
 			if len(got.Conditions) != 1 {
 				t.Fatalf("conditions = %#v, want one match", got.Conditions)
 			}
@@ -140,7 +142,7 @@ func TestTiaoHou_NonSelfStemConditionsRequireAnAdditionalStem(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			chart := tiaohouConditionChart(tt.pillars)
 			bz := chart.ToBazi()
-			got := computeTiaoHou(bz, computeNatalRelations(bz))
+			got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
 			for _, match := range got.Conditions {
 				if match.ID == tt.ruleID {
 					t.Fatalf("rule %q fired without a non-self stem; matches=%#v", tt.ruleID, got.Conditions)
@@ -150,5 +152,118 @@ func TestTiaoHou_NonSelfStemConditionsRequireAnAdditionalStem(t *testing.T) {
 				t.Fatalf("selected rule = %q, want empty", got.SelectedConditionID)
 			}
 		})
+	}
+}
+
+func TestResolveYueLingSegment(t *testing.T) {
+	// 2024 夏至 is the 中气 boundary inside 午月.
+	boundary := tianwen.SolarTermTime(2024, 90)
+	before := resolveYueLingSegment(boundary.Add(-time.Nanosecond))
+	after := resolveYueLingSegment(boundary)
+	if before.MonthZhi != ganzhi.ZhiWu || after.MonthZhi != ganzhi.ZhiWu {
+		t.Fatalf("month zhi = %s/%s, want 午/午", ganzhi.ZhiName(before.MonthZhi), ganzhi.ZhiName(after.MonthZhi))
+	}
+	if before.Kind != YueLingFirstHalf || before.BoundaryTerm != "夏至" {
+		t.Fatalf("before = %#v", before)
+	}
+	if after.Kind != YueLingSecondHalf || after.BoundaryTerm != "夏至" {
+		t.Fatalf("after = %#v", after)
+	}
+}
+
+func TestTiaoHou_MonthSegmentConditions(t *testing.T) {
+	tests := []struct {
+		name          string
+		pillars       [4]string
+		segment       YueLingSegmentKind
+		boundary      string
+		wantRule      string
+		wantPrimary   string
+		wantSecondary string
+	}{
+		{
+			name:          "yi-wu-second-half",
+			pillars:       [4]string{"乙亥", "庚午", "乙巳", "丙戌"},
+			segment:       YueLingSecondHalf,
+			boundary:      "夏至",
+			wantRule:      "乙午-下半月丙癸齊用",
+			wantPrimary:   "火",
+			wantSecondary: "水",
+		},
+		{
+			name:          "yi-you-after-autumn-equinox",
+			pillars:       [4]string{"癸巳", "癸酉", "乙酉", "庚辰"},
+			segment:       YueLingSecondHalf,
+			boundary:      "秋分",
+			wantRule:      "乙酉-秋分後丙先癸次",
+			wantPrimary:   "火",
+			wantSecondary: "水",
+		},
+		{
+			name:          "gui-chen-before-grain-rain",
+			pillars:       [4]string{"壬申", "戊辰", "癸卯", "丁巳"},
+			segment:       YueLingFirstHalf,
+			boundary:      "清明",
+			wantRule:      "癸辰-清明後專用丙",
+			wantPrimary:   "火",
+			wantSecondary: "无辅调候",
+		},
+		{
+			name:          "ren-chou-second-half",
+			pillars:       [4]string{"辛亥", "辛丑", "壬寅", "甲辰"},
+			segment:       YueLingSecondHalf,
+			boundary:      "大寒",
+			wantRule:      "壬丑-下半月丙用甲佐",
+			wantPrimary:   "火",
+			wantSecondary: "木",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			chart := tiaohouConditionChart(tt.pillars)
+			monthZhi := chart.Yue.Zhi
+			chart.YueLingSegment = YueLingSegment{
+				MonthZhi:     monthZhi,
+				Kind:         tt.segment,
+				BoundaryTerm: tt.boundary,
+			}
+			bz := chart.ToBazi()
+			got := computeTiaoHou(bz, chart.YueLingSegment, computeNatalRelations(bz))
+			if got.SelectedConditionID != tt.wantRule {
+				t.Fatalf("selected rule = %q, want %q; matches=%#v", got.SelectedConditionID, tt.wantRule, got.Conditions)
+			}
+			if got.PrimaryWuxing != tt.wantPrimary || got.SecondaryWuxing != tt.wantSecondary {
+				t.Fatalf("primary/secondary = %s/%s, want %s/%s", got.PrimaryWuxing, got.SecondaryWuxing, tt.wantPrimary, tt.wantSecondary)
+			}
+			if len(got.Conditions) != 1 || got.Conditions[0].MatchedMonth == nil {
+				t.Fatalf("condition matches = %#v", got.Conditions)
+			}
+			if got.Conditions[0].MatchedMonth.BoundaryTerm != tt.boundary {
+				t.Fatalf("matched boundary = %q, want %q", got.Conditions[0].MatchedMonth.BoundaryTerm, tt.boundary)
+			}
+		})
+	}
+
+	// A missing month-segment fact must not silently fire solar-term rules.
+	chart := tiaohouConditionChart([4]string{"乙亥", "庚午", "乙巳", "丙戌"})
+	bz := chart.ToBazi()
+	got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+	if got.SelectedConditionID != "" {
+		t.Fatalf("selected rule without segment = %q", got.SelectedConditionID)
+	}
+}
+
+func TestTiaoHou_AbsentBranchGroupCondition(t *testing.T) {
+	chart := tiaohouConditionChart([4]string{"甲申", "庚午", "丁卯", "壬辰"})
+	bz := chart.ToBazi()
+	got := computeTiaoHou(bz, YueLingSegment{}, computeNatalRelations(bz))
+	if got.SelectedConditionID != "丁午-無火局有水透用甲庚" {
+		t.Fatalf("selected rule = %q; matches=%#v", got.SelectedConditionID, got.Conditions)
+	}
+	if got.PrimaryWuxing != "木" || got.SecondaryWuxing != "金" {
+		t.Fatalf("primary/secondary = %s/%s", got.PrimaryWuxing, got.SecondaryWuxing)
+	}
+	if len(got.Conditions) != 1 || got.Conditions[0].AbsentBranchGroups == nil {
+		t.Fatalf("condition matches = %#v", got.Conditions)
 	}
 }

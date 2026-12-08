@@ -507,6 +507,11 @@
     ]
   },
   "birth_year": 1982,
+  "yue_ling_segment": {
+    "zhi": "戌",
+    "kind": "first",
+    "boundary_term": "霜降"
+  },
   "fu_yi": {
     "wuxing_count": {
       "土": 4,

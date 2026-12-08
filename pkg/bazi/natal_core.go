@@ -10,11 +10,12 @@ import (
 // It intentionally excludes derived chart projections; only the facts needed
 // to place a flow period or compare two natal subjects are carried forward.
 type Core struct {
-	Pillars   [4]ganzhi.Zhu
-	NaYin     [4]string
-	DaYun     *DaYun
-	Gender    ganzhi.Gender
-	BirthYear int
+	Pillars        [4]ganzhi.Zhu
+	NaYin          [4]string
+	DaYun          *DaYun
+	Gender         ganzhi.Gender
+	BirthYear      int
+	YueLingSegment YueLingSegment
 }
 
 // ToBazi reduces the natal core to its four pillars.
@@ -32,20 +33,22 @@ func (core Core) ToBazi() ganzhi.Bazi {
 // read-only input.
 func (c Chart) Core() Core {
 	return Core{
-		Pillars:   [4]ganzhi.Zhu{c.Nian.Zhu, c.Yue.Zhu, c.Ri.Zhu, c.Shi.Zhu},
-		NaYin:     c.NaYinArray(),
-		DaYun:     c.DaYun,
-		Gender:    c.Gender,
-		BirthYear: c.BirthYear,
+		Pillars:        [4]ganzhi.Zhu{c.Nian.Zhu, c.Yue.Zhu, c.Ri.Zhu, c.Shi.Zhu},
+		NaYin:          c.NaYinArray(),
+		DaYun:          c.DaYun,
+		Gender:         c.Gender,
+		BirthYear:      c.BirthYear,
+		YueLingSegment: c.YueLingSegment,
 	}
 }
 
 func computeCore(gt time.Time, _ time.Time, bz ganzhi.Bazi, gender ganzhi.Gender) Core {
 	return Core{
-		Pillars:   bz.Slice(),
-		NaYin:     computeNaYin(bz),
-		DaYun:     computeDaYun(gt, bz, gender),
-		Gender:    gender,
-		BirthYear: gt.Year(),
+		Pillars:        bz.Slice(),
+		NaYin:          computeNaYin(bz),
+		DaYun:          computeDaYun(gt, bz, gender),
+		Gender:         gender,
+		BirthYear:      gt.Year(),
+		YueLingSegment: resolveYueLingSegment(gt),
 	}
 }

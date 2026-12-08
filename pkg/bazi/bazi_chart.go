@@ -61,7 +61,8 @@ type Chart struct {
 	Gender ganzhi.Gender `json:"-"`
 
 	// 出生公历年份。derived methods 用它定位大运；bazi.chart 同时输出该字段。
-	BirthYear int `json:"birth_year"`
+	BirthYear      int            `json:"birth_year"`
+	YueLingSegment YueLingSegment `json:"yue_ling_segment"`
 
 	// 用神候选与结构证据独立输出：fuYi 是扶抑候选，
 	// TiaoHou 是调候候选，GeJu 是月令结构证据；最终用神由判断层裁决。

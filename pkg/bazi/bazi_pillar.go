@@ -65,15 +65,16 @@ func assembleChart(core Core, bz ganzhi.Bazi, analysis PillarAnalysis) Chart {
 	}
 
 	return Chart{
-		BirthYear:  core.BirthYear,
-		Nian:       makeFull(0),
-		Yue:        makeFull(1),
-		Ri:         makeFull(2),
-		Shi:        makeFull(3),
-		DaYun:      core.DaYun,
-		Gender:     core.Gender,
-		DayXun:     ganzhi.XunName(bz.Ri.Gan, bz.Ri.Zhi),
-		DayXunKong: xunKongPairLabel(bz.Ri.Gan, bz.Ri.Zhi),
+		BirthYear:      core.BirthYear,
+		YueLingSegment: core.YueLingSegment,
+		Nian:           makeFull(0),
+		Yue:            makeFull(1),
+		Ri:             makeFull(2),
+		Shi:            makeFull(3),
+		DaYun:          core.DaYun,
+		Gender:         core.Gender,
+		DayXun:         ganzhi.XunName(bz.Ri.Gan, bz.Ri.Zhi),
+		DayXunKong:     xunKongPairLabel(bz.Ri.Gan, bz.Ri.Zhi),
 	}
 }
 

@@ -23,12 +23,12 @@ type tiaohouKey struct {
 // computeTiaoHou returns the TiaoHou (调候) yongshen analysis for a natal
 // chart. The table is keyed by day-master and month-zhi; the availability
 // projection is computed against all four palaces.
-func computeTiaoHou(bz ganzhi.Bazi, relations []NatalRelationFact) TiaoHouResult {
+func computeTiaoHou(bz ganzhi.Bazi, monthSegment YueLingSegment, relations []NatalRelationFact) TiaoHouResult {
 	riYuan, yueZhi := bz.Ri.Gan, bz.Yue.Zhi
 	th, _ := queryTiaoHou(riYuan, yueZhi)
 	entry, hasEntry := lookupTiaohou[tiaohouKey{int(riYuan), int(yueZhi)}]
 	conditionMatches, conditionRules := matchTiaohouConditions(
-		bz, relations, tiaohouKey{int(riYuan), int(yueZhi)},
+		bz, monthSegment, relations, tiaohouKey{int(riYuan), int(yueZhi)},
 	)
 	if !hasEntry {
 		return TiaoHouResult{

@@ -42,6 +42,40 @@
     "review_status": "verified"
   },
   {
+    "id": "乙午-下半月丙癸齊用",
+    "ri_yuan": "乙",
+    "month_branch": "午",
+    "priority": 100,
+    "condition": {
+      "month_segment": "second"
+    },
+    "primary": "丙",
+    "secondary": "癸",
+    "secondary_condition": "下半月属阴，三伏生寒，丙癸齐用",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏乙木",
+    "basis_quote": "下半月屬陰，三伏生寒，丙癸齊用。柱多金水，丙火為先，餘皆用癸水為先。",
+    "review_status": "verified"
+  },
+  {
+    "id": "乙酉-秋分後丙先癸次",
+    "ri_yuan": "乙",
+    "month_branch": "酉",
+    "priority": 100,
+    "condition": {
+      "month_segment": "second"
+    },
+    "primary": "丙",
+    "secondary": "癸",
+    "secondary_condition": "秋分后向阳，丙先癸次",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋乙木",
+    "basis_quote": "若秋分後，桂花已開，卻喜向陽，又宜用丙，癸水次之，丙癸兩透，科甲名臣。",
+    "review_status": "verified"
+  },
+  {
     "id": "丙寅-支成火局壬癸俱無用戊",
     "ri_yuan": "丙",
     "month_branch": "寅",
@@ -160,6 +194,31 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三夏丁火",
     "basis_quote": "或支成火局，干見火出，得庚壬兩透者，科甲定然。",
+    "review_status": "verified"
+  },
+  {
+    "id": "丁午-無火局有水透用甲庚",
+    "ri_yuan": "丁",
+    "month_branch": "午",
+    "priority": 100,
+    "condition": {
+      "branch_group_absent": {
+        "element": "火"
+      },
+      "transparent_gans": {
+        "any": [
+          "壬",
+          "癸"
+        ]
+      }
+    },
+    "primary": "甲",
+    "secondary": "庚",
+    "secondary_condition": "无火局，有水透干，用甲木并以庚劈甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丁火",
+    "basis_quote": "若干支無火局，有水透干，須用甲木，又要庚劈甲方明。木火通明，主大富貴。",
     "review_status": "verified"
   },
   {
@@ -308,6 +367,37 @@
     "review_status": "verified"
   },
   {
+    "id": "壬丑-上半月專用丙",
+    "ri_yuan": "壬",
+    "month_branch": "丑",
+    "priority": 100,
+    "condition": {
+      "month_segment": "first"
+    },
+    "primary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬壬水",
+    "basis_quote": "上半月癸辛主事，故旺，專用丙火。",
+    "review_status": "verified"
+  },
+  {
+    "id": "壬丑-下半月丙用甲佐",
+    "ri_yuan": "壬",
+    "month_branch": "丑",
+    "priority": 100,
+    "condition": {
+      "month_segment": "second"
+    },
+    "primary": "丙",
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬壬水",
+    "basis_quote": "下半月己土主事，故衰。亦用丙火，甲木佐之。",
+    "review_status": "verified"
+  },
+  {
     "id": "癸寅-支成火局有壬出救",
     "ri_yuan": "癸",
     "month_branch": "寅",
@@ -327,6 +417,52 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三春癸水",
     "basis_quote": "或支成火局，辛金受傷，有壬出救者、富貴。無壬者、貧窮。",
+    "review_status": "verified"
+  },
+  {
+    "id": "癸辰-清明後專用丙",
+    "ri_yuan": "癸",
+    "month_branch": "辰",
+    "priority": 100,
+    "condition": {
+      "month_segment": "first"
+    },
+    "primary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春癸水",
+    "basis_quote": "清明後、火氣未熾，專用丙火，為陰陽合諧。",
+    "review_status": "verified"
+  },
+  {
+    "id": "癸辰-穀雨後丙辛佐",
+    "ri_yuan": "癸",
+    "month_branch": "辰",
+    "priority": 100,
+    "condition": {
+      "month_segment": "second"
+    },
+    "primary": "丙",
+    "secondary": "辛",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春癸水",
+    "basis_quote": "穀雨後，雖用丙火，尚宜辛甲佐之。",
+    "review_status": "verified"
+  },
+  {
+    "id": "癸未-上半月比劫助身",
+    "ri_yuan": "癸",
+    "month_branch": "未",
+    "priority": 100,
+    "condition": {
+      "month_segment": "first"
+    },
+    "primary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏癸水",
+    "basis_quote": "上半月金神衰弱，火氣炎烈，宜比劫助身，可雲富貴。",
     "review_status": "verified"
   }
 ]

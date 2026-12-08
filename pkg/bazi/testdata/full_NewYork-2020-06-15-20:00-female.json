@@ -443,6 +443,11 @@
     ]
   },
   "birth_year": 2020,
+  "yue_ling_segment": {
+    "zhi": "午",
+    "kind": "first",
+    "boundary_term": "夏至"
+  },
   "fu_yi": {
     "wuxing_count": {
       "土": 4,
