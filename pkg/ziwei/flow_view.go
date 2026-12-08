@@ -271,7 +271,6 @@ type XiaoXianResolvedView struct {
 // XiaoXianOutputView is the wire output of one 小限 year.
 type XiaoXianOutputView struct {
 	XuSui    int                  `json:"xu_sui" jsonschema:"虚岁。"`
-	Year     int                  `json:"year" jsonschema:"农历年（与年界一致）。"`
 	GongIdx  int                  `json:"gong_idx" jsonschema:"小限落宫的本命宫序坐标：命宫为零。"`
 	GongName string               `json:"gong_ming" jsonschema:"小限落宫的宫名。"`
 	GongZhi  string               `json:"gong_zhi" jsonschema:"小限落宫的宫支。"`
@@ -281,7 +280,7 @@ type XiaoXianOutputView struct {
 // View projects a XiaoXianItem onto its output view.
 func (v XiaoXianItem) View() XiaoXianOutputView {
 	return XiaoXianOutputView{
-		XuSui: v.XuSui, Year: v.NianJie.LunarYear,
+		XuSui:   v.XuSui,
 		GongIdx: int(v.GongIdx), GongName: gongLabels[v.GongIdx],
 		GongZhi: ganzhi.DecodeZhi(v.GongZhi),
 		NianJie: XiaoXianResolvedView{

@@ -16807,7 +16807,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -16878,7 +16878,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -16970,7 +16970,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17041,7 +17041,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17133,7 +17133,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17204,7 +17204,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17296,7 +17296,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17367,7 +17367,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17503,7 +17503,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17574,7 +17574,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17666,7 +17666,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -17737,7 +17737,7 @@
                           "description": "亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。",
                           "type": "string"
                         },
-                        "liang_du_zu": {
+                        "liang_du_group": {
                           "description": "亮度分组：庙旺/落陷/平。",
                           "type": "string"
                         },
@@ -20143,15 +20143,10 @@
                 "xu_sui": {
                   "description": "虚岁。",
                   "type": "integer"
-                },
-                "year": {
-                  "description": "农历年（与年界一致）。",
-                  "type": "integer"
                 }
               },
               "required": [
                 "xu_sui",
-                "year",
                 "gong_idx",
                 "gong_ming",
                 "gong_zhi",

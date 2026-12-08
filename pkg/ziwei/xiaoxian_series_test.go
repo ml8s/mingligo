@@ -108,8 +108,8 @@ func TestXiaoXianSeries_ViewProjection(t *testing.T) {
 	if view.GongZhi == "" {
 		t.Fatal("gong_zhi missing")
 	}
-	if view.Year != view.NianJie.LunarYear {
-		t.Fatalf("year %d != nian_jie.lunar_year %d", view.Year, view.NianJie.LunarYear)
+	if view.NianJie.LunarYear != items[0].NianJie.LunarYear {
+		t.Fatalf("nian_jie.lunar_year = %d, want %d", view.NianJie.LunarYear, items[0].NianJie.LunarYear)
 	}
 	if view.NianJie.LunarYearStart == "" {
 		t.Fatal("lunar_year_start missing")

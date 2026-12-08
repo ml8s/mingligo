@@ -23,7 +23,7 @@ type BondStar struct {
 	Name            string `json:"ming" jsonschema:"星名。"`
 	IsMajor         bool   `json:"zhu_xing" jsonschema:"是否主星。"`
 	Brightness      string `json:"liang_du,omitempty" jsonschema:"亮度：庙/旺/得/利/平/陷/不。主星和文昌文曲有值。"`
-	BrightnessGroup string `json:"liang_du_zu,omitempty" jsonschema:"亮度分组：庙旺/落陷/平。"`
+	BrightnessGroup string `json:"liang_du_group,omitempty" jsonschema:"亮度分组：庙旺/落陷/平。"`
 	SiHua           string `json:"si_hua,omitempty" jsonschema:"四化：禄/权/科/忌。空表示无化。"`
 }
 
