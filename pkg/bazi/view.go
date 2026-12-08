@@ -46,14 +46,15 @@ type StemOccurrenceView struct {
 
 // TiaoHouView is the调候 candidate with an explicit all-null secondary form.
 type TiaoHouView struct {
-	PrimaryWuxing      string                  `json:"zhu_yong" jsonschema:"主调候五行。"`
-	SecondaryWuxing    string                  `json:"fu_yong" jsonschema:"辅调候五行。"`
-	Season             string                  `json:"season" jsonschema:"季节状态。"`
-	Primary            TiaoHouAvailabilityView `json:"zhu" jsonschema:"主调候。"`
-	Secondary          TiaoHouAvailabilityView `json:"fu" jsonschema:"辅调候（无候选时为全 null）。"`
-	SecondaryCondition string                  `json:"fu_tiao_jian,omitempty" jsonschema:"辅调候条件。"`
-	Evidence           TiaoHouEvidence         `json:"basis" jsonschema:"调候口径证据。"`
-	Conditions         []TiaoHouConditionMatch `json:"conditions" jsonschema:"命中的调候条件规则。"`
+	PrimaryWuxing       string                  `json:"zhu_yong" jsonschema:"主调候五行。"`
+	SecondaryWuxing     string                  `json:"fu_yong" jsonschema:"辅调候五行。"`
+	Season              string                  `json:"season" jsonschema:"季节状态。"`
+	Primary             TiaoHouAvailabilityView `json:"zhu" jsonschema:"主调候。"`
+	Secondary           TiaoHouAvailabilityView `json:"fu" jsonschema:"辅调候（无候选时为全 null）。"`
+	SecondaryCondition  string                  `json:"fu_tiao_jian,omitempty" jsonschema:"辅调候条件。"`
+	Evidence            TiaoHouEvidence         `json:"basis" jsonschema:"调候口径证据。"`
+	Conditions          []TiaoHouConditionMatch `json:"conditions" jsonschema:"命中的调候条件规则。"`
+	SelectedConditionID string                  `json:"selected_condition_id,omitempty" jsonschema:"选中优先级最高的条件规则。"`
 }
 
 // YongShenQuFaView groups the three取法 sources for用神 (扶抑/调候/格局).
@@ -214,13 +215,14 @@ func tiaoHouView(th TiaoHouResult) TiaoHouView {
 		secondary = *th.Secondary
 	}
 	return TiaoHouView{
-		PrimaryWuxing:      th.PrimaryWuxing,
-		SecondaryWuxing:    th.SecondaryWuxing,
-		Season:             th.Season,
-		Primary:            tiaoHouAvailabilityView(th.Primary),
-		Secondary:          tiaoHouAvailabilityView(secondary),
-		SecondaryCondition: th.SecondaryCondition,
-		Evidence:           th.Evidence,
-		Conditions:         th.Conditions,
+		PrimaryWuxing:       th.PrimaryWuxing,
+		SecondaryWuxing:     th.SecondaryWuxing,
+		Season:              th.Season,
+		Primary:             tiaoHouAvailabilityView(th.Primary),
+		Secondary:           tiaoHouAvailabilityView(secondary),
+		SecondaryCondition:  th.SecondaryCondition,
+		Evidence:            th.Evidence,
+		Conditions:          th.Conditions,
+		SelectedConditionID: th.SelectedConditionID,
 	}
 }

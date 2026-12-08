@@ -31,15 +31,16 @@ type FuYiResult struct {
 
 // TiaoHouResult is the TiaoHou (调候) yongshen analysis based on climate.
 type TiaoHouResult struct {
-	PrimaryWuxing      string                  `json:"primary_wuxing"`
-	SecondaryWuxing    string                  `json:"secondary_wuxing"`
-	Season             string                  `json:"season"`
-	ModelID            string                  `json:"tiao_hou_model_id"`
-	Primary            TiaoHouAvailability     `json:"primary"`
-	Secondary          *TiaoHouAvailability    `json:"secondary,omitempty"`
-	SecondaryCondition string                  `json:"secondary_condition,omitempty"`
-	Evidence           TiaoHouEvidence         `json:"basis"`
-	Conditions         []TiaoHouConditionMatch `json:"conditions"`
+	PrimaryWuxing       string                  `json:"primary_wuxing"`
+	SecondaryWuxing     string                  `json:"secondary_wuxing"`
+	Season              string                  `json:"season"`
+	ModelID             string                  `json:"tiao_hou_model_id"`
+	Primary             TiaoHouAvailability     `json:"primary"`
+	Secondary           *TiaoHouAvailability    `json:"secondary,omitempty"`
+	SecondaryCondition  string                  `json:"secondary_condition,omitempty"`
+	Evidence            TiaoHouEvidence         `json:"basis"`
+	Conditions          []TiaoHouConditionMatch `json:"conditions"`
+	SelectedConditionID string                  `json:"selected_condition_id,omitempty"`
 }
 
 // MarshalJSON emits an explicit, all-null secondary object when there is no

@@ -5995,6 +5995,10 @@
                     "description": "季节状态。",
                     "type": "string"
                   },
+                  "selected_condition_id": {
+                    "description": "选中优先级最高的条件规则。",
+                    "type": "string"
+                  },
                   "zhu": {
                     "additionalProperties": false,
                     "description": "主调候。",

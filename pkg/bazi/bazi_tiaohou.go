@@ -40,22 +40,25 @@ func computeTiaoHou(bz ganzhi.Bazi, relations []NatalRelationFact) TiaoHouResult
 	}
 	primary, secondary, evidence := entry.primary, entry.secondary, entry.evidence
 	secondaryCondition := th.SecondaryCondition
+	selectedConditionID := ""
 	if len(conditionRules) > 0 {
 		selected := conditionRules[0]
 		primary, secondary = selected.primary, selected.secondary
 		secondaryCondition = selected.secondaryCondition
 		evidence = selected.evidence
+		selectedConditionID = selected.id
 	}
 	return TiaoHouResult{
-		PrimaryWuxing:      ganzhi.DecodeWuxing(ganzhi.GanWuxing(primary)),
-		SecondaryWuxing:    tiaoHouSecondaryWuxing(secondary),
-		Season:             th.Season,
-		ModelID:            "qiongtong_primary_secondary_table",
-		Primary:            buildTiaoHouAvailability(bz, primary, "primary", relations),
-		Secondary:          tiaoHouSecondary(bz, secondary, relations),
-		SecondaryCondition: secondaryCondition,
-		Evidence:           evidence,
-		Conditions:         conditionMatches,
+		PrimaryWuxing:       ganzhi.DecodeWuxing(ganzhi.GanWuxing(primary)),
+		SecondaryWuxing:     tiaoHouSecondaryWuxing(secondary),
+		Season:              th.Season,
+		ModelID:             "qiongtong_primary_secondary_table",
+		Primary:             buildTiaoHouAvailability(bz, primary, "primary", relations),
+		Secondary:           tiaoHouSecondary(bz, secondary, relations),
+		SecondaryCondition:  secondaryCondition,
+		Evidence:            evidence,
+		Conditions:          conditionMatches,
+		SelectedConditionID: selectedConditionID,
 	}
 }
 

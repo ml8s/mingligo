@@ -28,10 +28,8 @@
         "element": "木"
       },
       "transparent_gans": {
-        "any": [
-          "甲",
-          "乙"
-        ]
+        "scope": "non_self",
+        "min_same_count": 1
       }
     },
     "primary": "庚",
@@ -41,6 +39,29 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三秋甲木",
     "basis_quote": "或支成木局，乾透比劫，反取庚金為先，次用丁火。",
+    "review_status": "verified"
+  },
+  {
+    "id": "丙寅-支成火局壬癸俱無用戊",
+    "ri_yuan": "丙",
+    "month_branch": "寅",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "火"
+      },
+      "transparent_gans": {
+        "none": [
+          "壬",
+          "癸"
+        ]
+      }
+    },
+    "primary": "戊",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丙火",
+    "basis_quote": "或支成火局，耑取壬水為貴...無壬、癸亦姑用。若壬癸俱無，取戊以洩火氣",
     "review_status": "verified"
   },
   {
@@ -70,6 +91,115 @@
     "review_status": "verified"
   },
   {
+    "id": "丙卯-無壬用己",
+    "ri_yuan": "丙",
+    "month_branch": "卯",
+    "priority": 100,
+    "condition": {
+      "transparent_gans": {
+        "none": [
+          "壬"
+        ]
+      }
+    },
+    "primary": "己",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丙火",
+    "basis_quote": "二月丙火，陽氣舒升，耑用壬水。...或無壬水，己土姑用",
+    "review_status": "verified"
+  },
+  {
+    "id": "丙申-壬多取戊制",
+    "ri_yuan": "丙",
+    "month_branch": "申",
+    "priority": 100,
+    "condition": {
+      "transparent_gans": {
+        "min_counts": [
+          {
+            "gans": [
+              "壬"
+            ],
+            "count": 2
+          }
+        ]
+      }
+    },
+    "primary": "壬",
+    "secondary": "戊",
+    "secondary_condition": "壬多取戊制",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋丙火",
+    "basis_quote": "如壬多，取戊制方妙。",
+    "review_status": "verified"
+  },
+  {
+    "id": "丁午-支成火局非自火出庚壬兩透",
+    "ri_yuan": "丁",
+    "month_branch": "午",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "火"
+      },
+      "transparent_gans": {
+        "scope": "non_self",
+        "all": [
+          "庚",
+          "壬"
+        ],
+        "min_same_count": 1
+      }
+    },
+    "primary": "壬",
+    "secondary": "庚",
+    "secondary_condition": "支成火局；日主外火透；庚壬两透",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丁火",
+    "basis_quote": "或支成火局，干見火出，得庚壬兩透者，科甲定然。",
+    "review_status": "verified"
+  },
+  {
+    "id": "己戌-土盛甲疏",
+    "ri_yuan": "己",
+    "month_branch": "戌",
+    "priority": 100,
+    "condition": {
+      "min_branch_element": {
+        "element": "土",
+        "count": 3
+      }
+    },
+    "primary": "癸",
+    "secondary": "甲",
+    "secondary_condition": "九月土盛，宜甲木疏之",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋己土",
+    "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之",
+    "review_status": "verified"
+  },
+  {
+    "id": "庚巳-支成金局用丁",
+    "ri_yuan": "庚",
+    "month_branch": "巳",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "金"
+      }
+    },
+    "primary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏庚金",
+    "basis_quote": "或支成金局，變弱為強，用丙無力，用丁方妙，故丁透者吉。無丁、無用之人。",
+    "review_status": "verified"
+  },
+  {
     "id": "庚未-支會土局甲先丁後",
     "ri_yuan": "庚",
     "month_branch": "未",
@@ -90,6 +220,47 @@
     "review_status": "verified"
   },
   {
+    "id": "庚申-支成土局先甲後丁",
+    "ri_yuan": "庚",
+    "month_branch": "申",
+    "priority": 100,
+    "condition": {
+      "min_branch_element": {
+        "element": "土",
+        "count": 3
+      }
+    },
+    "primary": "甲",
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋庚金",
+    "basis_quote": "或支成土局，先甲後丁。",
+    "review_status": "verified"
+  },
+  {
+    "id": "庚申-支成水局乏丁用丙",
+    "ri_yuan": "庚",
+    "month_branch": "申",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "水"
+      },
+      "transparent_gans": {
+        "none": [
+          "丁"
+        ]
+      }
+    },
+    "primary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋庚金",
+    "basis_quote": "或支成水局，乏丁用丙",
+    "review_status": "verified"
+  },
+  {
     "id": "辛酉-支成金局無壬用丁",
     "ri_yuan": "辛",
     "month_branch": "酉",
@@ -99,12 +270,11 @@
         "element": "金"
       },
       "transparent_gans": {
-        "any": [
-          "辛"
-        ],
-        "exclude": [
+        "scope": "non_self",
+        "none": [
           "壬"
-        ]
+        ],
+        "min_same_count": 1
       }
     },
     "primary": "丁",
@@ -113,6 +283,50 @@
     "basis_source": "《窮通寶鑑》",
     "basis_chapter": "三秋辛金",
     "basis_quote": "或支成金局，干見比肩，無壬淘洗，此宜用丁，無丁必主凶頑無賴。",
+    "review_status": "verified"
+  },
+  {
+    "id": "壬卯-支成木局庚透",
+    "ri_yuan": "壬",
+    "month_branch": "卯",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "木"
+      },
+      "transparent_gans": {
+        "all": [
+          "庚"
+        ]
+      }
+    },
+    "primary": "庚",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春壬水",
+    "basis_quote": "或支成木局，有庚透者，金榜題名。庚在支者，異途之仕。",
+    "review_status": "verified"
+  },
+  {
+    "id": "癸寅-支成火局有壬出救",
+    "ri_yuan": "癸",
+    "month_branch": "寅",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "火"
+      },
+      "transparent_gans": {
+        "all": [
+          "壬"
+        ]
+      }
+    },
+    "primary": "壬",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春癸水",
+    "basis_quote": "或支成火局，辛金受傷，有壬出救者、富貴。無壬者、貧窮。",
     "review_status": "verified"
   }
 ]

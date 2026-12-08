@@ -107,6 +107,12 @@ classic quote. Consumers receive these matches in `tiao_hou.conditions`; the
 primary/secondary projection reflects the highest-priority matched rule, while
 the base row remains the stable canonical fallback.
 
+The condition grammar distinguishes all-pillar transparency from non-self
+transparency. Phrases such as 透比劫 and 干见比肩 therefore require
+`transparent_gans.scope=non_self` and never fire merely because the day master
+is visible. The implementation ledger and deferred solar-term conditions are
+tracked in `docs/domain/bazi-tiaohou-conditions.md`.
+
 ## Policies
 
 ### Year, month, day, and hour boundaries

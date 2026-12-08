@@ -33,15 +33,15 @@ func tiaohouConditionChart(pillars [4]string) Chart {
 }
 
 func TestTiaoHou_ConditionRulesAreLoaded(t *testing.T) {
-	if len(lookupTiaohouConditions) != 5 {
-		t.Fatalf("condition keys = %d, want 5", len(lookupTiaohouConditions))
+	if len(lookupTiaohouConditions) != 13 {
+		t.Fatalf("condition keys = %d, want 13", len(lookupTiaohouConditions))
 	}
 	rules := 0
 	for _, items := range lookupTiaohouConditions {
 		rules += len(items)
 	}
-	if rules != 5 {
-		t.Fatalf("condition rules = %d, want 5", rules)
+	if rules != 15 {
+		t.Fatalf("condition rules = %d, want 15", rules)
 	}
 }
 
@@ -102,12 +102,52 @@ func TestTiaoHou_ConditionMatches(t *testing.T) {
 			if match.ID != tt.wantRule {
 				t.Fatalf("rule = %q, want %q", match.ID, tt.wantRule)
 			}
+			if got.SelectedConditionID != match.ID {
+				t.Fatalf("selected rule = %q, want %q", got.SelectedConditionID, match.ID)
+			}
+			if got.Evidence.Quote != match.Evidence.Quote {
+				t.Fatalf("selected evidence = %q, want %q", got.Evidence.Quote, match.Evidence.Quote)
+			}
 			if got.PrimaryWuxing != tt.wantPrimary || got.SecondaryWuxing != tt.wantSecondary {
 				t.Fatalf("primary/secondary = %s/%s, want %s/%s",
 					got.PrimaryWuxing, got.SecondaryWuxing, tt.wantPrimary, tt.wantSecondary)
 			}
 			if got.Evidence.Source == "" || got.Evidence.ReviewStatus != "verified" {
 				t.Fatalf("condition evidence = %#v", got.Evidence)
+			}
+		})
+	}
+}
+
+func TestTiaoHou_NonSelfStemConditionsRequireAnAdditionalStem(t *testing.T) {
+	tests := []struct {
+		name    string
+		pillars [4]string
+		ruleID  string
+	}{
+		{
+			name:    "jia-you-no-non-self-bijie",
+			pillars: [4]string{"辛亥", "戊酉", "甲卯", "癸未"},
+			ruleID:  "甲酉-支成木局透比劫反取庚",
+		},
+		{
+			name:    "xin-you-no-non-self-bijian",
+			pillars: [4]string{"丁巳", "壬酉", "辛丑", "癸丑"},
+			ruleID:  "辛酉-支成金局無壬用丁",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			chart := tiaohouConditionChart(tt.pillars)
+			bz := chart.ToBazi()
+			got := computeTiaoHou(bz, computeNatalRelations(bz))
+			for _, match := range got.Conditions {
+				if match.ID == tt.ruleID {
+					t.Fatalf("rule %q fired without a non-self stem; matches=%#v", tt.ruleID, got.Conditions)
+				}
+			}
+			if got.SelectedConditionID != "" {
+				t.Fatalf("selected rule = %q, want empty", got.SelectedConditionID)
 			}
 		})
 	}

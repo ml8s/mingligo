@@ -1,6 +1,7 @@
 package bazi
 
 import (
+	"bytes"
 	_ "embed"
 	"encoding/json"
 	"fmt"
@@ -337,35 +338,10 @@ func loadTiaohou() error {
 }
 
 func loadTiaohouConditions() error {
-	var raw []struct {
-		ID          string `json:"id"`
-		RiYuan      string `json:"ri_yuan"`
-		MonthBranch string `json:"month_branch"`
-		Priority    int    `json:"priority"`
-		Condition   struct {
-			BranchGroup struct {
-				Element string `json:"element"`
-			} `json:"branch_group"`
-			MinBranchElement struct {
-				Element string `json:"element"`
-				Count   int    `json:"count"`
-			} `json:"min_branch_element"`
-			TransparentGans struct {
-				Any       []string `json:"any,omitempty"`
-				All       []string `json:"all,omitempty"`
-				Exclude   []string `json:"exclude,omitempty"`
-				MinCounts []struct {
-					Gans  []string `json:"gans"`
-					Count int      `json:"count"`
-				} `json:"min_counts,omitempty"`
-			} `json:"transparent_gans"`
-		} `json:"condition"`
-		Primary            string `json:"primary"`
-		Secondary          string `json:"secondary"`
-		SecondaryCondition string `json:"secondary_condition,omitempty"`
-		TiaoHouEvidence
-	}
-	if err := json.Unmarshal(tiaohouConditionsJSON, &raw); err != nil {
+	var raw []rawTiaohouCondition
+	decoder := json.NewDecoder(bytes.NewReader(tiaohouConditionsJSON))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&raw); err != nil {
 		return err
 	}
 	lookupTiaohouConditions = make(map[tiaohouKey][]tiaohouConditionRule)
@@ -386,7 +362,7 @@ func loadTiaohouConditions() error {
 		if _, ok := lookupTiaohou[tiaohouKey{int(dm), int(mb)}]; !ok {
 			return fmt.Errorf("tiaohou condition %q has no base row", item.ID)
 		}
-		spec, err := decodeTiaohouConditionSpec(item.Condition)
+		spec, err := decodeTiaohouConditionSpec(item)
 		if err != nil {
 			return fmt.Errorf("tiaohou condition %q: %w", item.ID, err)
 		}
@@ -404,8 +380,32 @@ func loadTiaohouConditions() error {
 		if sec != 0 && sec == pri {
 			return fmt.Errorf("tiaohou condition %q primary and secondary are both %s", item.ID, item.Primary)
 		}
-		if !spec.hasConstraint() {
-			return fmt.Errorf("tiaohou condition %q has no machine condition", item.ID)
+		if item.Priority <= 0 {
+			return fmt.Errorf("tiaohou condition %q priority = %d, want positive", item.ID, item.Priority)
+		}
+		if !spec.transparent.includeSelf {
+			for _, stems := range [][]ganzhi.Gan{
+				spec.transparent.any, spec.transparent.all, spec.transparent.none,
+			} {
+				for _, stem := range stems {
+					if stem == dm {
+						return fmt.Errorf(
+							"tiaohou condition %q uses non_self scope but lists day master %s",
+							item.ID, item.RiYuan,
+						)
+					}
+				}
+			}
+			for _, minimum := range spec.transparent.minimum {
+				for _, stem := range minimum.gans {
+					if stem == dm {
+						return fmt.Errorf(
+							"tiaohou condition %q uses non_self scope but counts day master %s",
+							item.ID, item.RiYuan,
+						)
+					}
+				}
+			}
 		}
 		if item.ReviewStatus != "verified" ||
 			(!strings.Contains(item.Source, "窮通寶鑑") && !strings.Contains(item.Source, "穷通宝鉴") ||
