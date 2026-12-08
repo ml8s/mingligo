@@ -187,13 +187,31 @@ func loadTables() error {
 		tianYueTable[int(gan)-1] = pos
 	}
 
-	// miaoWangTable
+	// miaoWangTable + minorBrightnessTable（文昌/文曲辅星亮度，同文件承载）
 	var mwData struct {
-		MiaoWang [][]string `json:"miao_wang"`
-		Stars    []string   `json:"stars"`
+		MiaoWang   [][]string          `json:"miao_wang"`
+		Stars      []string            `json:"stars"`
+		MinorStars []string            `json:"minor_stars"`
+		MinorWang  map[string][]string `json:"minor_wang"`
 	}
 	if err := json.Unmarshal(miaoWangJSON, &mwData); err != nil {
 		return err
+	}
+	if len(mwData.MinorStars) != 2 || len(mwData.MinorWang) != 2 {
+		return fmt.Errorf("minor_wang: want exactly 2 labeled rows (文昌/文曲)")
+	}
+	for i, label := range mwData.MinorStars {
+		want := []string{"文昌", "文曲"}[i]
+		if label != want {
+			return fmt.Errorf("minor_wang row %d label = %q, want %q", i, label, want)
+		}
+		branches, ok := mwData.MinorWang[label]
+		if !ok || len(branches) != 12 {
+			return fmt.Errorf("minor_wang %q: %d values, want 12", label, len(branches))
+		}
+		for j, s := range branches {
+			minorBrightnessTable[i][j] = brightnessFrom(s)
+		}
 	}
 	// 行序审计锁：标签必须与 StarIndex 枚举序（紫微0..破军13）一致，
 	// 防止数据文件重排导致整表静默错位。

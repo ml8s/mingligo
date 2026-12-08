@@ -376,17 +376,20 @@ func loadShensha() error {
 	}
 
 	var err error
-	yangRenLookup, err = loadGanSingle(data.GanSingle["yang_ren"])
-	if err != nil {
-		return fmt.Errorf("yang_ren: %w", err)
+	ganSingleTables := []struct {
+		name string
+		dst  *map[ganzhi.Gan]ganzhi.Zhi
+	}{
+		{"yang_ren", &yangRenLookup},
+		{"xue_ren", &xueRenLookup},
+		{"fei_ren", &feiRenLookup},
 	}
-	xueRenLookup, err = loadGanSingle(data.GanSingle["xue_ren"])
-	if err != nil {
-		return fmt.Errorf("xue_ren: %w", err)
-	}
-	feiRenLookup, err = loadGanSingle(data.GanSingle["fei_ren"])
-	if err != nil {
-		return fmt.Errorf("fei_ren: %w", err)
+	for _, t := range ganSingleTables {
+		loaded, err := loadGanSingle(data.GanSingle[t.name])
+		if err != nil {
+			return fmt.Errorf("%s: %w", t.name, err)
+		}
+		*t.dst = loaded
 	}
 
 	// --- gan → multi zhi ---
@@ -411,34 +414,26 @@ func loadShensha() error {
 		return dst, nil
 	}
 
-	tianYiLookup, err = loadGanMulti(data.GanMulti["tian_yi"])
-	if err != nil {
-		return fmt.Errorf("tian_yi: %w", err)
+	ganMultiTables := []struct {
+		name string
+		dst  *map[ganzhi.Gan][]ganzhi.Zhi
+	}{
+		{"tian_yi", &tianYiLookup},
+		{"wen_chang", &wenChangLookup},
+		{"jin_yu", &jinyuLookup},
+		{"tai_ji", &taiJiLookup},
+		{"tian_chu", &tianChuLookup},
+		{"fu_xing", &fuXingLookup},
+		{"guo_yin", &guoYinLookup},
 	}
-	wenChangLookup, err = loadGanMulti(data.GanMulti["wen_chang"])
-	if err != nil {
-		return fmt.Errorf("wen_chang: %w", err)
+	for _, t := range ganMultiTables {
+		loaded, err := loadGanMulti(data.GanMulti[t.name])
+		if err != nil {
+			return fmt.Errorf("%s: %w", t.name, err)
+		}
+		*t.dst = loaded
 	}
-	jinyuLookup, err = loadGanMulti(data.GanMulti["jin_yu"])
-	if err != nil {
-		return fmt.Errorf("jin_yu: %w", err)
-	}
-	taiJiLookup, err = loadGanMulti(data.GanMulti["tai_ji"])
-	if err != nil {
-		return fmt.Errorf("tai_ji: %w", err)
-	}
-	tianChuLookup, err = loadGanMulti(data.GanMulti["tian_chu"])
-	if err != nil {
-		return fmt.Errorf("tian_chu: %w", err)
-	}
-	fuXingLookup, err = loadGanMulti(data.GanMulti["fu_xing"])
-	if err != nil {
-		return fmt.Errorf("fu_xing: %w", err)
-	}
-	guoYinLookup, err = loadGanMulti(data.GanMulti["guo_yin"])
-	if err != nil {
-		return fmt.Errorf("guo_yin: %w", err)
-	}
+
 	// --- zhi → single zhi ---
 
 	loadZhiSingle := func(src map[string]string) (map[ganzhi.Zhi]ganzhi.Zhi, error) {

@@ -33,6 +33,26 @@ func anXingIdxToPalace(anXingIdx int, mingZhi Zhi) GongIndex {
 	return zhiIdxToPalaceIndex(zhiToZhiIdx(mingZhi), zhiIdx)
 }
 
+// --- 三合局年支组（火铃星起宫等年支分组规则共用）---
+
+// 三合局分组序：0=寅午戌 1=申子辰 2=巳酉丑 3=亥卯未（年支 1-based）。
+var nianZhiTriads = [4][3]Zhi{
+	{3, 7, 11}, // 寅午戌
+	{9, 1, 5},  // 申子辰
+	{6, 10, 2}, // 巳酉丑
+	{12, 4, 8}, // 亥卯未
+}
+
+// nianTriadIndex 返回年支所属三合局的分组序；未知年支返回 -1。
+func nianTriadIndex(z Zhi) int {
+	for i, triad := range nianZhiTriads {
+		if inGroup(z, triad[0], triad[1], triad[2]) {
+			return i
+		}
+	}
+	return -1
+}
+
 // --- 主星安星 (0.5) ---
 
 var ziweiOffsets = []struct {
@@ -110,33 +130,27 @@ func diKongPos(shiZhi Zhi) int    { return (12 - int(shiZhi) + 12) % 12 }
 func diJiePos(shiZhi Zhi) int     { return (int(shiZhi) + 10) % 12 }
 
 func huoXingIndex(nianZhi, shiZhi Zhi) int {
+	// 起宫基准（子时，zhiIdx，公式 = base + 时支序 + 2）：寅午戌起丑、
+	// 申子辰起寅、巳酉丑起卯、亥卯未起酉。
+	var bases = [4]int{11, 0, 1, 7}
 	ti := (int(shiZhi) - 1 + 12) % 12
-	var base int
-	switch {
-	case inGroup(nianZhi, 3, 7, 11):
-		base = 11
-	case inGroup(nianZhi, 9, 1, 5):
-		base = 0
-	case inGroup(nianZhi, 6, 10, 2):
-		base = 1
-	case inGroup(nianZhi, 12, 4, 8):
-		base = 7
+	tiIdx := nianTriadIndex(nianZhi)
+	base := 0
+	if tiIdx >= 0 {
+		base = bases[tiIdx]
 	}
 	return (base + ti + 2) % 12
 }
 
 func lingXingIndex(nianZhi, shiZhi Zhi) int {
+	// 起宫基准（子时，zhiIdx，公式 = base + 时支序 + 2）：寅午戌起卯、
+	// 申子辰/巳酉丑/亥卯未起戌。
+	var bases = [4]int{1, 8, 8, 8}
 	ti := (int(shiZhi) - 1 + 12) % 12
-	var base int
-	switch {
-	case inGroup(nianZhi, 3, 7, 11):
-		base = 1
-	case inGroup(nianZhi, 9, 1, 5):
-		base = 8
-	case inGroup(nianZhi, 6, 10, 2):
-		base = 8
-	case inGroup(nianZhi, 12, 4, 8):
-		base = 8
+	tiIdx := nianTriadIndex(nianZhi)
+	base := 8
+	if tiIdx >= 0 {
+		base = bases[tiIdx]
 	}
 	return (base + ti + 2) % 12
 }
