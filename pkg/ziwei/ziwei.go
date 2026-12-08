@@ -116,6 +116,10 @@ type SanFangSiZheng struct {
 type ChartSchool struct {
 	LeapMonth string `json:"leap_month"`
 	Source    string `json:"source"`
+	// SiHua 披露四化派别：庚/壬/戊三干存在真实派别分歧（庚科化太阴或
+	// 天府、壬科左辅或右弼、戊科右弼或贪狼）。引擎取《全书》通行版
+	// （庚太阴科、壬左辅科、戊右弼科），值固定为 quanshu_common。
+	SiHua string `json:"si_hua_school"`
 }
 
 // siHuaResult maps star → transformation.

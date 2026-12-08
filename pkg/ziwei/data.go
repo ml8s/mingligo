@@ -190,9 +190,26 @@ func loadTables() error {
 	// miaoWangTable
 	var mwData struct {
 		MiaoWang [][]string `json:"miao_wang"`
+		Stars    []string   `json:"stars"`
 	}
 	if err := json.Unmarshal(miaoWangJSON, &mwData); err != nil {
 		return err
+	}
+	// 行序审计锁：标签必须与 StarIndex 枚举序（紫微0..破军13）一致，
+	// 防止数据文件重排导致整表静默错位。
+	starOrder := []string{
+		starName(ZiWei), starName(TianJi), starName(TaiYang), starName(WuQu),
+		starName(TianTong), starName(LianZhen), starName(TianFu), starName(TaiYin),
+		starName(TanLang), starName(JuMen), starName(TianXiang), starName(TianLiang),
+		starName(QiSha), starName(PoJun),
+	}
+	if len(mwData.Stars) != len(starOrder) {
+		return fmt.Errorf("miao_wang stars = %d labels, want %d", len(mwData.Stars), len(starOrder))
+	}
+	for i, label := range mwData.Stars {
+		if label != starOrder[i] {
+			return fmt.Errorf("miao_wang row %d label = %q, want %q", i, label, starOrder[i])
+		}
 	}
 	for i, row := range mwData.MiaoWang {
 		for j, s := range row {

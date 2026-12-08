@@ -18145,13 +18145,17 @@
                   "leap_month": {
                     "type": "string"
                   },
+                  "si_hua_school": {
+                    "type": "string"
+                  },
                   "source": {
                     "type": "string"
                   }
                 },
                 "required": [
                   "leap_month",
-                  "source"
+                  "source",
+                  "si_hua_school"
                 ],
                 "type": "object"
               }

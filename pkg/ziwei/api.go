@@ -32,6 +32,7 @@ func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart
 	chart.KouJing = ChartSchool{
 		LeapMonth: "first_fifteen_days_current_month_next_fifteen_days_following_month",
 		Source:    "iztro_compatible",
+		SiHua:     "quanshu_common",
 	}
 	// LunarMonth/LunarDay 已在 computeChart 内设置（含闰月调整），不覆盖
 
