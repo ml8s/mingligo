@@ -1185,6 +1185,9 @@ func TestShenShaEvidenceMetadata(t *testing.T) {
 		TongZiSource         string `json:"tong_zi_source"`
 		TongZiSchool         string `json:"tong_zi_school"`
 		XueRenSource         string `json:"xue_ren_source"`
+		ShiEDaBaiSource      string `json:"shi_e_da_bai_source"`
+		ShiEDaBaiSchool      string `json:"shi_e_da_bai_school"`
+		ShiEDaBai            []int  `json:"shi_e_da_bai"`
 	}
 	if err := json.Unmarshal(shenshaJSON, &meta); err != nil {
 		t.Fatalf("unmarshal shensha metadata: %v", err)
@@ -1195,6 +1198,8 @@ func TestShenShaEvidenceMetadata(t *testing.T) {
 		"tong_zi_source":           {must: "民间通书", forbidden: "经典原文"},
 		"tong_zi_school":           {must: "民间神煞", forbidden: ""},
 		"xue_ren_source":           {must: "民间神煞", forbidden: ""},
+		"shi_e_da_bai_source":      {must: "《三命通会·卷三·论十恶大败》", forbidden: ""},
+		"shi_e_da_bai_school":      {must: "严格按原文十日", forbidden: ""},
 	}
 	for key, rule := range want {
 		got := map[string]string{
@@ -1203,6 +1208,8 @@ func TestShenShaEvidenceMetadata(t *testing.T) {
 			"tong_zi_source":           meta.TongZiSource,
 			"tong_zi_school":           meta.TongZiSchool,
 			"xue_ren_source":           meta.XueRenSource,
+			"shi_e_da_bai_source":      meta.ShiEDaBaiSource,
+			"shi_e_da_bai_school":      meta.ShiEDaBaiSchool,
 		}[key]
 		if got == "" {
 			t.Errorf("shensha metadata %s is missing", key)
@@ -1214,6 +1221,37 @@ func TestShenShaEvidenceMetadata(t *testing.T) {
 		if rule.forbidden != "" && containsAll(got, rule.forbidden) {
 			t.Errorf("shensha metadata %s = %q, must not claim %q", key, got, rule.forbidden)
 		}
+	}
+}
+
+// 《三命通会》原文以“禄入空亡”定义十恶大败日，并给出乙丑；通行现代表
+// 常改为己丑，但没有本表采纳理由。此处锁定原表与“只看日柱”边界。
+func TestShenSha_ShiEDaBai_ClassicPillars(t *testing.T) {
+	var meta struct {
+		ShiEDaBai []int `json:"shi_e_da_bai"`
+	}
+	if err := json.Unmarshal(shenshaJSON, &meta); err != nil {
+		t.Fatalf("unmarshal shensha metadata: %v", err)
+	}
+	want := map[string]bool{
+		"甲辰": true, "乙巳": true, "壬申": true, "丙申": true, "丁亥": true,
+		"庚辰": true, "戊戌": true, "癸亥": true, "辛巳": true, "乙丑": true,
+	}
+	if len(meta.ShiEDaBai) != len(want) {
+		t.Fatalf("十恶大败日数量 = %d, want %d", len(meta.ShiEDaBai), len(want))
+	}
+	for _, idx := range meta.ShiEDaBai {
+		ganIdx := idx % 10
+		zhiIdx := idx % 12
+		gan := ganzhi.GanName(ganzhi.Gan(ganIdx + 1))
+		zhi := ganzhi.ZhiName(ganzhi.Zhi(zhiIdx + 1))
+		if !want[gan+zhi] {
+			t.Fatalf("十恶大败日 %s%s 不在《三命通会》原表", gan, zhi)
+		}
+		delete(want, gan+zhi)
+	}
+	if len(want) != 0 {
+		t.Fatalf("十恶大败原表缺少 %v", want)
 	}
 }
 

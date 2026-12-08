@@ -717,7 +717,7 @@ func addShiEDaBai(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	zhus := bz.Slice()
 	if _, ok := shiEDaBai[ganzhi.SixtyCycleIndex(zhus[2].Gan, zhus[2].Zhi)]; ok {
 		out[2] = append(out[2], ShenShaProjection{
-			Name: "十恶大败", Category: ShenShaCategoryXiong, Description: "日柱十恶大败日，主财库不聚，须谨慎理财",
+			Name: "十恶大败", Category: ShenShaCategoryXiong, Description: "日柱值禄入空亡；吉神贵气相扶不作凶断",
 		})
 	}
 	return out
