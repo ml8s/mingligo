@@ -585,6 +585,13 @@
       "hidden": false,
       "occurrences": [],
       "guan_xi_links": []
+    },
+    "basis": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《窮通寶鑑》",
+      "basis_chapter": "三夏己土",
+      "basis_quote": "三夏己土...取癸為要，次用丙火。",
+      "review_status": "verified"
     }
   },
   "ge_ju": {

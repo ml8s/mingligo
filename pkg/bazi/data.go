@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -37,10 +38,20 @@ var gejuRulesJSON []byte
 
 var xiaoyunRulesJSON []byte
 
+// TiaoHouEvidence is row-level provenance for a 调候 primary/secondary choice.
+type TiaoHouEvidence struct {
+	Kind         string `json:"basis_kind"`
+	Source       string `json:"basis_source"`
+	Chapter      string `json:"basis_chapter"`
+	Quote        string `json:"basis_quote"`
+	ReviewStatus string `json:"review_status"`
+}
+
 type tiaohouEntry struct {
 	primary            ganzhi.Gan
 	secondary          ganzhi.Gan
 	secondaryCondition string
+	evidence           TiaoHouEvidence
 }
 
 var lookupTiaohou map[tiaohouKey]tiaohouEntry
@@ -250,9 +261,13 @@ func loadTiaohou() error {
 		Primary            string `json:"primary"`
 		Secondary          string `json:"secondary"`
 		SecondaryCondition string `json:"secondary_condition,omitempty"`
+		TiaoHouEvidence
 	}
 	if err := json.Unmarshal(tiaohouJSON, &entries); err != nil {
 		return err
+	}
+	if len(entries) != 120 {
+		return fmt.Errorf("tiaohou entries = %d, want 120", len(entries))
 	}
 	lookupTiaohou = make(map[tiaohouKey]tiaohouEntry, len(entries))
 	for _, e := range entries {
@@ -275,10 +290,39 @@ func loadTiaohou() error {
 				return err
 			}
 		}
+		if sec != 0 && sec == pri {
+			return fmt.Errorf("tiaohou %s%s primary and secondary are both %s", e.RiYuan, e.MonthBranch, e.Primary)
+		}
+		switch e.Kind {
+		case "classic_core", "classic_projection":
+			if e.ReviewStatus != "verified" {
+				return fmt.Errorf("tiaohou %s%s classic evidence is %q, want verified", e.RiYuan, e.MonthBranch, e.ReviewStatus)
+			}
+			if !strings.Contains(e.Source, "窮通寶鑑") && !strings.Contains(e.Source, "穷通宝鉴") {
+				return fmt.Errorf("tiaohou %s%s classic source = %q", e.RiYuan, e.MonthBranch, e.Source)
+			}
+			if e.Chapter == "" || len([]rune(e.Quote)) < 4 {
+				return fmt.Errorf("tiaohou %s%s classic evidence requires chapter and quote", e.RiYuan, e.MonthBranch)
+			}
+		case "engine_model":
+			if !strings.HasPrefix(e.Source, "MingliGo engine_model") {
+				return fmt.Errorf("tiaohou %s%s engine source = %q", e.RiYuan, e.MonthBranch, e.Source)
+			}
+			if e.ReviewStatus != "disclosed" {
+				return fmt.Errorf("tiaohou %s%s engine evidence is %q, want disclosed", e.RiYuan, e.MonthBranch, e.ReviewStatus)
+			}
+		default:
+			return fmt.Errorf("tiaohou %s%s invalid basis_kind %q", e.RiYuan, e.MonthBranch, e.Kind)
+		}
+		key := tiaohouKey{int(dm), int(mb)}
+		if _, exists := lookupTiaohou[key]; exists {
+			return fmt.Errorf("tiaohou duplicate key %s%s", e.RiYuan, e.MonthBranch)
+		}
 		lookupTiaohou[tiaohouKey{int(dm), int(mb)}] = tiaohouEntry{
 			primary:            pri,
 			secondary:          sec,
 			secondaryCondition: e.SecondaryCondition,
+			evidence:           e.TiaoHouEvidence,
 		}
 	}
 	return nil

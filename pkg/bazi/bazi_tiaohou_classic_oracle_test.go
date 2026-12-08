@@ -26,7 +26,7 @@ func TestTiaoHou_ClassicCorrectionOracle(t *testing.T) {
 			Primary            string `json:"primary"`
 			Secondary          string `json:"secondary"`
 			SecondaryCondition string `json:"secondary_condition"`
-			Basis              string `json:"basis"`
+			BasisQuote         string `json:"basis_quote"`
 		} `json:"entries"`
 	}
 	if err := json.Unmarshal(raw, &doc); err != nil {
@@ -51,21 +51,24 @@ func TestTiaoHou_ClassicCorrectionOracle(t *testing.T) {
 				t.Fatalf("missing tiaohou entry for %s%s", tc.RiYuan, tc.MonthBranch)
 			}
 			if primary := ganzhi.GanName(got.primary); primary != tc.Primary {
-				t.Fatalf("primary = %s, want %s; %s", primary, tc.Primary, tc.Basis)
+				t.Fatalf("primary = %s, want %s; %s", primary, tc.Primary, tc.BasisQuote)
 			}
 			secondary := ""
 			if got.secondary != 0 {
 				secondary = ganzhi.GanName(got.secondary)
 			}
 			if secondary != tc.Secondary {
-				t.Fatalf("secondary = %s, want %s; %s", secondary, tc.Secondary, tc.Basis)
+				t.Fatalf("secondary = %s, want %s; %s", secondary, tc.Secondary, tc.BasisQuote)
 			}
 			th, ok := queryTiaoHou(dm, mb)
 			if !ok {
 				t.Fatal("query tiaohou failed")
 			}
+			if th.Evidence.Quote != tc.BasisQuote {
+				t.Fatalf("basis quote = %q, want %q", th.Evidence.Quote, tc.BasisQuote)
+			}
 			if th.SecondaryCondition != tc.SecondaryCondition {
-				t.Fatalf("secondary condition = %q, want %q; %s", th.SecondaryCondition, tc.SecondaryCondition, tc.Basis)
+				t.Fatalf("secondary condition = %q, want %q; %s", th.SecondaryCondition, tc.SecondaryCondition, tc.BasisQuote)
 			}
 		})
 	}

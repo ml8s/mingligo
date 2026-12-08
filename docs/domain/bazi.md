@@ -88,6 +88,17 @@ boundaries themselves.
 The core does not pretend that these always agree. A judgment product can consume
 the evidence and choose its school.
 
+### 调候 provenance
+
+Every `tiaohou.json` row carries row-level provenance. `classic_core` means the
+primary/secondary order is directly stated by the cited 《穷通宝鉴》 passage;
+`classic_projection` means the passage is classic evidence, but the two-slot
+primary/secondary projection involves a disclosed simplification or branch
+selection. A row is admitted only with the book, chapter, quoted text, and
+`review_status=verified`; `pending_evidence` is rejected by the loader. This
+evidence is exposed in the chart contract as `tiao_hou.basis`, while final
+life judgments remain outside the core.
+
 ## Policies
 
 ### Year, month, day, and hour boundaries

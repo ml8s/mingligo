@@ -38,6 +38,7 @@ type TiaoHouResult struct {
 	Primary            TiaoHouAvailability  `json:"primary"`
 	Secondary          *TiaoHouAvailability `json:"secondary,omitempty"`
 	SecondaryCondition string               `json:"secondary_condition,omitempty"`
+	Evidence           TiaoHouEvidence      `json:"basis"`
 }
 
 // MarshalJSON emits an explicit, all-null secondary object when there is no

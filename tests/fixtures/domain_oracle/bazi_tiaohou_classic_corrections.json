@@ -1,41 +1,41 @@
 {
-  "source": "《穷通宝鉴》十天干喜用提要及分月原文",
+  "source": "《窮通寶鑑》分月原文（https://www.ncc.com.tw/fate/paleo/bg/bg_11.htm）",
   "entries": [
     {
-      "id": "乙亥-水多用戊佐",
+      "id": "乙亥-丙用戊佐",
       "ri_yuan": "乙",
       "month_branch": "亥",
       "primary": "丙",
       "secondary": "戊",
-      "basis": "乙木向阳，专取丙火；水多以戊佐。",
-      "secondary_condition": "水多以戊佐"
+      "basis_quote": "十月乙木，木不受氣，而壬水司令，取丙為用，戊土次之。",
+      "secondary_condition": ""
     },
     {
-      "id": "丙寅-庚金发水源",
+      "id": "丙寅-壬尊庚佐",
       "ri_yuan": "丙",
       "month_branch": "寅",
       "primary": "壬",
       "secondary": "庚",
-      "basis": "壬水为用，庚金发水之源为佐。",
-      "secondary_condition": "庚金发水之源为佐"
+      "basis_quote": "正月丙火，三陽開泰，火氣漸炎，取壬為尊，庚金佐之。",
+      "secondary_condition": "庚金佐之"
     },
     {
-      "id": "丙卯-无壬用己",
+      "id": "丙卯-壬專己備",
       "ri_yuan": "丙",
       "month_branch": "卯",
       "primary": "壬",
       "secondary": "己",
-      "basis": "专用壬水；水多用戊制之，无壬用己。",
-      "secondary_condition": "无壬用己；水多用戊制"
+      "basis_quote": "二月丙火，陽氣舒升，耑用壬水。...或無壬水，己土姑用，...或一派壬水，見一戊制，",
+      "secondary_condition": "無壬用己；水多用戊制"
     },
     {
-      "id": "丙申-壬多取戊制",
+      "id": "丙申-壬用戊制",
       "ri_yuan": "丙",
       "month_branch": "申",
       "primary": "壬",
       "secondary": "戊",
-      "basis": "壬水通根申宫，壬多必取戊制。",
-      "secondary_condition": "壬多必取戊制"
+      "basis_quote": "故仍用壬水，輔映光輝。...如壬多，取戊制方妙。",
+      "secondary_condition": "壬多取戊制"
     }
   ]
 }

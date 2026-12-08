@@ -3,724 +3,1330 @@
     "ri_yuan": "甲",
     "month_branch": "寅",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春甲木",
+    "basis_quote": "正月甲木，初春尚有餘寒，得丙癸逢，富貴雙全。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "卯",
     "primary": "庚",
-    "secondary": "戊"
+    "secondary": "戊",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春甲木",
+    "basis_quote": "總之正二月甲木，有庚戊者上命。如有丁透，大富大貴之命也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "辰",
     "primary": "庚",
-    "secondary": "丁"
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春甲木",
+    "basis_quote": "三月甲木，木氣相竭。先取庚金，次用壬水。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "巳",
     "primary": "癸",
-    "secondary": "丁"
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏甲木",
+    "basis_quote": "四月甲木退氣，丙火司權，先癸後丁。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "午",
     "primary": "癸",
-    "secondary": "丁"
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏甲木",
+    "basis_quote": "五六月甲木，木性虛焦，一理共推。五月先癸後丁庚金次之。六月三伏生寒，丁火退氣。先丁後庚，無癸亦可。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "未",
-    "primary": "庚",
-    "secondary": "丁"
+    "primary": "丁",
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏甲木",
+    "basis_quote": "六月三伏生寒，丁火退氣。先丁後庚，無癸亦可。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "申",
-    "primary": "庚",
-    "secondary": "丁"
+    "primary": "丁",
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋甲木",
+    "basis_quote": "七月甲木，丁火為尊，庚金次之，庚金不可少。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "酉",
     "primary": "丁",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋甲木",
+    "basis_quote": "八月甲木，木囚金旺。丁火為先，次用丙火，庚金再次。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "戌",
-    "primary": "庚",
-    "secondary": "丁"
+    "primary": "丁",
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋甲木",
+    "basis_quote": "九月甲木，耑用丁癸，見戊透必貴。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "亥",
     "primary": "庚",
-    "secondary": "丁"
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬甲木",
+    "basis_quote": "十月甲木，庚丁為要，丙火次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "子",
     "primary": "丁",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬甲木",
+    "basis_quote": "十一月甲木，木性生寒，丁先庚後，丙火佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "甲",
     "month_branch": "丑",
-    "primary": "丁",
-    "secondary": "庚"
+    "primary": "庚",
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬甲木",
+    "basis_quote": "十二月甲木，天寒氣凍，木性極寒，無生發之象，先用庚劈甲，方引丁火始得木火有通明之象，故丁次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "寅",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春乙木",
+    "basis_quote": "正月乙木，必須用丙...故以丙火為先，癸水次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "卯",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春乙木",
+    "basis_quote": "二月乙木，耑用丙癸，或支成木局",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "辰",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春乙木",
+    "basis_quote": "三月乙木，陽氣愈熾，先癸後丙。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "巳",
     "primary": "癸",
-    "secondary": ""
+    "secondary": "辛",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏乙木",
+    "basis_quote": "四月乙木專用癸水，丙火酌用，雖以庚辛佐癸，須辛透為清。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "午",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "secondary_condition": "上半月仍用癸；下半月丙癸齊用；柱多金水先丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏乙木",
+    "basis_quote": "五月乙木...上半月屬陽，仍用癸水。下半月屬陰，三伏生寒，丙癸齊用。柱多金水，丙火為先，餘皆用癸水為先。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "未",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏乙木",
+    "basis_quote": "三夏乙木...五六月先丙後癸...總之夏月之乙木，耑用癸水，丙火酌用，庚辛次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "申",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋乙木",
+    "basis_quote": "七月喜己土為用，或不見丙癸。己土必不可少",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "酉",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "secondary_condition": "白露後專癸；秋分後丙癸齊用",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋乙木",
+    "basis_quote": "又宜用丙，癸水次之，丙癸兩透",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "戌",
     "primary": "癸",
-    "secondary": "辛"
+    "secondary": "辛",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋乙木",
+    "basis_quote": "九月乙木，根枯葉落，必賴癸水滋養...若見癸水，又遇辛金髮水之源，定主科甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "亥",
     "primary": "丙",
     "secondary": "戊",
-    "secondary_condition": "水多以戊佐"
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬乙木",
+    "basis_quote": "十月乙木，木不受氣，而壬水司令，取丙為用，戊土次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "子",
     "primary": "丙",
-    "secondary": ""
+    "secondary": "",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬乙木",
+    "basis_quote": "十一月乙木...喜用丙火解凍...不宜用癸以凍花木，故耑用丙火。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "乙",
     "month_branch": "丑",
     "primary": "丙",
-    "secondary": ""
+    "secondary": "",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬乙木",
+    "basis_quote": "冬月之木，雖取戊制水，不可作用，耑取丙火則可。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "寅",
     "primary": "壬",
     "secondary": "庚",
-    "secondary_condition": "庚金发水之源为佐"
+    "secondary_condition": "庚金佐之",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丙火",
+    "basis_quote": "正月丙火，三陽開泰，火氣漸炎，取壬為尊，庚金佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "卯",
     "primary": "壬",
     "secondary": "己",
-    "secondary_condition": "无壬用己；水多用戊制"
+    "secondary_condition": "無壬用己；水多用戊制",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丙火",
+    "basis_quote": "二月丙火，陽氣舒升，耑用壬水。...或無壬水，己土姑用，...或一派壬水，見一戊制，",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "辰",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丙火",
+    "basis_quote": "三月丙火，氣漸炎升，用壬水。或成土局，取甲為輔，壬不可離。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "巳",
     "primary": "壬",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丙火",
+    "basis_quote": "四月丙火，建祿於巳...宜專用壬水...得庚發水源，方為有根之水。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "午",
     "primary": "壬",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丙火",
+    "basis_quote": "或有申宮長生之水，濟之坐祿之金，至妙，必入詞林",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "未",
     "primary": "壬",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丙火",
+    "basis_quote": "六月丙火退氣，三伏生寒，壬水為用，取庚輔佐。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "申",
     "primary": "壬",
     "secondary": "戊",
-    "secondary_condition": "壬多必取戊制"
+    "secondary_condition": "壬多取戊制",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丙火",
+    "basis_quote": "故仍用壬水，輔映光輝。...如壬多，取戊制方妙。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "酉",
     "primary": "壬",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋丙火",
+    "basis_quote": "若無壬水，癸亦可用，但功名不久。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "戌",
     "primary": "甲",
-    "secondary": "壬"
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋丙火",
+    "basis_quote": "九月丙火...必須先用甲木，次取壬水。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "亥",
     "primary": "甲",
-    "secondary": "壬"
+    "secondary": "壬",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丙火",
+    "basis_quote": "十月丙火，太陽失令，得見甲戊庚出干...總之十月丙火，木旺宜庚，水旺宜戊，火旺用壬，隨宜酌用可也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "子",
     "primary": "壬",
-    "secondary": "戊"
+    "secondary": "戊",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丙火",
+    "basis_quote": "十一月丙火，冬至一陽生，弱中復強，壬水為最，戊土佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丙",
     "month_branch": "丑",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丙火",
+    "basis_quote": "十二月丙火...喜壬為用。己土司令，土多又不可少甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "寅",
-    "primary": "甲",
-    "secondary": "庚"
+    "primary": "庚",
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丁火",
+    "basis_quote": "正月丁火，甲木當權，乃為母旺，非庚不能劈甲，何以引丁，姑用庚金。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "卯",
-    "primary": "甲",
-    "secondary": "庚"
+    "primary": "庚",
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丁火",
+    "basis_quote": "二月丁火，溼乙傷丁，先庚後甲，非庚不能去乙",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "辰",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丁火",
+    "basis_quote": "三月丁火，戊土司令，洩弱丁氣，先用甲木引丁制土，次看庚金。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "巳",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丁火",
+    "basis_quote": "四月丁火乘旺，雖取甲引丁，必用庚劈甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "午",
     "primary": "壬",
-    "secondary": "庚"
+    "secondary": "庚",
+    "secondary_condition": "支成火局得庚壬；無火局有水用甲庚",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丁火",
+    "basis_quote": "五月丁火，時歸建祿，不宜亂用甲木...支成火局...得庚壬兩透者，科甲定然...若干支無火局，有水透干，須用甲木，又要庚劈甲方明。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "未",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏丁火",
+    "basis_quote": "六月之丁，陰柔退氣...專取甲木，壬水次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "申",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋丁火",
+    "basis_quote": "七月甲丙，申中有庚",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "酉",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋丁火",
+    "basis_quote": "八月甲丙庚皆用",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "戌",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋丁火",
+    "basis_quote": "九月耑用甲庚。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "亥",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丁火",
+    "basis_quote": "三冬丁火，甲木為尊，庚金佐之，癸戊權宜酌用可也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "子",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丁火",
+    "basis_quote": "三冬丁火，甲木為尊，庚金佐之，癸戊權宜酌用可也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "丁",
     "month_branch": "丑",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬丁火",
+    "basis_quote": "三冬丁火，甲木為尊，庚金佐之，癸戊權宜酌用可也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "寅",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春戊土",
+    "basis_quote": "三春戊土...正二月先丙後甲，癸又次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "卯",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春戊土",
+    "basis_quote": "三春戊土...正二月先丙後甲，癸又次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "辰",
     "primary": "甲",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春戊土",
+    "basis_quote": "三月先甲後丙，癸又次之，因戊土司權故也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "巳",
     "primary": "甲",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏戊土",
+    "basis_quote": "四月戊土...故先用甲疏劈，次取丙癸為佐。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "午",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏戊土",
+    "basis_quote": "五月戊土，仲夏火炎，先看壬水，次取甲木，丙火酌用，用癸力微。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "未",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏戊土",
+    "basis_quote": "六月戊土，遇夏乾枯，先看癸水，次用丙火甲木。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "申",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋戊土",
+    "basis_quote": "七月戊土...先丙後癸，甲木次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "酉",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋戊土",
+    "basis_quote": "八月戊土...賴丙照暖，喜水滋潤，先丙後癸，不必木疏。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "戌",
     "primary": "甲",
-    "secondary": "丙"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋戊土",
+    "basis_quote": "九月戊土當權，不可專用丙，先看甲木，次取癸水，卻忌化合。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "亥",
     "primary": "甲",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬戊土",
+    "basis_quote": "十月戊土...先用甲木，次取丙火。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "子",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬戊土",
+    "basis_quote": "十一二月嚴寒冰凍，丙火為專，甲木為佐。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "戊",
     "month_branch": "丑",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬戊土",
+    "basis_quote": "十一二月嚴寒冰凍，丙火為專，甲木為佐。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "寅",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春己土",
+    "basis_quote": "一派甲木，有庚出干，加以癸丙齊透，配得中和，亦名利雙全。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "卯",
     "primary": "甲",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春己土",
+    "basis_quote": "二月己土...先取甲木疏之...次取癸水潤之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "辰",
     "primary": "丙",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春己土",
+    "basis_quote": "先丙後癸，土暖而潤，隨用甲疏，三者俱透天干",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "巳",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏己土",
+    "basis_quote": "三夏己土...取癸為要，次用丙火。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "午",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏己土",
+    "basis_quote": "三夏己土...取癸為要，次用丙火。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "未",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏己土",
+    "basis_quote": "三夏己土...取癸為要，次用丙火。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "申",
-    "primary": "丙",
-    "secondary": "癸"
+    "primary": "癸",
+    "secondary": "丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋己土",
+    "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之，餘皆酌用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "酉",
-    "primary": "辛",
-    "secondary": "癸"
+    "primary": "癸",
+    "secondary": "丙",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋己土",
+    "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之，餘皆酌用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "戌",
     "primary": "癸",
-    "secondary": "丙"
+    "secondary": "丙",
+    "secondary_condition": "九月土盛宜甲疏",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋己土",
+    "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之，餘皆酌用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "亥",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬己土",
+    "basis_quote": "三冬己土...取丙為尊，甲木參酌。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "子",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬己土",
+    "basis_quote": "三冬己土...取丙為尊，甲木參酌。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "己",
     "month_branch": "丑",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬己土",
+    "basis_quote": "三冬己土...取丙為尊，甲木參酌。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "寅",
     "primary": "丙",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春庚金",
+    "basis_quote": "正月庚金...先用丙暖庚性...須甲疏洩。丙甲兩透，科甲顯榮。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "卯",
     "primary": "丁",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春庚金",
+    "basis_quote": "二月庚金...專用丁火，借甲引丁，借庚劈甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "辰",
     "primary": "甲",
-    "secondary": "丁"
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春庚金",
+    "basis_quote": "三月庚金...先甲後丁。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "巳",
     "primary": "壬",
-    "secondary": "丁"
+    "secondary": "戊",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏庚金",
+    "basis_quote": "四月庚金...但先壬水，方得中和...次取戊土，丙火佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "午",
     "primary": "壬",
-    "secondary": "癸"
+    "secondary": "癸",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏庚金",
+    "basis_quote": "五月庚金...專用壬水，癸又次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "未",
-    "primary": "甲",
-    "secondary": "丁"
+    "primary": "丁",
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏庚金",
+    "basis_quote": "六月庚金...先用丁火，次取甲木。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "申",
     "primary": "丁",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋庚金",
+    "basis_quote": "專用丁火煆煉，次取甲木引丁，故曰",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "酉",
     "primary": "丁",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋庚金",
+    "basis_quote": "八月庚金，剛銳未退，用丁用甲，丙不可少。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "戌",
     "primary": "甲",
-    "secondary": "壬"
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋庚金",
+    "basis_quote": "宜先用甲疏，後用壬洗，則金自出矣。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "亥",
     "primary": "丁",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬庚金",
+    "basis_quote": "十月庚金，水冷性寒，非丁莫造，非丙不暖。丁甲兩透，支無水局，一榜有之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "子",
     "primary": "丁",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬庚金",
+    "basis_quote": "十一月庚金，天氣嚴寒，仍取丁甲，次取丙火照暖。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "庚",
     "month_branch": "丑",
-    "primary": "丁",
-    "secondary": "甲"
+    "primary": "丙",
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬庚金",
+    "basis_quote": "十二月庚金...先取丙火解凍，次取丁火煉金，甲亦不可少。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "寅",
     "primary": "己",
-    "secondary": "壬"
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春辛金",
+    "basis_quote": "正月辛金...取己土為生身之本...全賴壬水之功...故正月辛金，先己後壬。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "卯",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春辛金",
+    "basis_quote": "二月辛金，陽和之際，壬水為尊...有壬甲透者貴顯。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "辰",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春辛金",
+    "basis_quote": "三月辛金...先壬後甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "巳",
     "primary": "壬",
-    "secondary": "庚"
+    "secondary": "甲",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏辛金",
+    "basis_quote": "四月辛金...喜壬水之洗淘...壬、癸、甲、三者全無...斯為下品。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "午",
     "primary": "壬",
-    "secondary": "己"
+    "secondary": "己",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏辛金",
+    "basis_quote": "五月辛金...須己壬兼用...壬己並用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "未",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏辛金",
+    "basis_quote": "六月辛金...先用壬水，取庚佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "申",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋辛金",
+    "basis_quote": "壬水為尊，甲戊酌用可也，癸水不可為用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "酉",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋辛金",
+    "basis_quote": "八月辛金...專用壬水淘洗...見甲制土、方妙。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "戌",
     "primary": "壬",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋辛金",
+    "basis_quote": "九月辛金...先壬後甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "亥",
     "primary": "壬",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬辛金",
+    "basis_quote": "十月辛金，先壬後丙，餘皆參用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "子",
     "primary": "丙",
-    "secondary": ""
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬辛金",
+    "basis_quote": "十一月辛金，寒凍之極，先丙後壬，無丙不能解凍，無壬不能洗淘。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "辛",
     "month_branch": "丑",
     "primary": "丙",
-    "secondary": "壬"
+    "secondary": "壬",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬辛金",
+    "basis_quote": "十二月辛金，丙先壬後，戊己次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "寅",
     "primary": "庚",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春壬水",
+    "basis_quote": "正月壬水...宜用庚金之源...專用庚金，以丙為佐。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "卯",
-    "primary": "庚",
-    "secondary": "戊"
+    "primary": "戊",
+    "secondary": "辛",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春壬水",
+    "basis_quote": "二月壬水...專取戊土辛金。二月壬水，先戊後辛，庚金次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "辰",
     "primary": "甲",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春壬水",
+    "basis_quote": "三月壬水...先用甲疏季土，次取庚金。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "巳",
-    "primary": "庚",
-    "secondary": "辛"
+    "primary": "壬",
+    "secondary": "辛",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏壬水",
+    "basis_quote": "專取壬水比肩為助，次取辛金髮源，且暗合丙火",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "午",
-    "primary": "庚",
-    "secondary": "辛"
+    "primary": "癸",
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏壬水",
+    "basis_quote": "五月壬水...取癸為用，取庚為佐。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "未",
     "primary": "辛",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏壬水",
+    "basis_quote": "六月壬水...先用辛金癸水，次用甲木劈土。六月壬水，先辛後甲，次取癸水。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "申",
     "primary": "戊",
-    "secondary": "丁"
+    "secondary": "丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋壬水",
+    "basis_quote": "七月壬水...專用戊土，次取丁火佐戊制庚。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "酉",
-    "primary": "戊",
-    "secondary": "丁"
+    "primary": "甲",
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋壬水",
+    "basis_quote": "八月壬水...專用甲木...八月壬水，專用甲木，庚金次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "戌",
     "primary": "甲",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋壬水",
+    "basis_quote": "九月壬水...專用甲木，次用丙火。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "亥",
     "primary": "戊",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬壬水",
+    "basis_quote": "十月壬水司權，至旺之極，取戊為用...十月壬水、專用戊丙，次取庚金。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "子",
     "primary": "戊",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬壬水",
+    "basis_quote": "十一月壬水...先取戊土，次用丙火...丙戊並用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "壬",
     "month_branch": "丑",
-    "primary": "戊",
-    "secondary": "丙"
+    "primary": "丙",
+    "secondary": "甲",
+    "secondary_condition": "上半月專丙；下半月丙用甲佐",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬壬水",
+    "basis_quote": "十二月壬水...上半月...專用丙火。下半月...亦用丙火，甲木佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "寅",
     "primary": "辛",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春癸水",
+    "basis_quote": "正月癸水...先用辛金...次用丙火照暖...正月癸水，辛金為主，庚金次之，丙亦不可少。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "卯",
     "primary": "庚",
-    "secondary": "辛"
+    "secondary": "辛",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春癸水",
+    "basis_quote": "二月癸水...專以庚金為用，辛金次之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "辰",
     "primary": "丙",
-    "secondary": "辛"
+    "secondary": "辛",
+    "secondary_condition": "清明後專丙；穀雨後丙用辛甲佐",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春癸水",
+    "basis_quote": "三月癸水，要分清明穀雨。清明後...專用丙火...穀雨後，雖用丙火，尚宜辛甲佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "巳",
     "primary": "辛",
-    "secondary": "庚"
+    "secondary": "庚",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏癸水",
+    "basis_quote": "四月癸水，喜辛金為用，無辛用庚...專用辛金方妙。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "午",
     "primary": "庚",
-    "secondary": "辛"
+    "secondary": "辛",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏癸水",
+    "basis_quote": "五月癸水...必須庚辛為生身之本...庚辛壬參酌並用可也。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "未",
     "primary": "庚",
-    "secondary": "辛"
+    "secondary": "辛",
+    "secondary_condition": "上半月庚辛休囚宜比劫；下半月庚辛有氣",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏癸水",
+    "basis_quote": "宜比劫助身，可雲富貴。...下半月庚辛有氣，即無比劫亦可",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "申",
     "primary": "丁",
-    "secondary": ""
+    "secondary": "",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋癸水",
+    "basis_quote": "必取丁火為用。或丁透有甲，名有燄之火，必主科甲。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "酉",
     "primary": "辛",
-    "secondary": "丙"
+    "secondary": "丙",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋癸水",
+    "basis_quote": "八月癸水...取辛金為用，丙火佐之。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "戌",
     "primary": "辛",
-    "secondary": "甲"
+    "secondary": "甲",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋癸水",
+    "basis_quote": "九月癸水...專用辛金髮水之源，要比肩滋甲制戊方妙...辛甲並用。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "亥",
-    "primary": "戊",
-    "secondary": "丙"
+    "primary": "庚",
+    "secondary": "辛",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬癸水",
+    "basis_quote": "十月癸水，旺中有弱...宜用庚辛為妙。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "子",
     "primary": "丙",
-    "secondary": "辛"
+    "secondary": "辛",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬癸水",
+    "basis_quote": "又要辛金滋扶，無丙有辛，不妙。",
+    "review_status": "verified"
   },
   {
     "ri_yuan": "癸",
     "month_branch": "丑",
     "primary": "丙",
-    "secondary": "丁"
+    "secondary": "丁",
+    "basis_kind": "classic_projection",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三冬癸水",
+    "basis_quote": "十二月癸水，寒極成冰...宜丙火解凍...有丁出、頗吉。",
+    "review_status": "verified"
   }
 ]

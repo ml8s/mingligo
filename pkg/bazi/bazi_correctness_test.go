@@ -135,7 +135,7 @@ func TestTiaoHou_ReferenceEntries(t *testing.T) {
 		{ganzhi.GanJia, ganzhi.ZhiYin, "火"},  // 正月甲木: 丙癸
 		{ganzhi.GanJia, ganzhi.ZhiMao, "金"},  // 二月甲木: 庚丙丁
 		{ganzhi.GanJia, ganzhi.ZhiWu, "水"},   // 五月甲木: 癸丁庚
-		{ganzhi.GanJia, ganzhi.ZhiShen, "金"}, // 七月甲木: 先庚后丁（伤官制煞）
+		{ganzhi.GanJia, ganzhi.ZhiShen, "火"}, // 七月甲木: 丁火为尊，庚金次之
 		{ganzhi.GanJia, ganzhi.ZhiZi, "火"},   // 十一月甲木: 丁庚丙
 
 		// 乙木调候
@@ -149,7 +149,7 @@ func TestTiaoHou_ReferenceEntries(t *testing.T) {
 		{ganzhi.GanBing, ganzhi.ZhiZi, "水"},  // 十一月丙火: 先壬戊佐（用戊不可少甲）
 
 		// 丁火调候
-		{ganzhi.GanDing, ganzhi.ZhiYin, "木"}, // 正月丁火: 甲庚
+		{ganzhi.GanDing, ganzhi.ZhiYin, "金"}, // 正月丁火: 姑用庚金劈甲
 		{ganzhi.GanDing, ganzhi.ZhiWu, "水"},  // 五月丁火: 壬庚癸
 		{ganzhi.GanDing, ganzhi.ZhiYou, "木"}, // 八月丁火: 甲庚丙戊
 
@@ -160,7 +160,7 @@ func TestTiaoHou_ReferenceEntries(t *testing.T) {
 
 		// 壬水调候
 		{ganzhi.GanRen, ganzhi.ZhiYin, "金"}, // 正月壬水: 庚丙
-		{ganzhi.GanRen, ganzhi.ZhiWu, "金"},  // 五月壬水: 庚辛
+		{ganzhi.GanRen, ganzhi.ZhiWu, "水"},  // 五月壬水: 取癸为用，取庚为佐
 		{ganzhi.GanRen, ganzhi.ZhiZi, "土"},  // 十一月壬水: 戊丙
 	}
 

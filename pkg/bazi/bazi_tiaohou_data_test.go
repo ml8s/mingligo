@@ -1,6 +1,7 @@
 package bazi
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -118,24 +119,27 @@ func TestTiaoHou_AllWinterEntries_HaveFireWhenNeeded(t *testing.T) {
 // 防止调候表再错：覆盖 2.6.18 修正的 10 处 + 各日干代表月关键条目。
 func TestTiaoHou_AuthoritativeAnchors(t *testing.T) {
 	anchors := map[string]string{ // "日干+月支" -> "主次"
-		// 甲木：寅丙癸 卯庚丙 辰庚丁 巳癸丁 午癸庚 未庚丁 申庚丁(先庚后丁) 戌庚丁 亥庚丁 子丁庚 丑丁庚
-		"甲寅": "丙癸", "甲卯": "庚戊", "甲辰": "庚丁", "甲巳": "癸丁", "甲午": "癸丁",
-		"甲未": "庚丁", "甲申": "庚丁", "甲戌": "庚丁", "甲亥": "庚丁", "甲子": "丁庚", "甲丑": "丁庚",
-		// 乙木：寅丙癸 卯丙癸 巳癸 午癸丙 申丙癸 酉癸丙 戌癸辛 亥丙戊(水多用戊佐)
-		"乙寅": "丙癸", "乙卯": "丙癸", "乙巳": "癸", "乙午": "癸丙", "乙申": "丙癸",
+		// 甲木：三月先庚后壬；六七月先丁后庚；九月专丁癸；腊月先庚劈甲。
+		"甲寅": "丙癸", "甲卯": "庚戊", "甲辰": "庚壬", "甲巳": "癸丁", "甲午": "癸丁",
+		"甲未": "丁庚", "甲申": "丁庚", "甲戌": "丁癸", "甲亥": "庚丁", "甲子": "丁庚", "甲丑": "庚丁",
+		// 乙木：巳月癸用辛清；亥月丙戊次第。
+		"乙寅": "丙癸", "乙卯": "丙癸", "乙巳": "癸辛", "乙午": "癸丙", "乙申": "丙癸",
 		"乙酉": "癸丙", "乙戌": "癸辛", "乙亥": "丙戊",
 		// 丙火：寅壬庚 卯壬己 辰壬甲 巳壬庚 午壬庚 未壬庚 申壬戊(壬多取戊制) 酉壬癸 戌甲壬(先甲次壬) 亥甲壬(甲为关键) 子壬戊(先壬戊佐) 丑壬甲(先壬,甲佐)
 		"丙寅": "壬庚", "丙卯": "壬己", "丙辰": "壬甲", "丙巳": "壬庚", "丙午": "壬庚", "丙未": "壬庚",
 		"丙申": "壬戊", "丙酉": "壬癸", "丙戌": "甲壬", "丙亥": "甲壬", "丙子": "壬戊", "丙丑": "壬甲",
-		// 癸水：寅辛丙 卯庚辛 辰丙辛(专用丙火,辛甲佐) 巳辛庚 未庚辛 申丁 酉辛丙(辛为用丙佐) 戌辛甲 亥戊丙 子丙戊 丑丙丁(丙解冻,丁雪后灯光)
+		// 癸水：亥月原文为庚辛，不是戊丙。
 		"癸寅": "辛丙", "癸卯": "庚辛", "癸辰": "丙辛", "癸巳": "辛庚", "癸未": "庚辛",
-		"癸申": "丁", "癸酉": "辛丙", "癸戌": "辛甲", "癸亥": "戊丙", "癸子": "丙辛", "癸丑": "丙丁",
+		"癸申": "丁", "癸酉": "辛丙", "癸戌": "辛甲", "癸亥": "庚辛", "癸子": "丙辛", "癸丑": "丙丁",
 		// 丁火代表月：午壬庚(五六月丁火用壬)  戊土：午壬甲  己土：午壬癸
-		"丁午": "壬庚", "戊午": "壬甲", "己午": "癸丙",
-		// 庚金：寅丁甲 子丙甲(子月丁丙？权威丙甲? 用丙解冻) 辛金：寅己壬
-		"庚寅": "丙甲", "辛寅": "己壬",
-		// 壬水：寅庚丙 卯庚戊 辰甲庚
-		"壬寅": "庚丙", "壬卯": "庚戊", "壬辰": "甲庚",
+		"丁寅": "庚甲", "丁卯": "庚甲", "丁未": "甲壬", "丁午": "壬庚", "丁酉": "甲丙",
+		"戊午": "壬甲", "戊戌": "甲癸", "己午": "癸丙", "己申": "癸丙", "己酉": "癸丙",
+		// 庚金与辛金：按分月原文锁定次序。
+		"庚寅": "丙甲", "庚巳": "壬戊", "庚未": "丁甲", "庚丑": "丙丁",
+		"辛寅": "己壬", "辛巳": "壬甲", "辛未": "壬庚", "辛子": "丙壬",
+		// 壬水：二月先戊后辛；五月取癸用庚。
+		"壬寅": "庚丙", "壬卯": "戊辛", "壬辰": "甲庚", "壬巳": "壬辛", "壬午": "癸庚",
+		"壬酉": "甲庚", "壬丑": "丙甲",
 	}
 	for key, want := range anchors {
 		gan, _ := ganzhi.EncodeGan(key[:3])
@@ -152,6 +156,30 @@ func TestTiaoHou_AuthoritativeAnchors(t *testing.T) {
 		if got != want {
 			t.Errorf("%s日%s月: 调候 = %s, want %s（穷通宝鉴原文）",
 				ganzhi.GanName(gan), ganzhi.ZhiName(zhi), got, want)
+		}
+	}
+}
+
+func TestTiaoHou_RowEvidenceIntegrity(t *testing.T) {
+	if len(lookupTiaohou) != 120 {
+		t.Fatalf("tiaohou rows = %d, want 120", len(lookupTiaohou))
+	}
+	for key, entry := range lookupTiaohou {
+		name := ganzhi.GanName(ganzhi.Gan(key.gan)) + ganzhi.ZhiName(ganzhi.Zhi(key.zhi))
+		ev := entry.evidence
+		switch ev.Kind {
+		case "classic_core", "classic_projection":
+			if ev.ReviewStatus != "verified" {
+				t.Errorf("%s: review status = %q", name, ev.ReviewStatus)
+			}
+			if !strings.Contains(ev.Source, "窮通寶鑑") && !strings.Contains(ev.Source, "穷通宝鉴") {
+				t.Errorf("%s: source = %q", name, ev.Source)
+			}
+			if ev.Chapter == "" || len([]rune(ev.Quote)) < 4 {
+				t.Errorf("%s: incomplete chapter/quote", name)
+			}
+		default:
+			t.Errorf("%s: unsupported basis kind %q", name, ev.Kind)
 		}
 	}
 }

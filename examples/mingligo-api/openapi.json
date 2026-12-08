@@ -5755,6 +5755,35 @@
                 "additionalProperties": false,
                 "description": "调候候选。",
                 "properties": {
+                  "basis": {
+                    "additionalProperties": false,
+                    "description": "调候口径证据。",
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": "object"
+                  },
                   "fu": {
                     "additionalProperties": false,
                     "description": "辅调候（无候选时为全 null）。",
@@ -5999,7 +6028,8 @@
                   "fu_yong",
                   "season",
                   "zhu",
-                  "fu"
+                  "fu",
+                  "basis"
                 ],
                 "type": "object"
               }

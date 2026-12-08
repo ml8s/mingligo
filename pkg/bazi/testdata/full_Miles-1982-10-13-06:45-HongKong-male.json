@@ -597,6 +597,14 @@
         }
       ],
       "guan_xi_links": []
+    },
+    "secondary_condition": "九月土盛宜甲疏",
+    "basis": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《窮通寶鑑》",
+      "basis_chapter": "三秋己土",
+      "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之，餘皆酌用。",
+      "review_status": "verified"
     }
   },
   "ge_ju": {

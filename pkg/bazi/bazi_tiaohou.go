@@ -10,6 +10,7 @@ type TiaoHou struct {
 	PrimaryWuxing      string
 	SecondaryWuxing    string
 	SecondaryCondition string
+	Evidence           TiaoHouEvidence
 }
 
 // tiaohouKey is the internal compound key for the lookup table.
@@ -41,6 +42,7 @@ func computeTiaoHou(bz ganzhi.Bazi, relations []NatalRelationFact) TiaoHouResult
 		Primary:            buildTiaoHouAvailability(bz, entry.primary, "primary", relations),
 		Secondary:          tiaoHouSecondary(bz, entry.secondary, relations),
 		SecondaryCondition: th.SecondaryCondition,
+		Evidence:           entry.evidence,
 	}
 }
 
@@ -77,6 +79,7 @@ func queryTiaoHou(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi) (TiaoHou, bool) {
 			PrimaryWuxing:      ganzhi.DecodeWuxing(primaryElem),
 			SecondaryWuxing:    secondaryWuxing,
 			SecondaryCondition: e.secondaryCondition,
+			Evidence:           e.evidence,
 		}, true
 	}
 	return TiaoHou{
@@ -84,5 +87,6 @@ func queryTiaoHou(riYuan ganzhi.Gan, yueZhi ganzhi.Zhi) (TiaoHou, bool) {
 		PrimaryWuxing:      ganzhi.DecodeWuxing(primaryElem),
 		SecondaryWuxing:    NoSecondaryWuxing,
 		SecondaryCondition: e.secondaryCondition,
+		Evidence:           e.evidence,
 	}, true
 }

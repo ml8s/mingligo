@@ -536,7 +536,7 @@
   },
   "tiao_hou": {
     "primary_wuxing": "水",
-    "secondary_wuxing": "无辅调候",
+    "secondary_wuxing": "金",
     "season": "夏",
     "tiao_hou_model_id": "qiongtong_primary_secondary_table",
     "primary": {
@@ -547,11 +547,62 @@
       "guan_xi_links": []
     },
     "secondary": {
-      "guan_xi_links": null,
-      "hidden": null,
-      "occurrences": null,
-      "gan": null,
-      "transparent": null
+      "gan": "辛",
+      "transparent": true,
+      "hidden": true,
+      "occurrences": [
+        {
+          "zhu": "yue",
+          "zhi": "巳",
+          "gan": "辛",
+          "source": "gan"
+        },
+        {
+          "zhu": "ri",
+          "zhi": "酉",
+          "gan": "辛",
+          "source": "main_qi"
+        }
+      ],
+      "guan_xi_links": [
+        {
+          "id": "gan_chong:乙辛@yue:辛|ri:乙",
+          "targets": [
+            "secondary"
+          ]
+        },
+        {
+          "id": "liu_po:申巳@yue:巳|shi:申",
+          "targets": [
+            "secondary"
+          ]
+        },
+        {
+          "id": "liu_xing:巳申@yue:巳|shi:申",
+          "targets": [
+            "secondary"
+          ]
+        },
+        {
+          "id": "san_he_partial:巳酉@yue:巳|ri:酉",
+          "targets": [
+            "secondary"
+          ]
+        },
+        {
+          "id": "zhi_liu_he:巳申@yue:巳|shi:申",
+          "targets": [
+            "secondary"
+          ]
+        }
+      ]
+    },
+    "basis": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《窮通寶鑑》",
+      "basis_chapter": "三夏乙木",
+      "basis_quote": "四月乙木專用癸水，丙火酌用，雖以庚辛佐癸，須辛透為清。",
+      "review_status": "verified"
     }
   },
   "ge_ju": {

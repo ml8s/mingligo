@@ -52,6 +52,7 @@ type TiaoHouView struct {
 	Primary            TiaoHouAvailabilityView `json:"zhu" jsonschema:"主调候。"`
 	Secondary          TiaoHouAvailabilityView `json:"fu" jsonschema:"辅调候（无候选时为全 null）。"`
 	SecondaryCondition string                  `json:"fu_tiao_jian,omitempty" jsonschema:"辅调候条件。"`
+	Evidence           TiaoHouEvidence         `json:"basis" jsonschema:"调候口径证据。"`
 }
 
 // YongShenQuFaView groups the three取法 sources for用神 (扶抑/调候/格局).
@@ -218,5 +219,6 @@ func tiaoHouView(th TiaoHouResult) TiaoHouView {
 		Primary:            tiaoHouAvailabilityView(th.Primary),
 		Secondary:          tiaoHouAvailabilityView(secondary),
 		SecondaryCondition: th.SecondaryCondition,
+		Evidence:           th.Evidence,
 	}
 }
