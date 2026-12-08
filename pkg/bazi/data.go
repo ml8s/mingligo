@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"sort"
 	"strings"
 	"sync"
 
@@ -13,6 +14,10 @@ import (
 //go:embed data/tiaohou.json
 
 var tiaohouJSON []byte
+
+//go:embed data/tiaohou_conditions.json
+
+var tiaohouConditionsJSON []byte
 
 //go:embed data/shensha.json
 
@@ -56,6 +61,8 @@ type tiaohouEntry struct {
 
 var lookupTiaohou map[tiaohouKey]tiaohouEntry
 
+var lookupTiaohouConditions map[tiaohouKey][]tiaohouConditionRule
+
 // Load loads and validates the embedded data tables.
 func Load() error {
 	loadOnce.Do(func() {
@@ -68,6 +75,7 @@ func Load() error {
 			fn   func() error
 		}{
 			{"tiaohou", loadTiaohou},
+			{"tiaohou_conditions", loadTiaohouConditions},
 			{"shensha", loadShensha},
 			{"ride_rigui", loadRideRigui},
 			{"ten_god_strength_rules", loadTenGodStrengthRules},
@@ -324,6 +332,104 @@ func loadTiaohou() error {
 			secondaryCondition: e.SecondaryCondition,
 			evidence:           e.TiaoHouEvidence,
 		}
+	}
+	return nil
+}
+
+func loadTiaohouConditions() error {
+	var raw []struct {
+		ID          string `json:"id"`
+		RiYuan      string `json:"ri_yuan"`
+		MonthBranch string `json:"month_branch"`
+		Priority    int    `json:"priority"`
+		Condition   struct {
+			BranchGroup struct {
+				Element string `json:"element"`
+			} `json:"branch_group"`
+			MinBranchElement struct {
+				Element string `json:"element"`
+				Count   int    `json:"count"`
+			} `json:"min_branch_element"`
+			TransparentGans struct {
+				Any       []string `json:"any,omitempty"`
+				All       []string `json:"all,omitempty"`
+				Exclude   []string `json:"exclude,omitempty"`
+				MinCounts []struct {
+					Gans  []string `json:"gans"`
+					Count int      `json:"count"`
+				} `json:"min_counts,omitempty"`
+			} `json:"transparent_gans"`
+		} `json:"condition"`
+		Primary            string `json:"primary"`
+		Secondary          string `json:"secondary"`
+		SecondaryCondition string `json:"secondary_condition,omitempty"`
+		TiaoHouEvidence
+	}
+	if err := json.Unmarshal(tiaohouConditionsJSON, &raw); err != nil {
+		return err
+	}
+	lookupTiaohouConditions = make(map[tiaohouKey][]tiaohouConditionRule)
+	seen := make(map[string]bool)
+	for _, item := range raw {
+		if item.ID == "" || seen[item.ID] {
+			return fmt.Errorf("tiaohou condition id %q missing or duplicated", item.ID)
+		}
+		seen[item.ID] = true
+		dm, err := ganzhi.EncodeGan(item.RiYuan)
+		if err != nil {
+			return err
+		}
+		mb, err := ganzhi.EncodeZhi(item.MonthBranch)
+		if err != nil {
+			return err
+		}
+		if _, ok := lookupTiaohou[tiaohouKey{int(dm), int(mb)}]; !ok {
+			return fmt.Errorf("tiaohou condition %q has no base row", item.ID)
+		}
+		spec, err := decodeTiaohouConditionSpec(item.Condition)
+		if err != nil {
+			return fmt.Errorf("tiaohou condition %q: %w", item.ID, err)
+		}
+		pri, err := ganzhi.EncodeGan(item.Primary)
+		if err != nil {
+			return err
+		}
+		var sec ganzhi.Gan
+		if item.Secondary != "" {
+			sec, err = ganzhi.EncodeGan(item.Secondary)
+			if err != nil {
+				return err
+			}
+		}
+		if sec != 0 && sec == pri {
+			return fmt.Errorf("tiaohou condition %q primary and secondary are both %s", item.ID, item.Primary)
+		}
+		if !spec.hasConstraint() {
+			return fmt.Errorf("tiaohou condition %q has no machine condition", item.ID)
+		}
+		if item.ReviewStatus != "verified" ||
+			(!strings.Contains(item.Source, "窮通寶鑑") && !strings.Contains(item.Source, "穷通宝鉴") ||
+				item.Chapter == "" || len([]rune(item.Quote)) < 4) {
+			return fmt.Errorf("tiaohou condition %q requires verified classic evidence", item.ID)
+		}
+		key := tiaohouKey{int(dm), int(mb)}
+		lookupTiaohouConditions[key] = append(lookupTiaohouConditions[key], tiaohouConditionRule{
+			id:                 item.ID,
+			priority:           item.Priority,
+			condition:          spec,
+			primary:            pri,
+			secondary:          sec,
+			secondaryCondition: item.SecondaryCondition,
+			evidence:           item.TiaoHouEvidence,
+		})
+	}
+	for _, rules := range lookupTiaohouConditions {
+		sort.Slice(rules, func(i, j int) bool {
+			if rules[i].priority != rules[j].priority {
+				return rules[i].priority > rules[j].priority
+			}
+			return rules[i].id < rules[j].id
+		})
 	}
 	return nil
 }

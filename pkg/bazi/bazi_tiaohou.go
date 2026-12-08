@@ -27,23 +27,43 @@ func computeTiaoHou(bz ganzhi.Bazi, relations []NatalRelationFact) TiaoHouResult
 	riYuan, yueZhi := bz.Ri.Gan, bz.Yue.Zhi
 	th, _ := queryTiaoHou(riYuan, yueZhi)
 	entry, hasEntry := lookupTiaohou[tiaohouKey{int(riYuan), int(yueZhi)}]
+	conditionMatches, conditionRules := matchTiaohouConditions(
+		bz, relations, tiaohouKey{int(riYuan), int(yueZhi)},
+	)
 	if !hasEntry {
 		return TiaoHouResult{
-			Season:  th.Season,
-			ModelID: "qiongtong_primary_secondary_table",
-			Primary: TiaoHouAvailability{Occurrences: []StemOccurrence{}, GuanXiLinks: []RelationLink{}},
+			Season:     th.Season,
+			ModelID:    "qiongtong_primary_secondary_table",
+			Primary:    TiaoHouAvailability{Occurrences: []StemOccurrence{}, GuanXiLinks: []RelationLink{}},
+			Conditions: []TiaoHouConditionMatch{},
 		}
 	}
+	primary, secondary, evidence := entry.primary, entry.secondary, entry.evidence
+	secondaryCondition := th.SecondaryCondition
+	if len(conditionRules) > 0 {
+		selected := conditionRules[0]
+		primary, secondary = selected.primary, selected.secondary
+		secondaryCondition = selected.secondaryCondition
+		evidence = selected.evidence
+	}
 	return TiaoHouResult{
-		PrimaryWuxing:      th.PrimaryWuxing,
-		SecondaryWuxing:    th.SecondaryWuxing,
+		PrimaryWuxing:      ganzhi.DecodeWuxing(ganzhi.GanWuxing(primary)),
+		SecondaryWuxing:    tiaoHouSecondaryWuxing(secondary),
 		Season:             th.Season,
 		ModelID:            "qiongtong_primary_secondary_table",
-		Primary:            buildTiaoHouAvailability(bz, entry.primary, "primary", relations),
-		Secondary:          tiaoHouSecondary(bz, entry.secondary, relations),
-		SecondaryCondition: th.SecondaryCondition,
-		Evidence:           entry.evidence,
+		Primary:            buildTiaoHouAvailability(bz, primary, "primary", relations),
+		Secondary:          tiaoHouSecondary(bz, secondary, relations),
+		SecondaryCondition: secondaryCondition,
+		Evidence:           evidence,
+		Conditions:         conditionMatches,
 	}
+}
+
+func tiaoHouSecondaryWuxing(secondary ganzhi.Gan) string {
+	if secondary == 0 {
+		return NoSecondaryWuxing
+	}
+	return ganzhi.DecodeWuxing(ganzhi.GanWuxing(secondary))
 }
 
 func tiaoHouSecondary(bz ganzhi.Bazi, secondary ganzhi.Gan, relations []NatalRelationFact) *TiaoHouAvailability {

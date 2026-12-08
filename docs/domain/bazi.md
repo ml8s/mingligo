@@ -99,6 +99,14 @@ selection. A row is admitted only with the book, chapter, quoted text, and
 evidence is exposed in the chart contract as `tiao_hou.basis`, while final
 life judgments remain outside the core.
 
+`tiaohou_conditions.json` is a separate machine rule table. It never parses
+prose and never changes the 120-row provenance table. A rule matches only
+existing chart facts—complete three-harmony/three-meeting groups, branch-element
+counts, and transparent-stem counts—and emits the matched facts with its own
+classic quote. Consumers receive these matches in `tiao_hou.conditions`; the
+primary/secondary projection reflects the highest-priority matched rule, while
+the base row remains the stable canonical fallback.
+
 ## Policies
 
 ### Year, month, day, and hour boundaries

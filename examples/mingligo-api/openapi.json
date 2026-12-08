@@ -5784,6 +5784,94 @@
                     ],
                     "type": "object"
                   },
+                  "conditions": {
+                    "description": "命中的调候条件规则。",
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "basis": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "basis_chapter",
+                            "basis_quote",
+                            "review_status"
+                          ],
+                          "type": "object"
+                        },
+                        "id": {
+                          "type": "string"
+                        },
+                        "matched_branches": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "null",
+                            "array"
+                          ]
+                        },
+                        "matched_relations": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "null",
+                            "array"
+                          ]
+                        },
+                        "matched_stems": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": [
+                            "null",
+                            "array"
+                          ]
+                        },
+                        "primary": {
+                          "type": "string"
+                        },
+                        "secondary": {
+                          "type": "string"
+                        },
+                        "secondary_condition": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "primary",
+                        "secondary",
+                        "matched_relations",
+                        "matched_stems",
+                        "basis"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
                   "fu": {
                     "additionalProperties": false,
                     "description": "辅调候（无候选时为全 null）。",
@@ -6029,7 +6117,8 @@
                   "season",
                   "zhu",
                   "fu",
-                  "basis"
+                  "basis",
+                  "conditions"
                 ],
                 "type": "object"
               }

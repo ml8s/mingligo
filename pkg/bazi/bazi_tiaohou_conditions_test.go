@@ -1,0 +1,114 @@
+package bazi
+
+import (
+	"testing"
+
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
+
+func tiaohouConditionChart(pillars [4]string) Chart {
+	var chart Chart
+	for i, value := range pillars {
+		gan, err := ganzhi.EncodeGan(string([]rune(value)[0]))
+		if err != nil {
+			panic(err)
+		}
+		zhi, err := ganzhi.EncodeZhi(string([]rune(value)[1]))
+		if err != nil {
+			panic(err)
+		}
+		pillar := Pillar{Zhu: ganzhi.Zhu{Gan: gan, Zhi: zhi}}
+		switch i {
+		case 0:
+			chart.Nian = pillar
+		case 1:
+			chart.Yue = pillar
+		case 2:
+			chart.Ri = pillar
+		case 3:
+			chart.Shi = pillar
+		}
+	}
+	return chart
+}
+
+func TestTiaoHou_ConditionRulesAreLoaded(t *testing.T) {
+	if len(lookupTiaohouConditions) != 5 {
+		t.Fatalf("condition keys = %d, want 5", len(lookupTiaohouConditions))
+	}
+	rules := 0
+	for _, items := range lookupTiaohouConditions {
+		rules += len(items)
+	}
+	if rules != 5 {
+		t.Fatalf("condition rules = %d, want 5", rules)
+	}
+}
+
+func TestTiaoHou_ConditionMatches(t *testing.T) {
+	tests := []struct {
+		name          string
+		pillars       [4]string
+		wantRule      string
+		wantPrimary   string
+		wantSecondary string
+	}{
+		{
+			name:          "jia-chen-metal-group",
+			pillars:       [4]string{"庚巳", "戊辰", "甲酉", "庚丑"},
+			wantRule:      "甲辰-支成金局方可用丁",
+			wantPrimary:   "金",
+			wantSecondary: "火",
+		},
+		{
+			name:          "jia-you-wood-group",
+			pillars:       [4]string{"乙亥", "乙酉", "甲卯", "癸未"},
+			wantRule:      "甲酉-支成木局透比劫反取庚",
+			wantPrimary:   "金",
+			wantSecondary: "火",
+		},
+		{
+			name:          "bing-mao-many-ren",
+			pillars:       [4]string{"壬寅", "壬卯", "丙午", "壬申"},
+			wantRule:      "丙卯-壬多取戊制",
+			wantPrimary:   "水",
+			wantSecondary: "土",
+		},
+		{
+			name:          "geng-wei-earth-group",
+			pillars:       [4]string{"戊辰", "庚未", "庚戌", "壬丑"},
+			wantRule:      "庚未-支會土局甲先丁後",
+			wantPrimary:   "木",
+			wantSecondary: "火",
+		},
+		{
+			name:          "xin-you-metal-group-no-ren",
+			pillars:       [4]string{"丁巳", "辛酉", "辛丑", "癸酉"},
+			wantRule:      "辛酉-支成金局無壬用丁",
+			wantPrimary:   "火",
+			wantSecondary: "无辅调候",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			chart := tiaohouConditionChart(tt.pillars)
+			bz := chart.ToBazi()
+			got := computeTiaoHou(bz, computeNatalRelations(bz))
+			if len(got.Conditions) != 1 {
+				t.Fatalf("conditions = %#v, want one match", got.Conditions)
+			}
+			match := got.Conditions[0]
+			if match.ID != tt.wantRule {
+				t.Fatalf("rule = %q, want %q", match.ID, tt.wantRule)
+			}
+			if got.PrimaryWuxing != tt.wantPrimary || got.SecondaryWuxing != tt.wantSecondary {
+				t.Fatalf("primary/secondary = %s/%s, want %s/%s",
+					got.PrimaryWuxing, got.SecondaryWuxing, tt.wantPrimary, tt.wantSecondary)
+			}
+			if got.Evidence.Source == "" || got.Evidence.ReviewStatus != "verified" {
+				t.Fatalf("condition evidence = %#v", got.Evidence)
+			}
+		})
+	}
+}

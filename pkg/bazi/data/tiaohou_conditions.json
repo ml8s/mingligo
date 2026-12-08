@@ -1,0 +1,118 @@
+[
+  {
+    "id": "甲辰-支成金局方可用丁",
+    "ri_yuan": "甲",
+    "month_branch": "辰",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "金"
+      }
+    },
+    "primary": "庚",
+    "secondary": "丁",
+    "secondary_condition": "支成金局，方可用丁；否则三月无用丁之法",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春甲木",
+    "basis_quote": "或支成金局，方可用丁，不然，三月無用丁之法。惟有先庚後壬取用。",
+    "review_status": "verified"
+  },
+  {
+    "id": "甲酉-支成木局透比劫反取庚",
+    "ri_yuan": "甲",
+    "month_branch": "酉",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "木"
+      },
+      "transparent_gans": {
+        "any": [
+          "甲",
+          "乙"
+        ]
+      }
+    },
+    "primary": "庚",
+    "secondary": "丁",
+    "secondary_condition": "支成木局，干透比劫，反取庚金为先，次用丁火",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋甲木",
+    "basis_quote": "或支成木局，乾透比劫，反取庚金為先，次用丁火。",
+    "review_status": "verified"
+  },
+  {
+    "id": "丙卯-壬多取戊制",
+    "ri_yuan": "丙",
+    "month_branch": "卯",
+    "priority": 100,
+    "condition": {
+      "transparent_gans": {
+        "min_counts": [
+          {
+            "gans": [
+              "壬"
+            ],
+            "count": 2
+          }
+        ]
+      }
+    },
+    "primary": "壬",
+    "secondary": "戊",
+    "secondary_condition": "壬多取戊制",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三春丙火",
+    "basis_quote": "或一派壬水，見一戊制，雖不科甲，亦有恩庇。",
+    "review_status": "verified"
+  },
+  {
+    "id": "庚未-支會土局甲先丁後",
+    "ri_yuan": "庚",
+    "month_branch": "未",
+    "priority": 100,
+    "condition": {
+      "min_branch_element": {
+        "element": "土",
+        "count": 3
+      }
+    },
+    "primary": "甲",
+    "secondary": "丁",
+    "secondary_condition": "支會土局，甲先丁後",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三夏庚金",
+    "basis_quote": "支會土局，甲先丁後。",
+    "review_status": "verified"
+  },
+  {
+    "id": "辛酉-支成金局無壬用丁",
+    "ri_yuan": "辛",
+    "month_branch": "酉",
+    "priority": 100,
+    "condition": {
+      "branch_group": {
+        "element": "金"
+      },
+      "transparent_gans": {
+        "any": [
+          "辛"
+        ],
+        "exclude": [
+          "壬"
+        ]
+      }
+    },
+    "primary": "丁",
+    "secondary_condition": "支成金局，干見比肩，無壬淘洗，此宜用丁",
+    "basis_kind": "classic_core",
+    "basis_source": "《窮通寶鑑》",
+    "basis_chapter": "三秋辛金",
+    "basis_quote": "或支成金局，干見比肩，無壬淘洗，此宜用丁，無丁必主凶頑無賴。",
+    "review_status": "verified"
+  }
+]
