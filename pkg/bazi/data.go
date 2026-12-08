@@ -28,6 +28,10 @@ var shenshaJSON []byte
 
 var rideRiguiJSON []byte
 
+//go:embed data/kui_gang.json
+
+var kuiGangJSON []byte
+
 //go:embed data/ten_god_strength_rules.json
 
 var tenGodStrengthRulesJSON []byte
@@ -44,14 +48,18 @@ var gejuRulesJSON []byte
 
 var xiaoyunRulesJSON []byte
 
-// TiaoHouEvidence is row-level provenance for a 调候 primary/secondary choice.
-type TiaoHouEvidence struct {
+// ClassicEvidence is a machine-checkable citation for a rule projected from a
+// classical text. Data loaders must reject entries without this contract.
+type ClassicEvidence struct {
 	Kind         string `json:"basis_kind"`
 	Source       string `json:"basis_source"`
 	Chapter      string `json:"basis_chapter"`
 	Quote        string `json:"basis_quote"`
 	ReviewStatus string `json:"review_status"`
 }
+
+// TiaoHouEvidence is row-level provenance for a 调候 primary/secondary choice.
+type TiaoHouEvidence = ClassicEvidence
 
 type tiaohouEntry struct {
 	primary            ganzhi.Gan
@@ -79,6 +87,7 @@ func Load() error {
 			{"tiaohou_conditions", loadTiaohouConditions},
 			{"shensha", loadShensha},
 			{"ride_rigui", loadRideRigui},
+			{"kui_gang", loadKuiGang},
 			{"ten_god_strength_rules", loadTenGodStrengthRules},
 			{"yongji_rules", loadYongJiRules},
 			{"geju_rules", loadGeJuRules},
@@ -100,43 +109,166 @@ var (
 	loadErr  error
 )
 
-// xiaoYunRule 小运起例（《三命通会》）：男女起运干支与顺逆。
-
 type xiaoYunRule struct {
 	StartGan  int
 	StartZhi  int
 	Direction int // +1 顺行、-1 逆行
 }
 
-var xiaoYunRules map[string]xiaoYunRule
+type xiaoYunSchool struct {
+	Rules map[string]xiaoYunRule
+	Basis ClassicEvidence
+}
+
+var xiaoYunRules map[string]xiaoYunSchool
+
+var (
+	riDeEvidence    ClassicEvidence
+	riGuiEvidence   ClassicEvidence
+	kuiGangEvidence ClassicEvidence
+	kuiGangSet      map[[2]int]bool
+)
+
+type classicDayPairTable struct {
+	Pairs [][]string `json:"pairs"`
+	ClassicEvidence
+}
+
+func parseClassicDayPairs(name string, table classicDayPairTable, expected int) (map[[2]int]bool, error) {
+	if table.Kind != "classic_core" || table.ReviewStatus != "verified" {
+		return nil, fmt.Errorf("%s kind/status=%q/%q, want classic_core/verified", name, table.Kind, table.ReviewStatus)
+	}
+	if table.Source != "《三命通会》" || table.Chapter == "" || table.Quote == "" {
+		return nil, fmt.Errorf("%s evidence incomplete: %+v", name, table.ClassicEvidence)
+	}
+	if len(table.Pairs) != expected {
+		return nil, fmt.Errorf("%s pairs=%d, want %d", name, len(table.Pairs), expected)
+	}
+	out := make(map[[2]int]bool, len(table.Pairs))
+	for _, pair := range table.Pairs {
+		if len(pair) != 2 {
+			return nil, fmt.Errorf("%s pair %v is not gan/zhi", name, pair)
+		}
+		gan, err := ganzhi.EncodeGan(pair[0])
+		if err != nil {
+			return nil, fmt.Errorf("%s gan %q: %w", name, pair[0], err)
+		}
+		zhi, err := ganzhi.EncodeZhi(pair[1])
+		if err != nil {
+			return nil, fmt.Errorf("%s zhi %q: %w", name, pair[1], err)
+		}
+		key := [2]int{int(gan), int(zhi)}
+		if out[key] {
+			return nil, fmt.Errorf("%s duplicate pair %v", name, pair)
+		}
+		out[key] = true
+	}
+	return out, nil
+}
+
+func loadClassicDayPairs(name string, jsonBytes []byte, expected int) (map[[2]int]bool, ClassicEvidence, error) {
+	var data classicDayPairTable
+	if err := json.Unmarshal(jsonBytes, &data); err != nil {
+		return nil, ClassicEvidence{}, fmt.Errorf("unmarshal %s.json: %w", name, err)
+	}
+	out, err := parseClassicDayPairs(name, data, expected)
+	if err != nil {
+		return nil, ClassicEvidence{}, err
+	}
+	return out, data.ClassicEvidence, nil
+}
+
+func loadKuiGang() error {
+	pairs, evidence, err := loadClassicDayPairs("kui_gang", kuiGangJSON, 4)
+	if err != nil {
+		return err
+	}
+	kuiGangSet = pairs
+	kuiGangEvidence = evidence
+	return nil
+}
 
 func loadXiaoYunRules() error {
-	var raw struct {
-		Start     map[string]string `json:"start"`
-		Direction map[string]string `json:"direction"`
+	var raw map[string]struct {
+		Rules map[string]struct {
+			Start     string `json:"start"`
+			Direction string `json:"direction"`
+		} `json:"rules"`
+		ClassicEvidence
 	}
 	if err := json.Unmarshal(xiaoyunRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal xiaoyun_rules.json: %w", err)
 	}
-	xiaoYunRules = make(map[string]xiaoYunRule, 2)
-	for _, key := range []string{"male", "female"} {
-		ganZhi := raw.Start[key]
-		if len([]rune(ganZhi)) != 2 {
-			return fmt.Errorf("xiaoyun start %q 无效", ganZhi)
+
+	wantSchools := map[string]bool{"san_ming_tong_hui": false, "xing_ping_hui_hai": false}
+	wantSources := map[string]string{
+		"san_ming_tong_hui": "《三命通会》",
+		"xing_ping_hui_hai": "《星平会海》",
+	}
+	xiaoYunRules = make(map[string]xiaoYunSchool, len(wantSchools))
+	for school, item := range raw {
+		if _, ok := wantSchools[school]; !ok {
+			return fmt.Errorf("unknown xiaoyun school %q", school)
 		}
-		gan, err := ganzhi.EncodeGan(string([]rune(ganZhi)[0]))
-		if err != nil {
-			return err
+		wantSchools[school] = true
+		if item.Kind != "classic_core" || item.ReviewStatus != "verified" {
+			return fmt.Errorf("xiaoyun school %s kind/status=%q/%q", school, item.Kind, item.ReviewStatus)
 		}
-		zhi, err := ganzhi.EncodeZhi(string([]rune(ganZhi)[1]))
-		if err != nil {
-			return err
+		if item.Source != wantSources[school] || item.Chapter == "" || item.Quote == "" {
+			return fmt.Errorf("xiaoyun school %s evidence incomplete", school)
 		}
-		dir := 1
-		if raw.Direction[key] == "backward" {
-			dir = -1
+		rules := make(map[string]xiaoYunRule, 2)
+		for _, key := range []string{"male", "female"} {
+			rawRule, ok := item.Rules[key]
+			if !ok {
+				return fmt.Errorf("xiaoyun school %s missing %s rule", school, key)
+			}
+			dir := 0
+			switch school {
+			case "san_ming_tong_hui":
+				if rawRule.Start != "丙寅" && rawRule.Start != "壬申" {
+					return fmt.Errorf("xiaoyun san_ming start %q", rawRule.Start)
+				}
+				switch rawRule.Direction {
+				case "forward":
+					dir = 1
+				case "backward":
+					dir = -1
+				}
+			case "xing_ping_hui_hai":
+				if rawRule.Start != "时柱" || rawRule.Direction != map[string]string{
+					"male":   "yang_year_forward",
+					"female": "yang_year_backward",
+				}[key] {
+					return fmt.Errorf("xiaoyun xing_ping rule %s/%s", key, rawRule.Direction)
+				}
+				dir = map[string]int{"male": 1, "female": -1}[key]
+			}
+			if dir == 0 {
+				return fmt.Errorf("xiaoyun school %s invalid direction %q", school, rawRule.Direction)
+			}
+			runes := []rune(rawRule.Start)
+			if school == "san_ming_tong_hui" {
+				gan, err := ganzhi.EncodeGan(string(runes[0]))
+				if err != nil {
+					return err
+				}
+				zhi, err := ganzhi.EncodeZhi(string(runes[1]))
+				if err != nil {
+					return err
+				}
+				rules[key] = xiaoYunRule{StartGan: int(gan), StartZhi: int(zhi), Direction: dir}
+				continue
+			}
+			// Time-pillar start is resolved from the chart; only direction is table data.
+			rules[key] = xiaoYunRule{Direction: dir}
 		}
-		xiaoYunRules[key] = xiaoYunRule{StartGan: int(gan), StartZhi: int(zhi), Direction: dir}
+		xiaoYunRules[school] = xiaoYunSchool{Rules: rules, Basis: item.ClassicEvidence}
+	}
+	for school, seen := range wantSchools {
+		if !seen {
+			return fmt.Errorf("xiaoyun missing school %q", school)
+		}
 	}
 	return nil
 }
@@ -146,12 +278,16 @@ func loadXiaoYunRules() error {
 type geJuPattern struct {
 	Name  GeJuKind
 	Usage string
+	Basis ClassicEvidence
 }
 
 var geJuRules map[ganzhi.ShiShen]geJuPattern
 
+var geJuEvidence ClassicEvidence
+
 func loadGeJuRules() error {
 	var raw struct {
+		ClassicEvidence
 		Patterns []struct {
 			ShiShen string `json:"shishen"`
 			Name    string `json:"name"`
@@ -160,6 +296,12 @@ func loadGeJuRules() error {
 	}
 	if err := json.Unmarshal(gejuRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal geju_rules.json: %w", err)
+	}
+	if raw.Kind != "classic_projection" || raw.ReviewStatus != "verified" {
+		return fmt.Errorf("geju basis kind/status=%q/%q, want classic_projection/verified", raw.Kind, raw.ReviewStatus)
+	}
+	if raw.Source != "《子平真诠》" || raw.Chapter == "" || raw.Quote == "" {
+		return fmt.Errorf("geju evidence incomplete: %+v", raw.ClassicEvidence)
 	}
 	geJuRules = make(map[ganzhi.ShiShen]geJuPattern, len(raw.Patterns))
 	for _, p := range raw.Patterns {
@@ -171,8 +313,9 @@ func loadGeJuRules() error {
 		if !ok {
 			return fmt.Errorf("invalid geju name %q", p.Name)
 		}
-		geJuRules[ss] = geJuPattern{Name: kind, Usage: p.Usage}
+		geJuRules[ss] = geJuPattern{Name: kind, Usage: p.Usage, Basis: raw.ClassicEvidence}
 	}
+	geJuEvidence = raw.ClassicEvidence
 	return nil
 }
 
@@ -818,45 +961,38 @@ func parseZhis(values []string) ([]ganzhi.Zhi, error) {
 }
 
 func loadRideRigui() error {
-	var data struct {
-		RiDe  [][]string `json:"ri_de"`
-		RiGui [][]string `json:"ri_gui"`
-	}
+	var data map[string]classicDayPairTable
 	if err := json.Unmarshal(rideRiguiJSON, &data); err != nil {
 		return fmt.Errorf("unmarshal ride_rigui.json: %w", err)
 	}
-
-	riDeSet = make(map[[2]int]bool, len(data.RiDe))
-	for _, pair := range data.RiDe {
-		if len(pair) != 2 {
-			continue
-		}
-		gan, err := ganzhi.EncodeGan(pair[0])
-		if err != nil {
-			return fmt.Errorf("ri_de gan %q: %w", pair[0], err)
-		}
-		zhi, err := ganzhi.EncodeZhi(pair[1])
-		if err != nil {
-			return fmt.Errorf("ri_de zhi %q: %w", pair[1], err)
-		}
-		riDeSet[[2]int{int(gan), int(zhi)}] = true
+	if len(data) != 2 {
+		return fmt.Errorf("ride_rigui keys=%d, want ri_de and ri_gui", len(data))
 	}
 
-	riGuiSet = make(map[[2]int]bool, len(data.RiGui))
-	for _, pair := range data.RiGui {
-		if len(pair) != 2 {
-			continue
-		}
-		gan, err := ganzhi.EncodeGan(pair[0])
-		if err != nil {
-			return fmt.Errorf("ri_gui gan %q: %w", pair[0], err)
-		}
-		zhi, err := ganzhi.EncodeZhi(pair[1])
-		if err != nil {
-			return fmt.Errorf("ri_gui zhi %q: %w", pair[1], err)
-		}
-		riGuiSet[[2]int{int(gan), int(zhi)}] = true
+	riDeTable, ok := data["ri_de"]
+	if !ok {
+		return fmt.Errorf("ride_rigui missing ri_de")
 	}
-
+	riGuiTable, ok := data["ri_gui"]
+	if !ok {
+		return fmt.Errorf("ride_rigui missing ri_gui")
+	}
+	riDe, err := parseClassicDayPairs("ri_de", riDeTable, 5)
+	if err != nil {
+		return err
+	}
+	riGui, err := parseClassicDayPairs("ri_gui", riGuiTable, 4)
+	if err != nil {
+		return err
+	}
+	for key := range riDe {
+		if riGui[key] {
+			return fmt.Errorf("ri_de and ri_gui overlap at %v", key)
+		}
+	}
+	riDeSet = riDe
+	riGuiSet = riGui
+	riDeEvidence = riDeTable.ClassicEvidence
+	riGuiEvidence = riGuiTable.ClassicEvidence
 	return nil
 }

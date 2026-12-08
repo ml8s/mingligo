@@ -1,0 +1,13 @@
+{
+  "pairs": [
+    ["庚", "辰"],
+    ["庚", "戌"],
+    ["壬", "辰"],
+    ["戊", "戌"]
+  ],
+  "basis_kind": "classic_core",
+  "basis_source": "《三命通会》",
+  "basis_chapter": "卷六·魁罡第一百零九",
+  "basis_quote": "此格有四日：庚辰、壬辰、戊戌、庚戌。辰为天罡，戌为河魁，乃阴阳绝灭之地，故名。",
+  "review_status": "verified"
+}

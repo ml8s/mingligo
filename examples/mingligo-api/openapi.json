@@ -2781,7 +2781,7 @@
               },
               "kui_gang": {
                 "additionalProperties": false,
-                "description": "魁罡互见。",
+                "description": "魁罡互见及其经典证据。",
                 "properties": {
                   "a_to_b": {
                     "description": "甲方神煞是否见于乙方。",
@@ -2790,11 +2790,41 @@
                   "b_to_a": {
                     "description": "乙方神煞是否见于甲方。",
                     "type": "boolean"
+                  },
+                  "basis": {
+                    "additionalProperties": false,
+                    "description": "经典日柱规则出处。",
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [
                   "a_to_b",
-                  "b_to_a"
+                  "b_to_a",
+                  "basis"
                 ],
                 "type": "object"
               },
@@ -2819,7 +2849,7 @@
               },
               "ri_de": {
                 "additionalProperties": false,
-                "description": "日德互见。",
+                "description": "日德互见及其经典证据。",
                 "properties": {
                   "a_to_b": {
                     "description": "甲方神煞是否见于乙方。",
@@ -2828,17 +2858,47 @@
                   "b_to_a": {
                     "description": "乙方神煞是否见于甲方。",
                     "type": "boolean"
+                  },
+                  "basis": {
+                    "additionalProperties": false,
+                    "description": "经典日柱规则出处。",
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [
                   "a_to_b",
-                  "b_to_a"
+                  "b_to_a",
+                  "basis"
                 ],
                 "type": "object"
               },
               "ri_gui": {
                 "additionalProperties": false,
-                "description": "日贵互见。",
+                "description": "日贵互见及其经典证据。",
                 "properties": {
                   "a_to_b": {
                     "description": "甲方神煞是否见于乙方。",
@@ -2847,11 +2907,41 @@
                   "b_to_a": {
                     "description": "乙方神煞是否见于甲方。",
                     "type": "boolean"
+                  },
+                  "basis": {
+                    "additionalProperties": false,
+                    "description": "经典日柱规则出处。",
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": "object"
                   }
                 },
                 "required": [
                   "a_to_b",
-                  "b_to_a"
+                  "b_to_a",
+                  "basis"
                 ],
                 "type": "object"
               },
@@ -5445,6 +5535,35 @@
                 "additionalProperties": false,
                 "description": "月令结构证据。",
                 "properties": {
+                  "basis": {
+                    "additionalProperties": false,
+                    "description": "格局顺逆用经典证据。",
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": "object"
+                  },
                   "ge_ju": {
                     "type": "string"
                   },
@@ -5811,6 +5930,7 @@
                   "ge_ju",
                   "ge_shen_tou",
                   "usage",
+                  "basis",
                   "ge_ju_shen_source",
                   "structure"
                 ],
@@ -10376,8 +10496,33 @@
                   "type": "string"
                 },
                 "qi_fa": {
-                  "description": "起法依据。",
-                  "type": "string"
+                  "additionalProperties": false,
+                  "description": "小运起法经典依据。",
+                  "properties": {
+                    "basis_chapter": {
+                      "type": "string"
+                    },
+                    "basis_kind": {
+                      "type": "string"
+                    },
+                    "basis_quote": {
+                      "type": "string"
+                    },
+                    "basis_source": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "basis_kind",
+                    "basis_source",
+                    "basis_chapter",
+                    "basis_quote",
+                    "review_status"
+                  ],
+                  "type": "object"
                 },
                 "zhus": {
                   "description": "该学派小运柱列表。",

@@ -86,6 +86,7 @@ func GeJu(
 	return GeJuResult{
 		Pattern:          patternName,
 		Usage:            yongFa,
+		Basis:            geJuEvidence,
 		PatternGod:       ganzhi.GanName(patternGan),
 		PatternGodTenGod: ganzhi.DecodeShiShen(patternShiShen),
 		PatternGodSource: patternSource,
@@ -102,6 +103,7 @@ func jianLuYueRen(bz ganzhi.Bazi, isYueRen bool, relations []NatalRelationFact) 
 	return GeJuResult{
 		Pattern:          patternName,
 		Usage:            "逆用",
+		Basis:            geJuEvidence,
 		PatternGodSource: map[bool]string{true: "month_blade", false: "month_lu"}[isYueRen],
 		Structure:        buildGeJuStructure(bz, nil, dmElem, relations),
 	}

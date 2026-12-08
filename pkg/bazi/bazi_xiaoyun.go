@@ -13,9 +13,9 @@ type XiaoYunZhu struct {
 
 // XiaoYunSet 是一个流派（起法）的整段小运。
 type XiaoYunSet struct {
-	Method string       `json:"method"` // 流派标识
-	Basis  string       `json:"basis"`  // 起法依据
-	Zhus   []XiaoYunZhu `json:"zhus"`
+	Method string          `json:"method"` // 流派标识
+	Basis  ClassicEvidence `json:"basis"`  // 起法依据
+	Zhus   []XiaoYunZhu    `json:"zhus"`
 }
 
 // computeXiaoYun computes minor fortune (小运) by multiple schools, each as its own set
@@ -49,24 +49,22 @@ func computeXiaoYun(bz ganzhi.Bazi, gender ganzhi.Gender, maxAge int) []XiaoYunS
 		return zhus
 	}
 
-	// 流派一：《三命通会》男起丙寅顺行、女起壬申逆行（固定）
-	key := "female"
+	genderKey := "female"
 	if gender == ganzhi.Male {
-		key = "male"
+		genderKey = "male"
 	}
-	rule := xiaoYunRules[key]
-	sanMing := build(
-		ganzhi.SixtyCycleIndex(ganzhi.Gan(rule.StartGan), ganzhi.Zhi(rule.StartZhi)),
-		rule.Direction > 0,
-	)
+	sanMingSchool := xiaoYunRules["san_ming_tong_hui"]
+	sanMingRule := sanMingSchool.Rules[genderKey]
+	sanMing := build(ganzhi.SixtyCycleIndex(ganzhi.Gan(sanMingRule.StartGan), ganzhi.Zhi(sanMingRule.StartZhi)), sanMingRule.Direction > 0)
 
 	// 流派二：《星平会海》由时柱起，阳男阴女顺、阴男阳女逆
 	yearYang := ganzhi.GanYinYang(bz.Nian.Gan) == ganzhi.Yang
 	forward := (gender == ganzhi.Male && yearYang) || (gender == ganzhi.Female && !yearYang)
+	xingPingSchool := xiaoYunRules["xing_ping_hui_hai"]
 	xingPing := build(ganzhi.SixtyCycleIndex(bz.Shi.Gan, bz.Shi.Zhi), forward)
 
 	return []XiaoYunSet{
-		{Method: "san_ming_tong_hui", Basis: "《三命通会》：男起丙寅顺行、女起壬申逆行", Zhus: sanMing},
-		{Method: "xing_ping_hui_hai", Basis: "《星平会海》：由时柱起，阳男阴女顺、阴男阳女逆", Zhus: xingPing},
+		{Method: "san_ming_tong_hui", Basis: sanMingSchool.Basis, Zhus: sanMing},
+		{Method: "xing_ping_hui_hai", Basis: xingPingSchool.Basis, Zhus: xingPing},
 	}
 }

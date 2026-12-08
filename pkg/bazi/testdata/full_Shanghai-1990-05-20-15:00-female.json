@@ -620,6 +620,13 @@
     "ge_ju": "正官格",
     "ge_shen_tou": true,
     "usage": "顺用",
+    "basis": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《子平真诠》",
+      "basis_chapter": "卷二·论用神",
+      "basis_quote": "八字用神，专求月令，以日干配月令地支，而生克不同，格局分焉。财官印食，此用神之善而顺用之者也；杀伤枭刃，此用神之不善而逆用之者也。",
+      "review_status": "verified"
+    },
     "ge_ju_shen": "庚",
     "ge_ju_shen_shi_shen": "正官",
     "ge_ju_shen_source": "mid_qi",

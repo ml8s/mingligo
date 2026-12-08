@@ -167,8 +167,11 @@ func TestXiaoYun_ViewCarriesSchool(t *testing.T) {
 	}
 	for i, set := range sets {
 		view := set.View()
-		if view.LiuPai == "" || view.QiFa == "" {
+		if view.LiuPai == "" || view.QiFa.Quote == "" || view.QiFa.Source == "" {
 			t.Errorf("school[%d] liu_pai/qi_fa empty: %+v", i, view)
+		}
+		if view.QiFa.Kind != "classic_core" || view.QiFa.ReviewStatus != "verified" {
+			t.Errorf("school[%d] qi_fa provenance=%+v", i, view.QiFa)
 		}
 		if len(view.Zhus) != len(set.Zhus) {
 			t.Errorf("school[%d] zhus = %d, want %d", i, len(view.Zhus), len(set.Zhus))

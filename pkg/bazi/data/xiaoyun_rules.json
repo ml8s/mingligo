@@ -1,13 +1,24 @@
 {
-  "basis": "小运起法多流派：①《三命通会》男起丙寅顺行、女起壬申逆行（固定）；②《星平会海》由时柱起，阳男阴女顺、阴男阳女逆",
-  "start": {
-    "male": "丙寅",
-    "female": "壬申",
-    "note": "engine 已按《星平会海》由时柱起（此字段仅供 schema 兼容）"
+  "san_ming_tong_hui": {
+    "rules": {
+      "male": {"start": "丙寅", "direction": "forward"},
+      "female": {"start": "壬申", "direction": "backward"}
+    },
+    "basis_kind": "classic_core",
+    "basis_source": "《三命通会》",
+    "basis_chapter": "卷二·论小运",
+    "basis_quote": "夫大运司十年之休咎，小运掌一岁之灾祥，是小运者补大运之不足而立名也。古人以男起丙寅顺行，女起壬申逆行，一定而不可易也。",
+    "review_status": "verified"
   },
-  "direction": {
-    "male": "forward",
-    "female": "backward",
-    "note": "engine 已按阳男阴女顺、阴男阳女逆（年干阴阳）"
+  "xing_ping_hui_hai": {
+    "rules": {
+      "male": {"start": "时柱", "direction": "yang_year_forward"},
+      "female": {"start": "时柱", "direction": "yang_year_backward"}
+    },
+    "basis_kind": "classic_core",
+    "basis_source": "《星平会海》",
+    "basis_chapter": "卷六·起八字例·时起小运",
+    "basis_quote": "时起小运小运一诀本由时，阳男阴女顺相宜。阴男阳女随逆转，一位一岁不差移。",
+    "review_status": "verified"
   }
 }

@@ -279,6 +279,7 @@ type GeJuResultView struct {
 	Pattern          GeJuKind          `json:"ge_ju"`
 	GeShenTou        bool              `json:"ge_shen_tou"`
 	Usage            string            `json:"usage"`
+	Basis            ClassicEvidence   `json:"basis" jsonschema:"格局顺逆用经典证据。"`
 	PatternGod       string            `json:"ge_ju_shen,omitempty"`
 	PatternGodTenGod string            `json:"ge_ju_shen_shi_shen,omitempty"`
 	PatternGodSource string            `json:"ge_ju_shen_source"`
@@ -303,6 +304,7 @@ func elementStructureView(e ElementStructure) ElementStructureView {
 func geJuResultView(g GeJuResult) GeJuResultView {
 	return GeJuResultView{
 		Pattern: g.Pattern, GeShenTou: g.GeShenTou, Usage: g.Usage,
+		Basis:      g.Basis,
 		PatternGod: g.PatternGod, PatternGodTenGod: g.PatternGodTenGod,
 		PatternGodSource: displayFromBazi(patternSourceDisplay, g.PatternGodSource),
 		Structure: GeJuStructureView{

@@ -123,6 +123,27 @@ transparency. Phrases such as 透比劫 and 干见比肩 therefore require
 is visible. The implementation ledger and deferred solar-term conditions are
 tracked in `docs/domain/bazi-tiaohou-conditions.md`.
 
+### 格局 and 小运 provenance
+
+`geju_rules.json` no longer accepts a prose-only top-level note. The loader
+requires a verified `classic_projection` citation from 《子平真诠·论用神》 for
+the eight ordinary month-command patterns and exposes the selected citation as
+`ge_ju.basis`. 建禄/月刃 uses the same citation while remaining a separate
+month-lu/month-blade structure.
+
+`xiaoyun_rules.json` is split by school rather than mixing two methods in one
+start field. 《三命通会·论小运》 and 《星平会海·时起小运》 each carry their own
+verified book, chapter, and quote; each series item exposes that citation in
+`qi_fa`.
+
+### Classical day-pillar provenance
+
+日德, 日贵, and 魁罡 are no longer hard-coded boolean lists. Their pair tables
+are embedded data with `classic_core` citations from 《三命通会》卷六. Loaders
+check the source, chapter, quoted text, exact pair count, validity, uniqueness,
+and (for 日德/日贵) non-overlap. The bond view attaches the citation to each
+matching fact.
+
 ## Policies
 
 ### Year, month, day, and hour boundaries

@@ -125,7 +125,7 @@ type LiuShiChenView struct {
 // XiaoYunItemView is one 小运 set for a virtual age range.
 type XiaoYunItemView struct {
 	LiuPai string                    `json:"liu_pai" jsonschema:"小运流派。"`
-	QiFa   string                    `json:"qi_fa" jsonschema:"起法依据。"`
+	QiFa   ClassicEvidence           `json:"qi_fa" jsonschema:"小运起法经典依据。"`
 	Zhus   []XiaoYunItemZhusItemView `json:"zhus" jsonschema:"该学派小运柱列表。"`
 }
 

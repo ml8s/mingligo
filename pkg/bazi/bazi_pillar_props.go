@@ -46,14 +46,9 @@ func selfHeName(p ganzhi.Zhu) string {
 
 func isGanHePair(a, b ganzhi.Gan) bool { return ganzhi.IsGanHe(a, b) }
 
-// isKuiGang checks if the pillar is a 魁罡 day pillar.
-// 魁罡: 庚辰, 庚戌, 壬辰, 戊戌.
 func isKuiGang(p ganzhi.Zhu) bool {
-	s, b := int(p.Gan), int(p.Zhi)
-	return (s == 7 && b == 5) || // 庚辰
-		(s == 7 && b == 11) || // 庚戌
-		(s == 9 && b == 5) || // 壬辰
-		(s == 5 && b == 11) // 戊戌
+	_, ok := kuiGangSet[[2]int{int(p.Gan), int(p.Zhi)}]
+	return ok
 }
 
 // sanQiType checks if the four-pillar gan sequence contains a 三奇贵人 pattern.

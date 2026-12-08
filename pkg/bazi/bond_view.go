@@ -185,20 +185,26 @@ type SpouseStarCandidateView struct {
 
 // ShenshaCrossView records mutual 神煞 facts between the two charts.
 type ShenshaCrossView struct {
-	TianYi   MutualFactView `json:"tian_yi" jsonschema:"天乙贵人互见。"`
-	Lu       MutualFactView `json:"lu" jsonschema:"禄神互见。"`
-	TaoHua   MutualFactView `json:"tao_hua" jsonschema:"桃花互见。"`
-	YiMa     MutualFactView `json:"yi_ma" jsonschema:"驿马互见。"`
-	KongWang MutualFactView `json:"kong_wang" jsonschema:"空亡。"`
-	KuiGang  MutualFactView `json:"kui_gang" jsonschema:"魁罡互见。"`
-	RiDe     MutualFactView `json:"ri_de" jsonschema:"日德互见。"`
-	RiGui    MutualFactView `json:"ri_gui" jsonschema:"日贵互见。"`
+	TianYi   MutualFactView           `json:"tian_yi" jsonschema:"天乙贵人互见。"`
+	Lu       MutualFactView           `json:"lu" jsonschema:"禄神互见。"`
+	TaoHua   MutualFactView           `json:"tao_hua" jsonschema:"桃花互见。"`
+	YiMa     MutualFactView           `json:"yi_ma" jsonschema:"驿马互见。"`
+	KongWang MutualFactView           `json:"kong_wang" jsonschema:"空亡。"`
+	KuiGang  ClassicDayPillarFactView `json:"kui_gang" jsonschema:"魁罡互见及其经典证据。"`
+	RiDe     ClassicDayPillarFactView `json:"ri_de" jsonschema:"日德互见及其经典证据。"`
+	RiGui    ClassicDayPillarFactView `json:"ri_gui" jsonschema:"日贵互见及其经典证据。"`
 }
 
 // MutualFactView reports whether a 神煞 appears on the other side.
 type MutualFactView struct {
 	AToB bool `json:"a_to_b" jsonschema:"甲方神煞是否见于乙方。"`
 	BToA bool `json:"b_to_a" jsonschema:"乙方神煞是否见于甲方。"`
+}
+
+// ClassicDayPillarFactView is a named day-pillar fact with its citation.
+type ClassicDayPillarFactView struct {
+	MutualFactView
+	Basis ClassicEvidence `json:"basis" jsonschema:"经典日柱规则出处。"`
 }
 
 // View produces the domain-aggregated output from the computed bond. The Bond
@@ -221,5 +227,8 @@ func (b Bond) View() BondView {
 			}
 		}
 	}
+	view.ShenshaCross.RiDe.Basis = riDeEvidence
+	view.ShenshaCross.RiGui.Basis = riGuiEvidence
+	view.ShenshaCross.KuiGang.Basis = kuiGangEvidence
 	return view
 }
