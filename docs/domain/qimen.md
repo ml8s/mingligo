@@ -109,6 +109,7 @@ Qimen has one of the strongest external-fixture matrices in the repository:
 - 茅山 vectors from `deminzhang/qimen-go`;
 - 金函玉镜 vectors from `kentang2017/kinqimen`;
 - quarter vectors and twelve-minute quarter vectors with recorded provenance;
-- curated classical pattern vectors.
+- audited classical pattern vectors with `basis_kind=classic` and the one
+  explicitly disclosed `engine_model` vector.
 
 See [`../VALIDATION.md`](../VALIDATION.md#qimen) for exact counts and licenses.

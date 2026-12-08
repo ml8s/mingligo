@@ -161,6 +161,7 @@ type patternRule struct {
 	Name             string
 	Description      string
 	YiJu             string
+	BasisKind        string
 	Auspicious       bool
 	RequiresDutyDoor bool
 	DutyStarPosition DutyStarPosition

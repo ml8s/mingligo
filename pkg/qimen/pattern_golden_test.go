@@ -33,6 +33,7 @@ type patternGoldenVector struct {
 	ExpectedPattern string               `json:"expected_pattern"`
 	ExpectedPalaces []string             `json:"expected_palaces"`
 	SourceBasis     string               `json:"source_basis"`
+	BasisKind       string               `json:"basis_kind"`
 	Board           patternGoldenPanSpec `json:"pan"`
 }
 
@@ -56,8 +57,10 @@ func TestPatternGoldenVectors(t *testing.T) {
 	vectorCounts := map[string]int{}
 	sanQiDeShiPairs := map[string]bool{}
 	bases := map[string]string{}
+	basisKinds := map[string]string{}
 	for _, rule := range patternRules {
 		bases[rule.Name] = rule.YiJu
+		basisKinds[rule.Name] = rule.BasisKind
 	}
 	for _, vector := range fixture.Vectors {
 		if seen[vector.ID] || len(vector.ExpectedPalaces) == 0 {
@@ -65,6 +68,9 @@ func TestPatternGoldenVectors(t *testing.T) {
 		}
 		if bases[vector.ExpectedPattern] != vector.SourceBasis {
 			t.Fatalf("%s basis = %q, want pattern-table basis %q", vector.ID, vector.SourceBasis, bases[vector.ExpectedPattern])
+		}
+		if basisKinds[vector.ExpectedPattern] != vector.BasisKind {
+			t.Fatalf("%s basis_kind = %q, want pattern-table basis_kind %q", vector.ID, vector.BasisKind, basisKinds[vector.ExpectedPattern])
 		}
 		seen[vector.ID] = true
 		covered[vector.ExpectedPattern] = true

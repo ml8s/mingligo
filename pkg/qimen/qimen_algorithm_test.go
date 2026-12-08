@@ -53,6 +53,18 @@ func TestPatternTableContract(t *testing.T) {
 		if rule.Description == "" || rule.YiJu == "" {
 			t.Errorf("%s lacks description or basis", rule.Name)
 		}
+		switch rule.BasisKind {
+		case "classic":
+			if !strings.Contains(rule.YiJu, "《") || !strings.Contains(rule.YiJu, "》") {
+				t.Errorf("%s classic basis lacks book/chapter: %s", rule.Name, rule.YiJu)
+			}
+		case "engine_model":
+			if !strings.Contains(rule.YiJu, "MingliGo engine_model") {
+				t.Errorf("%s engine_model basis is unlabeled: %s", rule.Name, rule.YiJu)
+			}
+		default:
+			t.Errorf("%s has invalid basis_kind %q", rule.Name, rule.BasisKind)
+		}
 		if rule.DutyStarPosition == dspNone {
 			if len(rule.Conditions) == 0 {
 				t.Errorf("%s lacks symbol conditions", rule.Name)
@@ -77,7 +89,7 @@ func TestPatternTableLoaderRejectsMalformedRules(t *testing.T) {
 		{
 			name: "duty star position cannot carry ignored conditions",
 			raw: `[
-				{"name":"bad","description":"x","basis":"x","auspicious":false,
+				{"name":"bad","description":"x","basis":"MingliGo engine_model","basis_kind":"engine_model","auspicious":false,
 				 "duty_star_position":"home",
 				 "conditions":[{"heaven_gan":["乙"],"palaces":["坎"]}]}
 			]`,
@@ -86,14 +98,30 @@ func TestPatternTableLoaderRejectsMalformedRules(t *testing.T) {
 		{
 			name: "standard rule requires conditions",
 			raw: `[
-				{"name":"bad","description":"x","basis":"x","auspicious":false}
+				{"name":"bad","description":"x","basis":"MingliGo engine_model","basis_kind":"engine_model","auspicious":false}
 			]`,
 			want: "requires conditions",
 		},
 		{
+			name: "classic rule requires book and chapter",
+			raw: `[
+				{"name":"bad","description":"x","basis":"local note","basis_kind":"classic",
+				 "auspicious":false,"conditions":[{"heaven_gan":["乙"]}]}
+			]`,
+			want: "classic basis lacks book/chapter",
+		},
+		{
+			name: "pending evidence is rejected",
+			raw: `[
+				{"name":"bad","description":"x","basis":"pending","basis_kind":"pending_evidence",
+				 "auspicious":false,"conditions":[{"heaven_gan":["乙"]}]}
+			]`,
+			want: "invalid basis_kind",
+		},
+		{
 			name: "empty condition is rejected",
 			raw: `[
-				{"name":"bad","description":"x","basis":"x","auspicious":false,
+				{"name":"bad","description":"x","basis":"MingliGo engine_model","basis_kind":"engine_model","auspicious":false,
 				 "conditions":[{}]}
 			]`,
 			want: "empty condition",
@@ -101,7 +129,7 @@ func TestPatternTableLoaderRejectsMalformedRules(t *testing.T) {
 		{
 			name: "duplicate condition values are rejected",
 			raw: `[
-				{"name":"bad","description":"x","basis":"x","auspicious":false,
+				{"name":"bad","description":"x","basis":"MingliGo engine_model","basis_kind":"engine_model","auspicious":false,
 				 "conditions":[{"heaven_gan":["乙","乙"]}]}
 			]`,
 			want: "duplicate heaven_gan",
@@ -109,7 +137,7 @@ func TestPatternTableLoaderRejectsMalformedRules(t *testing.T) {
 		{
 			name: "center palace is rejected",
 			raw: `[
-				{"name":"bad","description":"x","basis":"x","auspicious":false,
+				{"name":"bad","description":"x","basis":"MingliGo engine_model","basis_kind":"engine_model","auspicious":false,
 				 "conditions":[{"heaven_gan":["乙"],"palaces":["中"]}]}
 			]`,
 			want: "center palace",

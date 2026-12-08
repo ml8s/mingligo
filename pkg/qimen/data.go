@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"slices"
+	"strings"
 	"sync"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -1571,6 +1572,7 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 		Name             string `json:"name"`
 		Description      string `json:"description"`
 		YiJu             string `json:"basis"`
+		BasisKind        string `json:"basis_kind"`
 		Auspicious       bool   `json:"auspicious"`
 		GanInteraction   string `json:"gan_interaction"`
 		RequiresDutyDoor bool   `json:"requires_duty_door"`
@@ -1607,8 +1609,21 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 		if rule.DutyStarPosition == "" && rule.GanInteraction == "" && len(rule.Conditions) == 0 {
 			return nil, fmt.Errorf("load patterns: %q requires conditions", rule.Name)
 		}
+		switch rule.BasisKind {
+		case "classic":
+			if !strings.Contains(rule.YiJu, "《") || !strings.Contains(rule.YiJu, "》") {
+				return nil, fmt.Errorf("load patterns: %q classic basis lacks book/chapter", rule.Name)
+			}
+		case "engine_model":
+			if !strings.Contains(rule.YiJu, "MingliGo engine_model") {
+				return nil, fmt.Errorf("load patterns: %q engine_model basis is unlabeled", rule.Name)
+			}
+		default:
+			return nil, fmt.Errorf("load patterns: %q has invalid basis_kind %q", rule.Name, rule.BasisKind)
+		}
 		loadedRule := patternRule{
 			Kind: rule.Kind, Name: rule.Name, Description: rule.Description, YiJu: rule.YiJu,
+			BasisKind:  rule.BasisKind,
 			Auspicious: rule.Auspicious, RequiresDutyDoor: rule.RequiresDutyDoor,
 			DutyStarPosition: dsp,
 		}
