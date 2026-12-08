@@ -1,7 +1,7 @@
 {
   "source": {
-    "name": "qimen classical pattern definitions",
-    "scope": "curated_definition_vectors"
+    "name": "audited qimen pattern definitions",
+    "scope": "audited_definition_vectors"
   },
   "vectors": [
     {
@@ -92,7 +92,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -110,7 +110,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "san-qi-de-shi-yi-xin",
@@ -118,7 +119,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -136,7 +137,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "san-qi-de-shi-bing-wu",
@@ -144,7 +146,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -162,7 +164,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "san-qi-de-shi-bing-geng",
@@ -170,7 +173,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -188,7 +191,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "san-qi-de-shi-ding-ren",
@@ -196,7 +200,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -214,7 +218,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "san-qi-de-shi-ding-gui",
@@ -222,7 +227,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -240,7 +245,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "yu-nu-shou-men",
@@ -248,7 +254,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "门盘值使加临地盘丁奇",
+      "source_basis": "MingliGo engine_model：通行解释“值使门所落宫遇地盘丁奇”（非《奇门遁甲秘笈大全》原文定义）；该书卷十五作“甲己时在丙，乙庚时在辛，丙辛时在乙，丁壬时在己，戊癸时在壬。一云：兑宫有丁辛者吉”。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -267,7 +273,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "engine_model"
     },
     {
       "id": "fu-yin",
@@ -275,7 +282,7 @@
       "expected_palaces": [
         "坎"
       ],
-      "source_basis": "值符星还本宫",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“伏吟格”本星伏本宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天蓬",
@@ -293,7 +300,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "fan-yin",
@@ -301,7 +309,7 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "值符星临本宫对冲之宫",
+      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“反吟格”星临对宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天蓬",
@@ -319,7 +327,8 @@
           }
         ],
         "school": "zhuanpan"
-      }
+      },
+      "basis_kind": "classic"
     },
     {
       "id": "qing-long-fan-shou",

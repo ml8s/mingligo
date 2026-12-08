@@ -47,8 +47,8 @@ type patternGoldenFixture struct {
 func TestPatternGoldenVectors(t *testing.T) {
 	var fixture patternGoldenFixture
 	loadGoldenFixture(t, "pattern_golden.json", &fixture)
-	if fixture.Source.Name != "qimen classical pattern definitions" ||
-		fixture.Source.Scope != "curated_definition_vectors" || len(fixture.Vectors) != 25 {
+	if fixture.Source.Name != "audited qimen pattern definitions" ||
+		fixture.Source.Scope != "audited_definition_vectors" || len(fixture.Vectors) != 25 {
 		t.Fatalf("pattern golden fixture = %+v/%d vectors", fixture.Source, len(fixture.Vectors))
 	}
 	seen := map[string]bool{}

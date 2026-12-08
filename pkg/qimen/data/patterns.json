@@ -16,7 +16,8 @@
           "生门"
         ]
       }
-    ]
+    ],
+    "basis_kind": "classic"
   },
   {
     "name": "地遁",
@@ -35,7 +36,8 @@
           "开门"
         ]
       }
-    ]
+    ],
+    "basis_kind": "classic"
   },
   {
     "name": "人遁",
@@ -54,12 +56,13 @@
           "太阴"
         ]
       }
-    ]
+    ],
+    "basis_kind": "classic"
   },
   {
     "name": "三奇得使",
-    "description": "天盘奇仪同宫相得，得用神之使，变被动为主动",
-    "basis": "三奇得使：乙加甲戌己/甲午辛，丙加甲子戊/甲申庚，丁加甲辰壬/甲寅癸",
+    "description": "乙/丙/丁奇分别加对应甲使仪；属原文吉格，具体吉效应须结合用神另断",
+    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
     "auspicious": true,
     "conditions": [
       {
@@ -89,12 +92,13 @@
           "癸"
         ]
       }
-    ]
+    ],
+    "basis_kind": "classic"
   },
   {
     "name": "玉女守门",
-    "description": "值使门临地盘丁奇，宜宴会喜乐、阴私和合之事",
-    "basis": "门盘值使加临地盘丁奇",
+    "description": "engine_model：值使门临地盘丁奇；不附加经典宜事断语",
+    "basis": "MingliGo engine_model：通行解释“值使门所落宫遇地盘丁奇”（非《奇门遁甲秘笈大全》原文定义）；该书卷十五作“甲己时在丙，乙庚时在辛，丙辛时在乙，丁壬时在己，戊癸时在壬。一云：兑宫有丁辛者吉”。",
     "auspicious": true,
     "requires_duty_door": true,
     "conditions": [
@@ -103,45 +107,52 @@
           "丁"
         ]
       }
-    ]
+    ],
+    "basis_kind": "engine_model"
   },
   {
     "name": "伏吟",
-    "description": "值符星归本宫，凡事闭塞，静守为吉",
-    "basis": "值符星还本宫",
+    "description": "本星伏本宫，原文定义为伏吟格；吉凶须结合用神另断",
+    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“伏吟格”本星伏本宫。",
     "auspicious": false,
-    "duty_star_position": "home"
+    "duty_star_position": "home",
+    "basis_kind": "classic"
   },
   {
     "name": "反吟",
-    "description": "值符星临对宫，凡事反复，动中求变",
-    "basis": "值符星临本宫对冲之宫",
+    "description": "本星临对宫，原文定义为反吟格；吉凶须结合用神另断",
+    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“反吟格”星临对宫。",
     "auspicious": false,
-    "duty_star_position": "opposite"
+    "duty_star_position": "opposite",
+    "basis_kind": "classic"
   },
   {
     "name": "青龙返首",
     "description": "天盘戊加地盘丙，谋为动作大吉；逢迫墓击刑则吉事成凶",
     "basis": "《奇门遁甲秘笈大全·卷二·十干克应诀》：戊加丙为「青龙返首」，动作大吉，若逢迫、墓、击、刑，吉事成凶",
-    "gan_interaction": "青龙返首"
+    "gan_interaction": "青龙返首",
+    "basis_kind": "pending_evidence"
   },
   {
     "name": "飞鸟跌穴",
     "description": "天盘丙加地盘戊，谋为百事洞澈",
     "basis": "《奇门遁甲秘笈大全·卷二·十干克应诀》：丙加戊名「飞鸟跌穴」，谋为百事洞澈",
-    "gan_interaction": "飞鸟跌穴"
+    "gan_interaction": "飞鸟跌穴",
+    "basis_kind": "pending_evidence"
   },
   {
     "name": "荧入太白",
     "description": "天盘丙加地盘庚，荧入白兮贼欲隔；门户防耗失，须合局与用神另断",
     "basis": "《奇门遁甲统宗·奇门秘诀总赋》：六丙加庚荧入白；荧入白兮贼欲隔",
-    "gan_interaction": "荧入太白"
+    "gan_interaction": "荧入太白",
+    "basis_kind": "pending_evidence"
   },
   {
     "name": "太白入荧",
     "description": "天盘庚加地盘丙，白入荧兮贼即来；客主吉凶须合局与用神另断",
     "basis": "《奇门遁甲统宗·奇门秘诀总赋》：六庚加丙白入荧；白入荧兮贼即来",
-    "gan_interaction": "太白入荧"
+    "gan_interaction": "太白入荧",
+    "basis_kind": "pending_evidence"
   },
   {
     "name": "三奇入墓",
@@ -174,7 +185,8 @@
         ]
       }
     ],
-    "kind": "san_qi_ru_mu"
+    "kind": "san_qi_ru_mu",
+    "basis_kind": "pending_evidence"
   },
   {
     "name": "六仪击刑",
@@ -231,6 +243,7 @@
         ]
       }
     ],
-    "kind": "liu_yi_ji_xing"
+    "kind": "liu_yi_ji_xing",
+    "basis_kind": "pending_evidence"
   }
 ]
