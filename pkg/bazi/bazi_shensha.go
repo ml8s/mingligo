@@ -397,14 +397,14 @@ func addTongZi(bz ganzhi.Bazi, seasonIdx int) [4][]ShenShaProjection {
 	}
 	if checkBranches(tongZiSeason[seasonIdx]) {
 		out[2] = append(out[2], ShenShaProjection{
-			Name: "童子煞", Category: ShenShaCategoryZhongXing, Description: "传统取象主幼年多病、姻缘迟滞",
+			Name: "童子煞", Category: ShenShaCategoryZhongXing, Description: "民间神煞取象：幼年多病、姻缘迟滞候选",
 		})
 		return out
 	}
 	yearElement := ganzhi.NayinWuxingOf(zhus[0].Gan, zhus[0].Zhi)
 	if checkBranches(tongZiNayin[yearElement]) {
 		out[2] = append(out[2], ShenShaProjection{
-			Name: "童子煞", Category: ShenShaCategoryZhongXing, Description: "传统取象主幼年多病、姻缘迟滞",
+			Name: "童子煞", Category: ShenShaCategoryZhongXing, Description: "民间神煞取象：幼年多病、姻缘迟滞候选",
 		})
 	}
 	return out

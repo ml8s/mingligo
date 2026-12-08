@@ -54,6 +54,9 @@ standardization passes complete.
   validate supported time range and longitude like every other domain entry.
 - Reference HTTP adapter contract tests run at handler level and no longer
   require a listening socket.
+- 童子煞 output text now identifies the rule as a folk shensha projection and
+  keeps the conclusion as a candidate, instead of using the ambiguous phrase
+  “传统取象”.
 - Docker builds default to upstream proxies/mirrors; regional acceleration
   stays opt-in via `GOPROXY` / `APK_MIRROR` build args.
 - golangci-lint now also runs `revive` (with an explicit rule enumeration) and
