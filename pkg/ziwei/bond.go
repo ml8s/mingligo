@@ -122,8 +122,8 @@ func (c Chart) BondSideFacts() BondSideFacts {
 		}
 		facts.Palaces[i] = BondPalace{
 			Label:      g.Name,
-			Zhi:        ganzhiDecodeZhi(g.Zhi),
-			Gan:        ganzhiDecodeGan(g.Gan),
+			Zhi:        ganzhi.DecodeZhi(g.Zhi),
+			Gan:        ganzhi.DecodeGan(g.Gan),
 			Stars:      stars,
 			MajorState: string(g.MajorStarState),
 			IsBody:     g.IsBodyPalace,
@@ -225,45 +225,12 @@ func crossSiHuaDirection(from string, nianGan Gan, target BondSideFacts) []BondC
 }
 
 func pairStatus(palace GongIndex, aPalace, bPalace *BondPalace) string {
-	switch palace {
-	case gongMing:
-		return mingStatus(aPalace, bPalace)
-	case gongFuQi:
-		return spouseStatus(aPalace, bPalace)
-	case gongZiNv:
-		return childStatus(aPalace, bPalace)
-	case gongCaiBo:
-		return wealthStatus(aPalace, bPalace)
-	case gongFuDe:
-		return fortuneStatus(aPalace, bPalace)
-	case gongGuanLu:
-		return careerStatus(aPalace, bPalace)
+	// 判读文案的宫名标签：gongLabels 除命宫外均不带「宫」字。
+	label := gongLabels[palace]
+	if palace != gongMing {
+		label += "宫"
 	}
-	return ""
-}
-
-func mingStatus(a, b *BondPalace) string {
-	return starPresence(a, b, "命宫")
-}
-
-func spouseStatus(a, b *BondPalace) string {
-	return starPresence(a, b, "夫妻宫")
-}
-
-func childStatus(a, b *BondPalace) string {
-	return starPresence(a, b, "子女宫")
-}
-
-func wealthStatus(a, b *BondPalace) string {
-	return starPresence(a, b, "财帛宫")
-}
-
-func fortuneStatus(a, b *BondPalace) string {
-	return starPresence(a, b, "福德宫")
-}
-
-func careerStatus(a, b *BondPalace) string {
-	return starPresence(a, b, "官禄宫")
+	return starPresence(aPalace, bPalace, label)
 }
 
 func starPresence(a, b *BondPalace, label string) string {
@@ -280,20 +247,6 @@ func starPresence(a, b *BondPalace, label string) string {
 		return "双方" + label + "皆有主星"
 	}
 }
-
-// gongCaiBo, gongFuDe, gongGuanLu are aliases for the three additional
-// palaces used by bond. They map to the gongLabels indices.
-const (
-	gongCaiBo  GongIndex = 4  // 财帛
-	gongFuDe   GongIndex = 10 // 福德
-	gongGuanLu GongIndex = 8  // 官禄
-)
-
-// ganzhiDecodeZhi decodes a Zhi to its display text.
-func ganzhiDecodeZhi(z Zhi) string { return ganzhi.DecodeZhi(z) }
-
-// ganzhiDecodeGan decodes a Gan to its display text.
-func ganzhiDecodeGan(g Gan) string { return ganzhi.DecodeGan(g) }
 
 // ganzhiZhiIndex returns the 0-based index of a zhi display string.
 func ganzhiZhiIndex(s string) int {
