@@ -98,7 +98,7 @@ func computeTimingCandidates(p Chart, typ YongShen) []TimingCandidate {
 				"hidden-release",
 				"冲飞出伏",
 				fs.Position,
-				chongZhi(flying.Zhi),
+				ganzhi.ChongZhi(flying.Zhi),
 				[]string{"yong_shen.is_hidden=true", fmt.Sprintf("flying.position=%d", flying.Position)},
 			)
 		}
@@ -145,7 +145,7 @@ func computeTimingCandidates(p Chart, typ YongShen) []TimingCandidate {
 			"void-clash",
 			"冲空",
 			yongPos,
-			chongZhi(yao.Zhi),
+			ganzhi.ChongZhi(yao.Zhi),
 			[]string{"yong_shen.xun_kong=true"},
 		)
 	}
@@ -174,7 +174,7 @@ func computeTimingCandidates(p Chart, typ YongShen) []TimingCandidate {
 			"month-break-exit",
 			"出月令",
 			yongPos,
-			chongZhi(p.YueZhi),
+			ganzhi.ChongZhi(p.YueZhi),
 			[]string{"yong_shen.yue_po=true", "month_branch=" + ganzhi.ZhiName(p.YueZhi)},
 		)
 	}
@@ -185,7 +185,7 @@ func computeTimingCandidates(p Chart, typ YongShen) []TimingCandidate {
 			"static-clash",
 			"静爻逢冲",
 			yongPos,
-			chongZhi(yao.Zhi),
+			ganzhi.ChongZhi(yao.Zhi),
 			[]string{"yong_shen.position=" + fmt.Sprint(yongPos), "line.dong_self=false"},
 		)
 	}

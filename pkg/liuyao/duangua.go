@@ -59,7 +59,3 @@ func (r DayRelation) String() string {
 	}
 	return strings.Join(parts, "兼")
 }
-
-func chongZhi(z ganzhi.Zhi) ganzhi.Zhi {
-	return ganzhi.ChongZhi(z)
-}

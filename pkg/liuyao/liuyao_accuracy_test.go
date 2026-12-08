@@ -86,9 +86,9 @@ func TestChongZhi(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(ganzhi.ZhiName(tt.z)+"冲"+ganzhi.ZhiName(tt.want), func(t *testing.T) {
-			got := chongZhi(tt.z)
+			got := ganzhi.ChongZhi(tt.z)
 			if got != tt.want {
-				t.Errorf("chongZhi(%s) = %s, want %s",
+				t.Errorf("ganzhi.ChongZhi(%s) = %s, want %s",
 					ganzhi.ZhiName(tt.z), ganzhi.ZhiName(got), ganzhi.ZhiName(tt.want))
 			}
 		})
