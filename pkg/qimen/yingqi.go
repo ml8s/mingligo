@@ -142,7 +142,6 @@ func date(value time.Time) time.Time {
 	return time.Date(year, month, day, 0, 0, 0, 0, value.Location())
 }
 
-
 func baseYingQiFocuses(chart Chart) map[GongIndex][]RelatedSymbol {
 	result := map[GongIndex][]RelatedSymbol{}
 	addFocus(result, chart.DayStemPalace.Palace, RelatedSymbol{Symbol: "日干", Role: "pillar"})
