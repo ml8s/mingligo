@@ -91,7 +91,7 @@ func yingQiDates(ruleType YingQiRuleType, target ganzhi.Zhi, window yingQiWindow
 		match := &matches[index]
 		wanted := target
 		if match.Match == yingQiMatchOpposite {
-			wanted = oppositeZhi(target)
+			wanted = ganzhi.ChongZhi(target)
 		}
 		offset := (int(wanted) - int(window.AnchorBranch) + 12) % 12
 		if match.Match == yingQiMatchSame {
@@ -113,7 +113,7 @@ func yingQiDates(ruleType YingQiRuleType, target ganzhi.Zhi, window yingQiWindow
 	for offset := start; offset < window.Horizon; offset += step {
 		match, wanted := sameMatch, target
 		if oppositeMatch != nil && (sameMatch == nil || (offset-sameOffset+12)%12 != 0) {
-			match, wanted = oppositeMatch, oppositeZhi(target)
+			match, wanted = oppositeMatch, ganzhi.ChongZhi(target)
 		}
 		date := window.Anchor.AddDate(0, 0, offset)
 		result = append(result, YingQiDate{
@@ -142,9 +142,6 @@ func date(value time.Time) time.Time {
 	return time.Date(year, month, day, 0, 0, 0, 0, value.Location())
 }
 
-func oppositeZhi(value ganzhi.Zhi) ganzhi.Zhi {
-	return ganzhi.Zhi((int(value)+5)%12 + 1)
-}
 
 func baseYingQiFocuses(chart Chart) map[GongIndex][]RelatedSymbol {
 	result := map[GongIndex][]RelatedSymbol{}
