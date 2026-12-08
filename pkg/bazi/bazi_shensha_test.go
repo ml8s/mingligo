@@ -1,6 +1,8 @@
 package bazi
 
 import (
+	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
@@ -1172,4 +1174,49 @@ func TestFeiRenMatchesYangBladeClashRule(t *testing.T) {
 			t.Errorf("%s: 飞刃 %s 与阳刃 %s 不构成对冲", ganzhi.GanName(gan), ganzhi.ZhiName(feiRenLookup[gan]), ganzhi.ZhiName(blade[gan]))
 		}
 	}
+}
+
+// 神煞证据口径回归锁：非经典神煞必须显式披露来源与流派边界，禁止在
+// counsel 中被包装成《三命通会》/《渊海子平》正篇断语。
+func TestShenShaEvidenceMetadata(t *testing.T) {
+	var meta struct {
+		HongLuanTianXiSource string `json:"hong_luan_tian_xi_source"`
+		HongLuanTianXiSchool string `json:"hong_luan_tian_xi_school"`
+		TongZiSource         string `json:"tong_zi_source"`
+		TongZiSchool         string `json:"tong_zi_school"`
+		XueRenSource         string `json:"xue_ren_source"`
+	}
+	if err := json.Unmarshal(shenshaJSON, &meta); err != nil {
+		t.Fatalf("unmarshal shensha metadata: %v", err)
+	}
+	want := map[string]struct{ must, forbidden string }{
+		"hong_luan_tian_xi_source": {must: "《果老星宗·神煞总论》", forbidden: "《三命通会》"},
+		"hong_luan_tian_xi_school": {must: "星命驾后神煞", forbidden: ""},
+		"tong_zi_source":           {must: "民间通书", forbidden: "经典原文"},
+		"tong_zi_school":           {must: "民间神煞", forbidden: ""},
+		"xue_ren_source":           {must: "民间神煞", forbidden: ""},
+	}
+	for key, rule := range want {
+		got := map[string]string{
+			"hong_luan_tian_xi_source": meta.HongLuanTianXiSource,
+			"hong_luan_tian_xi_school": meta.HongLuanTianXiSchool,
+			"tong_zi_source":           meta.TongZiSource,
+			"tong_zi_school":           meta.TongZiSchool,
+			"xue_ren_source":           meta.XueRenSource,
+		}[key]
+		if got == "" {
+			t.Errorf("shensha metadata %s is missing", key)
+			continue
+		}
+		if !containsAll(got, rule.must) {
+			t.Errorf("shensha metadata %s = %q, want to disclose %q", key, got, rule.must)
+		}
+		if rule.forbidden != "" && containsAll(got, rule.forbidden) {
+			t.Errorf("shensha metadata %s = %q, must not claim %q", key, got, rule.forbidden)
+		}
+	}
+}
+
+func containsAll(s, substr string) bool {
+	return strings.Contains(s, substr)
 }
