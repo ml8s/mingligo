@@ -246,3 +246,62 @@ func TestAuditedBatchTwoShenShaEvidence(t *testing.T) {
 	feiBz := ganzhi.Bazi{Ri: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiYou}}
 	assertEvidence(t, firstHit(addFeiRen(feiBz, ganzhi.GanJia)), "bazi.shensha.natal.stem.fei_ren.yang")
 }
+
+func TestAuditedBatchThreeShenShaEvidence(t *testing.T) {
+	assertEvidence := func(t *testing.T, hits [4][]ShenShaProjection, ruleID string) {
+		t.Helper()
+		var hit *ShenShaProjection
+		for _, pillar := range hits {
+			for i := range pillar {
+				if pillar[i].RuleID != nil && *pillar[i].RuleID == ruleID {
+					hit = &pillar[i]
+					break
+				}
+			}
+		}
+		if hit == nil {
+			t.Fatalf("rule %q did not hit the constructed chart", ruleID)
+		}
+		if hit.Basis == nil {
+			t.Fatalf("rule %q has no basis", ruleID)
+		}
+		if err := validateClassicShenshaEvidence(ruleID, *hit.Basis); err != nil {
+			t.Fatalf("rule %q basis: %v", ruleID, err)
+		}
+	}
+
+	tianYiBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiChou},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiWu},
+	}
+	assertEvidence(t, addTianYi(tianYiBz, ganzhi.GanWu, ganzhi.GanJia), "bazi.shensha.natal.stem.tian_yi")
+
+	taiJiBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiChou},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiYin},
+	}
+	assertEvidence(t, addTaiJi(taiJiBz, ganzhi.GanGeng, ganzhi.GanJia), "bazi.shensha.natal.stem.tai_ji")
+
+	deXiuBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYin},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYin},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiWu},
+	}
+	assertEvidence(t, addDeXiu(deXiuBz, ganzhi.ZhiYin), "bazi.shensha.natal.month.de_xiu")
+
+	jinYuBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiChen},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiWu},
+	}
+	assertEvidence(t, addJinYu(jinYuBz, ganzhi.GanJia), "bazi.shensha.natal.stem.jin_yu")
+
+	yangRenBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanYi, Zhi: ganzhi.ZhiMao},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiWu},
+	}
+	assertEvidence(t, addYangRen(yangRenBz, ganzhi.GanJia), "bazi.shensha.natal.stem.yang_ren")
+}

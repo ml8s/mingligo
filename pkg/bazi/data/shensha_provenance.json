@@ -91,6 +91,41 @@
       "basis_chapter": "卷三·论羊刃",
       "basis_quote": "羊言刚也，刃者，取宰割之义。禄过则刃生，功成当退，不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.tian_yi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天乙贵人第四十四",
+      "basis_quote": "《三车一览》则以甲阳木乘少阳之气生乎东方，至巳而用事毕矣，故退藏于未而为贵。庚阳金乘少阴之气而生乎西，至亥而用事毕矣，故退藏于丑而为贵。……乙乃阴木，己乃阴土……此二者喜见申子而为贵。丙丁之火当盛夏至酷而害万物，性熄于酉，藏于亥……壬癸之水至穷冬则其性严而杀万物，惟啬于卯，潜于巳……辛乃阴金，执方不能自化，须假寅午生旺之火锉刚革而成形为贵。《广录》云：甲阳木、戊阳土、庚阳金，皆喜土位。未者，土之正位；丑者，土安静之地，所以牛羊为贵。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.tai_ji": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论太极贵第四十七",
+      "basis_quote": "太极者，太初也，始也，物造于初为太极，成也，收也，物有所归曰极。造化始终相保，乃曰太极贵也。甲乙木先造乎子，坎水助而生，后终乎午，离火焚而死。丙丁火先喜出乎震，卯也，后喜藏乎兑，酉也。庚辛金得寅，乃金生乎艮，见亥乃金庙乎乾。壬癸水先得申而生，后得巳而纳。戊己，土也，喜生乎申，得辰戌丑未为正库。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.month.de_xiu": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论德秀第五十",
+      "basis_quote": "故寅午戌月，丙丁为德，戊癸为秀。申子辰月，壬癸戊己为德，丙辛甲己为秀。巳酉丑月，庚辛为德，乙庚为秀。亥卯未月，甲乙为德，丁壬为秀。凡人命中得此德秀，无破冲克压者，赋性聪明，温厚和气。……冲克减力。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.jin_yu": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论金舆第四十一",
+      "basis_quote": "舆者，车也，金者，贵之义也，譬之君子居官得禄，须坐车以载之。故金舆常居禄前二辰，如甲子人禄在寅，辰为金舆是也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.yang_ren": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论羊刃第五十二",
+      "basis_quote": "《三车》云：羊言刚也，刃者取宰割之义。禄过则刃生，功成当退不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。子平以甲丙戊庚壬五阳干有刃，乙丁己辛癸五阴干无刃。",
+      "review_status": "verified"
     }
   }
 }

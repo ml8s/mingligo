@@ -1067,6 +1067,11 @@ var auditedShenshaRuleIDs = map[string]struct{}{
 	"bazi.shensha.natal.branch.tian_xi":    {},
 	"bazi.shensha.natal.day.shi_e_da_bai":  {},
 	"bazi.shensha.natal.stem.fei_ren.yang": {},
+	"bazi.shensha.natal.stem.tian_yi":      {},
+	"bazi.shensha.natal.stem.tai_ji":       {},
+	"bazi.shensha.natal.month.de_xiu":      {},
+	"bazi.shensha.natal.stem.jin_yu":       {},
+	"bazi.shensha.natal.stem.yang_ren":     {},
 }
 
 func loadShenshaProvenance() error {

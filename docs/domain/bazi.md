@@ -168,11 +168,18 @@ hiding it.
 ### 神煞 provenance
 
 `shensha_provenance.json` is the audited citation table for evidence-backed
-神煞 rules. The first batch covers 桃花, 驿马, 华盖, 将星, 劫煞, 亡神, and
-灾煞. Each row uses a stable `rule_id`, a verified classic citation, and the
-same strict contract as other classical tables: no `pending_evidence`, no
-orphan rule IDs, no duplicate keys, and no missing source, chapter, or quote.
+神煞 rules. The first two audited batches cover 桃花, 驿马, 华盖, 将星, 劫煞,
+亡神, 灾煞, 学堂, 天厨, 红鸾, 天喜, 十恶大败, 阳干飞刃, 天乙, 太极, 德秀,
+金舆, and 羊刃. Each row uses a stable `rule_id`, a verified classic citation,
+and the same strict contract as other classical tables: no `pending_evidence`,
+no orphan rule IDs, no duplicate keys, and no missing source, chapter, or quote.
 Matching natal and flow projections expose `rule_id` and `basis`.
+
+`classic_projection` is used where the book supplies the underlying rule but
+MingliGo makes a disclosed reference-stem or existence-only projection. For
+example, 德秀 carries the original “无破冲克压” qualification even though the
+engine currently emits the presence fact and does not evaluate the qualifying
+clash/compression state as a completed judgment.
 
 Other legacy 神煞 remain visible for continuity but intentionally omit
 `rule_id` and `basis` until their dedicated audit batches complete. They must

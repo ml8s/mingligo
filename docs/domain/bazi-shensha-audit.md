@@ -1,0 +1,58 @@
+# 八字神煞证据审计
+
+本表是 `pkg/bazi/data/shensha_provenance.json` 的审计索引，不是第二条规则表。
+运行时只读取 JSON；这里只记录文献状态、投影范围和待治理项。
+
+## 已入生产证据合同
+
+| Rule ID | 结论 | 口径 | 文献 |
+|---|---|---|---|
+| `bazi.shensha.natal.triad.taohua` | 咸池/桃花 | classic_core | 《三命通会》卷二·论咸池第三十六 |
+| `bazi.shensha.natal.triad.yima` | 驿马 | classic_core | 《三命通会》卷三·论驿马第四十二 |
+| `bazi.shensha.natal.triad.huagai` | 华盖 | classic_core | 《三命通会》卷二·论将星华盖 |
+| `bazi.shensha.natal.triad.jiangxing` | 将星 | classic_core | 《三命通会》卷二·论将星华盖 |
+| `bazi.shensha.natal.triad.jiesha` | 劫煞 | classic_core | 《三命通会》卷三·论劫煞亡神 |
+| `bazi.shensha.natal.branch.wang_shen` | 亡神 | classic_core | 《三命通会》卷三·论劫煞亡神 |
+| `bazi.shensha.natal.triad.zaisha` | 灾煞 | classic_core | 《三命通会》卷三·论灾煞 |
+| `bazi.shensha.natal.nayin.xuetang` | 学堂 | classic_projection | 《三命通会》卷三·论学堂词馆 |
+| `bazi.shensha.natal.stem.tian_chu` | 天厨贵人 | classic_projection | 《三车一览》卷五·论天厨禄贵 |
+| `bazi.shensha.natal.branch.hong_luan` | 红鸾 | classic_projection | 《果老星宗》神煞总论·驾后神煞歌 |
+| `bazi.shensha.natal.branch.tian_xi` | 天喜 | classic_projection | 《果老星宗》神煞总论·驾后神煞歌 |
+| `bazi.shensha.natal.day.shi_e_da_bai` | 十恶大败 | classic_core | 《三命通会》卷三·论十恶大败 |
+| `bazi.shensha.natal.stem.fei_ren.yang` | 阳干飞刃 | classic_projection | 《三命通会》卷三·论羊刃 |
+| `bazi.shensha.natal.stem.tian_yi` | 天乙贵人 | classic_projection | 《三命通会》卷三·论天乙贵人第四十四 |
+| `bazi.shensha.natal.stem.tai_ji` | 太极贵人 | classic_core | 《三命通会》卷三·论太极贵第四十七 |
+| `bazi.shensha.natal.month.de_xiu` | 德秀贵人 | classic_projection | 《三命通会》卷三·论德秀第五十 |
+| `bazi.shensha.natal.stem.jin_yu` | 金舆 | classic_projection | 《三命通会》卷三·论金舆第四十一 |
+| `bazi.shensha.natal.stem.yang_ren` | 阳干羊刃 | classic_core | 《三命通会》卷三·论羊刃第五十二 |
+
+`classic_projection` 的范围已写进对应实现注释：
+
+- 天乙：卷内汇录《三车一览》《广录》诸说，再投影为日干/年干双查。
+- 学堂：原文以年命纳音长生示例，实现为四柱存在性检查。
+- 天厨：原文要求食神与禄全见，实现保留该前置条件。
+- 红鸾/天喜：星宗驾后神煞借用于年支，实现只作四柱支存在性投影。
+- 阳干飞刃：由“羊刃常居禄前一辰”投影为对冲位。
+- 德秀：表格可直读，但原文吉断带“无破冲克压”条件；当前只输出存在事实。
+- 金舆：原文以禄前二辰立义，实现采用日干参照。
+
+## 下一批强证据候选
+
+1. 天德、月德、天德合：回到《三命通会》卷三·论天月德，先补齐逐月原文。
+2. 禄神：回到《三命通会》卷三·论十干禄，固定逐干禄位原文。
+3. 飞刃治理：阳干已入合同；阴干派仍无生产证据。
+
+## 必须裁决后才可入证据合同
+
+| 规则 | 问题 |
+|---|---|
+| 文昌 | 现代食神禄位表与《三命通会》文昌贵/文星贵不一致，必须选本并固定原文 |
+| 国印 | “禄前第八/第九位”存在计数口径差异，且年干/日干参照未定 |
+| 福星贵人 | 现有表宽于已见《玉门关集》残句，必须取得完整原文逐干核对 |
+| 阴差阳错 | 十二日柱需找到明确书名、篇名、原文 |
+
+## 未证据化的 legacy 债务
+
+血刃、童子煞、词馆、孤辰寡宿、天赦、勾绞、元辰、四废以及阴干飞刃仍可输出，
+但故意不带 `rule_id/basis`。后续只能三选一：补真实出处、移出生产输出、或
+显式改成 `engine_model`。不得继续用注释、自由文本或现代网页口径伪装古籍依据。

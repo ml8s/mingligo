@@ -42,7 +42,15 @@
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学"
+        "description": "主聪慧好学，宜研哲理玄学",
+        "rule_id": "bazi.shensha.natal.stem.tai_ji",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论太极贵第四十七",
+          "basis_quote": "太极者，太初也，始也，物造于初为太极，成也，收也，物有所归曰极。造化始终相保，乃曰太极贵也。甲乙木先造乎子，坎水助而生，后终乎午，离火焚而死。丙丁火先喜出乎震，卯也，后喜藏乎兑，酉也。庚辛金得寅，乃金生乎艮，见亥乃金庙乎乾。壬癸水先得申而生，后得巳而纳。戊己，土也，喜生乎申，得辰戌丑未为正库。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "华盖",
@@ -106,7 +114,15 @@
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学"
+        "description": "主聪慧好学，宜研哲理玄学",
+        "rule_id": "bazi.shensha.natal.stem.tai_ji",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论太极贵第四十七",
+          "basis_quote": "太极者，太初也，始也，物造于初为太极，成也，收也，物有所归曰极。造化始终相保，乃曰太极贵也。甲乙木先造乎子，坎水助而生，后终乎午，离火焚而死。丙丁火先喜出乎震，卯也，后喜藏乎兑，酉也。庚辛金得寅，乃金生乎艮，见亥乃金庙乎乾。壬癸水先得申而生，后得巳而纳。戊己，土也，喜生乎申，得辰戌丑未为正库。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "华盖",
@@ -175,12 +191,28 @@
       {
         "name": "天乙贵人",
         "category": "吉",
-        "description": "主贵人相助，逢凶化吉"
+        "description": "主贵人相助，逢凶化吉",
+        "rule_id": "bazi.shensha.natal.stem.tian_yi",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天乙贵人第四十四",
+          "basis_quote": "《三车一览》则以甲阳木乘少阳之气生乎东方，至巳而用事毕矣，故退藏于未而为贵。庚阳金乘少阴之气而生乎西，至亥而用事毕矣，故退藏于丑而为贵。……乙乃阴木，己乃阴土……此二者喜见申子而为贵。丙丁之火当盛夏至酷而害万物，性熄于酉，藏于亥……壬癸之水至穷冬则其性严而杀万物，惟啬于卯，潜于巳……辛乃阴金，执方不能自化，须假寅午生旺之火锉刚革而成形为贵。《广录》云：甲阳木、戊阳土、庚阳金，皆喜土位。未者，土之正位；丑者，土安静之地，所以牛羊为贵。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学"
+        "description": "主聪慧好学，宜研哲理玄学",
+        "rule_id": "bazi.shensha.natal.stem.tai_ji",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论太极贵第四十七",
+          "basis_quote": "太极者，太初也，始也，物造于初为太极，成也，收也，物有所归曰极。造化始终相保，乃曰太极贵也。甲乙木先造乎子，坎水助而生，后终乎午，离火焚而死。丙丁火先喜出乎震，卯也，后喜藏乎兑，酉也。庚辛金得寅，乃金生乎艮，见亥乃金庙乎乾。壬癸水先得申而生，后得巳而纳。戊己，土也，喜生乎申，得辰戌丑未为正库。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "亡神",
@@ -255,12 +287,28 @@
       {
         "name": "天乙贵人",
         "category": "吉",
-        "description": "主贵人相助，逢凶化吉"
+        "description": "主贵人相助，逢凶化吉",
+        "rule_id": "bazi.shensha.natal.stem.tian_yi",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天乙贵人第四十四",
+          "basis_quote": "《三车一览》则以甲阳木乘少阳之气生乎东方，至巳而用事毕矣，故退藏于未而为贵。庚阳金乘少阴之气而生乎西，至亥而用事毕矣，故退藏于丑而为贵。……乙乃阴木，己乃阴土……此二者喜见申子而为贵。丙丁之火当盛夏至酷而害万物，性熄于酉，藏于亥……壬癸之水至穷冬则其性严而杀万物，惟啬于卯，潜于巳……辛乃阴金，执方不能自化，须假寅午生旺之火锉刚革而成形为贵。《广录》云：甲阳木、戊阳土、庚阳金，皆喜土位。未者，土之正位；丑者，土安静之地，所以牛羊为贵。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "德秀贵人",
         "category": "吉",
-        "description": "主禀气清粹，逢凶化吉"
+        "description": "原文以无破冲克压为吉断条件；此处仅记录德秀存在",
+        "rule_id": "bazi.shensha.natal.month.de_xiu",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论德秀第五十",
+          "basis_quote": "故寅午戌月，丙丁为德，戊癸为秀。申子辰月，壬癸戊己为德，丙辛甲己为秀。巳酉丑月，庚辛为德，乙庚为秀。亥卯未月，甲乙为德，丁壬为秀。凡人命中得此德秀，无破冲克压者，赋性聪明，温厚和气。……冲克减力。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "桃花",

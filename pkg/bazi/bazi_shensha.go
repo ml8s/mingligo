@@ -171,7 +171,11 @@ func addTianYi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjectio
 			}
 			marked[pi] = true
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "天乙贵人", Category: ShenShaCategoryJi, Description: "主贵人相助，逢凶化吉",
+				Name:        "天乙贵人",
+				Category:    ShenShaCategoryJi,
+				Description: "主贵人相助，逢凶化吉",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.tian_yi"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.tian_yi"),
 			})
 		}
 	}
@@ -192,7 +196,11 @@ func addTaiJi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjection
 			}
 			marked[pi] = true
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "太极贵人", Category: ShenShaCategoryJi, Description: "主聪慧好学，宜研哲理玄学",
+				Name:        "太极贵人",
+				Category:    ShenShaCategoryJi,
+				Description: "主聪慧好学，宜研哲理玄学",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.tai_ji"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.tai_ji"),
 			})
 		}
 	}
@@ -201,6 +209,9 @@ func addTaiJi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjection
 	return out
 }
 
+// addDeXiu 按月令三合组匹配德/秀天干；这是古籍表格的存在性投影。
+// 原文的吉断还要求“无破冲克压”，引擎当前不推断冲克压后的减力结果，
+// 因此输出只携带命理事实与出处，不把该条件包装成已完成判断。
 func addDeXiu(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	group, ok := deXiuByMonth[yueZhi]
@@ -210,7 +221,11 @@ func addDeXiu(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 	for pi, p := range bz.Slice() {
 		if slices.Contains(group.De, p.Gan) || slices.Contains(group.Xiu, p.Gan) {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "德秀贵人", Category: ShenShaCategoryJi, Description: "主禀气清粹，逢凶化吉",
+				Name:        "德秀贵人",
+				Category:    ShenShaCategoryJi,
+				Description: "原文以无破冲克压为吉断条件；此处仅记录德秀存在",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.month.de_xiu"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.de_xiu"),
 			})
 		}
 	}
@@ -361,7 +376,11 @@ func addYangRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	for pi, p := range zhus {
 		if yangRenLookup[riYuan] == p.Zhi {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "羊刃", Category: ShenShaCategoryXiong, Description: "日干帝旺/刃位，主刚强果断，但易冲动",
+				Name:        "羊刃",
+				Category:    ShenShaCategoryXiong,
+				Description: "日干帝旺/刃位，主刚强果断，但易冲动",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.yang_ren"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.yang_ren"),
 			})
 		}
 	}
@@ -621,7 +640,22 @@ func addHongLuanTianXi(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjectio
 
 func addJinYu(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, jinyuLookup, "金舆", ShenShaCategoryJi, "主财运、车辆、出行顺利"))
+	targets, ok := jinyuLookup[riYuan]
+	if !ok {
+		return out
+	}
+	for pi, p := range bz.Slice() {
+		if !slices.Contains(targets, p.Zhi) {
+			continue
+		}
+		out[pi] = append(out[pi], ShenShaProjection{
+			Name:        "金舆",
+			Category:    ShenShaCategoryJi,
+			Description: "主财运、车辆、出行顺利",
+			RuleID:      ruleIDPtr("bazi.shensha.natal.stem.jin_yu"),
+			Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.jin_yu"),
+		})
+	}
 	return out
 }
 
