@@ -78,6 +78,20 @@
       "basis_quote": "如亥子丑逐方三位，进前一辰，见寅为孤；退后一辰，见戌为寡。又过角为孤，退角为寡。其余三方，皆依此推。",
       "review_status": "verified"
     },
+    "bazi.shensha.natal.branch.gou_shen": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论勾绞第五十八",
+      "basis_quote": "勾者，牵连之义；绞者，羁绊之名，二煞尝相对冲，亦犹亡劫。阳男阴女，命前三辰为勾，命后三辰为绞；阴男阳女，命前三辰为绞，命后三辰为勾。假令甲子阳命人，卯为勾，酉为绞。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.branch.jiao_shen": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论勾绞第五十八",
+      "basis_quote": "勾者，牵连之义；绞者，羁绊之名，二煞尝相对冲，亦犹亡劫。阳男阴女，命前三辰为勾，命后三辰为绞；阴男阳女，命前三辰为绞，命后三辰为勾。假令甲子阳命人，卯为勾，酉为绞。",
+      "review_status": "verified"
+    },
     "bazi.shensha.natal.stem.tian_chu": {
       "basis_kind": "classic_projection",
       "basis_source": "《三车一览》",

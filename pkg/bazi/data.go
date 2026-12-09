@@ -1088,6 +1088,8 @@ var auditedShenshaRuleIDs = map[string]struct{}{
 	"bazi.shensha.natal.nayin.ci_guan":        {},
 	"bazi.shensha.natal.branch.gu_chen":       {},
 	"bazi.shensha.natal.branch.gua_su":        {},
+	"bazi.shensha.natal.branch.gou_shen":      {},
+	"bazi.shensha.natal.branch.jiao_shen":     {},
 }
 
 func loadShenshaProvenance() error {

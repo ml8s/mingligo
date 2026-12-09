@@ -263,7 +263,15 @@
       {
         "name": "勾神",
         "category": "凶",
-        "description": "主纠缠牵连，是非官讼"
+        "description": "年支前后三辰按性别立勾；官讼断语不作为已完成判断",
+        "rule_id": "bazi.shensha.natal.branch.gou_shen",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论勾绞第五十八",
+          "basis_quote": "勾者，牵连之义；绞者，羁绊之名，二煞尝相对冲，亦犹亡劫。阳男阴女，命前三辰为勾，命后三辰为绞；阴男阳女，命前三辰为绞，命后三辰为勾。假令甲子阳命人，卯为勾，酉为绞。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,

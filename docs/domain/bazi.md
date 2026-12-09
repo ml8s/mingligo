@@ -170,7 +170,7 @@ hiding it.
 `shensha_provenance.json` is the audited citation table for evidence-backed
 神煞 rules. The first six audited batches cover 桃花, 驿马, 华盖, 将星, 劫煞,
 亡神, 灾煞, 学堂, 天厨, 红鸾, 天喜, 十恶大败, 阳干飞刃, 天乙, 太极, 德秀,
-金舆, 羊刃, 天德, 天德合, 月德, 月德合, 禄神, 阴干飞刃, 文昌, 国印, 福星贵人, 阴差阳错, 血刃, 天赦, 四废, 词馆, 孤辰, and 寡宿. Each row uses a stable `rule_id`, a verified classic, disclosed engine-model, or verified modern citation,
+金舆, 羊刃, 天德, 天德合, 月德, 月德合, 禄神, 阴干飞刃, 文昌, 国印, 福星贵人, 阴差阳错, 血刃, 天赦, 四废, 词馆, 孤辰, 寡宿, 勾神, and 绞神. Each row uses a stable `rule_id`, a verified classic, disclosed engine-model, or verified modern citation,
 and the same strict contract as other classical tables: no `pending_evidence`,
 no orphan rule IDs, no duplicate keys, and no missing source, chapter, or quote.
 Matching natal and flow projections expose `rule_id` and `basis`.

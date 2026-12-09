@@ -790,12 +790,20 @@ func addGouJiao(bz ganzhi.Bazi, nianZhi ganzhi.Zhi, nianGan ganzhi.Gan, gender g
 	for pi, p := range zhus {
 		if p.Zhi == gouShen {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "勾神", Category: ShenShaCategoryXiong, Description: "主纠缠牵连，是非官讼",
+				Name:        "勾神",
+				Category:    ShenShaCategoryXiong,
+				Description: "年支前后三辰按性别立勾；官讼断语不作为已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.branch.gou_shen"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.branch.gou_shen"),
 			})
 		}
 		if p.Zhi == jiaoShen {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "绞神", Category: ShenShaCategoryXiong, Description: "主受困被缚，身不由己",
+				Name:        "绞神",
+				Category:    ShenShaCategoryXiong,
+				Description: "年支前后三辰按性别立绞；羁绊断语不作为已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.branch.jiao_shen"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.branch.jiao_shen"),
 			})
 		}
 	}

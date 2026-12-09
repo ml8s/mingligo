@@ -645,3 +645,31 @@ func TestAuditedBatchNineGuChenGuaSuEvidence(t *testing.T) {
 		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.branch.gua_su")
 	}
 }
+
+func TestAuditedBatchNineGouJiaoEvidence(t *testing.T) {
+	tests := []struct {
+		name      string
+		nianGan   ganzhi.Gan
+		nianZhi   ganzhi.Zhi
+		gender    ganzhi.Gender
+		gou, jiao ganzhi.Zhi
+	}{
+		{"yang-male", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.Male, ganzhi.ZhiMao, ganzhi.ZhiYou},
+		{"yin-female", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.Female, ganzhi.ZhiMao, ganzhi.ZhiYou},
+		{"yin-male", ganzhi.GanYi, ganzhi.ZhiChou, ganzhi.Male, ganzhi.ZhiXu, ganzhi.ZhiChen},
+		{"yang-female", ganzhi.GanBing, ganzhi.ZhiYin, ganzhi.Female, ganzhi.ZhiHai, ganzhi.ZhiSi},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			bz := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: tt.nianGan, Zhi: tt.nianZhi},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: tt.gou},
+				Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+				Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: tt.jiao},
+			}
+			hits := addGouJiao(bz, tt.nianZhi, tt.nianGan, tt.gender)
+			assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.branch.gou_shen")
+			assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.branch.jiao_shen")
+		})
+	}
+}

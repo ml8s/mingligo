@@ -41,6 +41,8 @@
 | `bazi.shensha.natal.nayin.ci_guan` | 词馆 | classic_projection | 《三命通会》卷三·论学堂词馆 |
 | `bazi.shensha.natal.branch.gu_chen` | 孤辰 | classic_projection | 《三命通会》卷三·论孤辰寡宿第五十九 |
 | `bazi.shensha.natal.branch.gua_su` | 寡宿 | classic_projection | 《三命通会》卷三·论孤辰寡宿第五十九 |
+| `bazi.shensha.natal.branch.gou_shen` | 勾神 | classic_projection | 《三命通会》卷三·论勾绞第五十八 |
+| `bazi.shensha.natal.branch.jiao_shen` | 绞神 | classic_projection | 《三命通会》卷三·论勾绞第五十八 |
 
 `classic_projection`、`modern_projection` 与 `engine_model` 的范围已写进对应实现注释：
 
@@ -66,6 +68,7 @@
 - 四废：八组正四废日可直读《五行精纪》；实现按命理口径收敛到日柱判定，不再泛化到年、月、时，凶断只披露存在事实。
 - 词馆：原文以“临官乃词馆之正位”立义；实现按年命纳音同气干支落临官位，文才断语只披露存在事实。
 - 孤辰/寡宿：原文以三会方三位进退一辰立义；实现按年支三会组取目标后在四柱支上做存在性投影，孤寡断语不作为已完成判断。
+- 勾/绞：原文按阳男阴女、阴男阳女互换前后三辰；实现按年干阴阳、性别与年支偏移投影到四柱支，断语只披露存在事实。
 
 ## 下一批强证据候选
 
@@ -78,6 +81,6 @@
 
 ## 未证据化的 legacy 债务
 
-童子煞、勾绞、元辰仍可输出，
+童子煞、元辰仍可输出，
 但故意不带 `rule_id/basis`。后续只能三选一：补真实出处、移出生产输出、或
 显式改成 `engine_model`。不得继续用注释、自由文本或现代网页口径伪装古籍依据。
