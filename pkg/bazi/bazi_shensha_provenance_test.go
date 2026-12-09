@@ -517,3 +517,31 @@ func TestAuditedBatchEightXueRenEvidence(t *testing.T) {
 		}
 	}
 }
+
+func TestAuditedBatchEightTianSheEvidence(t *testing.T) {
+	tests := []struct {
+		name   string
+		month  ganzhi.Zhi
+		gan    ganzhi.Gan
+		branch ganzhi.Zhi
+	}{
+		{"spring", ganzhi.ZhiYin, ganzhi.GanWu, ganzhi.ZhiYin},
+		{"summer", ganzhi.ZhiSi, ganzhi.GanJia, ganzhi.ZhiWu},
+		{"autumn", ganzhi.ZhiShen, ganzhi.GanWu, ganzhi.ZhiShen},
+		{"winter", ganzhi.ZhiHai, ganzhi.GanJia, ganzhi.ZhiZi},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			bz := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: tt.month},
+				Ri:   ganzhi.Zhu{Gan: tt.gan, Zhi: tt.branch},
+			}
+			hits := addTianShe(bz, tt.month)
+			if len(hits[2]) != 1 {
+				t.Fatalf("tian-she hit count=%d, want 1", len(hits[2]))
+			}
+			assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.day.tian_she")
+		})
+	}
+}

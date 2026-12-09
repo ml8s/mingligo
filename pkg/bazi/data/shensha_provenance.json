@@ -203,6 +203,13 @@
       "basis_chapter": "神煞工程口径披露",
       "basis_quote": "以日干为参照，按现行甲卯、乙辰、丙午、丁未、戊午、己未、庚酉、辛戌、壬子、癸丑十干血刃表，在四柱地支上做存在性命中；血光外伤断语不作为已完成命理判断。",
       "review_status": "disclosed"
+    },
+    "bazi.shensha.natal.day.tian_she": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·天赦日",
+      "basis_quote": "有天赦日，春戊寅，夏甲午，秋戊申，冬甲子，乃四时专气，生育万物，宥罪赦过。如人命聚一月德秀合空及四大吉时生，更遇天赦日，尤妙。",
+      "review_status": "verified"
     }
   }
 }

@@ -737,7 +737,11 @@ func addTianShe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 		pair := tianSheChecks[season]
 		if zhus[2].Gan == pair.gan && zhus[2].Zhi == pair.zhi {
 			out[2] = append(out[2], ShenShaProjection{
-				Name: "天赦", Category: ShenShaCategoryJi, Description: "天赦日出生，主逢凶化吉，宽恕赦免",
+				Name:        "天赦",
+				Category:    ShenShaCategoryJi,
+				Description: "月令季节与日柱同见天赦；吉断带贵人条件，当前仅输出存在事实",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.day.tian_she"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.day.tian_she"),
 			})
 		}
 	}
