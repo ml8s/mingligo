@@ -736,7 +736,11 @@ func addYueEn(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 		for pi, p := range zhus {
 			if p.Gan == ts {
 				out[pi] = append(out[pi], ShenShaProjection{
-					Name: "月恩", Category: ShenShaCategoryJi, Description: "月令之恩，主福佑加持",
+					Name:        "月恩",
+					Category:    ShenShaCategoryJi,
+					Description: "月支生天干的月恩存在性命中；福佑断语不作为已完成判断",
+					RuleID:      ruleIDPtr("bazi.shensha.natal.month.yue_en"),
+					Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.yue_en"),
 				})
 			}
 		}

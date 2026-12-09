@@ -193,7 +193,15 @@
       {
         "name": "月恩",
         "category": "吉",
-        "description": "月令之恩，主福佑加持"
+        "description": "月支生天干的月恩存在性命中；福佑断语不作为已完成判断",
+        "rule_id": "bazi.shensha.natal.month.yue_en",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《玉匣记》",
+          "basis_chapter": "民俗吉凶日篇·月恩吉日",
+          "basis_quote": "正寅生丙为月恩，二卯建丁三庚真，四月在已五月戊，六辛七壬八癸存，九庚十月乙木是，十一甲上十二辛，俱是月支生天干，干受支生为月恩。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,

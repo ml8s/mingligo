@@ -204,6 +204,13 @@
       "basis_quote": "考大统历，有天月德合，乃五行相契之辰。月德合：如正月丙与辛合，二月甲与己合，三月壬与丁合，四月庚与乙合，余照此。",
       "review_status": "verified"
     },
+    "bazi.shensha.natal.month.yue_en": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《玉匣记》",
+      "basis_chapter": "民俗吉凶日篇·月恩吉日",
+      "basis_quote": "正寅生丙为月恩，二卯建丁三庚真，四月在已五月戊，六辛七壬八癸存，九庚十月乙木是，十一甲上十二辛，俱是月支生天干，干受支生为月恩。",
+      "review_status": "verified"
+    },
     "bazi.shensha.natal.stem.lu_shen": {
       "basis_kind": "classic_core",
       "basis_source": "《三命通会》",

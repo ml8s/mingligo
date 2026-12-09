@@ -29,6 +29,7 @@
 | `bazi.shensha.natal.month.tian_de_he` | 天德合 | classic_projection | 《三命通会》卷三·论天月德第四十六 |
 | `bazi.shensha.natal.month.yue_de` | 月德 | classic_core | 《三命通会》卷三·论天月德第四十六 |
 | `bazi.shensha.natal.month.yue_de_he` | 月德合 | classic_projection | 《三命通会》卷三·论天月德第四十六 |
+| `bazi.shensha.natal.month.yue_en` | 月恩 | classic_projection | 《玉匣记》民俗吉凶日篇·月恩吉日 |
 | `bazi.shensha.natal.stem.lu_shen` | 禄神 | classic_core | 《三命通会》卷三·论十干禄 |
 | `bazi.shensha.natal.stem.fei_ren.yin` | 阴干飞刃 | classic_projection | 《三命通会》卷三·论羊刃第五十二 |
 | `bazi.shensha.natal.stem.wen_chang` | 文昌 | classic_core | 《命理探源》论文昌 |
@@ -59,6 +60,7 @@
 - 天德合：原文给出干合与八卦宫合例；干型走天干五合，八卦宫先投影为现行月德表的支型天德，再走支六合。
 - 月德：三合月德表可直读原文。
 - 月德合：原文按月德干举例；实现由同一张月德表取干后做天干五合。
+- 月恩：《玉匣记》月恩吉日口诀为月支生天干；现行十二支表与口诀一致。原籍是择日/通书口径，八字实现为月令生干的存在性投影，福佑断语不作为已完成判断。
 - 禄神：原文逐干直表；实现映射为十干临官位。
 - 阴干飞刃：原文以十干正位和“禄前一辰为羊刃，对冲为飞刃”给出通用口径；实现为阴干飞刃表。卷内《子平》“五阴干无刃”是另一口径，已按阳刃/飞刃分规则披露，不混并。
 - 文昌：采《命理探源》所录《紫微斗数》口诀与“以日主为主”的解释；与《三命通会》所列另一文昌贵表不同，不混表。
@@ -85,5 +87,5 @@
 
 ## 未证据化 legacy 债务
 
-已清零。所有生产命理输出均带 `rule_id/basis`；`classic_*` 有古籍出处，
-`modern_*` 有核对文献，`engine_model` 显式披露为工程兼容口径。
+未清零。已知待治理：天罗地网、流年/流月/流日复用或缺失规则合同、值年病符丧门吊客大耗。
+完成治理前，不得声称所有生产命理输出均有完整证据合同。

@@ -711,3 +711,31 @@ func TestAuditedBatchNineTongZiEngineDisclosure(t *testing.T) {
 	}
 	assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.day.tong_zi")
 }
+
+func TestAuditedBatchElevenYueEnEvidence(t *testing.T) {
+	targets := map[ganzhi.Zhi]ganzhi.Gan{
+		ganzhi.ZhiYin:  ganzhi.GanBing,
+		ganzhi.ZhiMao:  ganzhi.GanDing,
+		ganzhi.ZhiChen: ganzhi.GanGeng,
+		ganzhi.ZhiSi:   ganzhi.GanJi,
+		ganzhi.ZhiWu:   ganzhi.GanWu,
+		ganzhi.ZhiWei:  ganzhi.GanXin,
+		ganzhi.ZhiShen: ganzhi.GanRen,
+		ganzhi.ZhiYou:  ganzhi.GanGui,
+		ganzhi.ZhiXu:   ganzhi.GanGeng,
+		ganzhi.ZhiHai:  ganzhi.GanYi,
+		ganzhi.ZhiZi:   ganzhi.GanJia,
+		ganzhi.ZhiChou: ganzhi.GanXin,
+	}
+	for month, gan := range targets {
+		t.Run(ganzhi.ZhiName(month)+"月", func(t *testing.T) {
+			bz := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: gan, Zhi: ganzhi.ZhiZi},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: month},
+				Ri:   ganzhi.Zhu{Gan: ganzhi.GanJi, Zhi: ganzhi.ZhiMao},
+				Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiChen},
+			}
+			assertShenShaRuleEvidence(t, addYueEn(bz, month), "bazi.shensha.natal.month.yue_en")
+		})
+	}
+}
