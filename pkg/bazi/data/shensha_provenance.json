@@ -210,6 +210,13 @@
       "basis_chapter": "卷三·天赦日",
       "basis_quote": "有天赦日，春戊寅，夏甲午，秋戊申，冬甲子，乃四时专气，生育万物，宥罪赦过。如人命聚一月德秀合空及四大吉时生，更遇天赦日，尤妙。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.day.si_fei": {
+      "basis_kind": "classic_core",
+      "basis_source": "《五行精纪》",
+      "basis_chapter": "卷二十三·释凶神例",
+      "basis_quote": "三历会同有正四废日，春庚申、辛酉，夏壬子、癸亥，秋甲寅、乙卯，冬丙午、丁巳，此五行无气之日，福德不游之辰，百事并凶。",
+      "review_status": "verified"
     }
   }
 }

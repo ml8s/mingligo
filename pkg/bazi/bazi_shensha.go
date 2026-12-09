@@ -834,13 +834,15 @@ func addSiFei(bz ganzhi.Bazi, seasonIdx int) [4][]ShenShaProjection {
 	if seasonIdx < 0 || seasonIdx >= 4 {
 		return out
 	}
-	for pi, p := range zhus {
-		for _, pair := range siFeiZhus[seasonIdx] {
-			if p.Gan == pair.gan && p.Zhi == pair.zhi {
-				out[pi] = append(out[pi], ShenShaProjection{
-					Name: "四废", Category: ShenShaCategoryXiong, Description: "四季废日，主事业阻滞，有志难伸",
-				})
-			}
+	for _, pair := range siFeiZhus[seasonIdx] {
+		if zhus[2].Gan == pair.gan && zhus[2].Zhi == pair.zhi {
+			out[2] = append(out[2], ShenShaProjection{
+				Name:        "四废",
+				Category:    ShenShaCategoryXiong,
+				Description: "日柱值正四废日；凶断不作已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.day.si_fei"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.day.si_fei"),
+			})
 		}
 	}
 	return out

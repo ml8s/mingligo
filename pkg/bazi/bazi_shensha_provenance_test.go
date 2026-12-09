@@ -545,3 +545,48 @@ func TestAuditedBatchEightTianSheEvidence(t *testing.T) {
 		})
 	}
 }
+
+func TestAuditedBatchEightSiFeiEvidence(t *testing.T) {
+	tests := []struct {
+		name       string
+		month      ganzhi.Zhi
+		dayPillars []string
+	}{
+		{"spring", ganzhi.ZhiYin, []string{"庚申", "辛酉"}},
+		{"summer", ganzhi.ZhiSi, []string{"壬子", "癸亥"}},
+		{"autumn", ganzhi.ZhiShen, []string{"甲寅", "乙卯"}},
+		{"winter", ganzhi.ZhiHai, []string{"丙午", "丁巳"}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			for _, pair := range tt.dayPillars {
+				runes := []rune(pair)
+				gan, err := ganzhi.EncodeGan(string(runes[0]))
+				if err != nil {
+					t.Fatalf("encode gan %q: %v", pair, err)
+				}
+				zhi, err := ganzhi.EncodeZhi(string(runes[1]))
+				if err != nil {
+					t.Fatalf("encode zhi %q: %v", pair, err)
+				}
+				bz := ganzhi.Bazi{
+					Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+					Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: tt.month},
+					Ri:   ganzhi.Zhu{Gan: gan, Zhi: zhi},
+				}
+				hits := addSiFei(bz, sanHuiSeasonIndex(tt.month))
+				if len(hits[2]) != 1 {
+					t.Fatalf("%s si-fei hit count=%d, want 1", pair, len(hits[2]))
+				}
+				assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.day.si_fei")
+
+				nonDay := bz
+				nonDay.Nian = bz.Ri
+				nonDay.Ri = ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi}
+				if got := addSiFei(nonDay, sanHuiSeasonIndex(tt.month)); len(got[2]) != 0 {
+					t.Fatalf("%s non-day si-fei hits=%d, want 0", pair, len(got[2]))
+				}
+			}
+		})
+	}
+}
