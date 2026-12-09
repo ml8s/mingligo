@@ -67,7 +67,15 @@
       {
         "name": "月德",
         "category": "吉",
-        "description": "月德贵人，主月令之德，人缘佳"
+        "description": "月德贵人，主月令之德，人缘佳",
+        "rule_id": "bazi.shensha.natal.month.yue_de",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天月德第四十六",
+          "basis_quote": "月德者，乃三合所照之方，日月会合之辰。申子辰会酉，出庚入垣于壬。亥卯未会午，出丙入垣于甲；寅午戌会卯，出甲入垣于丙；巳酉丑会子，出壬入垣于庚。故壬甲丙庚，谓之月德。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "桃花",
@@ -170,7 +178,15 @@
       {
         "name": "天德",
         "category": "吉",
-        "description": "天德贵人，主福泽深厚，化险为夷"
+        "description": "天德贵人，主福泽深厚，化险为夷",
+        "rule_id": "bazi.shensha.natal.month.tian_de",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天月德第四十六",
+          "basis_quote": "所以子午卯酉中有甲庚丙壬，辰戌丑未中有乙辛丁癸，寅申巳亥中有乾坤艮巽，此十二位宫，能回凶作善，乃曰天德也。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "金舆",
@@ -241,6 +257,19 @@
           "basis_source": "《三命通会》",
           "basis_chapter": "卷三·论德秀第五十",
           "basis_quote": "故寅午戌月，丙丁为德，戊癸为秀。申子辰月，壬癸戊己为德，丙辛甲己为秀。巳酉丑月，庚辛为德，乙庚为秀。亥卯未月，甲乙为德，丁壬为秀。凡人命中得此德秀，无破冲克压者，赋性聪明，温厚和气。……冲克减力。",
+          "review_status": "verified"
+        }
+      },
+      {
+        "name": "月德合",
+        "category": "吉",
+        "description": "月德所合，主贵人助力",
+        "rule_id": "bazi.shensha.natal.month.yue_de_he",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天月德第四十六",
+          "basis_quote": "考大统历，有天月德合，乃五行相契之辰。月德合：如正月丙与辛合，二月甲与己合，三月壬与丁合，四月庚与乙合，余照此。",
           "review_status": "verified"
         }
       },

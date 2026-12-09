@@ -126,6 +126,34 @@
       "basis_chapter": "卷三·论羊刃第五十二",
       "basis_quote": "《三车》云：羊言刚也，刃者取宰割之义。禄过则刃生，功成当退不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。子平以甲丙戊庚壬五阳干有刃，乙丁己辛癸五阴干无刃。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.month.tian_de": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天月德第四十六",
+      "basis_quote": "所以子午卯酉中有甲庚丙壬，辰戌丑未中有乙辛丁癸，寅申巳亥中有乾坤艮巽，此十二位宫，能回凶作善，乃曰天德也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.month.tian_de_he": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天月德第四十六",
+      "basis_quote": "考大统历，有天月德合，乃五行相契之辰。……天德合：如正月丁与壬合，二月坤与巽合，三月壬与丁合，四月辛与丙合，余照此。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.month.yue_de": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天月德第四十六",
+      "basis_quote": "月德者，乃三合所照之方，日月会合之辰。申子辰会酉，出庚入垣于壬。亥卯未会午，出丙入垣于甲；寅午戌会卯，出甲入垣于丙；巳酉丑会子，出壬入垣于庚。故壬甲丙庚，谓之月德。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.month.yue_de_he": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天月德第四十六",
+      "basis_quote": "考大统历，有天月德合，乃五行相契之辰。月德合：如正月丙与辛合，二月甲与己合，三月壬与丁合，四月庚与乙合，余照此。",
+      "review_status": "verified"
     }
   }
 }

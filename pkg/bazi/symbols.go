@@ -433,6 +433,7 @@ const (
 	shenShaDeXiu         ShenShaName = "德秀贵人"
 	shenShaWenChang      ShenShaName = "文昌"
 	shenShaYueDe         ShenShaName = "月德"
+	shenShaYueDeHe       ShenShaName = "月德合"
 	shenShaYueEn         ShenShaName = "月恩"
 	shenShaTaoHua        ShenShaName = "桃花"
 	shenShaZaiSha        ShenShaName = "灾煞"
@@ -481,6 +482,7 @@ func encodeShenShaName(s string) (ShenShaName, bool) {
 		shenShaDeXiu,
 		shenShaWenChang,
 		shenShaYueDe,
+		shenShaYueDeHe,
 		shenShaYueEn,
 		shenShaTaoHua,
 		shenShaZaiSha,

@@ -146,7 +146,15 @@
       {
         "name": "月德",
         "category": "吉",
-        "description": "月德贵人，主月令之德，人缘佳"
+        "description": "月德贵人，主月令之德，人缘佳",
+        "rule_id": "bazi.shensha.natal.month.yue_de",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天月德第四十六",
+          "basis_quote": "月德者，乃三合所照之方，日月会合之辰。申子辰会酉，出庚入垣于壬。亥卯未会午，出丙入垣于甲；寅午戌会卯，出甲入垣于丙；巳酉丑会子，出壬入垣于庚。故壬甲丙庚，谓之月德。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "驿马",

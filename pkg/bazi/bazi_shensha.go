@@ -133,6 +133,7 @@ func shenShaProjections(bz ganzhi.Bazi, gender ganzhi.Gender) [4][]ShenShaProjec
 	out = mergeShenSha(out, addTianDeHe(bz, yueZhi))
 	out = mergeShenSha(out, addTianDe(bz, yueZhi))
 	out = mergeShenSha(out, addYueDe(bz, yueZhi))
+	out = mergeShenSha(out, addYueDeHe(bz, yueZhi))
 	out = mergeShenSha(out, addTaoHua(bz, zhi))
 	out = mergeShenSha(out, addYiMa(bz, zhi))
 	out = mergeShenSha(out, addHuaGai(bz, zhi))
@@ -481,7 +482,11 @@ func addTianDeHe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 			}
 			if hit {
 				out[pi] = append(out[pi], ShenShaProjection{
-					Name: "天德合", Category: ShenShaCategoryJi, Description: "天德所合，主贵人助力",
+					Name:        shenShaTianDeHe,
+					Category:    ShenShaCategoryJi,
+					Description: "天德所合，主贵人助力",
+					RuleID:      ruleIDPtr("bazi.shensha.natal.month.tian_de_he"),
+					Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.tian_de_he"),
 				})
 			}
 		}
@@ -506,7 +511,11 @@ func addTianDe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 			}
 			if hit {
 				out[pi] = append(out[pi], ShenShaProjection{
-					Name: "天德", Category: ShenShaCategoryJi, Description: "天德贵人，主福泽深厚，化险为夷",
+					Name:        shenShaTianDe,
+					Category:    ShenShaCategoryJi,
+					Description: "天德贵人，主福泽深厚，化险为夷",
+					RuleID:      ruleIDPtr("bazi.shensha.natal.month.tian_de"),
+					Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.tian_de"),
 				})
 			}
 		}
@@ -524,7 +533,33 @@ func addYueDe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 	for pi, p := range zhus {
 		if p.Gan == targetStem {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "月德", Category: ShenShaCategoryJi, Description: "月德贵人，主月令之德，人缘佳",
+				Name:        shenShaYueDe,
+				Category:    ShenShaCategoryJi,
+				Description: "月德贵人，主月令之德，人缘佳",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.month.yue_de"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.yue_de"),
+			})
+		}
+	}
+	return out
+}
+
+// addYueDeHe follows the disclosed classic table: each triad month resolves to
+// one 月德 stem; its six-harmony partner is the 月德合 stem.
+func addYueDeHe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
+	var out [4][]ShenShaProjection
+	targetStem, ok := yuedeGan[yueZhi]
+	if !ok {
+		return out
+	}
+	for pi, p := range bz.Slice() {
+		if ganzhi.IsGanHe(targetStem, p.Gan) {
+			out[pi] = append(out[pi], ShenShaProjection{
+				Name:        shenShaYueDeHe,
+				Category:    ShenShaCategoryJi,
+				Description: "月德所合，主贵人助力",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.month.yue_de_he"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.yue_de_he"),
 			})
 		}
 	}

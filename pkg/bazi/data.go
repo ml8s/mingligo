@@ -1070,6 +1070,10 @@ var auditedShenshaRuleIDs = map[string]struct{}{
 	"bazi.shensha.natal.stem.tian_yi":      {},
 	"bazi.shensha.natal.stem.tai_ji":       {},
 	"bazi.shensha.natal.month.de_xiu":      {},
+	"bazi.shensha.natal.month.tian_de":     {},
+	"bazi.shensha.natal.month.tian_de_he":  {},
+	"bazi.shensha.natal.month.yue_de":      {},
+	"bazi.shensha.natal.month.yue_de_he":   {},
 	"bazi.shensha.natal.stem.jin_yu":       {},
 	"bazi.shensha.natal.stem.yang_ren":     {},
 }

@@ -168,9 +168,9 @@ hiding it.
 ### 神煞 provenance
 
 `shensha_provenance.json` is the audited citation table for evidence-backed
-神煞 rules. The first two audited batches cover 桃花, 驿马, 华盖, 将星, 劫煞,
+神煞 rules. The first four audited batches cover 桃花, 驿马, 华盖, 将星, 劫煞,
 亡神, 灾煞, 学堂, 天厨, 红鸾, 天喜, 十恶大败, 阳干飞刃, 天乙, 太极, 德秀,
-金舆, and 羊刃. Each row uses a stable `rule_id`, a verified classic citation,
+金舆, 羊刃, 天德, 天德合, 月德, and 月德合. Each row uses a stable `rule_id`, a verified classic citation,
 and the same strict contract as other classical tables: no `pending_evidence`,
 no orphan rule IDs, no duplicate keys, and no missing source, chapter, or quote.
 Matching natal and flow projections expose `rule_id` and `basis`.

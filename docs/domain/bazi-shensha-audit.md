@@ -25,6 +25,10 @@
 | `bazi.shensha.natal.month.de_xiu` | 德秀贵人 | classic_projection | 《三命通会》卷三·论德秀第五十 |
 | `bazi.shensha.natal.stem.jin_yu` | 金舆 | classic_projection | 《三命通会》卷三·论金舆第四十一 |
 | `bazi.shensha.natal.stem.yang_ren` | 阳干羊刃 | classic_core | 《三命通会》卷三·论羊刃第五十二 |
+| `bazi.shensha.natal.month.tian_de` | 天德 | classic_projection | 《三命通会》卷三·论天月德第四十六 |
+| `bazi.shensha.natal.month.tian_de_he` | 天德合 | classic_projection | 《三命通会》卷三·论天月德第四十六 |
+| `bazi.shensha.natal.month.yue_de` | 月德 | classic_core | 《三命通会》卷三·论天月德第四十六 |
+| `bazi.shensha.natal.month.yue_de_he` | 月德合 | classic_projection | 《三命通会》卷三·论天月德第四十六 |
 
 `classic_projection` 的范围已写进对应实现注释：
 
@@ -35,12 +39,15 @@
 - 阳干飞刃：由“羊刃常居禄前一辰”投影为对冲位。
 - 德秀：表格可直读，但原文吉断带“无破冲克压”条件；当前只输出存在事实。
 - 金舆：原文以禄前二辰立义，实现采用日干参照。
+- 天德：原文以十二佐宫立义，实现为月支查目标后在四柱干支上的存在性投影。
+- 天德合：原文给出干合与八卦宫合例；干型走天干五合，八卦宫先投影为现行月德表的支型天德，再走支六合。
+- 月德：三合月德表可直读原文。
+- 月德合：原文按月德干举例；实现由同一张月德表取干后做天干五合。
 
 ## 下一批强证据候选
 
-1. 天德、月德、天德合：回到《三命通会》卷三·论天月德，先补齐逐月原文。
-2. 禄神：回到《三命通会》卷三·论十干禄，固定逐干禄位原文。
-3. 飞刃治理：阳干已入合同；阴干派仍无生产证据。
+1. 禄神：回到《三命通会》卷三·论十干禄，固定逐干禄位原文。
+2. 飞刃治理：阳干已入合同；阴干派仍无生产证据。
 
 ## 必须裁决后才可入证据合同
 
