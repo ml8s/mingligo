@@ -76,6 +76,11 @@ structure, 用神 candidates, patterns, or timing candidates. These are domain
 facts and auditable intermediate layers. They are not guarantees, counsel, or a
 final reading.
 
+Provenance follows the evidence classes described in
+[`evidence-audit.md`](evidence-audit.md). A rule may claim a classic source only
+when the implementation condition is supported by the cited passage; otherwise
+it stays an explicit `engine_model`.
+
 ### Domain output: aggregated facts, not a display model
 
 A domain result is the complete, readable set of 命理 facts for one calculation. The domain owns the *shape* of those facts because grouping is itself domain knowledge: one 六爻 line is a single fact with its 干支, 六亲, 旺衰, and flags together, not three parallel arrays that a consumer must zip by index. Likewise a 命理域 (e.g. 用神/格局/应期) is one grouped layer of facts, not loose top-level fields; generic containers such as `analysis`/`facts` are intentionally absent.

@@ -129,16 +129,23 @@ type ShenshaMutual struct {
 	BToA bool `json:"b_to_a"`
 }
 
+// DayPillarPresence reports the classic day-pillar fact on each side. It is
+// not a cross-chart branch lookup because the classic rule is day-pillar-only.
+type DayPillarPresence struct {
+	A bool `json:"a"`
+	B bool `json:"b"`
+}
+
 // ShenshaCross groups all mutually-checked 神煞 facts.
 type ShenshaCross struct {
-	TianYi   ShenshaMutual `json:"tian_yi"`
-	Lu       ShenshaMutual `json:"lu"`
-	TaoHua   ShenshaMutual `json:"tao_hua"`
-	YiMa     ShenshaMutual `json:"yi_ma"`
-	KongWang ShenshaMutual `json:"kong_wang"`
-	KuiGang  ShenshaMutual `json:"kui_gang"`
-	RiDe     ShenshaMutual `json:"ri_de"`
-	RiGui    ShenshaMutual `json:"ri_gui"`
+	TianYi   ShenshaMutual     `json:"tian_yi"`
+	Lu       ShenshaMutual     `json:"lu"`
+	TaoHua   ShenshaMutual     `json:"tao_hua"`
+	YiMa     ShenshaMutual     `json:"yi_ma"`
+	KongWang ShenshaMutual     `json:"kong_wang"`
+	KuiGang  DayPillarPresence `json:"kui_gang"`
+	RiDe     DayPillarPresence `json:"ri_de"`
+	RiGui    DayPillarPresence `json:"ri_gui"`
 }
 
 // Bond holds natal pair facts only. Dynamic DaYun and LiuYun timing remain in
@@ -404,9 +411,11 @@ func computeNaYinCross(a, b Core) nayinCross {
 
 func computeShenshaCross(a, b Core) ShenshaCross {
 	aBz, bBz := a.ToBazi(), b.ToBazi()
-	aPs, bPs := aBz.Slice(), bBz.Slice()
 	mut := func(aZ, bZ []ganzhi.Zhi) ShenshaMutual {
 		return ShenshaMutual{zhiInZhus(aZ, bBz), zhiInZhus(bZ, aBz)}
+	}
+	dayFact := func(match func(ganzhi.Zhu) bool) DayPillarPresence {
+		return DayPillarPresence{A: match(aBz.Ri), B: match(bBz.Ri)}
 	}
 	return ShenshaCross{
 		TianYi:   mut(tianYiZhi(aBz), tianYiZhi(bBz)),
@@ -414,9 +423,9 @@ func computeShenshaCross(a, b Core) ShenshaCross {
 		TaoHua:   mut(zhiLookup(aBz, taohuaZhiMap), zhiLookup(bBz, taohuaZhiMap)),
 		YiMa:     mut(zhiLookup(aBz, yimaZhiMap), zhiLookup(bBz, yimaZhiMap)),
 		KongWang: mut(kongwangZhi(aBz), kongwangZhi(bBz)),
-		KuiGang:  mut(collectZhi(aPs, isKuiGang), collectZhi(bPs, isKuiGang)),
-		RiDe:     mut(collectZhi(aPs, isRiDe), collectZhi(bPs, isRiDe)),
-		RiGui:    mut(collectZhi(aPs, isRiGui), collectZhi(bPs, isRiGui)),
+		KuiGang:  dayFact(isKuiGang),
+		RiDe:     dayFact(isRiDe),
+		RiGui:    dayFact(isRiGui),
 	}
 }
 
@@ -462,15 +471,6 @@ func kongwangZhi(bz ganzhi.Bazi) []ganzhi.Zhi {
 	bs := make([]ganzhi.Zhi, 0, len(vh))
 	for _, idx := range vh {
 		bs = append(bs, ps[idx].Zhi)
-	}
-	return bs
-}
-func collectZhi(ps [4]ganzhi.Zhu, f func(ganzhi.Zhu) bool) []ganzhi.Zhi {
-	var bs []ganzhi.Zhi
-	for _, p := range ps {
-		if f(p) {
-			bs = append(bs, p.Zhi)
-		}
 	}
 	return bs
 }

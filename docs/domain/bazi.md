@@ -143,6 +143,13 @@ pair tables are embedded data with `classic_core` citations from 《三命通会
 Loaders check the source, chapter, quoted text, exact pair count, validity,
 uniqueness, and (for 日德/日贵) non-overlap. Bond views attach citations to
 日德/日贵/魁罡; pillar views attach a citation when 座下自化 fires.
+The quoted 魁罡/日德/日贵 texts name day pillars (`四日`, `五日`, `四日`);
+therefore pillar projections are day-pillar only, and 魁罡 exposes its citation
+on the day pillar. They are never generalized to year/month/hour pillars.
+In bond output, `a`/`b` report whether each chart's own day pillar carries the
+rule. These three facts do not use the other 神煞 `a_to_b`/`b_to_a` branch-lookup
+contract because dropping the day stem would turn a named day-pillar rule into
+an unsupported branch coincidence.
 
 三奇 is likewise data-driven from 《渊海子平·论三奇贵人》. The three stem
 sequences are cited, the matched output carries that citation, and only the

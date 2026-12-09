@@ -2781,14 +2781,12 @@
               },
               "kui_gang": {
                 "additionalProperties": false,
-                "description": "魁罡互见及其经典证据。",
+                "description": "双方日柱魁罡事实及其经典证据。",
                 "properties": {
-                  "a_to_b": {
-                    "description": "甲方神煞是否见于乙方。",
+                  "a": {
                     "type": "boolean"
                   },
-                  "b_to_a": {
-                    "description": "乙方神煞是否见于甲方。",
+                  "b": {
                     "type": "boolean"
                   },
                   "basis": {
@@ -2822,8 +2820,8 @@
                   }
                 },
                 "required": [
-                  "a_to_b",
-                  "b_to_a",
+                  "a",
+                  "b",
                   "basis"
                 ],
                 "type": "object"
@@ -2849,14 +2847,12 @@
               },
               "ri_de": {
                 "additionalProperties": false,
-                "description": "日德互见及其经典证据。",
+                "description": "双方日柱日德事实及其经典证据。",
                 "properties": {
-                  "a_to_b": {
-                    "description": "甲方神煞是否见于乙方。",
+                  "a": {
                     "type": "boolean"
                   },
-                  "b_to_a": {
-                    "description": "乙方神煞是否见于甲方。",
+                  "b": {
                     "type": "boolean"
                   },
                   "basis": {
@@ -2890,22 +2886,20 @@
                   }
                 },
                 "required": [
-                  "a_to_b",
-                  "b_to_a",
+                  "a",
+                  "b",
                   "basis"
                 ],
                 "type": "object"
               },
               "ri_gui": {
                 "additionalProperties": false,
-                "description": "日贵互见及其经典证据。",
+                "description": "双方日柱日贵事实及其经典证据。",
                 "properties": {
-                  "a_to_b": {
-                    "description": "甲方神煞是否见于乙方。",
+                  "a": {
                     "type": "boolean"
                   },
-                  "b_to_a": {
-                    "description": "乙方神煞是否见于甲方。",
+                  "b": {
                     "type": "boolean"
                   },
                   "basis": {
@@ -2939,8 +2933,8 @@
                   }
                 },
                 "required": [
-                  "a_to_b",
-                  "b_to_a",
+                  "a",
+                  "b",
                   "basis"
                 ],
                 "type": "object"
@@ -4132,6 +4126,37 @@
                   "is_void": {
                     "type": "boolean"
                   },
+                  "kui_gang_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
+                  },
                   "na_yin": {
                     "type": "string"
                   },
@@ -4437,6 +4462,37 @@
                   },
                   "is_void": {
                     "type": "boolean"
+                  },
+                  "kui_gang_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
                   },
                   "na_yin": {
                     "type": "string"
@@ -4744,6 +4800,37 @@
                   "is_void": {
                     "type": "boolean"
                   },
+                  "kui_gang_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
+                  },
                   "na_yin": {
                     "type": "string"
                   },
@@ -5049,6 +5136,37 @@
                   },
                   "is_void": {
                     "type": "boolean"
+                  },
+                  "kui_gang_basis": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
+                      "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
+                        "type": "string"
+                      },
+                      "basis_source": {
+                        "type": "string"
+                      },
+                      "review_status": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "basis_kind",
+                      "basis_source",
+                      "basis_chapter",
+                      "basis_quote",
+                      "review_status"
+                    ],
+                    "type": [
+                      "null",
+                      "object"
+                    ]
                   },
                   "na_yin": {
                     "type": "string"
@@ -18739,12 +18857,39 @@
             "items": {
               "additionalProperties": false,
               "properties": {
+                "evidence": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis_chapter": {
+                      "type": "string"
+                    },
+                    "basis_kind": {
+                      "type": "string"
+                    },
+                    "basis_quote": {
+                      "type": "string"
+                    },
+                    "basis_source": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "basis_kind",
+                    "basis_source",
+                    "review_status"
+                  ],
+                  "type": "object"
+                },
                 "name": {
                   "type": "string"
                 }
               },
               "required": [
-                "name"
+                "name",
+                "evidence"
               ],
               "type": "object"
             },

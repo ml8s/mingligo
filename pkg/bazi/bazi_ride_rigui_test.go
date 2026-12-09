@@ -28,3 +28,22 @@ func TestRideRiguiEvidence(t *testing.T) {
 	assertEvidence("ri_de", riDeEvidence, "卷六·日德第一百零八")
 	assertEvidence("ri_gui", riGuiEvidence, "卷六·日贵第一百零七")
 }
+
+func TestRideRiguiBondUsesDayPillars(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	a := pillarsCoreFromStrings(t, []string{"甲寅", "丙寅", "乙丑", "戊子"})
+	b := pillarsCoreFromStrings(t, []string{"甲寅", "丙寅", "庚辰", "壬申"})
+	bond := ComputeBond(a, b)
+	if bond.ShenshaCross.RiDe != (DayPillarPresence{A: false, B: true}) {
+		t.Fatalf("ri_de bond fact=%+v, want b-only day-pillar fact", bond.ShenshaCross.RiDe)
+	}
+	view := bond.View()
+	if view.ShenshaCross.RiDe.A != false || view.ShenshaCross.RiDe.B != true {
+		t.Fatalf("ri_de bond view=%+v", view.ShenshaCross.RiDe)
+	}
+	if view.ShenshaCross.RiDe.Basis.Source != "《三命通会》" {
+		t.Fatalf("ri_de bond basis=%+v", view.ShenshaCross.RiDe.Basis)
+	}
+}

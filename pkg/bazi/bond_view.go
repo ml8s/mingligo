@@ -190,9 +190,9 @@ type ShenshaCrossView struct {
 	TaoHua   MutualFactView           `json:"tao_hua" jsonschema:"桃花互见。"`
 	YiMa     MutualFactView           `json:"yi_ma" jsonschema:"驿马互见。"`
 	KongWang MutualFactView           `json:"kong_wang" jsonschema:"空亡。"`
-	KuiGang  ClassicDayPillarFactView `json:"kui_gang" jsonschema:"魁罡互见及其经典证据。"`
-	RiDe     ClassicDayPillarFactView `json:"ri_de" jsonschema:"日德互见及其经典证据。"`
-	RiGui    ClassicDayPillarFactView `json:"ri_gui" jsonschema:"日贵互见及其经典证据。"`
+	KuiGang  ClassicDayPillarFactView `json:"kui_gang" jsonschema:"双方日柱魁罡事实及其经典证据。"`
+	RiDe     ClassicDayPillarFactView `json:"ri_de" jsonschema:"双方日柱日德事实及其经典证据。"`
+	RiGui    ClassicDayPillarFactView `json:"ri_gui" jsonschema:"双方日柱日贵事实及其经典证据。"`
 }
 
 // MutualFactView reports whether a 神煞 appears on the other side.
@@ -203,7 +203,7 @@ type MutualFactView struct {
 
 // ClassicDayPillarFactView is a named day-pillar fact with its citation.
 type ClassicDayPillarFactView struct {
-	MutualFactView
+	DayPillarPresence
 	Basis ClassicEvidence `json:"basis" jsonschema:"经典日柱规则出处。"`
 }
 

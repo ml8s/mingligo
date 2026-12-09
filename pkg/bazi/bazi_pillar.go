@@ -64,7 +64,14 @@ func assembleChart(core Core, bz ganzhi.Bazi, analysis PillarAnalysis) Chart {
 			basis := selfHeEvidence
 			pi.SelfHeBasis = &basis
 		}
-		pi.IsKuiGang = isKuiGang(ps[i])
+		// 魁罡是《三命通会》所列日柱格，不得投影到年、月、时柱。
+		if i == 2 {
+			pi.IsKuiGang = isKuiGang(ps[i])
+			if pi.IsKuiGang {
+				basis := kuiGangEvidence
+				pi.KuiGangBasis = &basis
+			}
+		}
 		return pi
 	}
 
