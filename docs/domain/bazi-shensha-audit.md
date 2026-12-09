@@ -33,8 +33,9 @@
 | `bazi.shensha.natal.stem.fei_ren.yin` | 阴干飞刃 | classic_projection | 《三命通会》卷三·论羊刃第五十二 |
 | `bazi.shensha.natal.stem.wen_chang` | 文昌 | classic_core | 《命理探源》论文昌 |
 | `bazi.shensha.natal.stem.guo_yin` | 国印 | engine_model | MingliGo 神煞工程口径披露 |
+| `bazi.shensha.natal.stem.fu_xing` | 福星贵人 | modern_projection | 《四柱预测学》福星贵人 |
 
-`classic_projection` 的范围已写进对应实现注释：
+`classic_projection`、`modern_projection` 与 `engine_model` 的范围已写进对应实现注释：
 
 - 天乙：卷内汇录《三车一览》《广录》诸说，再投影为日干/年干双查。
 - 学堂：原文以年命纳音长生示例，实现为四柱存在性检查。
@@ -51,6 +52,7 @@
 - 阴干飞刃：原文以十干正位和“禄前一辰为羊刃，对冲为飞刃”给出通用口径；实现为阴干飞刃表。卷内《子平》“五阴干无刃”是另一口径，已按阳刃/飞刃分规则披露，不混并。
 - 文昌：采《命理探源》所录《紫微斗数》口诀与“以日主为主”的解释；与《三命通会》所列另一文昌贵表不同，不混表。
 - 国印：现行逐干表按日干参照与固定偏移做存在性投影。未取得可逐字核对的古籍原表，因此不得标为 `classic_projection`；合同中显式标为 `engine_model`，掌印取象不作为已完成吉凶判断。
+- 福星贵人：采用《四柱预测学》逐干查法；实现按日干参照，原文还允许年干参照，因此标为 `modern_projection`。《渊海子平》《三命通会》另有异口径，不与现行表混并，福断语不作为已完成吉凶判断。
 
 ## 下一批强证据候选
 
@@ -60,7 +62,6 @@
 
 | 规则 | 问题 |
 |---|---|
-| 福星贵人 | 现有表宽于已见《玉门关集》残句，必须取得完整原文逐干核对 |
 | 阴差阳错 | 十二日柱需找到明确书名、篇名、原文 |
 
 ## 未证据化的 legacy 债务

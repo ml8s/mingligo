@@ -275,7 +275,7 @@ func appendTianChu(bz ganzhi.Bazi, refGan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addFuXing(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, fuXingLookup, shenShaFuXing, ShenShaCategoryJi, "主一生福气，平安顺遂", ""))
+	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, fuXingLookup, shenShaFuXing, ShenShaCategoryJi, "现代福星逐干表存在性命中；福断语不作为已完成判断", "bazi.shensha.natal.stem.fu_xing"))
 	return out
 }
 

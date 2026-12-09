@@ -1080,6 +1080,7 @@ var auditedShenshaRuleIDs = map[string]struct{}{
 	"bazi.shensha.natal.stem.yang_ren":     {},
 	"bazi.shensha.natal.stem.fei_ren.yin":  {},
 	"bazi.shensha.natal.stem.guo_yin":      {},
+	"bazi.shensha.natal.stem.fu_xing":      {},
 }
 
 func loadShenshaProvenance() error {
@@ -1183,7 +1184,7 @@ func parseShenshaProvenanceRules(dec *json.Decoder, rules map[string]ClassicEvid
 
 func validateClassicShenshaEvidence(ruleID string, evidence ClassicEvidence) error {
 	switch evidence.Kind {
-	case "classic_core", "classic_projection":
+	case "classic_core", "classic_projection", "modern_core", "modern_projection":
 		if evidence.ReviewStatus != "verified" {
 			return fmt.Errorf("shensha %s review status %q, want verified", ruleID, evidence.ReviewStatus)
 		}

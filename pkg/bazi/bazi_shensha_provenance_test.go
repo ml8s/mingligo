@@ -1,6 +1,7 @@
 package bazi
 
 import (
+	"slices"
 	"strings"
 	"testing"
 
@@ -429,6 +430,38 @@ func TestAuditedBatchSixGuoYinEvidence(t *testing.T) {
 		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.stem.guo_yin")
 		if len(hits[1]) != 1 {
 			t.Fatalf("%s guo-yin hit count=%d, want 1", ganzhi.GanName(g), len(hits[1]))
+		}
+	}
+}
+
+func TestAuditedBatchSevenFuXingEvidence(t *testing.T) {
+	want := map[string][]string{
+		"甲": {"寅", "子"}, "乙": {"卯", "丑"}, "丙": {"寅", "子"},
+		"丁": {"亥"}, "戊": {"申"}, "己": {"未"},
+		"庚": {"午"}, "辛": {"巳"}, "壬": {"辰"}, "癸": {"卯", "丑"},
+	}
+	for g := ganzhi.GanJia; g <= ganzhi.GanGui; g++ {
+		name := ganzhi.GanName(g)
+		targets := make([]ganzhi.Zhi, 0, len(want[name]))
+		for _, branch := range want[name] {
+			target, err := ganzhi.EncodeZhi(branch)
+			if err != nil {
+				t.Fatalf("encode zhi %q: %v", branch, err)
+			}
+			targets = append(targets, target)
+			bz := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: target},
+				Ri:   ganzhi.Zhu{Gan: g, Zhi: ganzhi.ZhiChen},
+			}
+			hits := addFuXing(bz, g)
+			assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.stem.fu_xing")
+			if len(hits[1]) != 1 {
+				t.Fatalf("%s fu-xing %s hit count=%d, want 1", name, branch, len(hits[1]))
+			}
+		}
+		if !slices.Equal(fuXingLookup[g], targets) {
+			t.Fatalf("%s fu-xing table=%v, want %v", name, fuXingLookup[g], targets)
 		}
 	}
 }

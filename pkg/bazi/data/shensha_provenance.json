@@ -182,6 +182,13 @@
       "basis_chapter": "神煞工程口径披露",
       "basis_quote": "以日干为参照，按现行甲戌、乙亥、丙丑、丁寅、戊丑、己寅、庚辰、辛巳、壬未、癸申十干国印表，在四柱地支上做存在性命中；掌印断语不作为已完成命理判断。",
       "review_status": "disclosed"
+    },
+    "bazi.shensha.natal.stem.fu_xing": {
+      "basis_kind": "modern_projection",
+      "basis_source": "《四柱预测学》（邵伟华，1993）",
+      "basis_chapter": "福星贵人",
+      "basis_quote": "凡甲、丙两干见寅或子，乙、癸两干见卯或丑，戊干见申，己干见未，丁干见亥，庚干见午，辛干见巳，壬干见辰是也。",
+      "review_status": "verified"
     }
   }
 }
