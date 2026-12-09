@@ -12,15 +12,7 @@ func TestShenshaProvenanceCompleteness(t *testing.T) {
 	if err != nil {
 		t.Fatalf("parse provenance: %v", err)
 	}
-	want := map[string]struct{}{
-		"bazi.shensha.natal.triad.taohua":     {},
-		"bazi.shensha.natal.triad.yima":       {},
-		"bazi.shensha.natal.triad.huagai":     {},
-		"bazi.shensha.natal.triad.jiangxing":  {},
-		"bazi.shensha.natal.triad.jiesha":     {},
-		"bazi.shensha.natal.branch.wang_shen": {},
-		"bazi.shensha.natal.triad.zaisha":     {},
-	}
+	want := auditedShenshaRuleIDs
 	if len(rules) != len(want) {
 		t.Fatalf("provenance rules=%d, want %d", len(rules), len(want))
 	}
@@ -198,4 +190,59 @@ func TestEvidenceBackedShenShaAlwaysCarriesCompleteBasis(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestAuditedBatchTwoShenShaEvidence(t *testing.T) {
+	assertEvidence := func(t *testing.T, hit ShenShaProjection, ruleID string) {
+		t.Helper()
+		if hit.RuleID == nil || *hit.RuleID != ruleID {
+			t.Fatalf("rule_id=%v, want %q", hit.RuleID, ruleID)
+		}
+		if hit.Basis == nil {
+			t.Fatalf("rule %q has no basis", ruleID)
+		}
+		if err := validateClassicShenshaEvidence(ruleID, *hit.Basis); err != nil {
+			t.Fatalf("rule %q basis: %v", ruleID, err)
+		}
+	}
+	firstHit := func(hits [4][]ShenShaProjection) ShenShaProjection {
+		for _, pillar := range hits {
+			if len(pillar) != 0 {
+				return pillar[0]
+			}
+		}
+		t.Fatal("expected at least one hit")
+		return ShenShaProjection{}
+	}
+
+	var xueZhu ganzhi.Zhu
+	for idx := 0; idx < 60; idx++ {
+		zhu := ganzhi.SixtyToZhu(idx)
+		if ganzhi.NayinWuxingOf(zhu.Gan, zhu.Zhi) == ganzhi.WxJin && zhu.Zhi == ganzhi.ZhiSi {
+			xueZhu = zhu
+			break
+		}
+	}
+	xueBz := ganzhi.Bazi{Nian: xueZhu, Yue: xueZhu}
+	assertEvidence(t, firstHit(addXueTang(xueBz)), "bazi.shensha.natal.nayin.xuetang")
+
+	tianChuBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiChou},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiSi},
+		Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiWu},
+	}
+	assertEvidence(t, firstHit(addTianChu(tianChuBz, ganzhi.GanJia, ganzhi.GanJia)), "bazi.shensha.natal.stem.tian_chu")
+
+	nianZi := ganzhi.ZhiZi
+	hongBz := ganzhi.Bazi{Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: nianZi}, Yue: ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiMao}}
+	assertEvidence(t, firstHit(addHongLuanTianXi(hongBz, nianZi)), "bazi.shensha.natal.branch.hong_luan")
+	tianXiBz := ganzhi.Bazi{Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: nianZi}, Yue: ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYou}}
+	assertEvidence(t, firstHit(addHongLuanTianXi(tianXiBz, nianZi)), "bazi.shensha.natal.branch.tian_xi")
+
+	shiBz := ganzhi.Bazi{Ri: ganzhi.SixtyToZhu(ganzhi.SixtyCycleIndex(ganzhi.GanJia, ganzhi.ZhiChen))}
+	assertEvidence(t, firstHit(addShiEDaBai(shiBz)), "bazi.shensha.natal.day.shi_e_da_bai")
+
+	feiBz := ganzhi.Bazi{Ri: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiYou}}
+	assertEvidence(t, firstHit(addFeiRen(feiBz, ganzhi.GanJia)), "bazi.shensha.natal.stem.fei_ren.yang")
 }

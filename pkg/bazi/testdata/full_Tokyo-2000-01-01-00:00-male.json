@@ -105,7 +105,15 @@
       {
         "name": "飞刃",
         "category": "凶",
-        "description": "羊刃冲位，主动荡急变"
+        "description": "羊刃冲位，主动荡急变",
+        "rule_id": "bazi.shensha.natal.stem.fei_ren.yang",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论羊刃",
+          "basis_quote": "羊言刚也，刃者，取宰割之义。禄过则刃生，功成当退，不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "桃花",
@@ -136,7 +144,15 @@
       {
         "name": "红鸾",
         "category": "吉",
-        "description": "主婚喜、恋爱、添丁"
+        "description": "主婚喜、恋爱、添丁",
+        "rule_id": "bazi.shensha.natal.branch.hong_luan",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《果老星宗》",
+          "basis_chapter": "神煞总论·驾后神煞歌",
+          "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "勾神",
@@ -209,7 +225,15 @@
       {
         "name": "天喜",
         "category": "吉",
-        "description": "主喜庆之事，婚恋吉兆"
+        "description": "主喜庆之事，婚恋吉兆",
+        "rule_id": "bazi.shensha.natal.branch.tian_xi",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《果老星宗》",
+          "basis_chapter": "神煞总论·驾后神煞歌",
+          "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "绞神",
@@ -268,7 +292,15 @@
       {
         "name": "飞刃",
         "category": "凶",
-        "description": "羊刃冲位，主动荡急变"
+        "description": "羊刃冲位，主动荡急变",
+        "rule_id": "bazi.shensha.natal.stem.fei_ren.yang",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论羊刃",
+          "basis_quote": "羊言刚也，刃者，取宰割之义。禄过则刃生，功成当退，不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "月德",
@@ -304,7 +336,15 @@
       {
         "name": "红鸾",
         "category": "吉",
-        "description": "主婚喜、恋爱、添丁"
+        "description": "主婚喜、恋爱、添丁",
+        "rule_id": "bazi.shensha.natal.branch.hong_luan",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《果老星宗》",
+          "basis_chapter": "神煞总论·驾后神煞歌",
+          "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "勾神",

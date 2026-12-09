@@ -249,6 +249,8 @@ func appendTianChu(bz ganzhi.Bazi, refGan ganzhi.Gan) [4][]ShenShaProjection {
 				Name:        "天厨贵人",
 				Category:    ShenShaCategoryJi,
 				Description: "主食禄福泽",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.tian_chu"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.tian_chu"),
 			})
 		}
 	}
@@ -278,7 +280,7 @@ func addWenChang(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addXueTang(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addNayinStageShenSha(bz, "学堂", "主学业聪颖", true))
+	out = mergeShenSha(out, addNayinStageShenSha(bz, "学堂", "主学业聪颖", true, "bazi.shensha.natal.nayin.xuetang"))
 	return out
 }
 
@@ -308,11 +310,11 @@ func addChangShengShenSha(bz ganzhi.Bazi, riYuan ganzhi.Gan, stageIdx int, name 
 
 func addCiGuan(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addNayinStageShenSha(bz, "词馆", "主文章、口才、文职", false))
+	out = mergeShenSha(out, addNayinStageShenSha(bz, "词馆", "主文章、口才、文职", false, ""))
 	return out
 }
 
-func addNayinStageShenSha(bz ganzhi.Bazi, name ShenShaName, desc string, changSheng bool) [4][]ShenShaProjection {
+func addNayinStageShenSha(bz ganzhi.Bazi, name ShenShaName, desc string, changSheng bool, ruleID string) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
 	yearElement := ganzhi.NayinWuxingOf(zhus[0].Gan, zhus[0].Zhi)
@@ -325,7 +327,10 @@ func addNayinStageShenSha(bz ganzhi.Bazi, name ShenShaName, desc string, changSh
 			continue
 		}
 		if p.Zhi == targets[yearElement] {
-			out[pi] = append(out[pi], ShenShaProjection{Name: name, Category: ShenShaCategoryJi, Description: desc})
+			out[pi] = append(out[pi], ShenShaProjection{
+				Name: name, Category: ShenShaCategoryJi, Description: desc,
+				RuleID: ruleIDPtr(ruleID), Basis: shenshaEvidencePtr(ruleID),
+			})
 		}
 	}
 	return out
@@ -366,10 +371,15 @@ func addYangRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 func addFeiRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
+	feiRenRuleID := ""
+	if ganzhi.GanYinYang(riYuan) == ganzhi.Yang {
+		feiRenRuleID = "bazi.shensha.natal.stem.fei_ren.yang"
+	}
 	for pi, p := range zhus {
 		if feiRenLookup[riYuan] == p.Zhi {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name: "飞刃", Category: ShenShaCategoryXiong, Description: "羊刃冲位，主动荡急变",
+				RuleID: ruleIDPtr(feiRenRuleID), Basis: shenshaEvidencePtr(feiRenRuleID),
 			})
 		}
 	}
@@ -589,6 +599,8 @@ func addHongLuanTianXi(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjectio
 			if p.Zhi == target {
 				out[pi] = append(out[pi], ShenShaProjection{
 					Name: "红鸾", Category: ShenShaCategoryJi, Description: "主婚喜、恋爱、添丁",
+					RuleID: ruleIDPtr("bazi.shensha.natal.branch.hong_luan"),
+					Basis:  shenshaEvidencePtr("bazi.shensha.natal.branch.hong_luan"),
 				})
 			}
 		}
@@ -598,6 +610,8 @@ func addHongLuanTianXi(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjectio
 			if p.Zhi == target {
 				out[pi] = append(out[pi], ShenShaProjection{
 					Name: "天喜", Category: ShenShaCategoryJi, Description: "主喜庆之事，婚恋吉兆",
+					RuleID: ruleIDPtr("bazi.shensha.natal.branch.tian_xi"),
+					Basis:  shenshaEvidencePtr("bazi.shensha.natal.branch.tian_xi"),
 				})
 			}
 		}
@@ -746,6 +760,8 @@ func addShiEDaBai(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	if _, ok := shiEDaBai[ganzhi.SixtyCycleIndex(zhus[2].Gan, zhus[2].Zhi)]; ok {
 		out[2] = append(out[2], ShenShaProjection{
 			Name: "十恶大败", Category: ShenShaCategoryXiong, Description: "日柱值禄入空亡；吉神贵气相扶不作凶断",
+			RuleID: ruleIDPtr("bazi.shensha.natal.day.shi_e_da_bai"),
+			Basis:  shenshaEvidencePtr("bazi.shensha.natal.day.shi_e_da_bai"),
 		})
 	}
 	return out

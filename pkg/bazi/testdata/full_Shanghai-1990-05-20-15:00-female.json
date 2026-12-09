@@ -220,7 +220,15 @@
       {
         "name": "红鸾",
         "category": "吉",
-        "description": "主婚喜、恋爱、添丁"
+        "description": "主婚喜、恋爱、添丁",
+        "rule_id": "bazi.shensha.natal.branch.hong_luan",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《果老星宗》",
+          "basis_chapter": "神煞总论·驾后神煞歌",
+          "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "绞神",

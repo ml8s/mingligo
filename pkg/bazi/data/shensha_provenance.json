@@ -49,6 +49,48 @@
       "basis_chapter": "卷三·论灾煞",
       "basis_quote": "灾煞者，其性勇猛，常居劫煞之前，冲破将星，谓之灾煞。如申子辰将星在子，午却去冲子；寅午戌在午，子却去冲；巳酉丑在酉，卯却去冲。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.nayin.xuetang": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论学堂词馆",
+      "basis_quote": "夫学堂者，如人读书之在学堂；词馆者，如今官翰林，谓之词馆，取其学业精专，文章出类。长生乃学堂之正位，如金命见辛巳，金长生在巳；辛巳，纳音又属金是也。临官乃词馆之正位。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.tian_chu": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三车一览》",
+      "basis_chapter": "卷五·论天厨禄贵",
+      "basis_quote": "甲丙爱行双女（巳）游，乙丁狮子（午），己金牛（酉），戊乐阴阳（申），庚鱼地（亥），癸用天蝎（卯），壬人马（寅），辛到宝瓶（子）……此乃食神就见禄，是谓天厨禄。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.branch.hong_luan": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《果老星宗》",
+      "basis_chapter": "神煞总论·驾后神煞歌",
+      "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.branch.tian_xi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《果老星宗》",
+      "basis_chapter": "神煞总论·驾后神煞歌",
+      "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.day.shi_e_da_bai": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论十恶大败",
+      "basis_quote": "六甲旬中十个日值禄人空亡，如甲辰、乙巳，甲以寅为禄，乙以卯为禄，甲辰旬以寅卯为空亡。壬申者，壬以亥为禄，甲子旬以亥为空亡。余如丙申、丁亥、庚辰、戊戌、癸亥、辛巳、乙丑等日皆仿此。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.fei_ren.yang": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论羊刃",
+      "basis_quote": "羊言刚也，刃者，取宰割之义。禄过则刃生，功成当退，不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。",
+      "review_status": "verified"
     }
   }
 }

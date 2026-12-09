@@ -1050,24 +1050,32 @@ func parseZhis(values []string) ([]ganzhi.Zhi, error) {
 // that no loader/output rule consumes.
 var shenshaProvenance map[string]ClassicEvidence
 
+// auditedShenshaRuleIDs is the loader-side rule contract. Adding an ID here
+// means that an output rule must consume the citation; removing one forces the
+// corresponding production rule to be removed or explicitly reclassified.
+var auditedShenshaRuleIDs = map[string]struct{}{
+	"bazi.shensha.natal.triad.taohua":      {},
+	"bazi.shensha.natal.triad.yima":        {},
+	"bazi.shensha.natal.triad.huagai":      {},
+	"bazi.shensha.natal.triad.jiangxing":   {},
+	"bazi.shensha.natal.triad.jiesha":      {},
+	"bazi.shensha.natal.branch.wang_shen":  {},
+	"bazi.shensha.natal.triad.zaisha":      {},
+	"bazi.shensha.natal.nayin.xuetang":     {},
+	"bazi.shensha.natal.stem.tian_chu":     {},
+	"bazi.shensha.natal.branch.hong_luan":  {},
+	"bazi.shensha.natal.branch.tian_xi":    {},
+	"bazi.shensha.natal.day.shi_e_da_bai":  {},
+	"bazi.shensha.natal.stem.fei_ren.yang": {},
+}
+
 func loadShenshaProvenance() error {
 	rules, err := parseShenshaProvenance(shenshaProvenanceJSON)
 	if err != nil {
 		return err
 	}
 
-	// The first audited batch covers every natal triad-derived rule plus
-	// 亡神. Requiring this exact set prevents orphan citations while later
-	// batches extend the table incrementally.
-	expected := map[string]struct{}{
-		"bazi.shensha.natal.triad.taohua":     {},
-		"bazi.shensha.natal.triad.yima":       {},
-		"bazi.shensha.natal.triad.huagai":     {},
-		"bazi.shensha.natal.triad.jiangxing":  {},
-		"bazi.shensha.natal.triad.jiesha":     {},
-		"bazi.shensha.natal.branch.wang_shen": {},
-		"bazi.shensha.natal.triad.zaisha":     {},
-	}
+	expected := auditedShenshaRuleIDs
 	if len(rules) != len(expected) {
 		return fmt.Errorf("shensha provenance rules=%d, want %d", len(rules), len(expected))
 	}
