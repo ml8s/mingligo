@@ -180,7 +180,15 @@
       {
         "name": "孤辰",
         "category": "凶",
-        "description": "主性格孤僻，晚婚或婚姻不顺"
+        "description": "年支三会组进前一辰；孤断不作为已完成判断",
+        "rule_id": "bazi.shensha.natal.branch.gu_chen",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论孤辰寡宿第五十九",
+          "basis_quote": "如亥子丑逐方三位，进前一辰，见寅为孤；退后一辰，见戌为寡。又过角为孤，退角为寡。其余三方，皆依此推。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "月恩",

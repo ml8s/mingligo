@@ -286,7 +286,15 @@
       {
         "name": "寡宿",
         "category": "凶",
-        "description": "主孤独寂寞，夫妻缘薄"
+        "description": "年支三会组退后一辰；寡断不作为已完成判断",
+        "rule_id": "bazi.shensha.natal.branch.gua_su",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论孤辰寡宿第五十九",
+          "basis_quote": "如亥子丑逐方三位，进前一辰，见寅为孤；退后一辰，见戌为寡。又过角为孤，退角为寡。其余三方，皆依此推。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,

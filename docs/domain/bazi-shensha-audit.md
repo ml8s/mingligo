@@ -39,6 +39,8 @@
 | `bazi.shensha.natal.day.tian_she` | 天赦 | classic_core | 《三命通会》卷三·天赦日 |
 | `bazi.shensha.natal.day.si_fei` | 四废 | classic_core | 《五行精纪》卷二十三·释凶神例 |
 | `bazi.shensha.natal.nayin.ci_guan` | 词馆 | classic_projection | 《三命通会》卷三·论学堂词馆 |
+| `bazi.shensha.natal.branch.gu_chen` | 孤辰 | classic_projection | 《三命通会》卷三·论孤辰寡宿第五十九 |
+| `bazi.shensha.natal.branch.gua_su` | 寡宿 | classic_projection | 《三命通会》卷三·论孤辰寡宿第五十九 |
 
 `classic_projection`、`modern_projection` 与 `engine_model` 的范围已写进对应实现注释：
 
@@ -63,6 +65,7 @@
 - 天赦：四季日柱可直读《三命通会》；原文吉断另带月德秀合空及四大吉时条件，当前只输出季节与日柱匹配的存在事实。
 - 四废：八组正四废日可直读《五行精纪》；实现按命理口径收敛到日柱判定，不再泛化到年、月、时，凶断只披露存在事实。
 - 词馆：原文以“临官乃词馆之正位”立义；实现按年命纳音同气干支落临官位，文才断语只披露存在事实。
+- 孤辰/寡宿：原文以三会方三位进退一辰立义；实现按年支三会组取目标后在四柱支上做存在性投影，孤寡断语不作为已完成判断。
 
 ## 下一批强证据候选
 
@@ -75,6 +78,6 @@
 
 ## 未证据化的 legacy 债务
 
-童子煞、孤辰寡宿、勾绞、元辰仍可输出，
+童子煞、勾绞、元辰仍可输出，
 但故意不带 `rule_id/basis`。后续只能三选一：补真实出处、移出生产输出、或
 显式改成 `engine_model`。不得继续用注释、自由文本或现代网页口径伪装古籍依据。

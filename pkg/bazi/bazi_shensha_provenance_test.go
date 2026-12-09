@@ -622,3 +622,26 @@ func TestAuditedBatchNineCiGuanEvidence(t *testing.T) {
 		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.nayin.ci_guan")
 	}
 }
+
+func TestAuditedBatchNineGuChenGuaSuEvidence(t *testing.T) {
+	groups := [4]struct {
+		index   int
+		gu, gua ganzhi.Zhi
+	}{
+		{0, ganzhi.ZhiSi, ganzhi.ZhiChou},
+		{1, ganzhi.ZhiShen, ganzhi.ZhiChen},
+		{2, ganzhi.ZhiHai, ganzhi.ZhiWei},
+		{3, ganzhi.ZhiYin, ganzhi.ZhiXu},
+	}
+	for _, tt := range groups {
+		bz := ganzhi.Bazi{
+			Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiYin + ganzhi.Zhi(3*tt.index)},
+			Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: tt.gu},
+			Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+			Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: tt.gua},
+		}
+		hits := addGuChenGuaSu(bz, tt.index)
+		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.branch.gu_chen")
+		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.branch.gua_su")
+	}
+}

@@ -64,6 +64,20 @@
       "basis_quote": "词馆者，如今官翰林，谓之词馆，取其学业精专，文章出类。……临官乃词馆之正位。",
       "review_status": "verified"
     },
+    "bazi.shensha.natal.branch.gu_chen": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论孤辰寡宿第五十九",
+      "basis_quote": "如亥子丑逐方三位，进前一辰，见寅为孤；退后一辰，见戌为寡。又过角为孤，退角为寡。其余三方，皆依此推。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.branch.gua_su": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论孤辰寡宿第五十九",
+      "basis_quote": "如亥子丑逐方三位，进前一辰，见寅为孤；退后一辰，见戌为寡。又过角为孤，退角为寡。其余三方，皆依此推。",
+      "review_status": "verified"
+    },
     "bazi.shensha.natal.stem.tian_chu": {
       "basis_kind": "classic_projection",
       "basis_source": "《三车一览》",

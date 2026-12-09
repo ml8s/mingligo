@@ -648,12 +648,20 @@ func addGuChenGuaSu(bz ganzhi.Bazi, seasonIdx int) [4][]ShenShaProjection {
 	for pi, p := range zhus {
 		if p.Zhi == guchenBranches[seasonIdx] {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "孤辰", Category: ShenShaCategoryXiong, Description: "主性格孤僻，晚婚或婚姻不顺",
+				Name:        "孤辰",
+				Category:    ShenShaCategoryXiong,
+				Description: "年支三会组进前一辰；孤断不作为已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.branch.gu_chen"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.branch.gu_chen"),
 			})
 		}
 		if p.Zhi == guasuBranches[seasonIdx] {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "寡宿", Category: ShenShaCategoryXiong, Description: "主孤独寂寞，夫妻缘薄",
+				Name:        "寡宿",
+				Category:    ShenShaCategoryXiong,
+				Description: "年支三会组退后一辰；寡断不作为已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.branch.gua_su"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.branch.gua_su"),
 			})
 		}
 	}
