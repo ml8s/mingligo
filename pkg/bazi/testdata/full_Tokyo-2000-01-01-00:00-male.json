@@ -299,14 +299,14 @@
       {
         "name": "血刃",
         "category": "凶",
-        "description": "现行血刃逐干表存在性命中；血光外伤断语不作为已完成判断",
+        "description": "十干禄前一辰命中；血光外伤断语不作为已完成判断",
         "rule_id": "bazi.shensha.natal.stem.xue_ren",
         "basis": {
-          "basis_kind": "engine_model",
-          "basis_source": "MingliGo engine_model：现行血刃逐干表保留为通书/排盘兼容工程口径；未见可靠古籍逐字直表，不标为经典依据",
-          "basis_chapter": "神煞工程口径披露",
-          "basis_quote": "以日干为参照，按现行甲卯、乙辰、丙午、丁未、戊午、己未、庚酉、辛戌、壬子、癸丑十干血刃表，在四柱地支上做存在性命中；血光外伤断语不作为已完成命理判断。",
-          "review_status": "disclosed"
+          "basis_kind": "classic_projection",
+          "basis_source": "《五行精纪》引《林开五命》",
+          "basis_chapter": "卷二十四·论羊刃·血刃",
+          "basis_quote": "血刃者禄前一辰是也。如丙午人带多丙戊来，却不于日时带巳来，不作血刃，余彷此。（林开五命）",
+          "review_status": "verified"
         }
       }
     ],

@@ -939,7 +939,8 @@ func TestShenSha_YueEn_Authoritative(t *testing.T) {
 }
 
 // ── 血刃（禄前一位）权威锚点 ──
-// 口诀：甲卯乙辰丙午丁未戊午己未庚酉辛戌壬子癸丑。
+// 《五行精纪》引《林开五命》：血刃者禄前一辰是也。
+// 逐干表即甲卯、乙辰、丙午、丁未、戊午、己未、庚酉、辛戌、壬子、癸丑。
 func TestShenSha_XueRen_Authoritative(t *testing.T) {
 	want := map[ganzhi.Gan]ganzhi.Zhi{
 		ganzhi.GanJia:  ganzhi.ZhiMao,  // 甲→卯
@@ -1197,7 +1198,7 @@ func TestShenShaEvidenceMetadata(t *testing.T) {
 		"hong_luan_tian_xi_school": {must: "星命驾后神煞", forbidden: ""},
 		"tong_zi_source":           {must: "民间通书", forbidden: "经典原文"},
 		"tong_zi_school":           {must: "民间神煞", forbidden: ""},
-		"xue_ren_source":           {must: "民间神煞", forbidden: ""},
+		"xue_ren_source":           {must: "《五行精纪》", forbidden: "民间神煞"},
 		"shi_e_da_bai_source":      {must: "《三命通会·卷三·论十恶大败》", forbidden: ""},
 		"shi_e_da_bai_school":      {must: "严格按原文十日", forbidden: ""},
 	}

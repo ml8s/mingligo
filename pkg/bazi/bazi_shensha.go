@@ -875,7 +875,7 @@ func addXueRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        "血刃",
 				Category:    ShenShaCategoryXiong,
-				Description: "现行血刃逐干表存在性命中；血光外伤断语不作为已完成判断",
+				Description: "十干禄前一辰命中；血光外伤断语不作为已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.xue_ren"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.xue_ren"),
 			})

@@ -36,7 +36,7 @@
 | `bazi.shensha.natal.stem.guo_yin` | 国印 | engine_model | MingliGo 神煞工程口径披露 |
 | `bazi.shensha.natal.stem.fu_xing` | 福星贵人 | modern_projection | 《四柱预测学》福星贵人 |
 | `bazi.shensha.natal.day.yin_cha_yang_cuo` | 阴差阳错 | classic_core | 《三命通会》卷三·论阴阳差错煞 |
-| `bazi.shensha.natal.stem.xue_ren` | 血刃 | engine_model | MingliGo 神煞工程口径披露 |
+| `bazi.shensha.natal.stem.xue_ren` | 血刃 | classic_projection | 《五行精纪》卷二十四引《林开五命》 |
 | `bazi.shensha.natal.day.tian_she` | 天赦 | classic_core | 《三命通会》卷三·天赦日 |
 | `bazi.shensha.natal.day.si_fei` | 四废 | classic_core | 《五行精纪》卷二十三·释凶神例 |
 | `bazi.shensha.natal.nayin.ci_guan` | 词馆 | classic_projection | 《三命通会》卷三·论学堂词馆 |
@@ -69,7 +69,7 @@
 - 国印：现行逐干表按日干参照与固定偏移做存在性投影。未取得可逐字核对的古籍原表，因此不得标为 `classic_projection`；合同中显式标为 `engine_model`，掌印取象不作为已完成吉凶判断。
 - 福星贵人：采用《四柱预测学》逐干查法；实现按日干参照，原文还允许年干参照，因此标为 `modern_projection`。《渊海子平》《三命通会》另有异口径，不与现行表混并，福断语不作为已完成吉凶判断。
 - 阴差阳错：《三命通会》原作“阴阳差错煞”，十二日柱可直读原文；生产名保留通称“阴差阳错”。原文男女断语带性别条件，当前只输出日柱存在事实，不展开婚姻判断。
-- 血刃：现行逐干表按日干参照做存在性投影；未取得可靠古籍逐字直表，因此显式标为 `engine_model`，血光外伤断语不作为已完成吉凶判断。
+- 血刃：《五行精纪》卷二十四引《林开五命》明确“血刃者禄前一辰是也”。实现按日干取十干禄前一辰，再在四柱地支上做存在性投影；不采用《星学大成》的星盘年起的“定血刃”，血光外伤断语不作为已完成吉凶判断。
 - 天赦：四季日柱可直读《三命通会》；原文吉断另带月德秀合空及四大吉时条件，当前只输出季节与日柱匹配的存在事实。
 - 四废：八组正四废日可直读《五行精纪》；实现按命理口径收敛到日柱判定，不再泛化到年、月、时，凶断只披露存在事实。
 - 词馆：原文以“临官乃词馆之正位”立义；实现按年命纳音同气干支落临官位，文才断语只披露存在事实。
