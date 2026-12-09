@@ -304,7 +304,7 @@ func addGuoYin(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addWenChang(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, wenChangLookup, shenShaWenChang, ShenShaCategoryJi, "主学业、文书、才华", "bazi.shensha.natal.stem.wen_chang"))
+	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, wenChangLookup, shenShaWenChang, ShenShaCategoryJi, "《命理探源》按日主解释的文昌命中；学业断语不作为已完成判断", "bazi.shensha.natal.stem.wen_chang"))
 	return out
 }
 

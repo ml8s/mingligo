@@ -40,6 +40,55 @@ func TestShenshaProvenanceCompleteness(t *testing.T) {
 	}
 }
 
+// 跨体系来源只能以投影层入表；该测试把已审到的星命、择日/历法和古籍
+// 转引来源锁在白名单内，防止再次伪装成八字本体系经典。
+func TestShenShaCrossSystemEvidenceClassification(t *testing.T) {
+	rules, err := parseShenshaProvenance(shenshaProvenanceJSON)
+	if err != nil {
+		t.Fatalf("parse provenance: %v", err)
+	}
+
+	allowed := map[string]struct{}{
+		"bazi.shensha.natal.branch.hong_luan":       {},
+		"bazi.shensha.natal.branch.tian_xi":         {},
+		"bazi.shensha.flow.annual.branch.hong_luan": {},
+		"bazi.shensha.flow.annual.branch.tian_xi":   {},
+		"bazi.shensha.flow.month.branch.hong_luan":  {},
+		"bazi.shensha.flow.month.branch.tian_xi":    {},
+		"bazi.shensha.natal.month.yue_en":           {},
+		"bazi.shensha.flow.annual.branch.bing_fu":   {},
+		"bazi.shensha.flow.annual.branch.sang_men":  {},
+		"bazi.shensha.flow.annual.branch.diao_ke":   {},
+		"bazi.shensha.flow.annual.branch.da_hao":    {},
+		"bazi.shensha.natal.stem.wen_chang":         {},
+		"bazi.shensha.flow.daily.stem.wen_chang":    {},
+	}
+	markers := []string{"《果老星宗》", "《钦定协纪辨方书》", "《紫微斗数》"}
+	for id, evidence := range rules {
+		text := evidence.Source + "\n" + evidence.Chapter + "\n" + evidence.Quote
+		if strings.Contains(text, "《星学大成》") {
+			t.Errorf("provenance rule %q references 星学大成; bazi must use its own system", id)
+		}
+		crossSystem := false
+		for _, marker := range markers {
+			if strings.Contains(text, marker) {
+				crossSystem = true
+				break
+			}
+		}
+		if !crossSystem {
+			continue
+		}
+		if _, ok := allowed[id]; !ok {
+			t.Errorf("provenance rule %q has cross-system source %q but is not in the audited allowlist", id, evidence.Source)
+			continue
+		}
+		if evidence.Kind != "classic_projection" {
+			t.Errorf("provenance rule %q basis_kind=%q, want classic_projection", id, evidence.Kind)
+		}
+	}
+}
+
 func TestTriadShenShaOutputHasBasis(t *testing.T) {
 	cases := []struct {
 		ruleID string

@@ -197,9 +197,9 @@
         "rule_id": "bazi.shensha.natal.month.yue_en",
         "basis": {
           "basis_kind": "classic_projection",
-          "basis_source": "《玉匣记》",
-          "basis_chapter": "民俗吉凶日篇·月恩吉日",
-          "basis_quote": "正寅生丙为月恩，二卯建丁三庚真，四月在已五月戊，六辛七壬八癸存，九庚十月乙木是，十一甲上十二辛，俱是月支生天干，干受支生为月恩。",
+          "basis_source": "《钦定协纪辨方书》",
+          "basis_chapter": "卷五·义例三·月恩",
+          "basis_quote": "五行论曰月恩者阳建所生之干也子母相从谓之月恩其日宜营造婚姻移徙祭祀上官纳财○历例曰月恩者正月丙二月丁三月庚四月巳五月戊六月辛七月壬八月癸九月庚十月乙十一月甲十二月辛",
           "review_status": "verified"
         }
       }

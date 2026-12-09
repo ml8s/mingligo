@@ -206,9 +206,9 @@
     },
     "bazi.shensha.natal.month.yue_en": {
       "basis_kind": "classic_projection",
-      "basis_source": "《玉匣记》",
-      "basis_chapter": "民俗吉凶日篇·月恩吉日",
-      "basis_quote": "正寅生丙为月恩，二卯建丁三庚真，四月在已五月戊，六辛七壬八癸存，九庚十月乙木是，十一甲上十二辛，俱是月支生天干，干受支生为月恩。",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷五·义例三·月恩",
+      "basis_quote": "五行论曰月恩者阳建所生之干也子母相从谓之月恩其日宜营造婚姻移徙祭祀上官纳财○历例曰月恩者正月丙二月丁三月庚四月巳五月戊六月辛七月壬八月癸九月庚十月乙十一月甲十二月辛",
       "review_status": "verified"
     },
     "bazi.shensha.natal.stem.lu_shen": {
@@ -226,9 +226,9 @@
       "review_status": "verified"
     },
     "bazi.shensha.natal.stem.wen_chang": {
-      "basis_kind": "classic_core",
+      "basis_kind": "classic_projection",
       "basis_source": "《命理探源》",
-      "basis_chapter": "论文昌",
+      "basis_chapter": "论文昌·引《紫微斗数》诀",
       "basis_quote": "《紫微斗数》云：甲乙巳午报君知，丙戊申宫丁己鸡，庚猪辛鼠壬逢虎，癸人见卯入云梯。以日主为主，如甲见巳，乙见午是也。按：文昌者，乃食神之临官长生之所也。",
       "review_status": "verified"
     },
@@ -450,9 +450,9 @@
       "review_status": "verified"
     },
     "bazi.shensha.flow.daily.stem.wen_chang": {
-      "basis_kind": "classic_core",
+      "basis_kind": "classic_projection",
       "basis_source": "《命理探源》",
-      "basis_chapter": "论文昌",
+      "basis_chapter": "论文昌·引《紫微斗数》诀",
       "basis_quote": "《紫微斗数》云：甲乙巳午报君知，丙戊申宫丁己鸡，庚猪辛鼠壬逢虎，癸人见卯入云梯。以日主为主，如甲见巳，乙见午是也。按：文昌者，乃食神之临官长生之所也。",
       "review_status": "verified"
     },
