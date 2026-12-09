@@ -439,7 +439,11 @@ func addYinChaYangCuo(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	if _, ok := yinChaYangCuo[ganzhi.SixtyCycleIndex(bz.Ri.Gan, bz.Ri.Zhi)]; ok {
 		out[2] = append(out[2], ShenShaProjection{
-			Name: "阴差阳错", Category: ShenShaCategoryXiong, Description: "主婚缘人事阴差阳错，多生错过",
+			Name:        "阴差阳错",
+			Category:    ShenShaCategoryXiong,
+			Description: "日柱命中阴阳差错十二日；原文男女断语带性别条件，当前仅输出存在事实",
+			RuleID:      ruleIDPtr("bazi.shensha.natal.day.yin_cha_yang_cuo"),
+			Basis:       shenshaEvidencePtr("bazi.shensha.natal.day.yin_cha_yang_cuo"),
 		})
 	}
 	return out

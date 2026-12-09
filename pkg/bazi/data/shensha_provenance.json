@@ -189,6 +189,13 @@
       "basis_chapter": "福星贵人",
       "basis_quote": "凡甲、丙两干见寅或子，乙、癸两干见卯或丑，戊干见申，己干见未，丁干见亥，庚干见午，辛干见巳，壬干见辰是也。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.day.yin_cha_yang_cuo": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论阴阳差错煞",
+      "basis_quote": "阴阳差错煞。乃丙子、丁丑、戊寅、辛卯、壬辰、癸巳、丙午、丁未、戊申、辛酉、壬戌、癸亥十二日也。女子逢之，公姑寡合，妯娌不足，夫家冷退。男子逢之，主退外家，亦与妻家是非寡合。",
+      "review_status": "verified"
     }
   }
 }

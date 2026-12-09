@@ -465,3 +465,32 @@ func TestAuditedBatchSevenFuXingEvidence(t *testing.T) {
 		}
 	}
 }
+
+func TestAuditedBatchSevenYinChaYangCuoEvidence(t *testing.T) {
+	want := []string{
+		"丙子", "丁丑", "戊寅", "辛卯", "壬辰", "癸巳",
+		"丙午", "丁未", "戊申", "辛酉", "壬戌", "癸亥",
+	}
+	if len(yinChaYangCuo) != len(want) {
+		t.Fatalf("yin-cha-yang-cuo count=%d, want %d", len(yinChaYangCuo), len(want))
+	}
+	for _, pair := range want {
+		gan, err := ganzhi.EncodeGan(string([]rune(pair)[0]))
+		if err != nil {
+			t.Fatalf("encode gan %q: %v", pair, err)
+		}
+		zhi, err := ganzhi.EncodeZhi(string([]rune(pair)[1]))
+		if err != nil {
+			t.Fatalf("encode zhi %q: %v", pair, err)
+		}
+		index := ganzhi.SixtyCycleIndex(gan, zhi)
+		if _, ok := yinChaYangCuo[index]; !ok {
+			t.Fatalf("yin-cha-yang-cuo missing %s", pair)
+		}
+		hits := addYinChaYangCuo(ganzhi.Bazi{Ri: ganzhi.SixtyToZhu(index)})
+		if len(hits[2]) != 1 {
+			t.Fatalf("%s hit count=%d, want 1", pair, len(hits[2]))
+		}
+		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.day.yin_cha_yang_cuo")
+	}
+}
