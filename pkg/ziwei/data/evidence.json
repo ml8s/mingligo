@@ -1,0 +1,14 @@
+[
+  {"id":"ziwei.si_hua","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：十干四化通行对照表；未逐条取得《紫微斗数全书》原卷原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.ziwei_start","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：紫微起宫按五行局安置；未逐条取得安星诀原卷原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.lu_cun","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：十干禄存对照表；未逐条取得古籍原卷原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.tian_kui_tian_yue","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：天魁天钺对照表；未逐条取得古籍原卷原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.tian_ma","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：年支天马对照表；未逐条取得古籍原卷原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.main_brightness","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"主星亮度经 iztro 2.5.8→2.6.1 基准夹具核对；本条只声明兼容口径，不声明古籍出处","review_status":"verified"}},
+  {"id":"ziwei.minor_brightness","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"文昌、文曲亮度经 iztro minor_star_brightness 基准夹具核对；本条只声明兼容口径，不声明古籍出处","review_status":"verified"}},
+  {"id":"ziwei.natal_placement","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"命盘宫位与安星结果经 iztro golden fixtures 核对；本条只声明兼容口径，不声明古籍出处","review_status":"verified"}},
+  {"id":"ziwei.xiaoxian_start","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：生年三合冲墓库小限起宫，与 iztro 兼容；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.da_xian_direction","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：大限阴阳男女顺逆工程口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.ming_shen_zhu","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：命主身主固定对照工程口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
+  {"id":"ziwei.zhou_yi_borrowing","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：空宫借星按对宫唯一承载；未取得带篇名原文，不标为经典","review_status":"disclosed"}}
+]

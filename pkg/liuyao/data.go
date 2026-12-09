@@ -6,11 +6,15 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
 //go:embed data/hexagrams.json
 var hexagramsJSON []byte
+
+//go:embed data/evidence.json
+var evidenceJSON []byte
 
 var (
 	guaTable   [64]guaMeta
@@ -22,6 +26,22 @@ var (
 	loadOnce sync.Once
 	loadErr  error
 )
+
+var evidenceManifest []evidence.Fact
+
+func evidenceFacts(ids ...string) []evidence.Fact {
+	byID := make(map[string]evidence.Fact, len(evidenceManifest))
+	for _, fact := range evidenceManifest {
+		byID[fact.ID] = fact
+	}
+	facts := make([]evidence.Fact, 0, len(ids))
+	for _, id := range ids {
+		if fact, ok := byID[id]; ok {
+			facts = append(facts, fact)
+		}
+	}
+	return facts
+}
 
 // Load parses the embedded liuyao tables. Idempotent; call from main/TestMain.
 func Load() error {
@@ -36,6 +56,7 @@ func Load() error {
 		}{
 			{"hexagrams", loadHexagrams},
 			{"zhouyi", loadZhouyi},
+			{"evidence", loadEvidence},
 		} {
 			if err := load.fn(); err != nil {
 				loadErr = fmt.Errorf("liuyao: load %s: %w", load.name, err)
@@ -44,6 +65,19 @@ func Load() error {
 		}
 	})
 	return loadErr
+}
+
+func loadEvidence() error {
+	facts, err := evidence.Load(evidenceJSON,
+		"liuyao.casting_contract", "liuyao.palace_and_world", "liuyao.najia",
+		"liuyao.zhou_yi_text", "liuyao.tomb_school", "liuyao.timing_candidates",
+		"liuyao.patterns", "liuyao.yong_shen_selection",
+	)
+	if err != nil {
+		return err
+	}
+	evidenceManifest = facts
+	return nil
 }
 
 func loadHexagrams() error {

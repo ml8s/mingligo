@@ -43,5 +43,9 @@ func ComputeChart(standard time.Time, sitMountain, faceMountain int) (Chart, err
 	if err != nil {
 		return Chart{}, err
 	}
-	return computeChart(sitMountain, faceMountain, ly.Year), nil
+	if err := Load(); err != nil {
+		return Chart{}, err
+	}
+	chart := computeChart(sitMountain, faceMountain, ly.Year)
+	return chart, nil
 }

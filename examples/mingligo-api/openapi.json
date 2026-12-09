@@ -1810,6 +1810,52 @@
             ],
             "type": "object"
           },
+          "evidence": {
+            "description": "命卦、大游年、紫白飞星规则出处或工程口径。",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis_chapter": {
+                      "type": "string"
+                    },
+                    "basis_kind": {
+                      "type": "string"
+                    },
+                    "basis_quote": {
+                      "type": "string"
+                    },
+                    "basis_source": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "basis_kind",
+                    "basis_source",
+                    "review_status"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
           "ming_gua": {
             "additionalProperties": false,
             "description": "命卦。",
@@ -1960,7 +2006,8 @@
         "required": [
           "ming_gua",
           "si_ji_si_xiong_fang",
-          "chu_sheng_nian_xing"
+          "chu_sheng_nian_xing",
+          "evidence"
         ],
         "type": "object"
       },
@@ -2038,6 +2085,52 @@
           "dong_xi_si_ming": {
             "description": "东四命或西四命。",
             "type": "string"
+          },
+          "evidence": {
+            "description": "门主灶规则出处或工程口径。",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis_chapter": {
+                      "type": "string"
+                    },
+                    "basis_kind": {
+                      "type": "string"
+                    },
+                    "basis_quote": {
+                      "type": "string"
+                    },
+                    "basis_source": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "basis_kind",
+                    "basis_source",
+                    "review_status"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
           },
           "men": {
             "additionalProperties": false,
@@ -2160,7 +2253,8 @@
           "ming_gua",
           "men",
           "zhu",
-          "zao"
+          "zao",
+          "evidence"
         ],
         "type": "object"
       },
@@ -11327,6 +11421,52 @@
             "items": {
               "additionalProperties": false,
               "properties": {
+                "evidence": {
+                  "description": "建除、黄黑道、方位神煞、彭祖、二十八宿与时辰口径证据。",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "evidence": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "basis_chapter": {
+                            "type": "string"
+                          },
+                          "basis_kind": {
+                            "type": "string"
+                          },
+                          "basis_quote": {
+                            "type": "string"
+                          },
+                          "basis_source": {
+                            "type": "string"
+                          },
+                          "review_status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "basis_kind",
+                          "basis_source",
+                          "review_status"
+                        ],
+                        "type": "object"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
                 "fang_wei_shen_sha": {
                   "additionalProperties": false,
                   "description": "方位神煞。",
@@ -11617,7 +11757,8 @@
                 "peng_zu_bai_ji",
                 "jian_chu_huang_dao",
                 "xiu",
-                "yi_ji"
+                "yi_ji",
+                "evidence"
               ],
               "type": "object"
             },
@@ -12099,6 +12240,52 @@
                   }
                 },
                 "type": "object"
+              },
+              "evidence": {
+                "description": "起卦、纳甲、周易文本、用神、格局与应期规则出处或工程口径。",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "basis_chapter": {
+                          "type": "string"
+                        },
+                        "basis_kind": {
+                          "type": "string"
+                        },
+                        "basis_quote": {
+                          "type": "string"
+                        },
+                        "basis_source": {
+                          "type": "string"
+                        },
+                        "review_status": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "basis_kind",
+                        "basis_source",
+                        "review_status"
+                      ],
+                      "type": "object"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "evidence"
+                  ],
+                  "type": "object"
+                },
+                "type": [
+                  "null",
+                  "array"
+                ]
               },
               "fang_fa_kou_jing": {
                 "additionalProperties": false,
@@ -12998,7 +13185,8 @@
               "dong_yao_guan_xi",
               "zhi_guan_xi",
               "mao_dun_xin_hao",
-              "fang_fa_kou_jing"
+              "fang_fa_kou_jing",
+              "evidence"
             ],
             "type": "object"
           },
@@ -14274,6 +14462,52 @@
           {
             "additionalProperties": false,
             "properties": {
+              "evidence": {
+                "description": "方法目录、定局、交互表和格局合同证据。",
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "evidence": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "basis_chapter": {
+                          "type": "string"
+                        },
+                        "basis_kind": {
+                          "type": "string"
+                        },
+                        "basis_quote": {
+                          "type": "string"
+                        },
+                        "basis_source": {
+                          "type": "string"
+                        },
+                        "review_status": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "basis_kind",
+                        "basis_source",
+                        "review_status"
+                      ],
+                      "type": "object"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "evidence"
+                  ],
+                  "type": "object"
+                },
+                "type": [
+                  "null",
+                  "array"
+                ]
+              },
               "fu_shi": {
                 "additionalProperties": false,
                 "description": "值符值使落宫。",
@@ -16443,7 +16677,8 @@
               "shen_sha",
               "ge_ju",
               "ying_qi",
-              "zhuan_zhan"
+              "zhuan_zhan",
+              "evidence"
             ],
             "type": "object"
           },
@@ -17149,6 +17384,52 @@
       "XuankongChartOutput": {
         "additionalProperties": false,
         "properties": {
+          "evidence": {
+            "description": "排盘、四大局、伏反吟、双星加会规则出处或工程口径。",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis_chapter": {
+                      "type": "string"
+                    },
+                    "basis_kind": {
+                      "type": "string"
+                    },
+                    "basis_quote": {
+                      "type": "string"
+                    },
+                    "basis_source": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "basis_kind",
+                    "basis_source",
+                    "review_status"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
           "fan_yin_ceng": {
             "description": "反吟层。",
             "items": {
@@ -17452,7 +17733,8 @@
           "si_da_ju",
           "fu_yin_ceng",
           "fan_yin_ceng",
-          "shou_shan_chu_sha"
+          "shou_shan_chu_sha",
+          "evidence"
         ],
         "type": "object"
       },
@@ -18852,6 +19134,52 @@
             "minItems": 12,
             "type": "array"
           },
+          "evidence": {
+            "description": "排盘、亮度、四化、大小限等规则出处或工程口径。",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "evidence": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "basis_chapter": {
+                      "type": "string"
+                    },
+                    "basis_kind": {
+                      "type": "string"
+                    },
+                    "basis_quote": {
+                      "type": "string"
+                    },
+                    "basis_source": {
+                      "type": "string"
+                    },
+                    "review_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "basis_kind",
+                    "basis_source",
+                    "review_status"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "type": [
+              "null",
+              "array"
+            ]
+          },
           "ge_ju": {
             "description": "格局候选。",
             "items": {
@@ -19342,7 +19670,8 @@
           "kong_gong_san_fang",
           "ge_ju",
           "da_xian",
-          "ming_zhu_shen_zhu"
+          "ming_zhu_shen_zhu",
+          "evidence"
         ],
         "type": "object"
       },

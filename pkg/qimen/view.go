@@ -1,5 +1,7 @@
 package qimen
 
+import "github.com/ml8s/mingligo/pkg/evidence"
+
 // This file defines the domain-owned, domain-aggregated output view of a Qimen
 // chart. It groups related facts into术数子域 objects and is the single output
 // model that every transport adapter transmits unchanged. jsonschema tags are
@@ -111,6 +113,7 @@ type ChartView struct {
 	YingQi        YingQiView             `json:"ying_qi" jsonschema:"应期候选。"`
 	YongShen      *YongShenResultView    `json:"yong_shen,omitempty" jsonschema:"用神落宫事实。"`
 	ZhuanZhan     SpecializedContextView `json:"zhuan_zhan" jsonschema:"专占领域原子事实。"`
+	Provenance    []evidence.Fact        `json:"evidence" jsonschema:"方法目录、定局、交互表和格局合同证据。"`
 }
 
 // View produces the domain-aggregated output from the computed chart. Filling
@@ -138,5 +141,6 @@ func (c Chart) View() ChartView {
 		ShenSha: ShenShaView{KongWangAffected: affectedSymbolViews(c.KongWangAffected), MaXingAffected: affectedSymbolViews(c.MaXingAffected)},
 		GeJu:    GeJuView{Patterns: patternViews(c.Patterns)},
 		YingQi:  yingQiView(c.YingQi), YongShen: yongShenResultView(c.YongShen), ZhuanZhan: specializedContextView(c.Specialized),
+		Provenance: c.Provenance,
 	}
 }

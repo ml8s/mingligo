@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"sync"
 
+	foundevidence "github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 
 	"gopkg.in/yaml.v3"
@@ -22,12 +23,32 @@ var jianchuYAML []byte
 
 var huangdaoJSON []byte
 
+//go:embed data/evidence.json
+
+var evidenceJSON []byte
+
 var jianChuCfg jianchuConfig
 
 var (
 	loadOnce sync.Once
 	loadErr  error
 )
+
+var evidenceManifest []foundevidence.Fact
+
+func evidenceFacts(ids ...string) []foundevidence.Fact {
+	byID := make(map[string]foundevidence.Fact, len(evidenceManifest))
+	for _, fact := range evidenceManifest {
+		byID[fact.ID] = fact
+	}
+	facts := make([]foundevidence.Fact, 0, len(ids))
+	for _, id := range ids {
+		if fact, ok := byID[id]; ok {
+			facts = append(facts, fact)
+		}
+	}
+	return facts
+}
 
 // Load parses the embedded huangli tables. Idempotent; call from main/TestMain.
 
@@ -44,6 +65,7 @@ func Load() error {
 		}{
 			{"jianchu", loadJianchu},
 			{"huangdao", loadHuangdao},
+			{"evidence", loadEvidence},
 		} {
 			if err := load.fn(); err != nil {
 				loadErr = fmt.Errorf("huangli: load %s: %w", load.name, err)
@@ -54,6 +76,19 @@ func Load() error {
 	return loadErr
 }
 
+func loadEvidence() error {
+	facts, err := foundevidence.Load(evidenceJSON,
+		"huangli.jianchu_sequence", "huangli.jianchu_events", "huangli.huangdao_stars",
+		"huangli.huangdao_start", "huangli.direction_shensha", "huangli.peng_zu",
+		"huangli.mansions", "huangli.shi_chen",
+	)
+	if err != nil {
+		return err
+	}
+	evidenceManifest = facts
+	return nil
+}
+
 func loadJianchu() error {
 	// Parse into anonymous struct — yaml.v3 skips map values with named types.
 
@@ -61,10 +96,10 @@ func loadJianchu() error {
 		Jianchu struct {
 			Sequence   []string `yaml:"sequence"`
 			Provenance struct {
-				Sequence   evidence `yaml:"sequence"`
-				Suitable   evidence `yaml:"suitable"`
-				Forbidden  evidence `yaml:"forbidden"`
-				EventRules evidence `yaml:"event_rules"`
+				Sequence   foundevidence.Evidence `yaml:"sequence"`
+				Suitable   foundevidence.Evidence `yaml:"suitable"`
+				Forbidden  foundevidence.Evidence `yaml:"forbidden"`
+				EventRules foundevidence.Evidence `yaml:"event_rules"`
 			} `yaml:"provenance"`
 			Suitable   map[string][]string `yaml:"suitable"`
 			Forbidden  map[string][]string `yaml:"forbidden"`
@@ -81,22 +116,16 @@ func loadJianchu() error {
 
 	cfg := raw.Jianchu
 	c := &jianChuCfg
-	if cfg.Provenance.Sequence.BasisKind != "classic_core" {
-		return fmt.Errorf("jianchu sequence basis_kind = %q, want classic_core", cfg.Provenance.Sequence.BasisKind)
+	if err := cfg.Provenance.Sequence.Validate(); err != nil {
+		return fmt.Errorf("jianchu sequence: %w", err)
 	}
-	if cfg.Provenance.Sequence.Source == "" || cfg.Provenance.Sequence.Quote == "" {
-		return fmt.Errorf("jianchu sequence classic_core evidence is incomplete")
-	}
-	for name, ev := range map[string]evidence{
+	for name, ev := range map[string]foundevidence.Evidence{
 		"suitable":    cfg.Provenance.Suitable,
 		"forbidden":   cfg.Provenance.Forbidden,
 		"event_rules": cfg.Provenance.EventRules,
 	} {
-		if ev.BasisKind != "product_projection" {
-			return fmt.Errorf("jianchu %s basis_kind = %q, want product_projection", name, ev.BasisKind)
-		}
-		if ev.Source == "" {
-			return fmt.Errorf("jianchu %s product_projection source is empty", name)
+		if err := ev.Validate(); err != nil {
+			return fmt.Errorf("jianchu %s: %w", name, err)
 		}
 	}
 	c.Provenance = provenance{

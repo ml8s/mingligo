@@ -1,6 +1,7 @@
 package liuyao
 
 import (
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
@@ -67,6 +68,7 @@ type Chart struct {
 	ForceChain            *ForceChain            `json:"yong_shen_force_chain,omitempty"`
 	YongShenCandidates    []YongShenCandidate    `json:"yong_shen_candidates,omitempty"`
 	Conflicts             []Conflict             `json:"conflicts,omitempty"`
+	Provenance            []evidence.Fact        `json:"evidence"`
 }
 
 // TombSchool makes the earth-stem tomb convention explicit. Other schools

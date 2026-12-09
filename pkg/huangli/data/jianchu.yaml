@@ -7,19 +7,24 @@ jianchu:
     sequence:
       basis_kind: classic_core
       source: "《钦定协纪辨方书·卷四·义例二·建除十二神》"
+      basis_chapter: "卷四·义例二·建除十二神"
       quote: "历家以建除满平定执破危成收开闭凡十二日周而复始……其法从月建上起建……如正月建寅则寅日起建顺行十二辰是也。"
+      review_status: verified
     suitable:
       basis_kind: product_projection
       source: "MingliGo 产品事件简表"
-      quote: ""
+      quote: "建除现代事项适配简表"
+      review_status: disclosed
     forbidden:
       basis_kind: product_projection
       source: "MingliGo 产品事件简表"
-      quote: ""
+      quote: "建除现代事项禁忌简表"
+      review_status: disclosed
     event_rules:
       basis_kind: product_projection
       source: "MingliGo 产品事件简表"
-      quote: ""
+      quote: "事项键到建除组的现代映射"
+      review_status: disclosed
 
   suitable:
     建: ["出行"]

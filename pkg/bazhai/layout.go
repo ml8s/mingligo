@@ -2,6 +2,7 @@ package bazhai
 
 import (
 	"fmt"
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 
 	"github.com/ml8s/mingligo/pkg/luoshu"
@@ -11,11 +12,12 @@ import (
 
 // LayoutResult is the 门主灶 judgment for one dwelling.
 type LayoutResult struct {
-	Group   LifeGroup     `json:"group"` // 东四命/西四命
-	MingGua string        `json:"ming_gua"`
-	Door    DoorStoveInfo `json:"men"`
-	Master  DoorStoveInfo `json:"zhu"`
-	Stove   DoorStoveInfo `json:"zao"`
+	Group      LifeGroup       `json:"group"` // 东四命/西四命
+	MingGua    string          `json:"ming_gua"`
+	Door       DoorStoveInfo   `json:"men"`
+	Master     DoorStoveInfo   `json:"zhu"`
+	Stove      DoorStoveInfo   `json:"zao"`
+	Provenance []evidence.Fact `json:"evidence"`
 }
 
 // DoorStoveInfo is one door/master/stove position assessment.
@@ -52,11 +54,12 @@ func ComputeLayout(mingGua, doorGua, masterGua, stoveGua luoshu.Trigram) (Layout
 		mgGroup = LifeGroupWest
 	}
 	return LayoutResult{
-		Group:   mgGroup,
-		MingGua: string(mingGua),
-		Door:    evalPosition(nums[1], mg),
-		Master:  evalPosition(nums[2], mg),
-		Stove:   evalPosition(nums[3], mg),
+		Group:      mgGroup,
+		MingGua:    string(mingGua),
+		Door:       evalPosition(nums[1], mg),
+		Master:     evalPosition(nums[2], mg),
+		Stove:      evalPosition(nums[3], mg),
+		Provenance: evidenceFacts("bazhai.east_west_groups", "bazhai.you_xing_patterns", "bazhai.you_xing_ratings", "bazhai.door_master_stove"),
 	}, nil
 }
 

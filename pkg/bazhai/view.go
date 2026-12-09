@@ -1,5 +1,7 @@
 package bazhai
 
+import "github.com/ml8s/mingligo/pkg/evidence"
+
 // This file defines the domain-owned, domain-aggregated output views of the
 // Bazhai tools. The views mirror the domain fields into output contracts with
 // jsonschema tags; tags are inert metadata read only when a consumer reflects
@@ -53,15 +55,17 @@ type MingGuaPanView struct {
 	MingGua         MingGuaXiangView        `json:"ming_gua" jsonschema:"命卦。"`
 	SiJiSiXiongFang SiJiSiXiongFangView     `json:"si_ji_si_xiong_fang" jsonschema:"四吉四凶方向。"`
 	YearStars       ChuShengNianBaiXingView `json:"chu_sheng_nian_xing" jsonschema:"出生年紫白飞星。"`
+	Provenance      []evidence.Fact         `json:"evidence" jsonschema:"命卦、大游年、紫白飞星规则出处或工程口径。"`
 }
 
 // MenZhuZaoView groups the门主灶 assessment (bazhai_layout tool output).
 type MenZhuZaoView struct {
-	DongXiSiMing LifeGroup     `json:"dong_xi_si_ming" jsonschema:"东四命或西四命。"`
-	MingGua      string        `json:"ming_gua" jsonschema:"命卦。"`
-	Door         DoorStoveInfo `json:"men" jsonschema:"门位判断。"`
-	Master       DoorStoveInfo `json:"zhu" jsonschema:"主卧判断。"`
-	Stove        DoorStoveInfo `json:"zao" jsonschema:"灶位判断。"`
+	DongXiSiMing LifeGroup       `json:"dong_xi_si_ming" jsonschema:"东四命或西四命。"`
+	MingGua      string          `json:"ming_gua" jsonschema:"命卦。"`
+	Door         DoorStoveInfo   `json:"men" jsonschema:"门位判断。"`
+	Master       DoorStoveInfo   `json:"zhu" jsonschema:"主卧判断。"`
+	Stove        DoorStoveInfo   `json:"zao" jsonschema:"灶位判断。"`
+	Provenance   []evidence.Fact `json:"evidence" jsonschema:"门主灶规则出处或工程口径。"`
 }
 
 // View produces the domain-aggregated output from the computed chart.
@@ -90,7 +94,8 @@ func (c Chart) View() MingGuaPanView {
 			HuoHai: c.BaZhaiDirs.HuoHai, WuGui: c.BaZhaiDirs.WuGui,
 			LiuSha: c.BaZhaiDirs.LiuSha, JueMing: c.BaZhaiDirs.JueMing,
 		},
-		YearStars: stars,
+		YearStars:  stars,
+		Provenance: c.Provenance,
 	}
 }
 
@@ -102,5 +107,6 @@ func (r LayoutResult) View() MenZhuZaoView {
 		Door:         r.Door,
 		Master:       r.Master,
 		Stove:        r.Stove,
+		Provenance:   r.Provenance,
 	}
 }

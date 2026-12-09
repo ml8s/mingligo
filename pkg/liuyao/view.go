@@ -1,6 +1,9 @@
 package liuyao
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
 
 // This file defines the domain-owned, domain-aggregated output view of a 六爻
 // chart. Top-level keys are命理域: 本卦/六爻/日辰月建/用神/格局/伏神/应期/关系/
@@ -167,6 +170,7 @@ type ChartView struct {
 	MaoDunXinHao  MaoDunXinHaoView  `json:"mao_dun_xin_hao" jsonschema:"矛盾信号。"`
 	GuaCi         *GuaCiView        `json:"gua_ci,omitempty" jsonschema:"卦辞。"`
 	FangFaKouJing FangFaKouJingView `json:"fang_fa_kou_jing" jsonschema:"方法口径。"`
+	Provenance    []evidence.Fact   `json:"evidence" jsonschema:"起卦、纳甲、周易文本、用神、格局与应期规则出处或工程口径。"`
 }
 
 func (c Chart) lineView(line Line, rel DayRelation, wangShuai ganzhi.WangShuai) LineView {
@@ -251,6 +255,7 @@ func (c Chart) View() ChartView {
 		ZhiGuanXi:     ZhiGuanXiView{Relations: c.BranchRelationFacts, DayClashes: c.DayClashFacts},
 		MaoDunXinHao:  MaoDunXinHaoView{Signals: c.Conflicts},
 		FangFaKouJing: FangFaKouJingView{MuKuLiuPai: c.TombSchool},
+		Provenance:    c.Provenance,
 	}
 	if int(c.BianGua) != 0 {
 		name := c.BianGua.Name()

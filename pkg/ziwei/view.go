@@ -1,5 +1,7 @@
 package ziwei
 
+import "github.com/ml8s/mingligo/pkg/evidence"
+
 // This file defines the domain-owned, domain-aggregated output view of a Ziwei
 // chart. It groups related facts into术数子域 objects and is the single output
 // model that every transport adapter transmits unchanged. jsonschema tags are
@@ -45,6 +47,7 @@ type ChartView struct {
 	GeJu            []Pattern           `json:"ge_ju" jsonschema:"格局候选。"`
 	DaXian          [12]DaXianStep      `json:"da_xian" jsonschema:"时间轴序列。"`
 	MingZhuShenZhu  MingZhuShenZhuView  `json:"ming_zhu_shen_zhu" jsonschema:"命主身主定星。"`
+	Provenance      []evidence.Fact     `json:"evidence" jsonschema:"排盘、亮度、四化、大小限等规则出处或工程口径。"`
 }
 
 // View produces the domain-aggregated output from the computed chart. Filling
@@ -64,5 +67,6 @@ func (c Chart) View() ChartView {
 		GeJu:           c.Patterns,
 		DaXian:         c.DaXian,
 		MingZhuShenZhu: MingZhuShenZhuView{MingZhu: c.MingZhu, ShenZhu: c.ShenZhu},
+		Provenance:     c.Provenance,
 	}
 }

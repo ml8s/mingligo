@@ -7,7 +7,25 @@
       "yin_yang": "阴"
     },
     "group": "西四命",
-    "year_boundary": "立春"
+    "year_boundary": "立春",
+    "evidence": [
+      {
+        "id": "bazhai.ming_gua_formula",
+        "evidence": {
+          "basis_kind": "engine_model",
+          "basis_source": "MingliGo engine_model：2000年前后的男女命卦通行计算口径；未取得《八宅明镜》带篇名原文，不标为经典",
+          "review_status": "disclosed"
+        }
+      },
+      {
+        "id": "bazhai.east_west_groups",
+        "evidence": {
+          "basis_kind": "engine_model",
+          "basis_source": "MingliGo engine_model：东四命与西四命分组表；未取得带篇名原文，不标为经典",
+          "review_status": "disclosed"
+        }
+      }
+    ]
   },
   "ba_zhai_dirs": {
     "sheng_qi": [
@@ -104,5 +122,47 @@
         "ru_zhong": false
       }
     ]
-  }
+  },
+  "evidence": [
+    {
+      "id": "bazhai.ming_gua_formula",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：2000年前后的男女命卦通行计算口径；未取得《八宅明镜》带篇名原文，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "bazhai.east_west_groups",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：东四命与西四命分组表；未取得带篇名原文，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "bazhai.you_xing_patterns",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：命卦大游年八方向对照表；未取得带篇名原文，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "bazhai.you_xing_ratings",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：游星吉凶等级工程口径；未取得带篇名原文，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "bazhai.annual_purple_white",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：立春年紫白入中顺飞工程口径；未取得带篇名原文，不标为经典",
+        "review_status": "disclosed"
+      }
+    }
+  ]
 }

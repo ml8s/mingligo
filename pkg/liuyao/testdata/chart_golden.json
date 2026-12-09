@@ -413,5 +413,74 @@
       "wang_shuai": "相",
       "reason": "卦中唯现"
     }
+  ],
+  "evidence": [
+    {
+      "id": "liuyao.casting_contract",
+      "evidence": {
+        "basis_kind": "modern_projection",
+        "basis_source": "MingliGo casting contract",
+        "basis_quote": "三枚铜钱：正面=3，背面=2；6老阴、7少阳、8少阴、9老阳；老阴老阳发动。",
+        "review_status": "verified"
+      }
+    },
+    {
+      "id": "liuyao.palace_and_world",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：京房八宫、世应对照工程表；未逐条取得古籍原卷页码，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "liuyao.najia",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：纳甲纳支与六亲工程表；未逐条取得古籍原卷页码，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "liuyao.zhou_yi_text",
+      "evidence": {
+        "basis_kind": "classic_core",
+        "basis_source": "《周易》",
+        "basis_chapter": "卦辞爻辞",
+        "basis_quote": "六十四卦卦名、卦辞与爻辞按通行《周易》文本表收录。",
+        "review_status": "verified"
+      }
+    },
+    {
+      "id": "liuyao.tomb_school",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：水土同墓工程口径；未取得带篇名原文，不标为经典",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "liuyao.timing_candidates",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：旬空填实、冲空、月破、静爻逢合等应期候选工程口径；只输出候选，不断定应期",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "liuyao.patterns",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：六冲六合、三合、进退神、反伏吟等格局工程口径",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "liuyao.yong_shen_selection",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：用神多现取舍工程口径；输出候选与依据链",
+        "review_status": "disclosed"
+      }
+    }
   ]
 }

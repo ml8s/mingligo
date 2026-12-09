@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 
+	foundevidence "github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
@@ -19,25 +20,26 @@ type ShiChenFortune struct {
 
 // Day is the huangli query result for one day.
 type Day struct {
-	Date        string           `json:"date"`
-	RiZhu       riZhuInfo        `json:"ri_zhu"`
-	Wuxing      string           `json:"wuxing"`
-	JianChu     JianChu          `json:"jian_chu"`
-	HuangDao    huangDaoStar     `json:"huangdao"`
-	XiShen      string           `json:"xi_shen"`
-	CaiShen     string           `json:"cai_shen"`
-	FuShen      string           `json:"fu_shen"`
-	StemTaboo   string           `json:"gan_ji"`
-	BranchTaboo string           `json:"zhi_ji"`
-	Mansion     dayMansion       `json:"xiu"`
-	JieQi       string           `json:"jie_qi"`
-	JieQiDays   int              `json:"jie_qi_days"`
-	RenYuan     string           `json:"ren_yuan"`
-	ShiChen     []ShiChenFortune `json:"shi_chen,omitempty"`
-	Event       string           `json:"event,omitempty"`
-	EventLabel  string           `json:"event_label,omitempty"`
-	Suitability string           `json:"suitability,omitempty"`
-	EventReason string           `json:"event_reason,omitempty"`
+	Date        string               `json:"date"`
+	RiZhu       riZhuInfo            `json:"ri_zhu"`
+	Wuxing      string               `json:"wuxing"`
+	JianChu     JianChu              `json:"jian_chu"`
+	HuangDao    huangDaoStar         `json:"huangdao"`
+	XiShen      string               `json:"xi_shen"`
+	CaiShen     string               `json:"cai_shen"`
+	FuShen      string               `json:"fu_shen"`
+	StemTaboo   string               `json:"gan_ji"`
+	BranchTaboo string               `json:"zhi_ji"`
+	Mansion     dayMansion           `json:"xiu"`
+	JieQi       string               `json:"jie_qi"`
+	JieQiDays   int                  `json:"jie_qi_days"`
+	RenYuan     string               `json:"ren_yuan"`
+	ShiChen     []ShiChenFortune     `json:"shi_chen,omitempty"`
+	Event       string               `json:"event,omitempty"`
+	EventLabel  string               `json:"event_label,omitempty"`
+	Suitability string               `json:"suitability,omitempty"`
+	EventReason string               `json:"event_reason,omitempty"`
+	Provenance  []foundevidence.Fact `json:"evidence"`
 }
 
 // Month holds monthly huangli data.
@@ -58,6 +60,9 @@ func QueryDate(date tianwen.Date, event ...string) (Day, error) {
 	}
 	if err := date.Validate(); err != nil {
 		return Day{}, fmt.Errorf("huangli: %w", err)
+	}
+	if err := Load(); err != nil {
+		return Day{}, err
 	}
 	t := date.Time()
 
@@ -118,6 +123,11 @@ func withEventRule(entry Day, event string) (Day, error) {
 		entry.Suitability = "两可"
 		entry.EventReason = "产品投影：建除「" + decodeJianChu(entry.JianChu) + "」无明确适配或冲突。"
 	}
+	entry.Provenance = evidenceFacts(
+		"huangli.jianchu_sequence", "huangli.jianchu_events", "huangli.huangdao_stars",
+		"huangli.huangdao_start", "huangli.direction_shensha", "huangli.peng_zu",
+		"huangli.mansions", "huangli.shi_chen",
+	)
 	return entry, nil
 }
 

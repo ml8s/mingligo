@@ -10,18 +10,28 @@ This ledger separates two audit results:
 
 ## Current contracts
 
+Every remaining metaphysical rule now has a loader-enforced evidence boundary.
+Where the exact original passage is not yet audited, the contract is an explicit
+`engine_model` disclosure; it is not silently upgraded to a classic rule.
+
 | Domain | Status | Notes |
 |---|---|---|
 | Bazi core tables | Good | `geju`, 调候, 魁罡/日德/日贵, 自合, 三奇, 小运, and 神煞 have row/table evidence contracts. |
-| Bazi strength rules | Evidence debt | `strength_rules`, `ten_god_strength_rules`, `congge_rules`, and `yongji_rules` remain disclosed `engine_model`. |
-| Ziwei patterns | Good contract, more debt to audit | Every pattern now carries `classic_core` or disclosed `engine_model`. Only four have verified classical passages; the others need source-by-source review. |
-| Ziwei placement tables | Evidence debt | Brightness, 安星, 四化, 大限, and 小限 currently rely on compatibility/prose policy rather than a unified row evidence contract. |
-| Qimen patterns | Good | `patterns.json` enforces classic book/chapter or labeled `engine_model`. |
-| Qimen other tables | Evidence debt | Apply the same row-level contract beyond the pattern table. |
-| Bazhai | Evidence debt | 大游年 patterns, 东四/西四 grouping, and 吉凶 ratings need row provenance or explicit `engine_model`. |
-| Xuankong | Evidence debt | Plate tests cite 《沈氏玄空学》, but published 双星加会 meanings embed citations as prose without structured evidence. |
-| Liuyao | Evidence debt | 《周易》卦爻辞 has a text table, but timing and derived rules use scope strings without a structured classic contract. |
-| Huangli | Mostly good | 建除 separates classic and product projections. The 黄道/黑道 table still needs the same explicit contract. |
+| Bazi strength rules | Good contract, disclosed debt | `strength_rules`, `ten_god_strength_rules`, `congge_rules`, and `yongji_rules` remain disclosed `engine_model`. |
+| Ziwei patterns | Good | Every pattern carries `classic_core` or disclosed `engine_model`; four have verified classical passages. |
+| Ziwei placement tables | Good | Brightness uses checked iztro compatibility provenance; 安星, 四化, 大限, and 小限 use disclosed `engine_model` where no checked passage is loaded. |
+| Qimen | Good | Patterns retain row citations; method, 定局, 置闰, interactions, palace facts, and the pattern evidence contract are loader-enforced. |
+| Bazhai | Good | 命卦, 东四/西四, 大游年, ratings, 门主灶, and annual purple-white facts have structured provenance. |
+| Xuankong | Good | Plate, four situations, 伏吟/反吟, star combinations, and 收山出煞 have structured provenance. |
+| Liuyao | Good | Casting, palace/世应, 纳甲, 《周易》 text, tomb school, timing, patterns, and 用神 selection have structured provenance. |
+| Huangli | Good | 建除 and 黄黑道 have verified 《钦定协纪辨方书》 citations; product and remaining calendar tables have explicit provenance. |
+
+The shared `pkg/evidence` contract rejects:
+
+- classic evidence without a book, chapter, quote, and verified review;
+- external modern/compatibility evidence without source, scope, and verified review;
+- `engine_model` without the `MingliGo engine_model` disclosure prefix;
+- product projection outside the disclosed product table.
 
 ## Fixed scope misuses
 

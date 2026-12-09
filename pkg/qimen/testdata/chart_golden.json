@@ -1461,5 +1461,81 @@
       }
     ],
     "tianwang_facts": []
-  }
+  },
+  "evidence": [
+    {
+      "id": "qimen.method_catalog",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：排盘 scope/school/dingju 组合合法性方法目录",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.ju_shu",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：阳遁阴遁与三元定局工程口径",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.zhi_run",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：符头与置闰工程口径",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.quarter_method",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：时家刻家等细分周期定局工程口径",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.gan_interaction",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：天盘干与地盘干关系表",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.men_interaction",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：八门生克与状态表",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.xing_interaction",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：九星生克与状态表",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.gong_facts",
+      "evidence": {
+        "basis_kind": "engine_model",
+        "basis_source": "MingliGo engine_model：九宫象义与宫位关系工程口径",
+        "review_status": "disclosed"
+      }
+    },
+    {
+      "id": "qimen.patterns_contract",
+      "evidence": {
+        "basis_kind": "classic_projection",
+        "basis_source": "《奇门遁甲秘笈大全》",
+        "basis_chapter": "卷十五·奇门吉格；卷十五·凶格",
+        "basis_quote": "每条 pattern 表内另附书名、篇名、原文或显式 engine_model 披露；本合同只约束该行级证据结构。",
+        "review_status": "verified"
+      }
+    }
+  ]
 }

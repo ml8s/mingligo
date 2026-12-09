@@ -57,6 +57,10 @@ func ComputeChart(
 	if err := tianwen.CheckLongitude(longitude); err != nil {
 		return Chart{}, err
 	}
+	if err := Load(); err != nil {
+		return Chart{}, err
+	}
 	solar := tianwen.ApparentSolarFromStandard(standard, longitude)
-	return computeChartFromTimes(standard, solar, yongShen, yaos), nil
+	chart := computeChartFromTimes(standard, solar, yongShen, yaos)
+	return chart, nil
 }

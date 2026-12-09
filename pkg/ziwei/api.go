@@ -41,6 +41,12 @@ func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart
 	chart.MingZhu = starName(soulStar(chart.GongWei[0].Zhi))
 	chart.ShenZhu = starName(bodyStar(nianZhi))
 	chart = fillChartAreas(chart)
+	chart.Provenance = evidenceFacts(
+		"ziwei.natal_placement", "ziwei.si_hua", "ziwei.ziwei_start",
+		"ziwei.lu_cun", "ziwei.tian_kui_tian_yue", "ziwei.tian_ma",
+		"ziwei.main_brightness", "ziwei.minor_brightness", "ziwei.xiaoxian_start",
+		"ziwei.da_xian_direction", "ziwei.ming_shen_zhu", "ziwei.zhou_yi_borrowing",
+	)
 	return chart
 }
 
@@ -67,6 +73,9 @@ func computeChartWithBasis(
 ) (Chart, error) {
 
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
+		return Chart{}, err
+	}
+	if err := Load(); err != nil {
 		return Chart{}, err
 	}
 	loc := standard.Location()

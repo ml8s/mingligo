@@ -212,6 +212,11 @@ func computeChart(bz ganzhi.Bazi, yongShen YongShen, yaos [6]int) Chart {
 	chart = withYongshen(chart, yongShen)
 	chart = withAdvancedFacts(chart, yongShen)
 	chart = withGuaCi(chart)
+	chart.Provenance = evidenceFacts(
+		"liuyao.casting_contract", "liuyao.palace_and_world", "liuyao.najia",
+		"liuyao.zhou_yi_text", "liuyao.tomb_school", "liuyao.timing_candidates",
+		"liuyao.patterns", "liuyao.yong_shen_selection",
+	)
 	return chart
 }
 

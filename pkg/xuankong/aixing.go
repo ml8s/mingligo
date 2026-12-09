@@ -3,6 +3,7 @@ package xuankong
 import (
 	"slices"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/fengshui"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/luoshu"
@@ -35,6 +36,7 @@ type Chart struct {
 	FuYinLayers    []RecitationLayer `json:"fu_yin_layers"`
 	FanYinLayers   []RecitationLayer `json:"fan_yin_layers"`
 	ShouShanChuSha shouShanChuSha    `json:"shou_shan_chu_sha"`
+	Provenance     []evidence.Fact   `json:"evidence"`
 }
 
 // FourSituation records the classical situation name and its four position facts.
@@ -108,6 +110,11 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 
 	pan = withXingJiaHui(pan)
 	pan.ShouShanChuSha = pan.computeShouShanChuSha()
+	pan.Provenance = evidenceFacts(
+		"xuankong.lower_plate_forward", "xuankong.four_situations",
+		"xuankong.fu_yin_fan_yin", "xuankong.star_combinations",
+		"xuankong.shou_shan_chu_sha",
+	)
 
 	return pan
 }

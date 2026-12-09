@@ -1,6 +1,9 @@
 package xuankong
 
-import "github.com/ml8s/mingligo/pkg/fengshui"
+import (
+	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/fengshui"
+)
 
 // This file defines the domain-owned, domain-aggregated output view of an
 // XuanKong chart. The domain Chart is already structured by术数子域; the View
@@ -45,6 +48,7 @@ type ChartView struct {
 	FuYinLayers    []RecitationLayer  `json:"fu_yin_ceng" jsonschema:"伏吟层。"`
 	FanYinLayers   []RecitationLayer  `json:"fan_yin_ceng" jsonschema:"反吟层。"`
 	ShouShanChuSha ShouShanChuShaView `json:"shou_shan_chu_sha" jsonschema:"收山出煞判断。"`
+	Provenance     []evidence.Fact    `json:"evidence" jsonschema:"排盘、四大局、伏反吟、双星加会规则出处或工程口径。"`
 }
 
 // View produces the domain-aggregated output from the computed chart.
@@ -69,5 +73,6 @@ func (c Chart) View() ChartView {
 			ShouShanOK: c.ShouShanChuSha.ShouShanOK, ChuShaOK: c.ShouShanChuSha.ChuShaOK,
 			PingYu: c.ShouShanChuSha.Assessment,
 		},
+		Provenance: c.Provenance,
 	}
 }

@@ -14,6 +14,7 @@ func TestZiweiDataDirectoryContainsOnlyLoadedTables(t *testing.T) {
 		"miao_wang.json":      true,
 		"tables.json":         true,
 		"xiaoxian_rules.json": true,
+		"evidence.json":       true,
 	}
 	for _, entry := range entries {
 		if entry.IsDir() {

@@ -1,6 +1,7 @@
 package bazhai
 
 import (
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/luoshu"
 )
@@ -29,9 +30,10 @@ func buildGuaTable() {
 
 // MingGua is the 命卦 result.
 type MingGua struct {
-	Gua          gua       `json:"gua"`
-	Group        LifeGroup `json:"group"`
-	YearBoundary string    `json:"year_boundary"`
+	Gua          gua             `json:"gua"`
+	Group        LifeGroup       `json:"group"`
+	YearBoundary string          `json:"year_boundary"`
+	Provenance   []evidence.Fact `json:"evidence"`
 }
 
 // ComputeMingGua computes the 命卦 from gender and birth year.
@@ -72,7 +74,10 @@ func computeMingGua(gender ganzhi.Gender, birthYear int) MingGua {
 	if westGroup[n] {
 		group = LifeGroupWest
 	}
-	return MingGua{Gua: g, Group: group, YearBoundary: "立春"}
+	return MingGua{
+		Gua: g, Group: group, YearBoundary: "立春",
+		Provenance: evidenceFacts("bazhai.ming_gua_formula", "bazhai.east_west_groups"),
+	}
 }
 
 // Chart is the complete八宅合参 result.
@@ -80,4 +85,5 @@ type Chart struct {
 	MingGua    MingGua          `json:"ming_gua"`
 	BaZhaiDirs baZhaiDirections `json:"ba_zhai_dirs"`
 	YearStars  yearStarResult   `json:"birth_year_xing"`
+	Provenance []evidence.Fact  `json:"evidence"`
 }

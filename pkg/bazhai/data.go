@@ -6,12 +6,16 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/fengshui"
 	"github.com/ml8s/mingligo/pkg/luoshu"
 )
 
 //go:embed data/bazhai.json
 var bazhaiJSON []byte
+
+//go:embed data/evidence.json
+var evidenceJSON []byte
 
 var (
 	eightMansionPatterns map[int]dirPattern
@@ -23,6 +27,22 @@ var (
 	loadOnce sync.Once
 	loadErr  error
 )
+
+var evidenceManifest []evidence.Fact
+
+func evidenceFacts(ids ...string) []evidence.Fact {
+	byID := make(map[string]evidence.Fact, len(evidenceManifest))
+	for _, fact := range evidenceManifest {
+		byID[fact.ID] = fact
+	}
+	facts := make([]evidence.Fact, 0, len(ids))
+	for _, id := range ids {
+		if fact, ok := byID[id]; ok {
+			facts = append(facts, fact)
+		}
+	}
+	return facts
+}
 
 // Load parses the embedded bazhai table and builds the 命卦 table (which reads
 // luoshu). Idempotent; call from main/TestMain.
@@ -41,8 +61,25 @@ func Load() error {
 			loadErr = fmt.Errorf("bazhai: load bazhai: %w", err)
 			return
 		}
+		if err := loadEvidence(); err != nil {
+			loadErr = fmt.Errorf("bazhai: load evidence: %w", err)
+			return
+		}
 	})
 	return loadErr
+}
+
+func loadEvidence() error {
+	facts, err := evidence.Load(evidenceJSON,
+		"bazhai.ming_gua_formula", "bazhai.east_west_groups",
+		"bazhai.you_xing_patterns", "bazhai.you_xing_ratings",
+		"bazhai.door_master_stove", "bazhai.annual_purple_white",
+	)
+	if err != nil {
+		return err
+	}
+	evidenceManifest = facts
+	return nil
 }
 
 func loadBazhai() error {

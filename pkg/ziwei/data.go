@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
@@ -17,6 +18,9 @@ var miaoWangJSON []byte
 
 //go:embed data/xiaoxian_rules.json
 var xiaoxianRulesJSON []byte
+
+//go:embed data/evidence.json
+var evidenceJSON []byte
 
 var (
 	earthlyIdxTable = [12]int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}
@@ -67,6 +71,22 @@ var (
 	loadErr  error
 )
 
+var evidenceManifest []evidence.Fact
+
+func evidenceFacts(ids ...string) []evidence.Fact {
+	byID := make(map[string]evidence.Fact, len(evidenceManifest))
+	for _, fact := range evidenceManifest {
+		byID[fact.ID] = fact
+	}
+	facts := make([]evidence.Fact, 0, len(ids))
+	for _, id := range ids {
+		if fact, ok := byID[id]; ok {
+			facts = append(facts, fact)
+		}
+	}
+	return facts
+}
+
 // Load parses the embedded ziwei tables. Idempotent; call from main/TestMain.
 func Load() error {
 	loadOnce.Do(func() {
@@ -80,6 +100,7 @@ func Load() error {
 		}{
 			{"tables", loadTables},
 			{"xiaoxian rules", loadXiaoXianRules},
+			{"evidence", loadEvidence},
 		} {
 			if err := load.fn(); err != nil {
 				loadErr = fmt.Errorf("ziwei: load %s: %w", load.name, err)
@@ -88,6 +109,20 @@ func Load() error {
 		}
 	})
 	return loadErr
+}
+
+func loadEvidence() error {
+	facts, err := evidence.Load(evidenceJSON,
+		"ziwei.si_hua", "ziwei.ziwei_start", "ziwei.lu_cun",
+		"ziwei.tian_kui_tian_yue", "ziwei.tian_ma", "ziwei.main_brightness",
+		"ziwei.minor_brightness", "ziwei.natal_placement", "ziwei.xiaoxian_start",
+		"ziwei.da_xian_direction", "ziwei.ming_shen_zhu", "ziwei.zhou_yi_borrowing",
+	)
+	if err != nil {
+		return err
+	}
+	evidenceManifest = facts
+	return nil
 }
 
 // xiaoxianStartByBranch 小限起宫：生年支 → 起宫安星序（xiaoxian_rules.json）。

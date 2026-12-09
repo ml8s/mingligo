@@ -1,0 +1,10 @@
+[
+  {"id":"huangli.jianchu_sequence","evidence":{"basis_kind":"classic_core","basis_source":"《钦定协纪辨方书》","basis_chapter":"卷四·义例二·建除十二神","basis_quote":"历家以建除满平定执破危成收开闭凡十二日周而复始……如正月建寅则寅日起建顺行十二辰是也。","review_status":"verified"}},
+  {"id":"huangli.jianchu_events","evidence":{"basis_kind":"product_projection","basis_source":"MingliGo 产品事件简表","basis_quote":"现代事项与建除宜忌映射。","review_status":"disclosed"}},
+  {"id":"huangli.huangdao_stars","evidence":{"basis_kind":"classic_core","basis_source":"《钦定协纪辨方书》","basis_chapter":"卷七·义例五·黄道黑道","basis_quote":"青龙明堂金匮天德玉堂司命皆月内天黄道之神也……天刑朱雀白虎天牢元武勾陈者月中黑道也。","review_status":"verified"}},
+  {"id":"huangli.huangdao_start","evidence":{"basis_kind":"classic_projection","basis_source":"《钦定协纪辨方书》","basis_chapter":"卷七·义例五·黄道黑道","basis_quote":"寅申青龙起子，卯酉起寅，辰戌起辰，巳亥起午，子午起申，丑未起戌，顺行十二辰。","review_status":"verified"}},
+  {"id":"huangli.direction_shensha","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：喜神财神福神方位工程口径","review_status":"disclosed"}},
+  {"id":"huangli.peng_zu","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：彭祖百忌干支对照工程口径","review_status":"disclosed"}},
+  {"id":"huangli.mansions","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：二十八宿对照工程口径","review_status":"disclosed"}},
+  {"id":"huangli.shi_chen","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：时辰宜忌工程口径","review_status":"disclosed"}}
+]

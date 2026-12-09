@@ -3,6 +3,7 @@ package qimen
 import (
 	"time"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/luoshu"
 	"github.com/ml8s/mingligo/pkg/tianwen"
@@ -34,6 +35,7 @@ type Chart struct {
 	DutyDoorPalace   GongIndex          `json:"zhi_shi_men_gong"`    // 值使门落宫（排盘固有）
 	YongShen         *YongShenResult    `json:"yong_shen,omitempty"` // 用神领域对象（求测人+事象用神）
 	Specialized      SpecializedContext `json:"special_facts"`
+	Provenance       []evidence.Fact    `json:"evidence"`
 }
 
 // StemPalace is the canonical view of one stem's placement: the primary

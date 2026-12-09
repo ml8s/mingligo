@@ -8,6 +8,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/luoshu"
 	"github.com/ml8s/mingligo/pkg/tianwen"
@@ -64,6 +65,10 @@ var quarterJSON []byte
 //go:embed data/gong_facts.json
 
 var gongFactsJSON []byte
+
+//go:embed data/evidence.json
+
+var evidenceJSON []byte
 
 type wuxingRelationEntry struct {
 	Name             string
@@ -349,6 +354,22 @@ var (
 	loadErr  error
 )
 
+var evidenceManifest []evidence.Fact
+
+func evidenceFacts(ids ...string) []evidence.Fact {
+	byID := make(map[string]evidence.Fact, len(evidenceManifest))
+	for _, fact := range evidenceManifest {
+		byID[fact.ID] = fact
+	}
+	facts := make([]evidence.Fact, 0, len(ids))
+	for _, id := range ids {
+		if fact, ok := byID[id]; ok {
+			facts = append(facts, fact)
+		}
+	}
+	return facts
+}
+
 // Load parses the embedded qimen tables. Idempotent; call from main/TestMain.
 
 // Load loads and validates the embedded data tables.
@@ -366,6 +387,7 @@ func Load() error {
 			loadGanInteractions, loadJushu, loadMenInteractions,
 			loadXingInteractions, loadCatalog, loadQuarter, loadPlate, loadPatterns,
 			loadYingQi, loadZhiRun, loadMaoShan, loadJinhan, loadGongFacts,
+			loadEvidence,
 		}
 		for _, load := range loaders {
 			if err := load(); err != nil {
@@ -375,6 +397,19 @@ func Load() error {
 		}
 	})
 	return loadErr
+}
+
+func loadEvidence() error {
+	facts, err := evidence.Load(evidenceJSON,
+		"qimen.method_catalog", "qimen.ju_shu", "qimen.zhi_run",
+		"qimen.quarter_method", "qimen.gan_interaction", "qimen.men_interaction",
+		"qimen.xing_interaction", "qimen.gong_facts", "qimen.patterns_contract",
+	)
+	if err != nil {
+		return err
+	}
+	evidenceManifest = facts
+	return nil
 }
 
 type interactionTableDocument[T any] struct {

@@ -307,8 +307,17 @@ func computeChartWithMethod(gt time.Time, st time.Time, method Method) (Chart, e
 	if parsed.School == SchoolJinhanYuJing {
 		return Chart{}, fmt.Errorf("jinhan_yujing has a distinct result model; use ComputeJinhanChart")
 	}
+	if err := Load(); err != nil {
+		return Chart{}, err
+	}
 	bz, termTime, chartTime := chartInputs(gt, st)
-	return computeChart(bz, termTime, chartTime, parsed), nil
+	chart := computeChart(bz, termTime, chartTime, parsed)
+	chart.Provenance = evidenceFacts(
+		"qimen.method_catalog", "qimen.ju_shu", "qimen.zhi_run", "qimen.quarter_method",
+		"qimen.gan_interaction", "qimen.men_interaction", "qimen.xing_interaction",
+		"qimen.gong_facts", "qimen.patterns_contract",
+	)
+	return chart, nil
 }
 
 // chartInputs 返回 (四柱, 节气判定时刻, 盘面时刻)：
@@ -340,6 +349,15 @@ func computeChartWithYongShenAndMethod(
 	if parsed.School == SchoolJinhanYuJing {
 		return Chart{}, fmt.Errorf("jinhan_yujing has a distinct result model; use ComputeJinhanChart")
 	}
+	if err := Load(); err != nil {
+		return Chart{}, err
+	}
 	bz, termTime, chartTime := chartInputs(gt, st)
-	return computeChartWithYongShen(bz, termTime, chartTime, parsed, syms, birthDate), nil
+	chart := computeChartWithYongShen(bz, termTime, chartTime, parsed, syms, birthDate)
+	chart.Provenance = evidenceFacts(
+		"qimen.method_catalog", "qimen.ju_shu", "qimen.zhi_run", "qimen.quarter_method",
+		"qimen.gan_interaction", "qimen.men_interaction", "qimen.xing_interaction",
+		"qimen.gong_facts", "qimen.patterns_contract",
+	)
+	return chart, nil
 }

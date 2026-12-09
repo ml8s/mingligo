@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	foundevidence "github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
@@ -106,17 +107,17 @@ func TestQueryDate_EventClassificationComesFromEngineTable(t *testing.T) {
 }
 
 func TestJianChuEvidenceIsLayered(t *testing.T) {
-	if got := jianChuCfg.Provenance.Sequence; got.BasisKind != "classic_core" ||
+	if got := jianChuCfg.Provenance.Sequence; got.Kind != "classic_core" ||
 		!strings.Contains(got.Source, "《钦定协纪辨方书·卷四·义例二·建除十二神》") ||
 		!strings.Contains(got.Quote, "建除满平定执破危成收开闭") {
 		t.Fatalf("sequence evidence = %+v, want exact classic core", got)
 	}
-	for name, got := range map[string]evidence{
+	for name, got := range map[string]foundevidence.Evidence{
 		"suitable":    jianChuCfg.Provenance.Suitable,
 		"forbidden":   jianChuCfg.Provenance.Forbidden,
 		"event_rules": jianChuCfg.Provenance.EventRules,
 	} {
-		if got.BasisKind != "product_projection" || got.Source != "MingliGo 产品事件简表" || got.Quote != "" {
+		if got.Kind != "product_projection" || got.Source != "MingliGo 产品事件简表" || got.Quote == "" {
 			t.Fatalf("%s evidence = %+v, want disclosed product projection", name, got)
 		}
 		if strings.Contains(got.Source, "协纪辨方书") {

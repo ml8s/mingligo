@@ -3,6 +3,7 @@ package huangli
 import (
 	"time"
 
+	foundevidence "github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
@@ -25,19 +26,12 @@ type eventRule struct {
 	Forbidden []JianChu
 }
 
-// evidence separates classic facts from modern product projections.
-type evidence struct {
-	BasisKind string `json:"basis_kind" yaml:"basis_kind"`
-	Source    string `json:"source" yaml:"source"`
-	Quote     string `json:"quote" yaml:"quote"`
-}
-
 // provenance is the row/table-level evidence layer for jianchu rules.
 type provenance struct {
-	Sequence   evidence `json:"sequence"`
-	Suitable   evidence `json:"suitable"`
-	Forbidden  evidence `json:"forbidden"`
-	EventRules evidence `json:"event_rules"`
+	Sequence   foundevidence.Evidence `json:"sequence"`
+	Suitable   foundevidence.Evidence `json:"suitable"`
+	Forbidden  foundevidence.Evidence `json:"forbidden"`
+	EventRules foundevidence.Evidence `json:"event_rules"`
 }
 
 // JianChuConfig holds the parsed jianchu (建除) calendar rules: sequences,
