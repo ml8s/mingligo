@@ -698,3 +698,16 @@ func TestAuditedBatchNineYuanChenEvidence(t *testing.T) {
 		})
 	}
 }
+
+func TestAuditedBatchNineTongZiEngineDisclosure(t *testing.T) {
+	bz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYin},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiYin},
+	}
+	hits := addTongZi(bz, 0)
+	if len(hits[2]) != 1 {
+		t.Fatalf("tong-zi hit count=%d, want 1", len(hits[2]))
+	}
+	assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.day.tong_zi")
+}

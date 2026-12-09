@@ -99,6 +99,13 @@
       "basis_quote": "是以阳男阴女，在冲前一位支辰；阴男阳女，在冲后一位支辰。假如甲子生男，与甲午对冲，即乙未为正；乙丑生男，与乙未对冲，即甲午为正。",
       "review_status": "verified"
     },
+    "bazi.shensha.natal.day.tong_zi": {
+      "basis_kind": "engine_model",
+      "basis_source": "MingliGo engine_model：童子煞现行流传表保留为民间/排盘兼容工程口径；未取得可核对的书名、篇名与原文，不标为经典或现代文献依据",
+      "basis_chapter": "神煞工程口径披露",
+      "basis_quote": "按现行春/秋见寅子、冬/夏见卯未辰的月令组，以及年柱纳音金木、水火、土三组目标，在日支或时支上做存在性命中；幼病姻缘取象不作为已完成命理判断。",
+      "review_status": "disclosed"
+    },
     "bazi.shensha.natal.stem.tian_chu": {
       "basis_kind": "classic_projection",
       "basis_source": "《三车一览》",
