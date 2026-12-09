@@ -281,7 +281,7 @@ func addFuXing(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addGuoYin(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, guoYinLookup, shenShaGuoYin, ShenShaCategoryJi, "主持印掌信，宜守正职守", ""))
+	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, guoYinLookup, shenShaGuoYin, ShenShaCategoryJi, "现行国印逐干表存在性命中；掌印取象不作为已完成判断", "bazi.shensha.natal.stem.guo_yin"))
 	return out
 }
 

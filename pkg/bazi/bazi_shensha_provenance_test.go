@@ -409,3 +409,26 @@ func TestAuditedBatchSixWenChangEvidence(t *testing.T) {
 		assertShenShaRuleEvidence(t, addWenChang(bz, g), "bazi.shensha.natal.stem.wen_chang")
 	}
 }
+
+func TestAuditedBatchSixGuoYinEvidence(t *testing.T) {
+	want := map[string]string{
+		"甲": "戌", "乙": "亥", "丙": "丑", "丁": "寅", "戊": "丑",
+		"己": "寅", "庚": "辰", "辛": "巳", "壬": "未", "癸": "申",
+	}
+	for g := ganzhi.GanJia; g <= ganzhi.GanGui; g++ {
+		target, err := ganzhi.EncodeZhi(want[ganzhi.GanName(g)])
+		if err != nil {
+			t.Fatalf("encode zhi %q: %v", want[ganzhi.GanName(g)], err)
+		}
+		bz := ganzhi.Bazi{
+			Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+			Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: target},
+			Ri:   ganzhi.Zhu{Gan: g, Zhi: ganzhi.ZhiChen},
+		}
+		hits := addGuoYin(bz, g)
+		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.stem.guo_yin")
+		if len(hits[1]) != 1 {
+			t.Fatalf("%s guo-yin hit count=%d, want 1", ganzhi.GanName(g), len(hits[1]))
+		}
+	}
+}

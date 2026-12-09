@@ -175,6 +175,13 @@
       "basis_chapter": "论文昌",
       "basis_quote": "《紫微斗数》云：甲乙巳午报君知，丙戊申宫丁己鸡，庚猪辛鼠壬逢虎，癸人见卯入云梯。以日主为主，如甲见巳，乙见午是也。按：文昌者，乃食神之临官长生之所也。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.guo_yin": {
+      "basis_kind": "engine_model",
+      "basis_source": "MingliGo engine_model：现行国印逐干表采用日干参照的固定偏移工程口径；未取得可逐干核对的古籍原文，不标为经典依据",
+      "basis_chapter": "神煞工程口径披露",
+      "basis_quote": "以日干为参照，按现行甲戌、乙亥、丙丑、丁寅、戊丑、己寅、庚辰、辛巳、壬未、癸申十干国印表，在四柱地支上做存在性命中；掌印断语不作为已完成命理判断。",
+      "review_status": "disclosed"
     }
   }
 }

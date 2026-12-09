@@ -1079,6 +1079,7 @@ var auditedShenshaRuleIDs = map[string]struct{}{
 	"bazi.shensha.natal.stem.jin_yu":       {},
 	"bazi.shensha.natal.stem.yang_ren":     {},
 	"bazi.shensha.natal.stem.fei_ren.yin":  {},
+	"bazi.shensha.natal.stem.guo_yin":      {},
 }
 
 func loadShenshaProvenance() error {
@@ -1183,11 +1184,18 @@ func parseShenshaProvenanceRules(dec *json.Decoder, rules map[string]ClassicEvid
 func validateClassicShenshaEvidence(ruleID string, evidence ClassicEvidence) error {
 	switch evidence.Kind {
 	case "classic_core", "classic_projection":
+		if evidence.ReviewStatus != "verified" {
+			return fmt.Errorf("shensha %s review status %q, want verified", ruleID, evidence.ReviewStatus)
+		}
+	case "engine_model":
+		if evidence.ReviewStatus != "disclosed" {
+			return fmt.Errorf("shensha %s review status %q, want disclosed", ruleID, evidence.ReviewStatus)
+		}
+		if !strings.HasPrefix(evidence.Source, "MingliGo engine_model") {
+			return fmt.Errorf("shensha %s engine model requires MingliGo engine_model source", ruleID)
+		}
 	default:
 		return fmt.Errorf("shensha %s invalid basis_kind %q", ruleID, evidence.Kind)
-	}
-	if evidence.ReviewStatus != "verified" {
-		return fmt.Errorf("shensha %s review status %q, want verified", ruleID, evidence.ReviewStatus)
 	}
 	if evidence.Source == "" || evidence.Chapter == "" || len([]rune(evidence.Quote)) < 4 {
 		return fmt.Errorf("shensha %s requires source, chapter, and quote", ruleID)
