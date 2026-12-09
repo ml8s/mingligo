@@ -248,7 +248,15 @@
       {
         "name": "元辰",
         "category": "凶",
-        "description": "主波折反复，好事多磨"
+        "description": "年支冲位按性别前后一位；动摇凶断不作为已完成判断",
+        "rule_id": "bazi.shensha.natal.branch.yuan_chen",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论元辰第五十四",
+          "basis_quote": "是以阳男阴女，在冲前一位支辰；阴男阳女，在冲后一位支辰。假如甲子生男，与甲午对冲，即乙未为正；乙丑生男，与乙未对冲，即甲午为正。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,

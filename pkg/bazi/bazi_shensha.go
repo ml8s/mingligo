@@ -817,7 +817,11 @@ func addYuanChen(bz ganzhi.Bazi, nianZhi ganzhi.Zhi, nianGan ganzhi.Gan, gender 
 	for pi, p := range zhus {
 		if p.Zhi == ycBranch {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "元辰", Category: ShenShaCategoryXiong, Description: "主波折反复，好事多磨",
+				Name:        "元辰",
+				Category:    ShenShaCategoryXiong,
+				Description: "年支冲位按性别前后一位；动摇凶断不作为已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.branch.yuan_chen"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.branch.yuan_chen"),
 			})
 		}
 	}

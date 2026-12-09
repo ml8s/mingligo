@@ -92,6 +92,13 @@
       "basis_quote": "勾者，牵连之义；绞者，羁绊之名，二煞尝相对冲，亦犹亡劫。阳男阴女，命前三辰为勾，命后三辰为绞；阴男阳女，命前三辰为绞，命后三辰为勾。假令甲子阳命人，卯为勾，酉为绞。",
       "review_status": "verified"
     },
+    "bazi.shensha.natal.branch.yuan_chen": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论元辰第五十四",
+      "basis_quote": "是以阳男阴女，在冲前一位支辰；阴男阳女，在冲后一位支辰。假如甲子生男，与甲午对冲，即乙未为正；乙丑生男，与乙未对冲，即甲午为正。",
+      "review_status": "verified"
+    },
     "bazi.shensha.natal.stem.tian_chu": {
       "basis_kind": "classic_projection",
       "basis_source": "《三车一览》",

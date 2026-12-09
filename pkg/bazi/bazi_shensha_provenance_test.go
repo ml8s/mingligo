@@ -673,3 +673,28 @@ func TestAuditedBatchNineGouJiaoEvidence(t *testing.T) {
 		})
 	}
 }
+
+func TestAuditedBatchNineYuanChenEvidence(t *testing.T) {
+	tests := []struct {
+		name    string
+		nianGan ganzhi.Gan
+		nianZhi ganzhi.Zhi
+		gender  ganzhi.Gender
+		target  ganzhi.Zhi
+	}{
+		{"yang-male", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.Male, ganzhi.ZhiWei},
+		{"yang-female", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.Female, ganzhi.ZhiSi},
+		{"yin-male", ganzhi.GanYi, ganzhi.ZhiChou, ganzhi.Male, ganzhi.ZhiWu},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			bz := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: tt.nianGan, Zhi: tt.nianZhi},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: tt.target},
+				Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+			}
+			hits := addYuanChen(bz, tt.nianZhi, tt.nianGan, tt.gender)
+			assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.branch.yuan_chen")
+		})
+	}
+}
