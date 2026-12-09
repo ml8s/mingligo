@@ -1091,7 +1091,9 @@ var auditedShenshaRuleIDs = map[string]struct{}{
 	"bazi.shensha.natal.branch.gua_su":        {},
 	"bazi.shensha.natal.branch.gou_shen":      {},
 	"bazi.shensha.natal.branch.jiao_shen":     {},
+	"bazi.shensha.natal.branch.di_wang":       {},
 	"bazi.shensha.natal.branch.yuan_chen":     {},
+	"bazi.shensha.natal.branch.tian_luo":      {},
 	"bazi.shensha.natal.day.tong_zi":          {},
 }
 

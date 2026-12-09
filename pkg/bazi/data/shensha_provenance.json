@@ -273,6 +273,20 @@
       "basis_chapter": "卷二十三·释凶神例",
       "basis_quote": "三历会同有正四废日，春庚申、辛酉，夏壬子、癸亥，秋甲寅、乙卯，冬丙午、丁巳，此五行无气之日，福德不游之辰，百事并凶。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.branch.tian_luo": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天罗地网第六十",
+      "basis_quote": "罗网之说，其义甚明。然何以戌亥为天罗，辰巳为地网，盖天倾西北，戌亥者，六阴之终也；地陷东南，辰巳者，六阳之终也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.natal.branch.di_wang": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天罗地网第六十",
+      "basis_quote": "罗网之说，其义甚明。然何以戌亥为天罗，辰巳为地网，盖天倾西北，戌亥者，六阴之终也；地陷东南，辰巳者，六阳之终也。",
+      "review_status": "verified"
     }
   }
 }

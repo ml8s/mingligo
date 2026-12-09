@@ -44,6 +44,8 @@
 | `bazi.shensha.natal.branch.gua_su` | 寡宿 | classic_projection | 《三命通会》卷三·论孤辰寡宿第五十九 |
 | `bazi.shensha.natal.branch.gou_shen` | 勾神 | classic_projection | 《三命通会》卷三·论勾绞第五十八 |
 | `bazi.shensha.natal.branch.jiao_shen` | 绞神 | classic_projection | 《三命通会》卷三·论勾绞第五十八 |
+| `bazi.shensha.natal.branch.tian_luo` | 天罗 | classic_projection | 《三命通会》卷三·论天罗地网第六十 |
+| `bazi.shensha.natal.branch.di_wang` | 地网 | classic_projection | 《三命通会》卷三·论天罗地网第六十 |
 | `bazi.shensha.natal.branch.yuan_chen` | 元辰 | classic_projection | 《三命通会》卷三·论元辰第五十四 |
 | `bazi.shensha.natal.day.tong_zi` | 童子煞 | engine_model | MingliGo 神煞工程口径披露 |
 
@@ -73,6 +75,7 @@
 - 词馆：原文以“临官乃词馆之正位”立义；实现按年命纳音同气干支落临官位，文才断语只披露存在事实。
 - 孤辰/寡宿：原文以三会方三位进退一辰立义；实现按年支三会组取目标后在四柱支上做存在性投影，孤寡断语不作为已完成判断。
 - 勾/绞：原文按阳男阴女、阴男阳女互换前后三辰；实现按年干阴阳、性别与年支偏移投影到四柱支，断语只披露存在事实。
+- 天罗/地网：原文界定戌亥为天罗、辰巳为地网；实现沿用通行纳音过滤投影为年命火见戌亥、水土见辰巳，四柱存在性命中，凶断只披露存在事实。
 - 元辰：原文以年支对冲后按阳男阴女/阴男阳女取前、后一位；实现按冲位与性别偏移投影到四柱支，凶断只披露存在事实。
 - 童子煞：未取得可核对的书名、篇名与原文，因此不标 `classic_*` 或 `modern_*`；现行流传表显式降级为 `engine_model`，只作兼容性存在事实。
 
@@ -87,5 +90,5 @@
 
 ## 未证据化 legacy 债务
 
-未清零。已知待治理：天罗地网、流年/流月/流日复用或缺失规则合同、值年病符丧门吊客大耗。
+未清零。已知待治理：流年/流月/流日复用或缺失规则合同、值年病符丧门吊客大耗。
 完成治理前，不得声称所有生产命理输出均有完整证据合同。

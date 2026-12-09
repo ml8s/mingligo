@@ -739,3 +739,39 @@ func TestAuditedBatchElevenYueEnEvidence(t *testing.T) {
 		})
 	}
 }
+
+func TestAuditedBatchTwelveTianLuoDiWangEvidence(t *testing.T) {
+	tests := []struct {
+		name    string
+		year    string
+		zhi     ganzhi.Zhi
+		ruleID  string
+		wantHit bool
+	}{
+		{"fire-year-xu", "甲辰", ganzhi.ZhiXu, "bazi.shensha.natal.branch.tian_luo", true},
+		{"fire-year-hai", "乙巳", ganzhi.ZhiHai, "bazi.shensha.natal.branch.tian_luo", true},
+		{"water-year-chen", "壬辰", ganzhi.ZhiChen, "bazi.shensha.natal.branch.di_wang", true},
+		{"water-year-si", "癸巳", ganzhi.ZhiSi, "bazi.shensha.natal.branch.di_wang", true},
+		{"metal-year-xu-no-luo", "甲子", ganzhi.ZhiXu, "", false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			bz := ganzhi.Bazi{
+				Nian: parseOracleZhu(t, tt.year),
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: tt.zhi},
+				Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiWu},
+				Shi:  ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiShen},
+			}
+			hits := addTianLuoDiWang(bz)
+			if !tt.wantHit {
+				for _, pillar := range hits {
+					if len(pillar) != 0 {
+						t.Fatalf("unexpected hits=%v", pillar)
+					}
+				}
+				return
+			}
+			assertShenShaRuleEvidence(t, hits, tt.ruleID)
+		})
+	}
+}

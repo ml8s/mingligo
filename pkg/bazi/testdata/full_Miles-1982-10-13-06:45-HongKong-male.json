@@ -251,7 +251,15 @@
       {
         "name": "地网",
         "category": "凶",
-        "description": "主运势阻滞，有志难伸"
+        "description": "年命纳音水土见辰巳；凶断不作为已完成判断",
+        "rule_id": "bazi.shensha.natal.branch.di_wang",
+        "basis": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论天罗地网第六十",
+          "basis_quote": "罗网之说，其义甚明。然何以戌亥为天罗，辰巳为地网，盖天倾西北，戌亥者，六阴之终也；地陷东南，辰巳者，六阳之终也。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "元辰",

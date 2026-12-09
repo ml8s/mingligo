@@ -776,8 +776,18 @@ func addTianLuoDiWang(bz ganzhi.Bazi) [4][]ShenShaProjection {
 		label, ok := tianLuoDiWang[p.Zhi]
 		if ok && ((label == shenShaTianLuo && yearElement == ganzhi.WxHuo) ||
 			(label == shenShaDiWang && (yearElement == ganzhi.WxShui || yearElement == ganzhi.WxTu))) {
+			ruleID := "bazi.shensha.natal.branch.tian_luo"
+			description := "年命纳音火见戌亥；凶断不作为已完成判断"
+			if label == shenShaDiWang {
+				ruleID = "bazi.shensha.natal.branch.di_wang"
+				description = "年命纳音水土见辰巳；凶断不作为已完成判断"
+			}
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: label, Category: ShenShaCategoryXiong, Description: "主运势阻滞，有志难伸",
+				Name:        label,
+				Category:    ShenShaCategoryXiong,
+				Description: description,
+				RuleID:      ruleIDPtr(ruleID),
+				Basis:       shenshaEvidencePtr(ruleID),
 			})
 		}
 	}
