@@ -37,6 +37,31 @@ func TestZiweiEvidenceManifestHasNoDuplicateIDs(t *testing.T) {
 	}
 }
 
+func TestZiweiEvidenceHasAuthorityContract(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	for _, fact := range evidenceManifest {
+		authority, ok, err := evidence.AuthorityFor(fact.ID)
+		if err != nil {
+			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
+		}
+		if !ok {
+			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
+		}
+		wantStatus, ok := evidence.StatusForKind(fact.Evidence.Kind)
+		if !ok {
+			t.Fatalf("fact %s has unmapped evidence kind %s", fact.ID, fact.Evidence.Kind)
+		}
+		if authority.Status != wantStatus {
+			t.Fatalf("authority %s status=%s, want %s", fact.ID, authority.Status, wantStatus)
+		}
+		if authority.Domain != "ziwei" {
+			t.Fatalf("authority %s domain=%s, want ziwei", fact.ID, authority.Domain)
+		}
+	}
+}
+
 func TestZiweiSourcedPlacementEvidence(t *testing.T) {
 	if err := Load(); err != nil {
 		t.Fatalf("Load: %v", err)
@@ -61,6 +86,46 @@ func TestZiweiSourcedPlacementEvidence(t *testing.T) {
 		}
 		if fact.Evidence.Source != "《紫微斗数全书》" || fact.Evidence.Chapter == "" || fact.Evidence.Quote == "" {
 			t.Fatalf("evidence %s has incomplete classic source: %#v", id, fact.Evidence)
+		}
+	}
+}
+
+func TestZiweiStartIsSourcedClassicProjection(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	var start *evidence.Fact
+	for i := range evidenceManifest {
+		if evidenceManifest[i].ID == "ziwei.ziwei_start" {
+			start = &evidenceManifest[i]
+		}
+	}
+	if start == nil {
+		t.Fatal("ziwei.ziwei_start evidence not found")
+	}
+	if start.Evidence.Kind != evidence.KindClassicProjection ||
+		start.Evidence.Source != "《紫微斗数全书》" ||
+		start.Evidence.ReviewStatus != "verified" {
+		t.Fatalf("ziwei start evidence=%+v, want verified classic projection", start.Evidence)
+	}
+	if start.Evidence.Chapter == "" || start.Evidence.Quote == "" {
+		t.Fatalf("ziwei start classic projection has incomplete source: %+v", start.Evidence)
+	}
+	tests := []struct {
+		ju       JuShu
+		lunarDay int
+		want     int
+	}{
+		{JuWater, 1, 11},
+		{JuWater, 2, 0},
+		{JuWood, 1, 2},
+		{JuMetal, 1, 9},
+		{JuEarth, 1, 4},
+		{JuFire, 1, 7},
+	}
+	for _, tt := range tests {
+		if got := findZiwei(tt.ju, tt.lunarDay); got != tt.want {
+			t.Fatalf("findZiwei(%d,%d)=%d, want %d", tt.ju, tt.lunarDay, got, tt.want)
 		}
 	}
 }

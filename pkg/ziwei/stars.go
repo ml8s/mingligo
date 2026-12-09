@@ -2,9 +2,10 @@ package ziwei
 
 import "github.com/ml8s/mingligo/pkg/ganzhi"
 
-// --- 紫微定位 (iztro 六五四三二) ---
+// --- 紫微定位（六五四三二起例投影） ---
 
-// findZiwei computes紫微 IZTRO index (0=寅). Caller converts to Mingli gong.
+// findZiwei computes the Ziwei placement index (0=寅) from the bureau and
+// lunar day. Caller converts the index to a Mingli palace.
 func findZiwei(ju JuShu, lunarDay int) int {
 	lunarDay4 := lunarDay
 	added := 0

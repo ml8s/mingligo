@@ -1,8 +1,11 @@
 package liuyao
 
 import (
+	"strings"
 	"testing"
 	"time"
+
+	"github.com/ml8s/mingligo/pkg/evidence"
 )
 
 func TestLiuYaoProvenance(t *testing.T) {
@@ -18,4 +21,68 @@ func TestLiuYaoProvenance(t *testing.T) {
 			t.Fatalf("fact %s: %v", fact.ID, err)
 		}
 	}
+}
+
+func TestLiuYaoEvidenceHasAuthorityContract(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	for _, fact := range evidenceManifest {
+		authority, ok, err := evidence.AuthorityFor(fact.ID)
+		if err != nil {
+			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
+		}
+		if !ok {
+			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
+		}
+		wantStatus, ok := evidence.StatusForKind(fact.Evidence.Kind)
+		if !ok {
+			t.Fatalf("fact %s has unmapped evidence kind %s", fact.ID, fact.Evidence.Kind)
+		}
+		if authority.Status != wantStatus {
+			t.Fatalf("authority %s status=%s, want %s", fact.ID, authority.Status, wantStatus)
+		}
+		if authority.Domain != "liuyao" {
+			t.Fatalf("authority %s domain=%s, want liuyao", fact.ID, authority.Domain)
+		}
+	}
+}
+
+func TestLiuYaoSourcedPlacementEvidence(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	byID := make(map[string]evidence.Fact, len(evidenceManifest))
+	for _, fact := range evidenceManifest {
+		byID[fact.ID] = fact
+	}
+	for _, id := range []string{"liuyao.najia", "liuyao.palace_and_world", "liuyao.tomb_school"} {
+		fact := byID[id]
+		if fact.Evidence.Kind != evidence.KindClassicCore ||
+			fact.Evidence.Source != "《增删卜易》" ||
+			fact.Evidence.ReviewStatus != "verified" {
+			t.Fatalf("evidence %s=%+v, want verified classic core from 《增删卜易》", id, fact.Evidence)
+		}
+		if fact.Evidence.Chapter == "" || fact.Evidence.Quote == "" {
+			t.Fatalf("evidence %s has incomplete source", id)
+		}
+	}
+	if !containsAll(byID["liuyao.najia"].Evidence.Quote, "乾金甲子外壬午", "兑金丁巳丁亥凭") {
+		t.Fatal("najia quote does not cover the eight-palace table")
+	}
+	if !containsAll(byID["liuyao.palace_and_world"].Evidence.Quote, "八纯卦世在六爻", "应世隔二爻") {
+		t.Fatal("palace/world quote does not cover shi/ying rules")
+	}
+	if !containsAll(byID["liuyao.tomb_school"].Evidence.Quote, "土水长生在申", "墓在辰") {
+		t.Fatal("tomb quote does not cover water/earth same tomb")
+	}
+}
+
+func containsAll(value string, needles ...string) bool {
+	for _, needle := range needles {
+		if !strings.Contains(value, needle) {
+			return false
+		}
+	}
+	return true
 }

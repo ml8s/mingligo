@@ -5,21 +5,79 @@ import (
 	"testing"
 
 	foundevidence "github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
 
 func TestHuangLiProvenance(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
 	day, err := QueryDate(tianwen.NewDate(2026, 6, 28), "wedding")
 	if err != nil {
 		t.Fatalf("QueryDate: %v", err)
 	}
-	if len(day.Provenance) != 8 {
-		t.Fatalf("provenance facts=%d, want 8", len(day.Provenance))
+	if len(day.Provenance) != 10 {
+		t.Fatalf("provenance facts=%d, want 10", len(day.Provenance))
 	}
 	for _, fact := range day.Provenance {
 		if err := fact.Validate(); err != nil {
 			t.Fatalf("fact %s: %v", fact.ID, err)
 		}
+	}
+}
+
+func TestHuangLiEvidenceHasAuthorityContract(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	for _, fact := range evidenceManifest {
+		authority, ok, err := foundevidence.AuthorityFor(fact.ID)
+		if err != nil {
+			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
+		}
+		if !ok {
+			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
+		}
+		wantStatus, ok := foundevidence.StatusForKind(fact.Evidence.Kind)
+		if !ok {
+			t.Fatalf("fact %s has unmapped evidence kind %s", fact.ID, fact.Evidence.Kind)
+		}
+		if authority.Status != wantStatus {
+			t.Fatalf("authority %s status=%s, want %s", fact.ID, authority.Status, wantStatus)
+		}
+		if authority.Domain != "huangli" {
+			t.Fatalf("authority %s domain=%s, want huangli", fact.ID, authority.Domain)
+		}
+	}
+}
+
+func TestHuangLiMansionsEvidenceIsSourcedProjection(t *testing.T) {
+	facts, err := foundevidence.Load(evidenceJSON, "huangli.mansions")
+	if err != nil {
+		t.Fatalf("load evidence: %v", err)
+	}
+	var got foundevidence.Fact
+	for _, fact := range facts {
+		if fact.ID == "huangli.mansions" {
+			got = fact
+		}
+	}
+	if got.ID == "" {
+		t.Fatal("huangli.mansions evidence not found")
+	}
+	if got.Evidence.Kind != foundevidence.KindClassicProjection ||
+		got.Evidence.Source != "《钦定协纪辨方书》" ||
+		got.Evidence.ReviewStatus != "verified" {
+		t.Fatalf("mansions evidence=%+v, want verified classic projection", got.Evidence)
+	}
+	for _, term := range []string{"一元甲子日起虚", "二元甲子起奎", "七元甲子起箕", "周而复始"} {
+		if !strings.Contains(got.Evidence.Quote, term) {
+			t.Fatalf("mansions quote %q missing %q", got.Evidence.Quote, term)
+		}
+	}
+	if mansion := mansionForDay(ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi}); mansion.Name != "虚日鼠" {
+		t.Fatalf("first-cycle JiaZi mansion=%s, want 虚日鼠", mansion.Name)
 	}
 }
 

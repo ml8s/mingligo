@@ -79,7 +79,8 @@ func Load() error {
 func loadEvidence() error {
 	facts, err := foundevidence.Load(evidenceJSON,
 		"huangli.jianchu_sequence", "huangli.jianchu_events", "huangli.huangdao_stars",
-		"huangli.huangdao_start", "huangli.direction_shensha", "huangli.peng_zu",
+		"huangli.huangdao_start", "huangli.xi_shen_direction",
+		"huangli.cai_shen_direction", "huangli.fu_shen_direction", "huangli.peng_zu",
 		"huangli.mansions", "huangli.shi_chen",
 	)
 	if err != nil {

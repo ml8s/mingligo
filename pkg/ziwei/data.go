@@ -58,12 +58,11 @@ var (
 		ssJieLu:    {8, 6, 4, 2, 0, 8, 6, 4, 2, 0},
 		ssKongWang: {9, 7, 5, 3, 1, 9, 7, 5, 3, 1},
 	}
-	siHuaTable    map[Gan][4]StarIndex
-	ziweiStartPos map[JuShu]int
-	luCunTable    [10]int
-	tianKuiTable  [10]int
-	tianYueTable  [10]int
-	tianMaTable   [12]int
+	siHuaTable   map[Gan][4]StarIndex
+	luCunTable   [10]int
+	tianKuiTable [10]int
+	tianYueTable [10]int
+	tianMaTable  [12]int
 )
 
 var (
@@ -158,12 +157,11 @@ func loadXiaoXianRules() error {
 
 func loadTables() error {
 	var data struct {
-		SiHua      map[string]map[string]string `json:"si_hua"`
-		ZiweiStart map[string]int               `json:"ziwei_start"`
-		LuCun      map[string]int               `json:"lu_cun"`
-		TianKui    map[string]int               `json:"tian_kui"`
-		TianYue    map[string]int               `json:"tian_yue"`
-		TianMa     map[string]int               `json:"tian_ma"`
+		SiHua   map[string]map[string]string `json:"si_hua"`
+		LuCun   map[string]int               `json:"lu_cun"`
+		TianKui map[string]int               `json:"tian_kui"`
+		TianYue map[string]int               `json:"tian_yue"`
+		TianMa  map[string]int               `json:"tian_ma"`
 	}
 	if err := json.Unmarshal(tablesJSON, &data); err != nil {
 		return err
@@ -181,20 +179,6 @@ func loadTables() error {
 			nameToStar(h["hua_ke"]), nameToStar(h["hua_ji"]),
 		}
 		siHuaTable[gan] = stars
-	}
-
-	// ziweiStartPos
-	juNameToJuShu := map[string]JuShu{
-		"水二局": JuWater, "木三局": JuWood, "金四局": JuMetal,
-		"土五局": JuEarth, "火六局": JuFire,
-	}
-	ziweiStartPos = make(map[JuShu]int, 5)
-	for name, pos := range data.ZiweiStart {
-		js, ok := juNameToJuShu[name]
-		if !ok {
-			return fmt.Errorf("ziwei: unknown JuShu name %q", name)
-		}
-		ziweiStartPos[js] = pos
 	}
 
 	// luCunTable

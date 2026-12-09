@@ -427,17 +427,21 @@
     {
       "id": "liuyao.palace_and_world",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：京房八宫、世应对照工程表；未逐条取得古籍原卷页码，不标为经典",
-        "review_status": "disclosed"
+        "basis_kind": "classic_core",
+        "basis_source": "《增删卜易》",
+        "basis_chapter": "八宫世应",
+        "basis_quote": "八纯卦自初爻续变至五爻、返变四爻成游魂卦、内卦再变八纯成归魂卦，此八者构成各宫八卦象。八纯卦世在六爻，归魂卦世在三爻，其馀因八纯卦变动之爻成卦者，世在变动之爻。应世隔二爻。",
+        "review_status": "verified"
       }
     },
     {
       "id": "liuyao.najia",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：纳甲纳支与六亲工程表；未逐条取得古籍原卷页码，不标为经典",
-        "review_status": "disclosed"
+        "basis_kind": "classic_core",
+        "basis_source": "《增删卜易》",
+        "basis_chapter": "浑天甲子",
+        "basis_quote": "乾金甲子外壬午〈子寅辰﹐午申戌〉，坤土乙未加癸丑〈未巳卯﹐丑亥酉〉，震木庚子庚午临〈子寅辰﹐午申戌〉，巽木辛丑并辛未〈丑亥酉﹐未巳卯〉，坎水戊寅外戊申〈寅辰午﹐申戌子〉，离火己卯己酉寻〈卯丑亥﹐酉未巳〉，艮土丙辰外丙戌〈辰午申﹐戌子寅〉，兑金丁巳丁亥凭〈巳卯丑﹐亥酉未〉。",
+        "review_status": "verified"
       }
     },
     {
@@ -453,9 +457,11 @@
     {
       "id": "liuyao.tomb_school",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：水土同墓工程口径；未取得带篇名原文，不标为经典",
-        "review_status": "disclosed"
+        "basis_kind": "classic_core",
+        "basis_source": "《增删卜易》",
+        "basis_chapter": "生旺墓绝",
+        "basis_quote": "金长生在巳，旺在酉，墓在丑，绝在寅。木长生在亥，旺在卯，墓在未，绝在申。土水长生在申，旺在子，墓在辰，绝在巳。",
+        "review_status": "verified"
       }
     },
     {

@@ -125,7 +125,8 @@ func withEventRule(entry Day, event string) (Day, error) {
 	}
 	entry.Provenance = evidenceFacts(
 		"huangli.jianchu_sequence", "huangli.jianchu_events", "huangli.huangdao_stars",
-		"huangli.huangdao_start", "huangli.direction_shensha", "huangli.peng_zu",
+		"huangli.huangdao_start", "huangli.xi_shen_direction",
+		"huangli.cai_shen_direction", "huangli.fu_shen_direction", "huangli.peng_zu",
 		"huangli.mansions", "huangli.shi_chen",
 	)
 	return entry, nil

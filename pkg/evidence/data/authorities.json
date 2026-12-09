@@ -1,0 +1,522 @@
+[
+  {
+    "domain": "bazhai",
+    "fact_family": "bazhai.annual_purple_white",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "年紫白飞星",
+    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+  },
+  {
+    "domain": "bazhai",
+    "fact_family": "bazhai.door_master_stove",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "门主灶判断",
+    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+  },
+  {
+    "domain": "bazhai",
+    "fact_family": "bazhai.east_west_groups",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "东四/西四分组",
+    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+  },
+  {
+    "domain": "bazhai",
+    "fact_family": "bazhai.ming_gua_formula",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "命卦推算口径",
+    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+  },
+  {
+    "domain": "bazhai",
+    "fact_family": "bazhai.you_xing_patterns",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "大游年方位组合",
+    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+  },
+  {
+    "domain": "bazhai",
+    "fact_family": "bazhai.you_xing_ratings",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "游星吉凶等级",
+    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.congge_rules",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "从格判定工程规则",
+    "notes": "数值阈值与组合为工程设定"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.geju_rules",
+    "primary_source": "《子平真诠》",
+    "status": "sourced_projection",
+    "scope": "月令十神格局",
+    "notes": "已核对卷二·论用神总纲"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.kui_gang",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "魁罡四日",
+    "notes": "已核对卷六条文"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.ride_rigui",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "日贵日德诸格",
+    "notes": "已核对原文"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.san_qi",
+    "primary_source": "《渊海子平》",
+    "status": "canonical",
+    "scope": "三奇贵人",
+    "notes": "已核对卷一条文"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.self_he",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "座下自化",
+    "notes": "已核对卷二条文"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.shensha.classic",
+    "primary_source": "《三命通会》等多源经典",
+    "status": "sourced_projection",
+    "scope": "已核对经典神煞",
+    "notes": "逐条出处见 shensha_provenance"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.shensha.engine",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "未取得可核对原文的神煞",
+    "notes": "现行国印与童子煞保留为显式工程口径"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.shensha.modern",
+    "primary_source": "《四柱预测学》（邵伟华，1993）",
+    "status": "sourced_projection",
+    "scope": "现代神煞",
+    "notes": "仅福星贵人已标为现代投影"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.strength_rules",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "日主旺衰工程规则",
+    "notes": "数值阈值与组合为工程设定"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.ten_god_strength_rules",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "十神旺衰工程规则",
+    "notes": "数值阈值与组合为工程设定"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.tiaohou",
+    "primary_source": "《穷通宝鉴》",
+    "status": "canonical",
+    "scope": "调候宜忌总表",
+    "notes": "按十干月令条文"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.tiaohou_conditions",
+    "primary_source": "《穷通宝鉴》",
+    "status": "sourced_projection",
+    "scope": "调候条件投影",
+    "notes": "逐条条文投影为结构化条件"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.xiaoyun_rules",
+    "primary_source": "《三命通会》；《星平会海》",
+    "status": "sourced_projection",
+    "scope": "小运起例",
+    "notes": "双源分规则，不合并口径"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.yongji_rules",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "扶抑喜忌工程规则",
+    "notes": "借用思想，不逐条对应古籍原文"
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.cai_shen_direction",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "财神方位",
+    "notes": "未取得同源可核对原文；显式工程口径"
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.fu_shen_direction",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "福神方位",
+    "notes": "未取得同源可核对原文；显式工程口径"
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.huangdao_stars",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "canonical",
+    "scope": "黄黑道十二神",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.huangdao_start",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "sourced_projection",
+    "scope": "黄黑道起例",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.jianchu_events",
+    "primary_source": "MingliGo",
+    "status": "product_projection",
+    "scope": "现代事项宜忌映射",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.jianchu_sequence",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "canonical",
+    "scope": "建除十二神序",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.mansions",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "sourced_projection",
+    "scope": "二十八宿配日",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.peng_zu",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "canonical",
+    "scope": "彭祖百忌",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.shi_chen",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "sourced_projection",
+    "scope": "时辰黄黑道与建除",
+    "notes": ""
+  },
+  {
+    "domain": "huangli",
+    "fact_family": "huangli.xi_shen_direction",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "喜神方位",
+    "notes": "古籍有起法线索，未核得完整逐干表原文"
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.casting_contract",
+    "primary_source": "MingliGo casting contract",
+    "status": "sourced_projection",
+    "scope": "起卦读数契约",
+    "notes": ""
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.najia",
+    "primary_source": "《增删卜易》",
+    "status": "canonical",
+    "scope": "浑天纳甲",
+    "notes": ""
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.palace_and_world",
+    "primary_source": "《增删卜易》",
+    "status": "canonical",
+    "scope": "八宫世应",
+    "notes": ""
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.patterns",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "卦局识别",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.timing_candidates",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "应期候选",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.tomb_school",
+    "primary_source": "《增删卜易》",
+    "status": "canonical",
+    "scope": "生旺墓绝口径",
+    "notes": ""
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.yong_shen_selection",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "用神取舍",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "liuyao",
+    "fact_family": "liuyao.zhou_yi_text",
+    "primary_source": "《周易》",
+    "status": "canonical",
+    "scope": "周易卦爻辞",
+    "notes": ""
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.gan_interaction",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "天地盘干关系",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.gong_facts",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "九宫事实",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.ju_shu",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "阴阳遁定局",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.men_interaction",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "八门关系",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.method_catalog",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "排盘方法目录",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.patterns_contract",
+    "primary_source": "《奇门遁甲秘笈大全》",
+    "status": "sourced_projection",
+    "scope": "吉凶格局契约",
+    "notes": ""
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.quarter_method",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "时家刻家定局",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.xing_interaction",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "九星关系",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "qimen",
+    "fact_family": "qimen.zhi_run",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "符头置闰",
+    "notes": "未取得可核对原文；阈值与投影为工程口径"
+  },
+  {
+    "domain": "xuankong",
+    "fact_family": "xuankong.four_situations",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "四大格局判定",
+    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+  },
+  {
+    "domain": "xuankong",
+    "fact_family": "xuankong.fu_yin_fan_yin",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "伏吟反吟",
+    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+  },
+  {
+    "domain": "xuankong",
+    "fact_family": "xuankong.lower_plate_forward",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "下卦正向飞星",
+    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+  },
+  {
+    "domain": "xuankong",
+    "fact_family": "xuankong.shou_shan_chu_sha",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "收山出煞",
+    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+  },
+  {
+    "domain": "xuankong",
+    "fact_family": "xuankong.star_combinations",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "双星加会断语",
+    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.da_xian_direction",
+    "primary_source": "《紫微斗数全书》",
+    "status": "canonical",
+    "scope": "大限顺逆",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.lu_cun",
+    "primary_source": "《紫微斗数全书》",
+    "status": "canonical",
+    "scope": "禄存安星",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.main_brightness",
+    "primary_source": "iztro 2.6.1",
+    "status": "compatibility_projection",
+    "scope": "主星亮度",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.ming_shen_zhu",
+    "primary_source": "《紫微斗数全书》",
+    "status": "canonical",
+    "scope": "命主身主",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.minor_brightness",
+    "primary_source": "iztro 2.6.1",
+    "status": "compatibility_projection",
+    "scope": "辅佐煞曜亮度",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.natal_placement",
+    "primary_source": "iztro 2.6.1",
+    "status": "compatibility_projection",
+    "scope": "本命安星兼容表",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.si_hua",
+    "primary_source": "《紫微斗数全书》",
+    "status": "sourced_projection",
+    "scope": "生年四化",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.tian_kui_tian_yue",
+    "primary_source": "《紫微斗数全书》",
+    "status": "canonical",
+    "scope": "魁钺安星",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.tian_ma",
+    "primary_source": "《紫微斗数全书》",
+    "status": "canonical",
+    "scope": "天马安星",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.xiaoxian_start",
+    "primary_source": "《紫微斗数全书》",
+    "status": "canonical",
+    "scope": "小限起例",
+    "notes": ""
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.zhou_yi_borrowing",
+    "primary_source": "MingliGo",
+    "status": "disclosed_engine_model",
+    "scope": "空宫借星",
+    "notes": "无逐条经典原文核对；显式工程口径"
+  },
+  {
+    "domain": "ziwei",
+    "fact_family": "ziwei.ziwei_start",
+    "primary_source": "《紫微斗数全书》",
+    "status": "sourced_projection",
+    "scope": "五行局起紫微",
+    "notes": ""
+  }
+]
