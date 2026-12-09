@@ -35,12 +35,28 @@
       {
         "name": "桃花",
         "category": "中性",
-        "description": "主异性缘佳，浪漫多情"
+        "description": "主异性缘佳，浪漫多情",
+        "rule_id": "bazi.shensha.natal.triad.taohua",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论咸池第三十六",
+          "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威"
+        "description": "主领导才能，有权威",
+        "rule_id": "bazi.shensha.natal.triad.jiangxing",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论将星华盖",
+          "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,
@@ -94,12 +110,28 @@
       {
         "name": "桃花",
         "category": "中性",
-        "description": "主异性缘佳，浪漫多情"
+        "description": "主异性缘佳，浪漫多情",
+        "rule_id": "bazi.shensha.natal.triad.taohua",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论咸池第三十六",
+          "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "灾煞",
         "category": "凶",
-        "description": "主灾祸、疾病、横事"
+        "description": "主灾祸、疾病、横事",
+        "rule_id": "bazi.shensha.natal.triad.zaisha",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论灾煞",
+          "basis_quote": "灾煞者，其性勇猛，常居劫煞之前，冲破将星，谓之灾煞。如申子辰将星在子，午却去冲子；寅午戌在午，子却去冲；巳酉丑在酉，卯却去冲。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "红鸾",
@@ -164,7 +196,15 @@
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威"
+        "description": "主领导才能，有权威",
+        "rule_id": "bazi.shensha.natal.triad.jiangxing",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论将星华盖",
+          "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "天喜",
@@ -238,12 +278,28 @@
       {
         "name": "桃花",
         "category": "中性",
-        "description": "主异性缘佳，浪漫多情"
+        "description": "主异性缘佳，浪漫多情",
+        "rule_id": "bazi.shensha.natal.triad.taohua",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论咸池第三十六",
+          "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "灾煞",
         "category": "凶",
-        "description": "主灾祸、疾病、横事"
+        "description": "主灾祸、疾病、横事",
+        "rule_id": "bazi.shensha.natal.triad.zaisha",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论灾煞",
+          "basis_quote": "灾煞者，其性勇猛，常居劫煞之前，冲破将星，谓之灾煞。如申子辰将星在子，午却去冲子；寅午戌在午，子却去冲；巳酉丑在酉，卯却去冲。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "红鸾",

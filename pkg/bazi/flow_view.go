@@ -37,6 +37,8 @@ type SeriesShenshaItemView struct {
 	Name        LiuNianShenShaName `json:"name" jsonschema:"名称。"`
 	Category    string             `json:"category" jsonschema:"类别。"`
 	Description *string            `json:"description,omitempty" jsonschema:"神煞取象说明。"`
+	RuleID      *string            `json:"rule_id,omitempty" jsonschema:"证据化命理规则ID。"`
+	Basis       *ClassicEvidence   `json:"basis,omitempty" jsonschema:"神煞取法经典证据。"`
 }
 
 // LiuNianFuyinFanyinItemView is one 伏吟/反吟 finding against a natal pillar.
@@ -365,6 +367,8 @@ func shenshaItemView(v ShenShaProjection) SeriesShenshaItemView {
 		Name:        LiuNianShenShaName(v.Name),
 		Category:    string(v.Category),
 		Description: description,
+		RuleID:      v.RuleID,
+		Basis:       v.Basis,
 	}
 }
 

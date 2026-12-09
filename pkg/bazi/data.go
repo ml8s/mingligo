@@ -24,6 +24,10 @@ var tiaohouConditionsJSON []byte
 
 var shenshaJSON []byte
 
+//go:embed data/shensha_provenance.json
+
+var shenshaProvenanceJSON []byte
+
 //go:embed data/ride_rigui.json
 
 var rideRiguiJSON []byte
@@ -94,6 +98,7 @@ func Load() error {
 			{"tiaohou", loadTiaohou},
 			{"tiaohou_conditions", loadTiaohouConditions},
 			{"shensha", loadShensha},
+			{"shensha_provenance", loadShenshaProvenance},
 			{"ride_rigui", loadRideRigui},
 			{"kui_gang", loadKuiGang},
 			{"self_he", loadSelfHe},
@@ -1038,6 +1043,148 @@ func parseZhis(values []string) ([]ganzhi.Zhi, error) {
 		out = append(out, zhi)
 	}
 	return out, nil
+}
+
+// shenshaProvenance is the machine-checkable citation table for evidence-backed
+// shensha rules. It is keyed by stable rule IDs and may not contain entries
+// that no loader/output rule consumes.
+var shenshaProvenance map[string]ClassicEvidence
+
+func loadShenshaProvenance() error {
+	rules, err := parseShenshaProvenance(shenshaProvenanceJSON)
+	if err != nil {
+		return err
+	}
+
+	// The first audited batch covers every natal triad-derived rule plus
+	// 亡神. Requiring this exact set prevents orphan citations while later
+	// batches extend the table incrementally.
+	expected := map[string]struct{}{
+		"bazi.shensha.natal.triad.taohua":     {},
+		"bazi.shensha.natal.triad.yima":       {},
+		"bazi.shensha.natal.triad.huagai":     {},
+		"bazi.shensha.natal.triad.jiangxing":  {},
+		"bazi.shensha.natal.triad.jiesha":     {},
+		"bazi.shensha.natal.branch.wang_shen": {},
+		"bazi.shensha.natal.triad.zaisha":     {},
+	}
+	if len(rules) != len(expected) {
+		return fmt.Errorf("shensha provenance rules=%d, want %d", len(rules), len(expected))
+	}
+	for id := range rules {
+		if _, ok := expected[id]; !ok {
+			return fmt.Errorf("orphan shensha provenance rule %q", id)
+		}
+	}
+	shenshaProvenance = rules
+	return nil
+}
+
+func parseShenshaProvenance(data []byte) (map[string]ClassicEvidence, error) {
+	dec := json.NewDecoder(bytes.NewReader(data))
+	if err := expectJSONDelimiter(dec, json.Delim('{')); err != nil {
+		return nil, err
+	}
+	var schemaVersion *int
+	rules := make(map[string]ClassicEvidence)
+	for dec.More() {
+		keyToken, err := dec.Token()
+		if err != nil {
+			return nil, err
+		}
+		key, ok := keyToken.(string)
+		if !ok {
+			return nil, fmt.Errorf("unexpected provenance object key %T", keyToken)
+		}
+		switch key {
+		case "schema_version":
+			var value int
+			if err := dec.Decode(&value); err != nil {
+				return nil, err
+			}
+			schemaVersion = &value
+		case "rules":
+			if err := parseShenshaProvenanceRules(dec, rules); err != nil {
+				return nil, err
+			}
+		default:
+			return nil, fmt.Errorf("unknown provenance field %q", key)
+		}
+	}
+	if _, err := dec.Token(); err != nil {
+		return nil, err
+	}
+	if schemaVersion == nil || *schemaVersion != 1 {
+		value := 0
+		if schemaVersion != nil {
+			value = *schemaVersion
+		}
+		return nil, fmt.Errorf("schema_version=%d, want 1", value)
+	}
+	if len(rules) == 0 {
+		return nil, fmt.Errorf("rules are empty")
+	}
+	for id, evidence := range rules {
+		if err := validateClassicShenshaEvidence(id, evidence); err != nil {
+			return nil, err
+		}
+	}
+	return rules, nil
+}
+
+func parseShenshaProvenanceRules(dec *json.Decoder, rules map[string]ClassicEvidence) error {
+	if err := expectJSONDelimiter(dec, json.Delim('{')); err != nil {
+		return err
+	}
+	for dec.More() {
+		idToken, err := dec.Token()
+		if err != nil {
+			return err
+		}
+		id, ok := idToken.(string)
+		if !ok {
+			return fmt.Errorf("unexpected rule ID %T", idToken)
+		}
+		if _, exists := rules[id]; exists {
+			return fmt.Errorf("duplicate provenance rule %q", id)
+		}
+		var evidence ClassicEvidence
+		if err := dec.Decode(&evidence); err != nil {
+			return err
+		}
+		rules[id] = evidence
+	}
+	if _, err := dec.Token(); err != nil {
+		return err
+	}
+	return nil
+}
+
+func validateClassicShenshaEvidence(ruleID string, evidence ClassicEvidence) error {
+	switch evidence.Kind {
+	case "classic_core", "classic_projection":
+	default:
+		return fmt.Errorf("shensha %s invalid basis_kind %q", ruleID, evidence.Kind)
+	}
+	if evidence.ReviewStatus != "verified" {
+		return fmt.Errorf("shensha %s review status %q, want verified", ruleID, evidence.ReviewStatus)
+	}
+	if evidence.Source == "" || evidence.Chapter == "" || len([]rune(evidence.Quote)) < 4 {
+		return fmt.Errorf("shensha %s requires source, chapter, and quote", ruleID)
+	}
+	return nil
+}
+
+func expectJSONDelimiter(dec *json.Decoder, want json.Delim) error {
+	token, err := dec.Token()
+	if err != nil {
+		return err
+	}
+	got, ok := token.(json.Delim)
+	if !ok || got != want {
+		return fmt.Errorf("JSON delimiter %v, want %v", token, want)
+	}
+	return nil
 }
 
 func loadRideRigui() error {

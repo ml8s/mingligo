@@ -40,12 +40,28 @@
       {
         "name": "桃花",
         "category": "中性",
-        "description": "主异性缘佳，浪漫多情"
+        "description": "主异性缘佳，浪漫多情",
+        "rule_id": "bazi.shensha.natal.triad.taohua",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论咸池第三十六",
+          "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威"
+        "description": "主领导才能，有权威",
+        "rule_id": "bazi.shensha.natal.triad.jiangxing",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论将星华盖",
+          "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,
@@ -111,7 +127,15 @@
       {
         "name": "驿马",
         "category": "中性",
-        "description": "主动荡、奔波、迁移"
+        "description": "主动荡、奔波、迁移",
+        "rule_id": "bazi.shensha.natal.triad.yima",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论驿马第四十二",
+          "basis_quote": "所谓驿马者，乃先天三合数也，先天寅七、午九、戌五，合数二十有一，故自子顺至申，凡二十有一而为火局之驿马。亥卯未之数，四、六与八合为十八，故自子顺至巳，凡十八而为木局之驿马。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "孤辰",
@@ -165,7 +189,15 @@
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威"
+        "description": "主领导才能，有权威",
+        "rule_id": "bazi.shensha.natal.triad.jiangxing",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论将星华盖",
+          "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "红鸾",
@@ -236,7 +268,15 @@
       {
         "name": "华盖",
         "category": "中性",
-        "description": "主孤独清高，聪明好学，有艺术天赋"
+        "description": "主孤独清高，聪明好学，有艺术天赋",
+        "rule_id": "bazi.shensha.natal.triad.huagai",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷二·论将星华盖",
+          "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+          "review_status": "verified"
+        }
       }
     ],
     "is_void": false,

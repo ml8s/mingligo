@@ -7,15 +7,38 @@ import (
 )
 
 // ShenShaProjection describes a single shensha hit on a pillar.
+// Evidence-backed rules additionally carry a stable rule ID and citation.
+// Legacy projections remain optional until their tables are audited in the
+// ongoing shensha provenance batches.
 type ShenShaProjection struct {
-	Name        ShenShaName     `json:"name"`
-	Category    ShenShaCategory `json:"category"`
-	Description string          `json:"description"`
+	Name        ShenShaName      `json:"name"`
+	Category    ShenShaCategory  `json:"category"`
+	Description string           `json:"description"`
+	RuleID      *string          `json:"rule_id,omitempty"`
+	Basis       *ClassicEvidence `json:"basis,omitempty"`
 }
 
 type ganZhiPair struct {
 	gan ganzhi.Gan
 	zhi ganzhi.Zhi
+}
+
+// ruleIDPtr returns a stable rule identity only when callers supply one.
+func ruleIDPtr(id string) *string {
+	if id == "" {
+		return nil
+	}
+	return &id
+}
+
+// shenshaEvidencePtr keeps unevidenced legacy shensha out of the citation
+// contract until their dedicated audit batches are complete.
+func shenshaEvidencePtr(ruleID string) *ClassicEvidence {
+	evidence, ok := shenshaProvenance[ruleID]
+	if !ok {
+		return nil
+	}
+	return &evidence
 }
 
 // Package-level lookup maps, populated by Load() from data/shensha.json.
@@ -363,6 +386,8 @@ func addWangShen(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjection {
 		if p.Zhi == target {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name: "亡神", Category: ShenShaCategoryXiong, Description: "主心机深虑，事多暗耗",
+				RuleID: ruleIDPtr("bazi.shensha.natal.branch.wang_shen"),
+				Basis:  shenshaEvidencePtr("bazi.shensha.natal.branch.wang_shen"),
 			})
 		}
 	}
@@ -480,7 +505,7 @@ func addYueDe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 // addTriadShenSha 三合类神煞（驿马/桃花/华盖/劫煞/灾煞/将星）：
 // 以年支与日支为参考（兼容两种流派），同一柱同一神煞只标注一次（去重）。
 
-func addTriadShenSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi, lookup map[ganzhi.Zhi]ganzhi.Zhi, name ShenShaName, cat ShenShaCategory, desc string) [4][]ShenShaProjection {
+func addTriadShenSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi, lookup map[ganzhi.Zhi]ganzhi.Zhi, name ShenShaName, cat ShenShaCategory, desc, ruleID string) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
 	marked := map[int]bool{}
@@ -489,7 +514,10 @@ func addTriadShenSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi, lookup map[ganzhi.Zhi]ga
 			for pi, p := range zhus {
 				if p.Zhi == tb && !marked[pi] {
 					marked[pi] = true
-					out[pi] = append(out[pi], ShenShaProjection{Name: name, Category: cat, Description: desc})
+					out[pi] = append(out[pi], ShenShaProjection{
+						Name: name, Category: cat, Description: desc,
+						RuleID: ruleIDPtr(ruleID), Basis: shenshaEvidencePtr(ruleID),
+					})
 				}
 			}
 		}
@@ -499,37 +527,37 @@ func addTriadShenSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi, lookup map[ganzhi.Zhi]ga
 
 func addTaoHua(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, taohuaZhiMap, "桃花", ShenShaCategoryZhongXing, "主异性缘佳，浪漫多情"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, taohuaZhiMap, "桃花", ShenShaCategoryZhongXing, "主异性缘佳，浪漫多情", "bazi.shensha.natal.triad.taohua"))
 	return out
 }
 
 func addYiMa(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, yimaZhiMap, "驿马", ShenShaCategoryZhongXing, "主动荡、奔波、迁移"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, yimaZhiMap, "驿马", ShenShaCategoryZhongXing, "主动荡、奔波、迁移", "bazi.shensha.natal.triad.yima"))
 	return out
 }
 
 func addHuaGai(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, huagaiZhiMap, "华盖", ShenShaCategoryZhongXing, "主孤独清高，聪明好学，有艺术天赋"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, huagaiZhiMap, "华盖", ShenShaCategoryZhongXing, "主孤独清高，聪明好学，有艺术天赋", "bazi.shensha.natal.triad.huagai"))
 	return out
 }
 
 func addJiangXing(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jiangxingLookup, "将星", ShenShaCategoryJi, "主领导才能，有权威"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jiangxingLookup, "将星", ShenShaCategoryJi, "主领导才能，有权威", "bazi.shensha.natal.triad.jiangxing"))
 	return out
 }
 
 func addJieSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jieshaZhi, "劫煞", ShenShaCategoryXiong, "主破财、意外、是非"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jieshaZhi, "劫煞", ShenShaCategoryXiong, "主破财、意外、是非", "bazi.shensha.natal.triad.jiesha"))
 	return out
 }
 
 func addZaiSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, zaishaZhi, "灾煞", ShenShaCategoryXiong, "主灾祸、疾病、横事"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, zaishaZhi, "灾煞", ShenShaCategoryXiong, "主灾祸、疾病、横事", "bazi.shensha.natal.triad.zaisha"))
 	return out
 }
 
@@ -767,29 +795,35 @@ func voidPalaces(bz ganzhi.Bazi) []int {
 func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ganzhi.Gan) []ShenShaProjection {
 	var result []ShenShaProjection
 	seen := map[ShenShaName]bool{}
-	add := func(name ShenShaName, cat ShenShaCategory, desc string) {
+	addRule := func(ruleID string, name ShenShaName, cat ShenShaCategory, desc string) {
 		if !seen[name] {
 			seen[name] = true
-			result = append(result, ShenShaProjection{Name: name, Category: cat, Description: desc})
+			result = append(result, ShenShaProjection{
+				Name: name, Category: cat, Description: desc,
+				RuleID: ruleIDPtr(ruleID), Basis: shenshaEvidencePtr(ruleID),
+			})
 		}
+	}
+	add := func(name ShenShaName, cat ShenShaCategory, desc string) {
+		addRule("", name, cat, desc)
 	}
 	// 三合局系神煞（桃花/驿马/华盖/劫煞/灾煞）——年支+日支双查（《三命通会》年支/日支桃花驿马）
 
 	for _, rb := range []ganzhi.Zhi{nianZhi, riBranch} {
 		if tb, ok := taohuaZhiMap[rb]; ok && tb == b {
-			add("桃花", ShenShaCategoryZhongXing, "流运桃花，异性缘佳")
+			addRule("bazi.shensha.natal.triad.taohua", "桃花", ShenShaCategoryZhongXing, "流运桃花，异性缘佳")
 		}
 		if tb, ok := yimaZhiMap[rb]; ok && tb == b {
-			add("驿马", ShenShaCategoryZhongXing, "流运驿马，动象奔波")
+			addRule("bazi.shensha.natal.triad.yima", "驿马", ShenShaCategoryZhongXing, "流运驿马，动象奔波")
 		}
 		if tb, ok := huagaiZhiMap[rb]; ok && tb == b {
-			add("华盖", ShenShaCategoryZhongXing, "流运华盖，宜静思")
+			addRule("bazi.shensha.natal.triad.huagai", "华盖", ShenShaCategoryZhongXing, "流运华盖，宜静思")
 		}
 		if js, ok := jieshaZhi[rb]; ok && js == b {
-			add("劫煞", ShenShaCategoryXiong, "流运劫煞，防破财是非")
+			addRule("bazi.shensha.natal.triad.jiesha", "劫煞", ShenShaCategoryXiong, "流运劫煞，防破财是非")
 		}
 		if zs, ok := zaishaZhi[rb]; ok && zs == b {
-			add("灾煞", ShenShaCategoryXiong, "流运灾煞，防意外灾祸")
+			addRule("bazi.shensha.natal.triad.zaisha", "灾煞", ShenShaCategoryXiong, "流运灾煞，防意外灾祸")
 		}
 	}
 	// 红鸾/天喜——仅年支查（红鸾属年支体系，日支不取）

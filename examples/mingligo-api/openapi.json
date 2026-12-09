@@ -4179,6 +4179,37 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
+                        "basis": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "basis_chapter",
+                            "basis_quote",
+                            "review_status"
+                          ],
+                          "type": [
+                            "null",
+                            "object"
+                          ]
+                        },
                         "category": {
                           "type": "string"
                         },
@@ -4187,6 +4218,12 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "rule_id": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
                         }
                       },
                       "required": [
@@ -4448,6 +4485,37 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
+                        "basis": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "basis_chapter",
+                            "basis_quote",
+                            "review_status"
+                          ],
+                          "type": [
+                            "null",
+                            "object"
+                          ]
+                        },
                         "category": {
                           "type": "string"
                         },
@@ -4456,6 +4524,12 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "rule_id": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
                         }
                       },
                       "required": [
@@ -4717,6 +4791,37 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
+                        "basis": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "basis_chapter",
+                            "basis_quote",
+                            "review_status"
+                          ],
+                          "type": [
+                            "null",
+                            "object"
+                          ]
+                        },
                         "category": {
                           "type": "string"
                         },
@@ -4725,6 +4830,12 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "rule_id": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
                         }
                       },
                       "required": [
@@ -4986,6 +5097,37 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
+                        "basis": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "basis_chapter",
+                            "basis_quote",
+                            "review_status"
+                          ],
+                          "type": [
+                            "null",
+                            "object"
+                          ]
+                        },
                         "category": {
                           "type": "string"
                         },
@@ -4994,6 +5136,12 @@
                         },
                         "name": {
                           "type": "string"
+                        },
+                        "rule_id": {
+                          "type": [
+                            "null",
+                            "string"
+                          ]
                         }
                       },
                       "required": [
@@ -7526,6 +7674,38 @@
                   "items": {
                     "additionalProperties": false,
                     "properties": {
+                      "basis": {
+                        "additionalProperties": false,
+                        "description": "神煞取法经典证据。",
+                        "properties": {
+                          "basis_chapter": {
+                            "type": "string"
+                          },
+                          "basis_kind": {
+                            "type": "string"
+                          },
+                          "basis_quote": {
+                            "type": "string"
+                          },
+                          "basis_source": {
+                            "type": "string"
+                          },
+                          "review_status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "basis_kind",
+                          "basis_source",
+                          "basis_chapter",
+                          "basis_quote",
+                          "review_status"
+                        ],
+                        "type": [
+                          "null",
+                          "object"
+                        ]
+                      },
                       "category": {
                         "description": "类别。",
                         "type": "string"
@@ -7583,6 +7763,13 @@
                           "大耗"
                         ],
                         "type": "string"
+                      },
+                      "rule_id": {
+                        "description": "证据化命理规则ID。",
+                        "type": [
+                          "null",
+                          "string"
+                        ]
                       }
                     },
                     "required": [
@@ -8544,6 +8731,38 @@
                   "items": {
                     "additionalProperties": false,
                     "properties": {
+                      "basis": {
+                        "additionalProperties": false,
+                        "description": "神煞取法经典证据。",
+                        "properties": {
+                          "basis_chapter": {
+                            "type": "string"
+                          },
+                          "basis_kind": {
+                            "type": "string"
+                          },
+                          "basis_quote": {
+                            "type": "string"
+                          },
+                          "basis_source": {
+                            "type": "string"
+                          },
+                          "review_status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "basis_kind",
+                          "basis_source",
+                          "basis_chapter",
+                          "basis_quote",
+                          "review_status"
+                        ],
+                        "type": [
+                          "null",
+                          "object"
+                        ]
+                      },
                       "category": {
                         "description": "类别。",
                         "type": "string"
@@ -8601,6 +8820,13 @@
                           "大耗"
                         ],
                         "type": "string"
+                      },
+                      "rule_id": {
+                        "description": "证据化命理规则ID。",
+                        "type": [
+                          "null",
+                          "string"
+                        ]
                       }
                     },
                     "required": [
@@ -10498,6 +10724,38 @@
                   "items": {
                     "additionalProperties": false,
                     "properties": {
+                      "basis": {
+                        "additionalProperties": false,
+                        "description": "神煞取法经典证据。",
+                        "properties": {
+                          "basis_chapter": {
+                            "type": "string"
+                          },
+                          "basis_kind": {
+                            "type": "string"
+                          },
+                          "basis_quote": {
+                            "type": "string"
+                          },
+                          "basis_source": {
+                            "type": "string"
+                          },
+                          "review_status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "basis_kind",
+                          "basis_source",
+                          "basis_chapter",
+                          "basis_quote",
+                          "review_status"
+                        ],
+                        "type": [
+                          "null",
+                          "object"
+                        ]
+                      },
                       "category": {
                         "description": "类别。",
                         "type": "string"
@@ -10555,6 +10813,13 @@
                           "大耗"
                         ],
                         "type": "string"
+                      },
+                      "rule_id": {
+                        "description": "证据化命理规则ID。",
+                        "type": [
+                          "null",
+                          "string"
+                        ]
                       }
                     },
                     "required": [

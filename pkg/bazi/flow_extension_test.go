@@ -196,6 +196,11 @@ func TestFlowP3LegacyVsNew(t *testing.T) {
 	if err := json.Unmarshal(gotRaw, &got); err != nil {
 		t.Fatal(err)
 	}
+	// Evidence fields are an intentional additive contract inside shensha.
+	// Strip both sides so the regression test still proves every legacy
+	// identity/category/description value is unchanged.
+	stripShenshaEvidenceFields(base)
+	stripShenshaEvidenceFields(got)
 	allowed := map[string]bool{
 		"da_yun_interaction": true, "liu_nian_interaction": true, "liu_ri_interaction": true,
 	}
@@ -214,6 +219,27 @@ func TestFlowP3LegacyVsNew(t *testing.T) {
 			if _, existed := fields[key]; !existed && !allowed[key] {
 				t.Errorf("unexpected new field %s.%s", layer, key)
 			}
+		}
+	}
+}
+
+func stripShenshaEvidenceFields(value any) {
+	byLayer, ok := value.(map[string]map[string]any)
+	if !ok {
+		return
+	}
+	for _, fields := range byLayer {
+		rawItems, ok := fields["shen_sha"].([]any)
+		if !ok {
+			continue
+		}
+		for _, rawItem := range rawItems {
+			item, ok := rawItem.(map[string]any)
+			if !ok {
+				continue
+			}
+			delete(item, "rule_id")
+			delete(item, "basis")
 		}
 	}
 }

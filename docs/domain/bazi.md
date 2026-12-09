@@ -165,6 +165,19 @@ The chart records a dual-reference 神煞 school policy. Selected 神煞 may con
 both year and day references, and the output includes the policy instead of
 hiding it.
 
+### 神煞 provenance
+
+`shensha_provenance.json` is the audited citation table for evidence-backed
+神煞 rules. The first batch covers 桃花, 驿马, 华盖, 将星, 劫煞, 亡神, and
+灾煞. Each row uses a stable `rule_id`, a verified classic citation, and the
+same strict contract as other classical tables: no `pending_evidence`, no
+orphan rule IDs, no duplicate keys, and no missing source, chapter, or quote.
+Matching natal and flow projections expose `rule_id` and `basis`.
+
+Other legacy 神煞 remain visible for continuity but intentionally omit
+`rule_id` and `basis` until their dedicated audit batches complete. They must
+not be presented as newly evidence-backed merely because the field is optional.
+
 ## Validation
 
 Major validation layers include:
@@ -175,7 +188,7 @@ Major validation layers include:
   `bazi-calculator`;
 - an external true-solar 八字 oracle fixture;
 - independent table and boundary tests for hidden stems, Nayin, ten gods,
-  神煞, and 时辰;
+  神煞, provenance-gated 神煞, and 时辰;
 - regional boundary tests for longitude, midnight crossing, DST-free standard
   time, and historical offsets.
 

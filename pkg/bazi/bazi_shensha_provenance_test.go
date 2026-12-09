@@ -1,0 +1,201 @@
+package bazi
+
+import (
+	"strings"
+	"testing"
+
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
+
+func TestShenshaProvenanceCompleteness(t *testing.T) {
+	rules, err := parseShenshaProvenance(shenshaProvenanceJSON)
+	if err != nil {
+		t.Fatalf("parse provenance: %v", err)
+	}
+	want := map[string]struct{}{
+		"bazi.shensha.natal.triad.taohua":     {},
+		"bazi.shensha.natal.triad.yima":       {},
+		"bazi.shensha.natal.triad.huagai":     {},
+		"bazi.shensha.natal.triad.jiangxing":  {},
+		"bazi.shensha.natal.triad.jiesha":     {},
+		"bazi.shensha.natal.branch.wang_shen": {},
+		"bazi.shensha.natal.triad.zaisha":     {},
+	}
+	if len(rules) != len(want) {
+		t.Fatalf("provenance rules=%d, want %d", len(rules), len(want))
+	}
+	for id := range want {
+		evidence, ok := rules[id]
+		if !ok {
+			t.Fatalf("provenance rule %q is missing", id)
+		}
+		if err := validateClassicShenshaEvidence(id, evidence); err != nil {
+			t.Fatalf("provenance rule %q: %v", id, err)
+		}
+	}
+
+	for name, lookup := range map[string]map[ganzhi.Zhi]ganzhi.Zhi{
+		"桃花": taohuaZhiMap, "驿马": yimaZhiMap, "华盖": huagaiZhiMap,
+		"将星": jiangxingLookup, "劫煞": jieshaZhi, "灾煞": zaishaZhi,
+	} {
+		if len(lookup) != 12 {
+			t.Fatalf("%s lookup entries=%d, want 12", name, len(lookup))
+		}
+	}
+	if len(wangShenZhi) != 12 {
+		t.Fatalf("亡神 lookup entries=%d, want 12", len(wangShenZhi))
+	}
+}
+
+func TestTriadShenShaOutputHasBasis(t *testing.T) {
+	cases := []struct {
+		ruleID string
+		target ganzhi.Zhi
+		run    func(ganzhi.Bazi, [4]ganzhi.Zhi) [4][]ShenShaProjection
+	}{
+		{
+			ruleID: "bazi.shensha.natal.triad.taohua",
+			target: ganzhi.ZhiMao,
+			run:    addTaoHua,
+		},
+		{
+			ruleID: "bazi.shensha.natal.triad.yima",
+			target: ganzhi.ZhiShen,
+			run:    addYiMa,
+		},
+		{
+			ruleID: "bazi.shensha.natal.triad.huagai",
+			target: ganzhi.ZhiXu,
+			run:    addHuaGai,
+		},
+		{
+			ruleID: "bazi.shensha.natal.triad.jiangxing",
+			target: ganzhi.ZhiWu,
+			run:    addJiangXing,
+		},
+		{
+			ruleID: "bazi.shensha.natal.triad.jiesha",
+			target: ganzhi.ZhiHai,
+			run:    addJieSha,
+		},
+		{
+			ruleID: "bazi.shensha.natal.triad.zaisha",
+			target: ganzhi.ZhiZi,
+			run:    addZaiSha,
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.ruleID, func(t *testing.T) {
+			zhi := [4]ganzhi.Zhi{ganzhi.ZhiYin, tc.target, ganzhi.ZhiWu, tc.target}
+			bz := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: zhi[0]},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: zhi[1]},
+				Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: zhi[2]},
+				Shi:  ganzhi.Zhu{Gan: ganzhi.GanRen, Zhi: zhi[3]},
+			}
+			found := false
+			for _, pillar := range tc.run(bz, zhi) {
+				for _, hit := range pillar {
+					if hit.RuleID == nil || *hit.RuleID != tc.ruleID {
+						t.Fatalf("rule_id=%v, want %q", hit.RuleID, tc.ruleID)
+					}
+					if hit.Basis == nil {
+						t.Fatalf("rule %q has no basis", tc.ruleID)
+					}
+					if err := validateClassicShenshaEvidence(tc.ruleID, *hit.Basis); err != nil {
+						t.Fatalf("rule %q basis: %v", tc.ruleID, err)
+					}
+					found = true
+				}
+			}
+			if !found {
+				t.Fatalf("rule %q did not hit the constructed chart", tc.ruleID)
+			}
+		})
+	}
+
+	zhi := [4]ganzhi.Zhi{ganzhi.ZhiYin, ganzhi.ZhiSi, ganzhi.ZhiWu, ganzhi.ZhiSi}
+	bz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: zhi[0]},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: zhi[1]},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: zhi[2]},
+		Shi:  ganzhi.Zhu{Gan: ganzhi.GanRen, Zhi: zhi[3]},
+	}
+	hits := addWangShen(bz, zhi[0])
+	if len(hits[1]) != 1 {
+		t.Fatalf("亡神 hits=%d, want 1", len(hits[1]))
+	}
+	hit := hits[1][0]
+	if hit.RuleID == nil || *hit.RuleID != "bazi.shensha.natal.branch.wang_shen" || hit.Basis == nil {
+		t.Fatalf("亡神 identity/basis=%v/%v", hit.RuleID, hit.Basis)
+	}
+}
+
+func TestShenshaLoaderRejectsInvalidProvenance(t *testing.T) {
+	validEvidence := `"basis_kind":"classic_core","basis_source":"《三命通会》","basis_chapter":"卷二","basis_quote":"寅午戌见卯为桃花。","review_status":"verified"`
+	tests := []struct {
+		name string
+		raw  string
+		want string
+	}{
+		{
+			name: "pending evidence",
+			raw:  `{"schema_version":1,"rules":{"bazi.shensha.natal.triad.taohua":{"basis_kind":"classic_core","basis_source":"《三命通会》","basis_chapter":"卷二","basis_quote":"寅午戌见卯为桃花。","review_status":"pending_evidence"}}}`,
+			want: "review status",
+		},
+		{
+			name: "invalid kind",
+			raw:  `{"schema_version":1,"rules":{"bazi.shensha.natal.triad.taohua":{"basis_kind":"folk_oral","basis_source":"民间口诀","basis_chapter":"卷二","basis_quote":"寅午戌见卯为桃花。","review_status":"verified"}}}`,
+			want: "invalid basis_kind",
+		},
+		{
+			name: "missing quote",
+			raw:  `{"schema_version":1,"rules":{"bazi.shensha.natal.triad.taohua":{"basis_kind":"classic_core","basis_source":"《三命通会》","basis_chapter":"卷二","basis_quote":"","review_status":"verified"}}}`,
+			want: "requires source",
+		},
+		{
+			name: "duplicate rule id",
+			raw:  `{"schema_version":1,"rules":{"bazi.shensha.natal.triad.taohua":{` + validEvidence + `},"bazi.shensha.natal.triad.taohua":{` + validEvidence + `}}}`,
+			want: "duplicate provenance rule",
+		},
+		{
+			name: "schema version",
+			raw:  `{"schema_version":2,"rules":{"bazi.shensha.natal.triad.taohua":{` + validEvidence + `}}}`,
+			want: "schema_version=2",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := parseShenshaProvenance([]byte(tt.raw))
+			if err == nil {
+				t.Fatalf("parse succeeded, want error containing %q", tt.want)
+			}
+			if !strings.Contains(err.Error(), tt.want) {
+				t.Fatalf("error=%v, want containing %q", err, tt.want)
+			}
+		})
+	}
+}
+
+func TestEvidenceBackedShenShaAlwaysCarriesCompleteBasis(t *testing.T) {
+	for _, golden := range goldenCharts {
+		t.Run(golden.Name, func(t *testing.T) {
+			chart := computeChart(t, golden)
+			for pillarIndex, pillar := range []Pillar{chart.Nian, chart.Yue, chart.Ri, chart.Shi} {
+				for _, hit := range pillar.ShenSha {
+					if hit.RuleID == nil {
+						continue
+					}
+					if hit.Basis == nil {
+						t.Fatalf("pillar %d rule %q has no basis", pillarIndex, *hit.RuleID)
+					}
+					if err := validateClassicShenshaEvidence(*hit.RuleID, *hit.Basis); err != nil {
+						t.Fatalf("pillar %d rule %q: %v", pillarIndex, *hit.RuleID, err)
+					}
+				}
+			}
+		})
+	}
+}
