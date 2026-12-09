@@ -335,7 +335,7 @@ func appendLuShen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addCiGuan(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addNayinStageShenSha(bz, "词馆", "主文章、口才、文职", false, ""))
+	out = mergeShenSha(out, addNayinStageShenSha(bz, "词馆", "年命纳音同气临官位；文才断语不作为已完成判断", false, "bazi.shensha.natal.nayin.ci_guan"))
 	return out
 }
 

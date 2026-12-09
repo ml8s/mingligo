@@ -57,6 +57,13 @@
       "basis_quote": "夫学堂者，如人读书之在学堂；词馆者，如今官翰林，谓之词馆，取其学业精专，文章出类。长生乃学堂之正位，如金命见辛巳，金长生在巳；辛巳，纳音又属金是也。临官乃词馆之正位。",
       "review_status": "verified"
     },
+    "bazi.shensha.natal.nayin.ci_guan": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论学堂词馆",
+      "basis_quote": "词馆者，如今官翰林，谓之词馆，取其学业精专，文章出类。……临官乃词馆之正位。",
+      "review_status": "verified"
+    },
     "bazi.shensha.natal.stem.tian_chu": {
       "basis_kind": "classic_projection",
       "basis_source": "《三车一览》",

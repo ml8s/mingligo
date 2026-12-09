@@ -590,3 +590,35 @@ func TestAuditedBatchEightSiFeiEvidence(t *testing.T) {
 		})
 	}
 }
+
+func TestAuditedBatchNineCiGuanEvidence(t *testing.T) {
+	wantTargets := map[ganzhi.Wuxing]ganzhi.Zhi{
+		ganzhi.WxMu:   ganzhi.ZhiYin,
+		ganzhi.WxHuo:  ganzhi.ZhiSi,
+		ganzhi.WxTu:   ganzhi.ZhiHai,
+		ganzhi.WxJin:  ganzhi.ZhiShen,
+		ganzhi.WxShui: ganzhi.ZhiHai,
+	}
+	for element, branch := range wantTargets {
+		var year ganzhi.Zhu
+		found := false
+		for idx := 0; idx < 60; idx++ {
+			zhu := ganzhi.SixtyToZhu(idx)
+			if ganzhi.NayinWuxingOf(zhu.Gan, zhu.Zhi) == element && zhu.Zhi == branch {
+				year = zhu
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Fatalf("no same-nayin pillar for element=%v branch=%v", element, branch)
+		}
+		bz := ganzhi.Bazi{
+			Nian: year,
+			Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiZi},
+			Ri:   ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiChen},
+		}
+		hits := addCiGuan(bz)
+		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.nayin.ci_guan")
+	}
+}
