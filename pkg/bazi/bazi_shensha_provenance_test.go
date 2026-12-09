@@ -347,3 +347,46 @@ func TestAuditedBatchFourShenShaEvidence(t *testing.T) {
 	}
 	assertShenShaRuleEvidence(t, addYueDeHe(yueDeHeBz, ganzhi.ZhiYin), "bazi.shensha.natal.month.yue_de_he")
 }
+
+func TestAuditedBatchFiveShenShaEvidence(t *testing.T) {
+	wantLu := map[string]string{
+		"甲": "寅", "乙": "卯", "丙": "巳", "丁": "午", "戊": "巳",
+		"己": "午", "庚": "申", "辛": "酉", "壬": "亥", "癸": "子",
+	}
+	wantYinFeiRen := map[string]string{
+		"乙": "申", "丁": "申", "己": "申", "辛": "寅", "癸": "寅",
+	}
+	for g := ganzhi.GanJia; g <= ganzhi.GanGui; g++ {
+		name := ganzhi.GanName(g)
+		wantZhi, err := ganzhi.EncodeZhi(wantLu[name])
+		if err != nil {
+			t.Fatalf("encode lu zhi %q: %v", wantLu[name], err)
+		}
+		if got := ganzhi.ChangShengTable[g][3]; got != wantZhi {
+			t.Fatalf("%s lu=%v, want %v", name, got, wantZhi)
+		}
+		if ganzhi.GanYinYang(g) == ganzhi.Yin {
+			wantFei, err := ganzhi.EncodeZhi(wantYinFeiRen[name])
+			if err != nil {
+				t.Fatalf("encode yin fei-ren zhi %q: %v", wantYinFeiRen[name], err)
+			}
+			if got := feiRenLookup[g]; got != wantFei {
+				t.Fatalf("%s yin fei-ren=%v, want %v", name, got, wantFei)
+			}
+		}
+	}
+
+	luBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYin},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanWu, Zhi: ganzhi.ZhiWu},
+	}
+	assertShenShaRuleEvidence(t, addLuShen(luBz, ganzhi.GanJia), "bazi.shensha.natal.stem.lu_shen")
+
+	yinFeiRenBz := ganzhi.Bazi{
+		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
+		Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiChen},
+		Ri:   ganzhi.Zhu{Gan: ganzhi.GanYi, Zhi: ganzhi.ZhiShen},
+	}
+	assertShenShaRuleEvidence(t, addFeiRen(yinFeiRenBz, ganzhi.GanYi), "bazi.shensha.natal.stem.fei_ren.yin")
+}

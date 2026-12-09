@@ -96,7 +96,15 @@
       {
         "name": "禄神",
         "category": "吉",
-        "description": "日主临官之位，主福禄安康"
+        "description": "日主临官之位，主福禄安康",
+        "rule_id": "bazi.shensha.natal.stem.lu_shen",
+        "basis": {
+          "basis_kind": "classic_core",
+          "basis_source": "《三命通会》",
+          "basis_chapter": "卷三·论十干禄",
+          "basis_quote": "十干就支神为禄，谓禄随旺行，所以甲禄寅，乙禄卯，庚禄申，辛禄酉，壬禄亥，癸禄子，丙禄巳，丁禄午，戊寄巳，己寄午，谓巳午乃火旺之乡，子随母得禄之义。",
+          "review_status": "verified"
+        }
       },
       {
         "name": "桃花",

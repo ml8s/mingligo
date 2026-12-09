@@ -302,11 +302,14 @@ func addXueTang(bz ganzhi.Bazi) [4][]ShenShaProjection {
 
 func addLuShen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addChangShengShenSha(bz, riYuan, 3, "禄神", ShenShaCategoryJi, "日主临官之位，主福禄安康"))
+	out = mergeShenSha(out, appendLuShen(bz, riYuan))
 	return out
 }
 
-func addChangShengShenSha(bz ganzhi.Bazi, riYuan ganzhi.Gan, stageIdx int, name ShenShaName, cat ShenShaCategory, desc string) [4][]ShenShaProjection {
+// appendLuShen maps the cited ten-stem lu table to the 临官 stage of the
+// existing ChangSheng table; the resulting branch table is exactly 甲寅、乙卯、
+// 丙戊巳、丁己午、庚申、辛酉、壬亥、癸子.
+func appendLuShen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
 	stageRow := ganzhi.ChangShengTable[riYuan]
@@ -314,8 +317,14 @@ func addChangShengShenSha(bz ganzhi.Bazi, riYuan ganzhi.Gan, stageIdx int, name 
 		return out
 	}
 	for pi, p := range zhus {
-		if bn := p.Zhi; bn >= 1 && bn <= 12 && stageRow[stageIdx] == bn {
-			out[pi] = append(out[pi], ShenShaProjection{Name: name, Category: cat, Description: desc})
+		if stageRow[3] == p.Zhi {
+			out[pi] = append(out[pi], ShenShaProjection{
+				Name:        shenShaLuShen,
+				Category:    ShenShaCategoryJi,
+				Description: "日主临官之位，主福禄安康",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.lu_shen"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.lu_shen"),
+			})
 		}
 	}
 	return out
@@ -394,6 +403,8 @@ func addFeiRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	feiRenRuleID := ""
 	if ganzhi.GanYinYang(riYuan) == ganzhi.Yang {
 		feiRenRuleID = "bazi.shensha.natal.stem.fei_ren.yang"
+	} else {
+		feiRenRuleID = "bazi.shensha.natal.stem.fei_ren.yin"
 	}
 	for pi, p := range zhus {
 		if feiRenLookup[riYuan] == p.Zhi {
