@@ -335,16 +335,41 @@ func TestFuShenDirection(t *testing.T) {
 }
 
 func TestPengZuTaboos(t *testing.T) {
-	if got := pengZuGanTaboo(ganzhi.GanJia); got != "甲不开仓财物耗散" {
-		t.Errorf("甲 taboo = %q", got)
+	stemWant := map[ganzhi.Gan]string{
+		ganzhi.GanJia: "甲不开仓", ganzhi.GanYi: "乙不栽植",
+		ganzhi.GanBing: "丙不修灶", ganzhi.GanDing: "丁不剃头",
+		ganzhi.GanWu: "戊不受田", ganzhi.GanJi: "己不破券",
+		ganzhi.GanGeng: "庚不经络", ganzhi.GanXin: "辛不合酱",
+		ganzhi.GanRen: "壬不决水", ganzhi.GanGui: "癸不词讼",
 	}
-	if got := pengZuZhiTaboo(ganzhi.ZhiZi); got != "子不问卜自惹祸殃" {
-		t.Errorf("子 taboo = %q", got)
+	branchWant := map[ganzhi.Zhi]string{
+		ganzhi.ZhiZi: "子不问卜", ganzhi.ZhiChou: "丑不冠带",
+		ganzhi.ZhiYin: "寅不祭祀", ganzhi.ZhiMao: "卯不穿井",
+		ganzhi.ZhiChen: "辰不哭泣", ganzhi.ZhiSi: "巳不远行",
+		ganzhi.ZhiWu: "午不苫盖", ganzhi.ZhiWei: "未不服药",
+		ganzhi.ZhiShen: "申不安床", ganzhi.ZhiYou: "酉不会客",
+		ganzhi.ZhiXu: "戌不乞狗", ganzhi.ZhiHai: "亥不嫁娶",
 	}
-	// Spot check: 午不苫盖屋主更张
+	for gan, want := range stemWant {
+		if got := pengZuGanTaboo(gan); got != want {
+			t.Errorf("pengZuGanTaboo(%s) = %q, want %q", ganzhi.GanName(gan), got, want)
+		}
+	}
+	for zhi, want := range branchWant {
+		if got := pengZuZhiTaboo(zhi); got != want {
+			t.Errorf("pengZuZhiTaboo(%s) = %q, want %q", ganzhi.ZhiName(zhi), got, want)
+		}
+	}
 
-	if got := pengZuZhiTaboo(ganzhi.ZhiWu); got != "午不苫盖屋主更张" {
-		t.Errorf("午 taboo = %q", got)
+	for gan := ganzhi.GanJia; gan <= ganzhi.GanGui; gan++ {
+		if _, ok := stemWant[gan]; !ok {
+			t.Fatalf("missing Peng Zu stem expectation for %s", ganzhi.GanName(gan))
+		}
+	}
+	for zhi := ganzhi.ZhiZi; zhi <= ganzhi.ZhiHai; zhi++ {
+		if _, ok := branchWant[zhi]; !ok {
+			t.Fatalf("missing Peng Zu branch expectation for %s", ganzhi.ZhiName(zhi))
+		}
 	}
 }
 
