@@ -22,7 +22,8 @@ type SanYuanYun struct {
 	LingShen     int     `json:"ling_shen"`  // 当运零神
 }
 
-// ComputeSanYuanYun determines which 元 and 运 a given year belongs to.
+// computeSanYuanYun determines which 元 and 运 a given year belongs to. It is
+// internal; xuankong.ComputeChart exposes the standard-time board entry.
 
 func computeSanYuanYun(year int) SanYuanYun {
 	if year < baseYear {

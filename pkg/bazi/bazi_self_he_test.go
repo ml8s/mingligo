@@ -28,6 +28,11 @@ func TestSelfHeEvidence(t *testing.T) {
 		{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
 	}
 	core.Gender = ganzhi.Male
+	core.BirthYear = 1984
+	core.YueLingSegment = YueLingSegment{MonthZhi: ganzhi.ZhiYin, Kind: YueLingFirstHalf}
+	for i, pillar := range core.Pillars {
+		core.NaYin[i] = ganzhi.NayinLabel(pillar.Gan, pillar.Zhi)
+	}
 	chart, err := ComputeChartFromCore(core)
 	if err != nil {
 		t.Fatalf("ComputeChartFromCore: %v", err)

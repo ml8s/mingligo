@@ -34,22 +34,22 @@ type Chart struct {
 	DutyStarPalace   GongIndex          `json:"zhi_fu_xing_gong"`    // 值符星落宫（排盘固有）
 	DutyDoorPalace   GongIndex          `json:"zhi_shi_men_gong"`    // 值使门落宫（排盘固有）
 	YongShen         *YongShenResult    `json:"yong_shen,omitempty"` // 用神领域对象（求测人+事象用神）
-	Specialized      SpecializedContext `json:"special_facts"`
+	ZhuanZhan        SpecializedContext `json:"zhuan_zhan"`
 	Provenance       []evidence.Fact    `json:"evidence"`
 }
 
 // StemPalace is the canonical view of one stem's placement: the primary
 // heaven-first palace, all heaven/earth occurrences, and seasonal state.
 type StemPalace struct {
-	Palace    GongIndex     `json:"gong"`
-	Facts     []GanGongFact `json:"facts"`
-	WangShuai GongWangShuai `json:"wang_shuai"`
+	Palace    GongIndex      `json:"gong"`
+	LuoGong   []GanGongLayer `json:"luo_gong"`
+	WangShuai GongWangShuai  `json:"wang_shuai"`
 }
 
-// GanGongFact records every palace layer occupied by a stem. The primary
-// primary palace keeps the heaven-first rule; facts preserve
-// the earth-stem palace that the single value previously discarded.
-type GanGongFact struct {
+// GanGongLayer records every palace layer occupied by a stem. The primary
+// palace keeps the heaven-first rule, while the layers preserve earth-stem
+// placements that a single value would discard.
+type GanGongLayer struct {
 	Palace GongIndex `json:"gong"`
 	Layer  string    `json:"layer"` // heaven / earth
 }
@@ -110,8 +110,8 @@ func buildChart(bz ganzhi.Bazi, termTime, chartTime time.Time, method Method) Ch
 
 	riGanP := findGanPalaceIdx(p, resolveJiaDunGan(bz.Ri.Gan, bz.Ri.Zhi))
 	shiGanP := findGanPalaceIdx(p, resolveJiaDunGan(bz.Shi.Gan, bz.Shi.Zhi))
-	riGanFacts := findGanGongFacts(p, resolveJiaDunGan(bz.Ri.Gan, bz.Ri.Zhi))
-	shiGanFacts := findGanGongFacts(p, resolveJiaDunGan(bz.Shi.Gan, bz.Shi.Zhi))
+	riGanLayers := findGanGongLayers(p, resolveJiaDunGan(bz.Ri.Gan, bz.Ri.Zhi))
+	shiGanLayers := findGanGongLayers(p, resolveJiaDunGan(bz.Shi.Gan, bz.Shi.Zhi))
 	leadP := leadPillarPalace(p)
 	wangShuaiList := palaceWangShuai(p, bz.Yue.Zhi)
 
@@ -125,8 +125,8 @@ func buildChart(bz ganzhi.Bazi, termTime, chartTime time.Time, method Method) Ch
 		MenPo:            findMenPo(p),
 		MenZhi:           findMenZhi(p),
 		Patterns:         findPatterns(p),
-		DayStemPalace:    newStemPalace(riGanP, riGanFacts, wangShuaiAt(wangShuaiList, riGanP)),
-		HourStemPalace:   newStemPalace(shiGanP, shiGanFacts, wangShuaiAt(wangShuaiList, shiGanP)),
+		DayStemPalace:    newStemPalace(riGanP, riGanLayers, wangShuaiAt(wangShuaiList, riGanP)),
+		HourStemPalace:   newStemPalace(shiGanP, shiGanLayers, wangShuaiAt(wangShuaiList, shiGanP)),
 		RiShiRelation:    analyzeRiShiRelation(riGanP, shiGanP),
 		KongWangAffected: affectedVoidSymbols(p, riGanP, shiGanP, leadP),
 		MaXingAffected:   affectedHorseSymbols(p, riGanP, shiGanP, leadP),
@@ -138,7 +138,7 @@ func buildChart(bz ganzhi.Bazi, termTime, chartTime time.Time, method Method) Ch
 		DutyStarPalace:   findStarPalace(p, p.DutyStar),
 		DutyDoorPalace:   findDoorPalaceIdx(p, p.DutyDoor),
 	}
-	chart.Specialized = computeSpecializedContext(chart, bz)
+	chart.ZhuanZhan = computeSpecializedContext(chart, bz)
 	return chart
 }
 
@@ -237,7 +237,7 @@ func focusSymbols(dayPalace, hourPalace, leadPalace GongIndex) []focusSymbol {
 func palaceWangShuai(p Board, yueZhi ganzhi.Zhi) []GongWangShuai {
 	result := []GongWangShuai{}
 	for i := range p.GongWei {
-		wuxing := luoshu.PalaceTable[i+1].Element
+		wuxing := luoshu.PalaceAt(i + 1).Element
 		wangShuai := ganzhi.WangShuaiOf(wuxing, yueZhi)
 		result = append(result, GongWangShuai{
 			Gong:      GongIndex(i + 1),
@@ -255,8 +255,8 @@ func wangShuaiAt(list []GongWangShuai, palace GongIndex) GongWangShuai {
 	return list[palace-1]
 }
 
-func newStemPalace(palace GongIndex, facts []GanGongFact, wangShuai GongWangShuai) StemPalace {
-	return StemPalace{Palace: palace, Facts: facts, WangShuai: wangShuai}
+func newStemPalace(palace GongIndex, layers []GanGongLayer, wangShuai GongWangShuai) StemPalace {
+	return StemPalace{Palace: palace, LuoGong: layers, WangShuai: wangShuai}
 }
 
 func leadPillarPalace(p Board) GongIndex {
@@ -284,21 +284,21 @@ func findGanPalaceIdx(p Board, g ganzhi.Gan) GongIndex {
 	return 0
 }
 
-func findGanGongFacts(p Board, g ganzhi.Gan) []GanGongFact {
-	facts := []GanGongFact{}
+func findGanGongLayers(p Board, g ganzhi.Gan) []GanGongLayer {
+	layers := []GanGongLayer{}
 	for i := range p.GongWei {
 		for _, item := range p.GongWei[i].TianPan {
 			if item.Gan == g {
-				facts = append(facts, GanGongFact{Palace: GongIndex(i + 1), Layer: "heaven"})
+				layers = append(layers, GanGongLayer{Palace: GongIndex(i + 1), Layer: "heaven"})
 			}
 		}
 	}
 	for i := range p.GongWei {
 		if p.GongWei[i].DiPanGan == g {
-			facts = append(facts, GanGongFact{Palace: GongIndex(i + 1), Layer: "earth"})
+			layers = append(layers, GanGongLayer{Palace: GongIndex(i + 1), Layer: "earth"})
 		}
 	}
-	return facts
+	return layers
 }
 
 func findStarPalace(p Board, star StarIndex) GongIndex {

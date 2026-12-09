@@ -1,6 +1,6 @@
 package bazi
 
-import "encoding/json"
+import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // This file defines the domain-owned, domain-aggregated output view of a 合婚
 // (bazi.bond) result. jsonschema tags are inert metadata read only when a
@@ -207,28 +207,145 @@ type ClassicDayPillarFactView struct {
 	Basis ClassicEvidence `json:"basis" jsonschema:"经典日柱规则出处。"`
 }
 
-// View produces the domain-aggregated output from the computed bond. The Bond
-// is a pure output value (no computation), so a JSON roundtrip maps its
-// structurally identical fields into the tagged View contract.
+// View produces the domain-aggregated output from the computed bond through
+// explicit field mapping. It never roundtrips through JSON and never returns a
+// silently empty view on an internal conversion error.
 func (b Bond) View() BondView {
-	raw, err := json.Marshal(b)
-	if err != nil {
-		return BondView{}
-	}
-	var view BondView
-	if err := json.Unmarshal(raw, &view); err != nil {
-		return BondView{}
-	}
-	// View boundary: map machine-code source values to 命理 display terms.
-	for _, side := range []*SpouseStarSideView{&view.SpouseStar.A, &view.SpouseStar.B} {
-		for _, cand := range []*SpouseStarCandidateView{&side.Primary, &side.Secondary} {
-			for i := range cand.Occurrences {
-				cand.Occurrences[i].Source = displayFromBazi(tenGodSourceDisplay, cand.Occurrences[i].Source)
-			}
-		}
+	view := BondView{
+		DayMaster:    dayMasterView(b.DayMaster),
+		SpousePalace: spousePalaceView(b.SpousePalace),
+		ZhuCross:     zhuCrossView(b.ZhuCross),
+		ShiShenCross: shiShenCrossView(b.ShiShenCross),
+		WuxingCross:  wuxingCrossView(b.ElementCross),
+		NaYinCross:   naYinCrossView(b.NaYinCross),
+		SpouseStar:   spouseStarView(b.SpouseStar),
+		ShenshaCross: shenshaCrossView(b.ShenshaCross),
 	}
 	view.ShenshaCross.RiDe.Basis = riDeEvidence
 	view.ShenshaCross.RiGui.Basis = riGuiEvidence
 	view.ShenshaCross.KuiGang.Basis = kuiGangEvidence
 	return view
+}
+
+func relationView(v bondGanRelation) RelationView {
+	return RelationView(v)
+}
+
+func explainedRelationView(v bondZhiRelation) ExplainedRelationView {
+	return ExplainedRelationView(v)
+}
+
+func dayMasterView(v dayMasterCross) DayMasterView {
+	return DayMasterView{
+		A:        SideIdentityView{Gan: v.A.Gan, Wuxing: v.A.Wuxing, Gender: v.A.Gender},
+		B:        SideIdentityView{Gan: v.B.Gan, Wuxing: v.B.Wuxing, Gender: v.B.Gender},
+		Relation: relationView(v.Relation),
+	}
+}
+
+func spousePalaceView(v spousePalaceCross) SpousePalaceView {
+	return SpousePalaceView{
+		A:        ZhiSideView{Zhi: v.A.Zhi},
+		B:        ZhiSideView{Zhi: v.B.Zhi},
+		Relation: explainedRelationView(v.Relation),
+	}
+}
+
+func zhuCrossView(v zhuCross) ZhuCrossView {
+	pairs := make([]ZhuCrossPairsItemView, 0, len(v.Pairs))
+	for _, pair := range v.Pairs {
+		pairs = append(pairs, ZhuCrossPairsItemView{
+			A:           ZhuSideView{Zhu: pair.A.Zhu, Gan: pair.A.Gan, Zhi: pair.A.Zhi},
+			B:           ZhuSideView{Zhu: pair.B.Zhu, Gan: pair.B.Gan, Zhi: pair.B.Zhi},
+			GanRelation: relationView(pair.GanRelation),
+			ZhiRelation: ZhiRelationView{Kind: pair.ZhiRelation.Kind, Explanation: pair.ZhiRelation.Explanation},
+		})
+	}
+	return ZhuCrossView{Pairs: pairs}
+}
+
+func tenGodPillarsView(v map[string]string) TenGodPillarsView {
+	return TenGodPillarsView{
+		NianGan: v["nian_gan"], YueGan: v["yue_gan"],
+		RiGan: v["ri_gan"], ShiGan: v["shi_gan"],
+	}
+}
+
+func shiShenCrossView(v shiShenCross) ShiShenCrossView {
+	return ShiShenCrossView{
+		AToB: tenGodPillarsView(v.AToB),
+		BToA: tenGodPillarsView(v.BToA),
+	}
+}
+
+func elementCountsView(v map[string]int) ElementCountsView {
+	return ElementCountsView{
+		Mu:   v[ganzhi.DecodeWuxing(ganzhi.WxMu)],
+		Huo:  v[ganzhi.DecodeWuxing(ganzhi.WxHuo)],
+		Tu:   v[ganzhi.DecodeWuxing(ganzhi.WxTu)],
+		Jin:  v[ganzhi.DecodeWuxing(ganzhi.WxJin)],
+		Shui: v[ganzhi.DecodeWuxing(ganzhi.WxShui)],
+	}
+}
+
+func fuYiInOtherSideView(v yongShenFitEntry) FuYiInOtherSideView {
+	return FuYiInOtherSideView(v)
+}
+
+func wuxingCrossView(v elementCross) WuxingCrossView {
+	return WuxingCrossView{
+		A: elementCountsView(v.A), B: elementCountsView(v.B), Combined: elementCountsView(v.Combined),
+		FuYiInOther: WuxingCrossFuYiInOtherView{
+			A: fuYiInOtherSideView(v.FuYi.A), B: fuYiInOtherSideView(v.FuYi.B),
+		},
+	}
+}
+
+func naYinCrossView(v nayinCross) NaYinCrossView {
+	pairs := make([]NaYinCrossPairsItemView, 0, len(v.Pairs))
+	for _, pair := range v.Pairs {
+		pairs = append(pairs, NaYinCrossPairsItemView{
+			A:        NaYinSideView{Zhu: pair.A.Zhu, NaYin: pair.A.NaYin},
+			B:        NaYinSideView{Zhu: pair.B.Zhu, NaYin: pair.B.NaYin},
+			Relation: string(pair.Relation),
+		})
+	}
+	return NaYinCrossView{
+		Pairs:        pairs,
+		WuxingCounts: NaYinCrossWuxingCountsView{A: v.Elements.A, B: v.Elements.B},
+	}
+}
+
+func spouseStarCandidateView(v spouseStarGroup) SpouseStarCandidateView {
+	occurrences := make([]SpouseStarOccurrenceView, 0, len(v.Occurrences))
+	for _, item := range v.Occurrences {
+		occurrences = append(occurrences, SpouseStarOccurrenceView{
+			Pillar: item.Pillar, Branch: item.Branch, Stem: item.Stem,
+			Source: displayFromBazi(tenGodSourceDisplay, item.Source), IsVoid: item.IsVoid,
+		})
+	}
+	return SpouseStarCandidateView{TenGod: v.TenGod, Occurrences: occurrences}
+}
+
+func spouseStarSideView(v spouseStarFact) SpouseStarSideView {
+	return SpouseStarSideView{
+		Gender: v.Gender, Primary: spouseStarCandidateView(v.Primary), Secondary: spouseStarCandidateView(v.Secondary),
+	}
+}
+
+func spouseStarView(v spouseStarCross) SpouseStarView {
+	return SpouseStarView{A: spouseStarSideView(v.A), B: spouseStarSideView(v.B)}
+}
+
+func shenshaCrossView(v ShenshaCross) ShenshaCrossView {
+	mutual := func(item ShenshaMutual) MutualFactView {
+		return MutualFactView(item)
+	}
+	return ShenshaCrossView{
+		TianYi: mutual(v.TianYi), Lu: mutual(v.Lu), TaoHua: mutual(v.TaoHua),
+		YiMa: mutual(v.YiMa), KongWang: mutual(v.KongWang),
+		KuiGang: ClassicDayPillarFactView{DayPillarPresence: v.KuiGang},
+		RiDe:    ClassicDayPillarFactView{DayPillarPresence: v.RiDe},
+		RiGui:   ClassicDayPillarFactView{DayPillarPresence: v.RiGui},
+	}
 }

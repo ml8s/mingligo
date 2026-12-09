@@ -96,10 +96,10 @@ func TestYongShenBirthDateBoundary(t *testing.T) {
 	if before.NianGanPalace == nil || after.NianGanPalace == nil {
 		t.Fatal("year-stem palace missing")
 	}
-	if len(before.NianGanGongFacts) == 0 || len(after.NianGanGongFacts) == 0 {
+	if len(before.NianGanLuoGong) == 0 || len(after.NianGanLuoGong) == 0 {
 		t.Fatal("year-stem palace layer facts missing")
 	}
-	for _, fact := range append(append([]GanGongFact(nil), before.NianGanGongFacts...), after.NianGanGongFacts...) {
+	for _, fact := range append(append([]GanGongLayer(nil), before.NianGanLuoGong...), after.NianGanLuoGong...) {
 		if fact.Palace == 0 || (fact.Layer != "heaven" && fact.Layer != "earth") {
 			t.Fatalf("year-stem palace fact = %+v", fact)
 		}

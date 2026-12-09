@@ -89,8 +89,8 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 		Yun:           yun,
 		SitMountain:   sitMountain,
 		FaceMountain:  faceMountain,
-		ZuoShanName:   fengshui.Mountains24Table[sitMountain].Name,
-		XiangShanName: fengshui.Mountains24Table[faceMountain].Name,
+		ZuoShanName:   fengshui.MountainAt(sitMountain).Name,
+		XiangShanName: fengshui.MountainAt(faceMountain).Name,
 	}
 
 	for i := 0; i < 9; i++ {
@@ -110,11 +110,6 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 
 	pan = withXingJiaHui(pan)
 	pan.ShouShanChuSha = pan.computeShouShanChuSha()
-	pan.Provenance = evidenceFacts(
-		"xuankong.lower_plate_forward", "xuankong.four_situations",
-		"xuankong.fu_yin_fan_yin", "xuankong.star_combinations",
-		"xuankong.shou_shan_chu_sha",
-	)
 
 	return pan
 }
@@ -129,15 +124,15 @@ func computeChart(sitMountain, faceMountain int, year int) Chart {
 
 func shanXiangForward(centerNum int, mountainIdx int) bool {
 	if centerNum == 5 {
-		return fengshui.Mountains24Table[mountainIdx].YinYang == ganzhi.Yang
+		return fengshui.MountainAt(mountainIdx).YinYang == ganzhi.Yang
 	}
-	trigram, ok := luoshu.EncodeTrigram(luoshu.PalaceTable[centerNum].Name)
+	trigram, ok := luoshu.EncodeTrigram(luoshu.PalaceAt(centerNum).Name)
 	if !ok {
 		return false
 	}
-	target := fengshui.Mountains24Table[mountainIdx]
+	target := fengshui.MountainAt(mountainIdx)
 	for i := 0; i < 24; i++ {
-		m := fengshui.Mountains24Table[i]
+		m := fengshui.MountainAt(i)
 		if m.Trigram == trigram && m.YuanLong == target.YuanLong {
 			return m.YinYang == ganzhi.Yang
 		}
@@ -151,7 +146,7 @@ func flyStars(centerNum int, forward bool) [9]fengshui.FlyingStar {
 	var stars [9]fengshui.FlyingStar
 	stars[4] = fengshui.StarByNumber(centerNum)
 
-	for i, pn := range fengshui.LuoshuFlyOrder {
+	for i, pn := range fengshui.FlyingOrder() {
 		var starNum int
 		if forward {
 			starNum = (centerNum + i + 1) % 9
@@ -356,7 +351,7 @@ func (p *Chart) computeShouShanChuSha() shouShanChuSha {
 	case chuShaOK:
 		assessment = "拨水入零堂得宜（向宫向星零神）；收山未得，坐宫山星不当令"
 	default:
-		assessment = "收山、拨水入零堂俱未得，宜择时改向并验实际砂水"
+		assessment = "收山、拨水入零堂俱未得；完整判断须验实际砂水"
 	}
 
 	return shouShanChuSha{

@@ -100,11 +100,11 @@
       "review_status": "verified"
     },
     "bazi.shensha.natal.day.tong_zi": {
-      "basis_kind": "engine_model",
-      "basis_source": "MingliGo engine_model：童子煞现行流传表保留为民间/排盘兼容工程口径；未取得可核对的书名、篇名与原文，不标为经典或现代文献依据",
-      "basis_chapter": "神煞工程口径披露",
-      "basis_quote": "按现行春/秋见寅子、冬/夏见卯未辰的月令组，以及年柱纳音金木、水火、土三组目标，在日支或时支上做存在性命中；幼病姻缘取象不作为已完成命理判断。",
-      "review_status": "disclosed"
+      "basis_kind": "product_projection",
+      "basis_source": "MingliGo 产品事件简表",
+      "basis_quote": "民间通行口诀未见权威古籍或现代出版主源；仅保留外部排盘兼容存在性事实，不输出幼病姻缘断语。",
+      "review_status": "disclosed",
+      "basis_chapter": "外部排盘兼容契约"
     },
     "bazi.shensha.natal.stem.tian_chu": {
       "basis_kind": "classic_projection",
@@ -233,10 +233,10 @@
       "review_status": "verified"
     },
     "bazi.shensha.natal.stem.guo_yin": {
-      "basis_kind": "engine_model",
-      "basis_source": "MingliGo engine_model：现行国印逐干表采用日干参照的固定偏移工程口径；未取得可逐干核对的古籍原文，不标为经典依据",
-      "basis_chapter": "神煞工程口径披露",
-      "basis_quote": "以日干为参照，按现行甲戌、乙亥、丙丑、丁寅、戊丑、己寅、庚辰、辛巳、壬未、癸申十干国印表，在四柱地支上做存在性命中；掌印断语不作为已完成命理判断。",
+      "basis_kind": "product_projection",
+      "basis_source": "MingliGo 产品事件简表",
+      "basis_chapter": "外部排盘兼容契约",
+      "basis_quote": "外部排盘兼容表按现行日干固定表投影为甲戌、乙亥、丙丑、丁寅、戊丑、己寅、庚辰、辛巳、壬未、癸申；未取得同口径权威文本，保留存在性事实，不输出掌印断语。",
       "review_status": "disclosed"
     },
     "bazi.shensha.natal.stem.fu_xing": {

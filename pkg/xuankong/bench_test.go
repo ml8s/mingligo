@@ -29,6 +29,8 @@ func BenchmarkComputeLiuNian(b *testing.B) {
 	}
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		ComputeLiuNianForYear(2027, &chart)
+		if _, err := computeLiuNianForYear(2027, &chart); err != nil {
+			b.Fatal(err)
+		}
 	}
 }

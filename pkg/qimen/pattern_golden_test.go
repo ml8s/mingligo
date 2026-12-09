@@ -32,7 +32,6 @@ type patternGoldenVector struct {
 	ID              string               `json:"id"`
 	ExpectedPattern string               `json:"expected_pattern"`
 	ExpectedPalaces []string             `json:"expected_palaces"`
-	SourceBasis     string               `json:"source_basis"`
 	BasisKind       string               `json:"basis_kind"`
 	Board           patternGoldenPanSpec `json:"pan"`
 }
@@ -56,18 +55,13 @@ func TestPatternGoldenVectors(t *testing.T) {
 	covered := map[string]bool{}
 	vectorCounts := map[string]int{}
 	sanQiDeShiPairs := map[string]bool{}
-	bases := map[string]string{}
 	basisKinds := map[string]string{}
 	for _, rule := range patternRules {
-		bases[rule.Name] = rule.YiJu
-		basisKinds[rule.Name] = rule.BasisKind
+		basisKinds[rule.Name] = string(rule.Evidence.Kind)
 	}
 	for _, vector := range fixture.Vectors {
 		if seen[vector.ID] || len(vector.ExpectedPalaces) == 0 {
 			t.Fatalf("invalid pattern golden vector %+v", vector)
-		}
-		if bases[vector.ExpectedPattern] != vector.SourceBasis {
-			t.Fatalf("%s basis = %q, want pattern-table basis %q", vector.ID, vector.SourceBasis, bases[vector.ExpectedPattern])
 		}
 		if basisKinds[vector.ExpectedPattern] != vector.BasisKind {
 			t.Fatalf("%s basis_kind = %q, want pattern-table basis_kind %q", vector.ID, vector.BasisKind, basisKinds[vector.ExpectedPattern])
@@ -220,6 +214,9 @@ func assertPatternGoldenVector(t *testing.T, vector patternGoldenVector) {
 			continue
 		}
 		found = true
+		if string(pattern.Basis.Kind) != vector.BasisKind {
+			t.Fatalf("%s output basis_kind = %q, want %q", vector.ID, pattern.Basis.Kind, vector.BasisKind)
+		}
 		if len(pattern.GongWei) != len(vector.ExpectedPalaces) {
 			t.Fatalf("%s pattern palaces = %+v, want %+v", vector.ID, pattern.GongWei, vector.ExpectedPalaces)
 		}

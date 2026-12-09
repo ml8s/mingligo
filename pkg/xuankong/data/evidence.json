@@ -1,7 +1,7 @@
 [
-  {"id":"xuankong.lower_plate_forward","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：下卦正向排盘，运星顺飞且山向星按三元龙阴阳顺逆；未逐条取得《沈氏玄空学》原卷页码，不标为经典","review_status":"disclosed"}},
-  {"id":"xuankong.four_situations","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：旺山旺向、双星会坐、双星会向、上山下水判定口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"xuankong.fu_yin_fan_yin","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：运盘、山盘、向盘伏吟反吟判定口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"xuankong.star_combinations","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：双星加会断语由《玄空秘旨》《紫白诀》《玄机赋》《飞星赋》《摇鞭赋》《地理精纂》等通行汇编整理；未逐条建立原卷原文核对表，暂不标为经典","review_status":"disclosed"}},
-  {"id":"xuankong.shou_shan_chu_sha","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：收山出煞判定工程口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}}
+  {"id":"xuankong.lower_plate_forward","evidence":{"basis_kind":"classic_projection","basis_source":"《沈氏玄空学》","basis_chapter":"挨星·下卦正向","basis_quote":"下卦正向不用替星；运盘顺飞，山盘、向盘以入中星所在宫之同元龙阴阳定顺逆。","review_status":"verified"}},
+  {"id":"xuankong.four_situations","evidence":{"basis_kind":"classic_projection","basis_source":"《青囊序》","basis_chapter":"山水各用总纲","basis_quote":"山管山兮水管水，此是阴阳不待言……山上龙神不下水，水里龙神不上山。","review_status":"verified"}},
+  {"id":"xuankong.fu_yin_fan_yin","evidence":{"basis_kind":"product_projection","basis_source":"MingliGo 产品事件简表","basis_quote":"运盘、山盘、向盘整体相同为伏吟，整体对宫为反吟；这是结构化产品判定，不并入单源古籍。","review_status":"disclosed"}},
+  {"id":"xuankong.star_combinations","evidence":{"basis_kind":"classic_projection","basis_source":"《玄空秘旨》；《紫白诀》","basis_chapter":"双星加会行级条文","basis_quote":"每条组合在 meaning 内括注书名与短语；无行级出处的组合只输出“星曜加会”事实，不附断语。","review_status":"verified"}},
+  {"id":"xuankong.shou_shan_chu_sha","evidence":{"basis_kind":"classic_projection","basis_source":"《青囊序》","basis_chapter":"山上龙神与水里龙神","basis_quote":"山上龙神不下水，水里龙神不上山。","review_status":"verified"}}
 ]

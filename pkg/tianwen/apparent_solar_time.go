@@ -90,7 +90,7 @@ func ApparentSolarFromCivil(t time.Time, longitude, timezone float64) time.Time 
 	return time.Time(time.Date(t.Year(), t.Month(), t.Day()+dayOffset, astHour, astMin, 0, 0, loc))
 }
 
-// HourBranchFromApparentSolarMinutes converts solar time (minutes) to the earthly zhi of the hour.
+// shichenFromApparentSolarMinutes converts apparent-solar minutes to the hour branch.
 func shichenFromApparentSolarMinutes(astMinutes float64) ganzhi.Zhi {
 	idx := (int(astMinutes+60) / 120) % 12
 	return ganzhi.Zhi(idx + 1)

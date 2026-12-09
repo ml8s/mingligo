@@ -11,7 +11,7 @@ func Test24MountainsYinYang(t *testing.T) {
 	// Build index of 天元龙 yin-yang by trigram (symbol keys).
 
 	tianYinYang := make(map[luoshu.Trigram]ganzhi.YinYang)
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if m.YuanLong == YuanLongTian {
 			tianYinYang[m.Trigram] = m.YinYang
 		}
@@ -19,7 +19,7 @@ func Test24MountainsYinYang(t *testing.T) {
 
 	// Verify 天元龙 follows 四正阴/四隅阳.
 
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if m.YuanLong != YuanLongTian {
 			continue
 		}
@@ -37,7 +37,7 @@ func Test24MountainsYinYang(t *testing.T) {
 
 	// Verify 人元龙 = 天元龙 (same yin-yang).
 
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if m.YuanLong != YuanLongRen {
 			continue
 		}
@@ -49,7 +49,7 @@ func Test24MountainsYinYang(t *testing.T) {
 
 	// Verify 地元龙 = 天元龙 reversed.
 
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if m.YuanLong != YuanLongDi {
 			continue
 		}
@@ -67,7 +67,7 @@ func TestStarTable(t *testing.T) {
 	// Verify 1-9 all present and non-empty.
 
 	for i := 1; i <= 9; i++ {
-		s := StarTable[i]
+		s := StarByNumber(i)
 		if s.Number != i {
 			t.Errorf("star %d: number = %d", i, s.Number)
 		}
@@ -89,7 +89,7 @@ func TestPalaceTable(t *testing.T) {
 		6: "乾", 7: "兑", 8: "艮", 9: "离",
 	}
 	for i := 1; i <= 9; i++ {
-		p := luoshu.PalaceTable[i]
+		p := luoshu.PalaceAt(i)
 		if p.Number != i {
 			t.Errorf("palace %d: number = %d", i, p.Number)
 		}
@@ -105,7 +105,16 @@ func TestLuoshuFlyOrder(t *testing.T) {
 	// The 8-cell fly order: 6,7,8,9,1,2,3,4
 
 	expected := [8]int{6, 7, 8, 9, 1, 2, 3, 4}
-	if LuoshuFlyOrder != expected {
-		t.Errorf("LuoshuFlyOrder = %v, want %v", LuoshuFlyOrder, expected)
+	if FlyingOrder() != expected {
+		t.Errorf("FlyingOrder = %v, want %v", FlyingOrder(), expected)
 	}
+}
+
+func mustMountains(t testing.TB) []Mountain24 {
+	t.Helper()
+	mountains, err := Mountains24()
+	if err != nil {
+		t.Fatalf("Mountains24: %v", err)
+	}
+	return mountains
 }

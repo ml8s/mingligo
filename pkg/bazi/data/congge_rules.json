@@ -16,10 +16,10 @@
     "yong": "dm_elem",
     "xi": "xi_from_dm",
     "ji": "ke_dm",
-    "source": "MingliGo engine_model：现代从格规则（取从旺思想，非《滴天髓》原文）：日主当令+印比满盘+无官杀透干→从旺",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从旺思想，非《滴天髓》原文）：日主当令+印比满盘+无官杀透干→从旺",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 2,
@@ -37,10 +37,10 @@
     "yong": "guansha",
     "xi": "cai",
     "ji": "yin",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令死(官杀当令)+官杀透干≥2+无印→从杀",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令死(官杀当令)+官杀透干≥2+无印→从杀",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 3,
@@ -59,10 +59,10 @@
     "yong": "guansha",
     "xi": "cai",
     "ji": "yin",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令死+官杀透干+财多生杀→从杀",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令死+官杀透干+财多生杀→从杀",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 4,
@@ -80,10 +80,10 @@
     "yong": "cai",
     "xi": "shishang",
     "ji": "bijie",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令囚(财当令)+财透干≥2+无比劫→从财",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令囚(财当令)+财透干≥2+无比劫→从财",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 5,
@@ -101,10 +101,10 @@
     "yong": "shishang",
     "xi": "cai",
     "ji": "yin",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令休(食伤当令)+食伤透干≥2+无印→从儿",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：日主无根+月令休(食伤当令)+食伤透干≥2+无印→从儿",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 6,
@@ -127,10 +127,10 @@
     "yong": "dm_elem",
     "xi": "xi_from_dm",
     "ji": "ke_dm",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从旺条件但根仅中余气→假从旺",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从旺条件但根仅中余气→假从旺",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 7,
@@ -148,10 +148,10 @@
     "yong": "guansha",
     "xi": "cai",
     "ji": "yin",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从杀条件但有微根→假从杀",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从杀条件但有微根→假从杀",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 8,
@@ -169,10 +169,10 @@
     "yong": "cai",
     "xi": "shishang",
     "ji": "bijie",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从财条件但有微根→假从财",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从财条件但有微根→假从财",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   },
   {
     "rule": 9,
@@ -190,9 +190,9 @@
     "yong": "shishang",
     "xi": "cai",
     "ji": "yin",
-    "source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从儿条件但有微根→假从儿",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代从格规则（取从化思想，非《子平真诠》原文）：从儿条件但有微根→假从儿",
-    "review_status": "disclosed"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "review_status": "disclosed",
+    "basis_quote": "从格判定产品模型；不引用《滴天髓》或《子平真诠》作为阈值依据。"
   }
 ]

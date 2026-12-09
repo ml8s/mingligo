@@ -48,20 +48,8 @@ func SchemaFor[T any](options *jsonschema.ForOptions) (*jsonschema.Schema, error
 	return jsonschema.For[T](options)
 }
 
-// MarshalSchema serializes a derived or hand-built schema.
-func MarshalSchema(value any) (json.RawMessage, error) {
-	raw, err := json.Marshal(value)
-	if err != nil {
-		return nil, err
-	}
-	return raw, nil
-}
-
 // Ptr is a concise helper for schema bounds.
 func Ptr[T any](value T) *T { return &value }
 
 // IntPtr is retained for readable integer bounds.
 func IntPtr(value int) *int { return &value }
-
-// FloatPtr is retained for readable float bounds.
-func FloatPtr(value float64) *float64 { return &value }

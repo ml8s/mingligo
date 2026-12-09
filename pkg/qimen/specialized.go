@@ -9,10 +9,10 @@ import (
 // SpecializedContext holds engine-owned facts for specialized readings.
 // Python may add fixed palace presentation metadata, but never reselect facts.
 type SpecializedContext struct {
-	GengGe      []GengGeFact      `json:"geng_ge"`
-	LostContext []LostContextFact `json:"lost_facts"`
-	Thief       []ThiefFact       `json:"thief_facts"`
-	Tianwang    []TianwangFact    `json:"tianwang_facts"`
+	GengGe   []GengGeFact      `json:"geng_ge"`
+	ShiWu    []LostContextFact `json:"shi_wu"`
+	LiuZei   []ThiefFact       `json:"liu_zei"`
+	TianWang []TianWangFact    `json:"tian_wang"`
 }
 
 // GengGeFact is one 击刑/入墓/庚格 finding at a pillar level.
@@ -39,8 +39,8 @@ type ThiefFact struct {
 	LuckyPatternNames []string  `json:"lucky_ge_ju_names"`
 }
 
-// TianwangFact is one 天网四张 context fact.
-type TianwangFact struct {
+// TianWangFact is one 天网四张 context fact.
+type TianWangFact struct {
 	Kind           string          `json:"kind"`
 	Gan            ganzhi.Gan      `json:"gan"`
 	Gong           GongIndex       `json:"gong"`
@@ -56,10 +56,10 @@ type pillarLevel struct {
 
 func computeSpecializedContext(chart Chart, bz ganzhi.Bazi) SpecializedContext {
 	return SpecializedContext{
-		GengGe:      computeGengGeFacts(chart, bz),
-		LostContext: computeLostContextFacts(chart),
-		Thief:       computeThiefFacts(chart),
-		Tianwang:    computeTianwangFacts(chart),
+		GengGe:   computeGengGeFacts(chart, bz),
+		ShiWu:    computeLostContextFacts(chart),
+		LiuZei:   computeThiefFacts(chart),
+		TianWang: computeTianWangFacts(chart),
 	}
 }
 
@@ -208,12 +208,12 @@ func computeThiefFacts(chart Chart) []ThiefFact {
 	return result
 }
 
-func computeTianwangFacts(chart Chart) []TianwangFact {
+func computeTianWangFacts(chart Chart) []TianWangFact {
 	hourGong := chart.HourStemPalace.Palace
 	if hourGong == 0 {
-		return []TianwangFact{}
+		return []TianWangFact{}
 	}
-	result := []TianwangFact{}
+	result := []TianWangFact{}
 	for _, interaction := range chart.GanInteractions {
 		if interaction.Gong != hourGong {
 			continue
@@ -227,7 +227,7 @@ func computeTianwangFacts(chart Chart) []TianwangFact {
 		default:
 			continue
 		}
-		result = append(result, TianwangFact{
+		result = append(result, TianWangFact{
 			Kind: kind, Gan: interaction.TianPanGan,
 			Gong: interaction.Gong, HourGong: hourGong,
 			RelationToHour: elementRelation(

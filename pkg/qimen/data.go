@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"slices"
-	"strings"
 	"sync"
 
 	"github.com/ml8s/mingligo/pkg/evidence"
@@ -354,20 +353,10 @@ var (
 	loadErr  error
 )
 
-var evidenceManifest []evidence.Fact
+var evidenceBundle *evidence.Bundle
 
-func evidenceFacts(ids ...string) []evidence.Fact {
-	byID := make(map[string]evidence.Fact, len(evidenceManifest))
-	for _, fact := range evidenceManifest {
-		byID[fact.ID] = fact
-	}
-	facts := make([]evidence.Fact, 0, len(ids))
-	for _, id := range ids {
-		if fact, ok := byID[id]; ok {
-			facts = append(facts, fact)
-		}
-	}
-	return facts
+func evidenceFacts(ids ...string) ([]evidence.Fact, error) {
+	return evidenceBundle.Select(ids...)
 }
 
 // Load parses the embedded qimen tables. Idempotent; call from main/TestMain.
@@ -408,7 +397,11 @@ func loadEvidence() error {
 	if err != nil {
 		return err
 	}
-	evidenceManifest = facts
+	bundle, err := evidence.NewBundle(facts)
+	if err != nil {
+		return err
+	}
+	evidenceBundle = bundle
 	return nil
 }
 
@@ -1603,11 +1596,10 @@ func loadPatterns() error {
 
 func decodePatternTable(raw []byte) ([]patternRule, error) {
 	var rules []struct {
-		Kind             string `json:"kind"`
-		Name             string `json:"name"`
-		Description      string `json:"description"`
-		YiJu             string `json:"basis"`
-		BasisKind        string `json:"basis_kind"`
+		Kind        string `json:"kind"`
+		Name        string `json:"name"`
+		Description string `json:"description"`
+		evidence.Evidence
 		Auspicious       bool   `json:"auspicious"`
 		GanInteraction   string `json:"gan_interaction"`
 		RequiresDutyDoor bool   `json:"requires_duty_door"`
@@ -1626,10 +1618,13 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 	rulesOut := make([]patternRule, 0, len(rules))
 	seen := map[string]bool{}
 	for _, rule := range rules {
-		if rule.Name == "" || rule.Description == "" || rule.YiJu == "" || seen[rule.Name] {
+		if rule.Name == "" || rule.Description == "" || seen[rule.Name] {
 			return nil, fmt.Errorf("load patterns: invalid or duplicate rule %q", rule.Name)
 		}
 		seen[rule.Name] = true
+		if err := rule.Validate(); err != nil {
+			return nil, fmt.Errorf("load patterns: %q evidence: %w", rule.Name, err)
+		}
 		var dsp DutyStarPosition
 		if rule.DutyStarPosition != "" {
 			var ok bool
@@ -1644,21 +1639,9 @@ func decodePatternTable(raw []byte) ([]patternRule, error) {
 		if rule.DutyStarPosition == "" && rule.GanInteraction == "" && len(rule.Conditions) == 0 {
 			return nil, fmt.Errorf("load patterns: %q requires conditions", rule.Name)
 		}
-		switch rule.BasisKind {
-		case "classic":
-			if !strings.Contains(rule.YiJu, "《") || !strings.Contains(rule.YiJu, "》") {
-				return nil, fmt.Errorf("load patterns: %q classic basis lacks book/chapter", rule.Name)
-			}
-		case "engine_model":
-			if !strings.Contains(rule.YiJu, "MingliGo engine_model") {
-				return nil, fmt.Errorf("load patterns: %q engine_model basis is unlabeled", rule.Name)
-			}
-		default:
-			return nil, fmt.Errorf("load patterns: %q has invalid basis_kind %q", rule.Name, rule.BasisKind)
-		}
 		loadedRule := patternRule{
-			Kind: rule.Kind, Name: rule.Name, Description: rule.Description, YiJu: rule.YiJu,
-			BasisKind:  rule.BasisKind,
+			Kind: rule.Kind, Name: rule.Name, Description: rule.Description,
+			Evidence:   rule.Evidence,
 			Auspicious: rule.Auspicious, RequiresDutyDoor: rule.RequiresDutyDoor,
 			DutyStarPosition: dsp,
 		}

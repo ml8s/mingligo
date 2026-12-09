@@ -1,18 +1,10 @@
 package tianwen
 
 import (
-	"errors"
 	"sort"
 	"time"
 )
 
-var (
-	// ErrCivilTimeGap marks civil wall times skipped by a DST transition.
-	ErrCivilTimeGap = errors.New("tianwen: civil date-time does not exist (DST gap)")
-)
-
-// SolarTerm is one astronomical solar-term boundary (冬至=270°).
-// DST folds return both candidates; DST gaps return ErrCivilTimeGap.
 // SolarTerm is one astronomical solar-term boundary (冬至=270°).
 type SolarTerm struct {
 	Index int
@@ -20,8 +12,8 @@ type SolarTerm struct {
 	At    time.Time
 }
 
-// ApparentSolarOffset returns the correction from local civil time to local
-// apparent solar time (LAST) for the given longitude.
+// apparentSolarMinutes returns the civil wall-clock minutes used by the legacy
+// apparent-solar projection.
 func apparentSolarMinutes(t time.Time) float64 {
 	return float64(t.Hour()*60 + t.Minute())
 }
@@ -32,10 +24,10 @@ func apparentSolarMinutes(t time.Time) float64 {
 func solarTermsAround(at time.Time) []SolarTerm {
 	terms := make([]SolarTerm, 0, 24*3)
 	for year := at.Year() - 1; year <= at.Year()+1; year++ {
-		for index, longitude := range JieQiLongitudes {
+		for index, longitude := range jieQiLongitudes {
 			terms = append(terms, SolarTerm{
 				Index: index,
-				Name:  JieQiNames[index],
+				Name:  jieQiNames[index],
 				At:    SolarTermTime(year, longitude),
 			})
 		}

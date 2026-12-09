@@ -1,6 +1,7 @@
 package qimen
 
 import (
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
@@ -148,20 +149,19 @@ type MenInteraction struct {
 
 // Pattern represents a detected 格局 in the board.
 type Pattern struct {
-	Kind        string      `json:"kind,omitempty" jsonschema:"格局类别：liu_yi_ji_xing/san_qi_ru_mu/you_hun_ru_mu 等；general 可省略。"`
-	Name        string      `json:"name"`
-	Description string      `json:"description"`
-	YiJu        string      `json:"basis,omitempty"`
-	Auspicious  bool        `json:"auspicious"`
-	GongWei     []GongIndex `json:"gong_wei,omitempty"`
+	Kind        string            `json:"kind,omitempty" jsonschema:"格局类别：liu_yi_ji_xing/san_qi_ru_mu/you_hun_ru_mu 等；general 可省略。"`
+	Name        string            `json:"name"`
+	Description string            `json:"description"`
+	Basis       evidence.Evidence `json:"basis" jsonschema:"行级命理证据。"`
+	Auspicious  bool              `json:"auspicious"`
+	GongWei     []GongIndex       `json:"gong_wei,omitempty"`
 }
 
 type patternRule struct {
 	Kind             string
 	Name             string
 	Description      string
-	YiJu             string
-	BasisKind        string
+	Evidence         evidence.Evidence
 	Auspicious       bool
 	RequiresDutyDoor bool
 	DutyStarPosition DutyStarPosition

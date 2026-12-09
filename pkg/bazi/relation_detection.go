@@ -7,7 +7,7 @@ import (
 )
 
 // RelationDetection holds complete relation detection evidence for a Bazi
-// chart: 合冲刑害破 are detector-owned facts before canonical projection.
+// chart: 合冲刑害 are detector-owned facts before canonical projection.
 type RelationDetection struct {
 	GanHe        []GanHeDetection
 	GanChong     []GanChongDetection
@@ -17,7 +17,6 @@ type RelationDetection struct {
 	LiuChong     []ZhiPairDetection
 	LiuHai       []ZhiPairDetection
 	LiuXing      []ZhiPairDetection
-	LiuPo        []ZhiPairDetection
 	SanHePartial []TripleRelationDetection
 }
 
@@ -43,7 +42,7 @@ type GanChongDetection struct {
 	Position RelationPosition
 }
 
-// ZhiPairDetection describes a paired zhi relationship (六合/六冲/六害/相刑/六破)
+// ZhiPairDetection describes a paired zhi relationship (六合/六冲/六害/相刑)
 // between two pillars.
 type ZhiPairDetection struct {
 	ZhiA    ganzhi.Zhi
@@ -69,12 +68,11 @@ func detectRelations(bz ganzhi.Bazi) RelationDetection {
 		GanHe:        detectGanHe(bz),
 		GanChong:     detectGanChong(bz),
 		ZhiLiuHe:     detectZhiPairs(bz, ganzhi.IsZhiHe, true),
-		SanHe:        detectTriple(bz, ganzhi.TripleHeList, tripleSanHe),
-		SanHui:       detectTriple(bz, ganzhi.TripleHuiList, tripleSanHui),
+		SanHe:        detectTriple(bz, ganzhi.TripleHeTable(), tripleSanHe),
+		SanHui:       detectTriple(bz, ganzhi.TripleHuiTable(), tripleSanHui),
 		LiuChong:     detectZhiPairs(bz, ganzhi.IsLiuChong, false),
 		LiuHai:       detectZhiPairs(bz, ganzhi.IsHai, false),
 		LiuXing:      detectZhiPairs(bz, ganzhi.IsXing, false),
-		LiuPo:        detectZhiPairs(bz, ganzhi.IsPo, false),
 		SanHePartial: detectPartialTriple(bz),
 	}
 }
@@ -148,7 +146,7 @@ func detectGanChong(bz ganzhi.Bazi) []GanChongDetection {
 }
 
 func ganHeResult(a, b ganzhi.Gan) ganzhi.Wuxing {
-	for _, p := range ganzhi.GanHes {
+	for _, p := range ganzhi.GanHeTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return p.Result
 		}
@@ -206,7 +204,7 @@ func detectTriple(bz ganzhi.Bazi, list []ganzhi.SanHeHui, kind TripleRelationKin
 func detectPartialTriple(bz ganzhi.Bazi) []TripleRelationDetection {
 	bs := zhiSet(bz)
 	results := []TripleRelationDetection{}
-	for _, tr := range ganzhi.TripleHeList {
+	for _, tr := range ganzhi.TripleHeTable() {
 		matched := countZhi(bs, tr.Zhi...)
 		if matched == len(tr.Zhi) {
 			continue // complete 三合, skip
@@ -253,7 +251,7 @@ func pillarsWithAnyZhi(bz ganzhi.Bazi, targets ...ganzhi.Zhi) []PillarIndex {
 }
 
 func zhiHeElement(a, b ganzhi.Zhi) ganzhi.Wuxing {
-	for _, p := range ganzhi.ZhiHes {
+	for _, p := range ganzhi.ZhiHeTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return p.Result
 		}

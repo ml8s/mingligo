@@ -4,19 +4,23 @@
     "yong": "克我者",
     "xi": "生克我者",
     "ji": "生我者",
-    "basis": "《子平真诠》扶抑：身强用官杀克身、财生官杀为喜、印生我为忌（防过旺）",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：取《子平真诠》扶抑思想，非原文逐条；《子平真诠》扶抑：身强用官杀克身、财生官杀为喜、印生我为忌（防过旺）",
-    "review_status": "disclosed"
+    "basis": "《千里命稿》强弱篇：身强喜抑，抑之构成有受克、被泄、被分、气衰；身弱喜扶，扶之构成有受生、得授、气盛。候选展开为工程投影。",
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强喜抑，抑之构成原因有四：受克、被泄、被分、气衰。身弱喜扶，扶之构成见前论身强之喜忌。"
   },
   {
     "strength": "身弱",
     "yong": "生我者",
     "xi": "同我者",
     "ji": "克我者",
-    "basis": "《子平真诠》扶抑：身弱用印生身、比劫帮身为喜、官杀克身为忌",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：取《子平真诠》扶抑思想，非原文逐条；《子平真诠》扶抑：身弱用印生身、比劫帮身为喜、官杀克身为忌",
-    "review_status": "disclosed"
+    "basis": "《千里命稿》强弱篇：身强喜抑，抑之构成有受克、被泄、被分、气衰；身弱喜扶，扶之构成有受生、得授、气盛。候选展开为工程投影。",
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强喜抑，抑之构成原因有四：受克、被泄、被分、气衰。身弱喜扶，扶之构成见前论身强之喜忌。"
   }
 ]

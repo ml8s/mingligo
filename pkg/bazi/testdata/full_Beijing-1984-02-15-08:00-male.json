@@ -30,7 +30,7 @@
       {
         "name": "天乙贵人",
         "category": "吉",
-        "description": "主贵人相助，逢凶化吉",
+        "description": "天乙贵位命中；救应取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tian_yi",
         "basis": {
           "basis_kind": "classic_projection",
@@ -43,7 +43,7 @@
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学",
+        "description": "太极贵位命中；才智贵气取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tai_ji",
         "basis": {
           "basis_kind": "classic_core",
@@ -56,7 +56,7 @@
       {
         "name": "桃花",
         "category": "中性",
-        "description": "主异性缘佳，浪漫多情",
+        "description": "三合沐浴位命中；婚恋取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.taohua",
         "basis": {
           "basis_kind": "classic_core",
@@ -69,7 +69,7 @@
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威",
+        "description": "三合中位命中；权威取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.jiangxing",
         "basis": {
           "basis_kind": "classic_core",
@@ -144,17 +144,17 @@
         "description": "现行国印逐干表存在性命中；掌印取象不作为已完成判断",
         "rule_id": "bazi.shensha.natal.stem.guo_yin",
         "basis": {
-          "basis_kind": "engine_model",
-          "basis_source": "MingliGo engine_model：现行国印逐干表采用日干参照的固定偏移工程口径；未取得可逐干核对的古籍原文，不标为经典依据",
-          "basis_chapter": "神煞工程口径披露",
-          "basis_quote": "以日干为参照，按现行甲戌、乙亥、丙丑、丁寅、戊丑、己寅、庚辰、辛巳、壬未、癸申十干国印表，在四柱地支上做存在性命中；掌印断语不作为已完成命理判断。",
+          "basis_kind": "product_projection",
+          "basis_source": "MingliGo 产品事件简表",
+          "basis_chapter": "外部排盘兼容契约",
+          "basis_quote": "外部排盘兼容表按现行日干固定表投影为甲戌、乙亥、丙丑、丁寅、戊丑、己寅、庚辰、辛巳、壬未、癸申；未取得同口径权威文本，保留存在性事实，不输出掌印断语。",
           "review_status": "disclosed"
         }
       },
       {
         "name": "月德",
         "category": "吉",
-        "description": "月德贵人，主月令之德，人缘佳",
+        "description": "月德干命中；福佑取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.month.yue_de",
         "basis": {
           "basis_kind": "classic_core",
@@ -167,7 +167,7 @@
       {
         "name": "驿马",
         "category": "中性",
-        "description": "主动荡、奔波、迁移",
+        "description": "三合冲位命中；迁移取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.yima",
         "basis": {
           "basis_kind": "classic_core",
@@ -243,17 +243,17 @@
         "description": "现行童子煞工程口径存在性命中；幼病姻缘取象不作为已完成判断",
         "rule_id": "bazi.shensha.natal.day.tong_zi",
         "basis": {
-          "basis_kind": "engine_model",
-          "basis_source": "MingliGo engine_model：童子煞现行流传表保留为民间/排盘兼容工程口径；未取得可核对的书名、篇名与原文，不标为经典或现代文献依据",
-          "basis_chapter": "神煞工程口径披露",
-          "basis_quote": "按现行春/秋见寅子、冬/夏见卯未辰的月令组，以及年柱纳音金木、水火、土三组目标，在日支或时支上做存在性命中；幼病姻缘取象不作为已完成命理判断。",
+          "basis_kind": "product_projection",
+          "basis_source": "MingliGo 产品事件简表",
+          "basis_chapter": "外部排盘兼容契约",
+          "basis_quote": "民间通行口诀未见权威古籍或现代出版主源；仅保留外部排盘兼容存在性事实，不输出幼病姻缘断语。",
           "review_status": "disclosed"
         }
       },
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威",
+        "description": "三合中位命中；权威取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.jiangxing",
         "basis": {
           "basis_kind": "classic_core",
@@ -266,7 +266,7 @@
       {
         "name": "红鸾",
         "category": "吉",
-        "description": "主婚喜、恋爱、添丁",
+        "description": "驾后红鸾位命中；婚恋取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.branch.hong_luan",
         "basis": {
           "basis_kind": "classic_projection",
@@ -338,7 +338,7 @@
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学",
+        "description": "太极贵位命中；才智贵气取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tai_ji",
         "basis": {
           "basis_kind": "classic_core",
@@ -364,7 +364,7 @@
       {
         "name": "华盖",
         "category": "中性",
-        "description": "主孤独清高，聪明好学，有艺术天赋",
+        "description": "三合库位命中；孤高才艺取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.huagai",
         "basis": {
           "basis_kind": "classic_core",
@@ -396,7 +396,7 @@
         "end_year": 2000,
         "name": "丁卯",
         "wuxing": "火",
-        "shi_shen": "偏印运",
+        "shi_shen": "偏印",
         "rooted": true,
         "root_refs": [
           {
@@ -416,7 +416,7 @@
         "end_year": 2010,
         "name": "戊辰",
         "wuxing": "土",
-        "shi_shen": "劫财运",
+        "shi_shen": "劫财",
         "rooted": true,
         "root_refs": [
           {
@@ -447,7 +447,7 @@
         "end_year": 2020,
         "name": "己巳",
         "wuxing": "土",
-        "shi_shen": "比肩运",
+        "shi_shen": "比肩",
         "rooted": true,
         "root_refs": [
           {
@@ -473,7 +473,7 @@
         "end_year": 2030,
         "name": "庚午",
         "wuxing": "金",
-        "shi_shen": "伤官运",
+        "shi_shen": "伤官",
         "rooted": false
       },
       {
@@ -485,7 +485,7 @@
         "end_year": 2040,
         "name": "辛未",
         "wuxing": "金",
-        "shi_shen": "食神运",
+        "shi_shen": "食神",
         "rooted": false
       },
       {
@@ -497,7 +497,7 @@
         "end_year": 2050,
         "name": "壬申",
         "wuxing": "水",
-        "shi_shen": "正财运",
+        "shi_shen": "正财",
         "rooted": true,
         "root_refs": [
           {
@@ -523,7 +523,7 @@
         "end_year": 2060,
         "name": "癸酉",
         "wuxing": "水",
-        "shi_shen": "偏财运",
+        "shi_shen": "偏财",
         "rooted": true,
         "root_refs": [
           {
@@ -549,7 +549,7 @@
         "end_year": 2070,
         "name": "甲戌",
         "wuxing": "木",
-        "shi_shen": "正官运",
+        "shi_shen": "正官",
         "rooted": true,
         "root_refs": [
           {
@@ -581,7 +581,7 @@
         "end_year": 2080,
         "name": "乙亥",
         "wuxing": "木",
-        "shi_shen": "七杀运",
+        "shi_shen": "七杀",
         "rooted": true,
         "root_refs": [
           {
@@ -630,7 +630,7 @@
     "xi": "无候选",
     "ji": "无候选",
     "qiang_ruo": "中和",
-    "fu_yi_model_id": "mingligo_fuyi_engine_model",
+    "fu_yi_model_id": "mingligo_fuyi_product_model",
     "basis": {
       "ri_gan_gen": "month_mid",
       "yin_bi_shu_liang": 2,
@@ -684,8 +684,9 @@
       ]
     },
     "rule_basis": {
-      "basis_kind": "engine_model",
-      "basis_source": "MingliGo engine_model：扶抑规则未命中兜底判定",
+      "basis_kind": "product_projection",
+      "basis_source": "MingliGo 产品事件简表",
+      "basis_quote": "扶抑规则未命中兜底判定",
       "review_status": "disclosed"
     }
   },
@@ -768,7 +769,7 @@
     },
     "basis": {
       "basis_kind": "classic_projection",
-      "basis_source": "《窮通寶鑑》",
+      "basis_source": "《穷通宝鉴》",
       "basis_chapter": "三春己土",
       "basis_quote": "一派甲木，有庚出干，加以癸丙齊透，配得中和，亦名利雙全。",
       "review_status": "verified"
@@ -789,7 +790,7 @@
     "ge_ju_shen": "甲",
     "ge_ju_shen_shi_shen": "正官",
     "ge_ju_shen_source": "main_qi",
-    "structure": {
+    "sheng_ke": {
       "ge_ju_shen": {
         "wuxing": "木",
         "transparent_pillars": [
@@ -819,7 +820,7 @@
         "timely": true,
         "strength": "strong"
       },
-      "controller": {
+      "ke_shen": {
         "wuxing": "金",
         "transparent_pillars": [],
         "roots": [],
@@ -827,7 +828,7 @@
         "timely": false,
         "strength": "weak"
       },
-      "generator": {
+      "sheng_shen": {
         "wuxing": "水",
         "transparent_pillars": [],
         "roots": [
@@ -852,35 +853,35 @@
         {
           "id": "gan_he_candidate:甲己@nian:甲|ri:己",
           "targets": [
-            "pattern"
+            "ge_ju_shen"
           ]
         },
         {
           "id": "liu_hai:卯辰@ri:卯|shi:辰",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "liu_xing:子卯@nian:子|ri:卯",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "san_he_partial:子辰@nian:子|shi:辰",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "san_hui:寅卯辰@yue:寅|ri:卯|shi:辰",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         }
       ]
@@ -1001,9 +1002,11 @@
       "count": 1,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -1016,9 +1019,11 @@
       "count": 3,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -1031,8 +1036,9 @@
       "count": 2,
       "strength": "neutral",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "十神强弱未命中显式规则的兜底判定",
         "review_status": "disclosed"
       }
     },
@@ -1046,9 +1052,11 @@
       "count": 2,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -1061,9 +1069,11 @@
       "count": 2,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -1076,9 +1086,11 @@
       "count": 2,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     }
   ],

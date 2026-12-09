@@ -58,7 +58,7 @@ func TestExternalDiffFixtures_HardFacts(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			got := computeChartFromTimes(local, st, yong, tc.Input.Yaos)
+			got := mustComputeChartFromTimes(t, local, st, yong, tc.Input.Yaos)
 
 			if got.Name != tc.Expected.Name ||
 				got.Palace != tc.Expected.Palace ||

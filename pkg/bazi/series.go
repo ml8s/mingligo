@@ -10,7 +10,13 @@ const MaxSeriesCount = 50
 
 // ComputeLiuNianSeries computes a sequence of flow-year results.
 func ComputeLiuNianSeries(core Core, standard time.Time, loc *time.Location, count int) ([]LiuNian, error) {
+	if err := core.ValidateForFlow(); err != nil {
+		return nil, err
+	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	items := make([]LiuNian, 0, count)
@@ -35,7 +41,13 @@ func ComputeLiuNianSeries(core Core, standard time.Time, loc *time.Location, cou
 
 // ComputeLiuYueSeries computes a sequence of flow-month results.
 func ComputeLiuYueSeries(core Core, standard time.Time, loc *time.Location, count int) ([]LiuYue, error) {
+	if err := core.ValidateForFlow(); err != nil {
+		return nil, err
+	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	items := make([]LiuYue, 0, count)
@@ -60,7 +72,13 @@ func ComputeLiuYueSeries(core Core, standard time.Time, loc *time.Location, coun
 
 // ComputeLiuRiSeries computes a sequence of flow-day results.
 func ComputeLiuRiSeries(core Core, standard time.Time, loc *time.Location, longitude float64, count int) ([]LiuRi, error) {
+	if err := core.ValidateForFlow(); err != nil {
+		return nil, err
+	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	items := make([]LiuRi, 0, count)
@@ -85,7 +103,13 @@ func ComputeLiuRiSeries(core Core, standard time.Time, loc *time.Location, longi
 
 // ComputeLiuShiSeries computes a sequence of flow-hour results.
 func ComputeLiuShiSeries(core Core, standard time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
+	if err := core.ValidateForFlow(); err != nil {
+		return nil, err
+	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	items := make([]LiuShi, 0, count)
@@ -110,7 +134,13 @@ func ComputeLiuShiSeries(core Core, standard time.Time, loc *time.Location, long
 
 // ComputeXiaoYunSeries computes minor fortune sequences for both schools.
 func ComputeXiaoYunSeries(core Core, count int) ([]XiaoYunSet, error) {
+	if err := core.Validate(); err != nil {
+		return nil, err
+	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	return computeXiaoYun(core.ToBazi(), core.Gender, count), nil

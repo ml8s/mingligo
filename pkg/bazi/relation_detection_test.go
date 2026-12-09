@@ -345,7 +345,6 @@ func TestZhiRelation_Xing_Authoritative(t *testing.T) {
 		{ganzhi.ZhiYou, ganzhi.ZhiHai},  // 酉亥
 		{ganzhi.ZhiZi, ganzhi.ZhiWu},    // 子午（六冲）
 		{ganzhi.ZhiSi, ganzhi.ZhiHai},   // 巳亥（六冲）
-		{ganzhi.ZhiZi, ganzhi.ZhiYou},   // 子酉（相破）
 	}
 	for _, tt := range neg {
 		r := analyzeZhiRelation(tt[0], tt[1])

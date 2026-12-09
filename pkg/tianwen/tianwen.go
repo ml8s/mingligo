@@ -8,13 +8,16 @@ import (
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
-// JieQiLongitudes lists the 24 solar-term longitudes in JieQi order (0=立春).
-var JieQiLongitudes = [24]float64{315, 330, 345, 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300}
+// jieQiLongitudes lists the 24 solar-term longitudes in JieQi order (0=立春).
+var jieQiLongitudes = [24]float64{315, 330, 345, 0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300}
+
+// JieQiLongitudes returns a copy of the 24 solar-term longitudes.
+func JieQiLongitudes() [24]float64 { return jieQiLongitudes }
 
 var solarTermLongitudes = func() [12]float64 {
 	var a [12]float64
 	for i := 0; i < 12; i++ {
-		a[i] = JieQiLongitudes[i*2]
+		a[i] = jieQiLongitudes[i*2]
 	}
 	return a
 }()
@@ -223,11 +226,11 @@ func AllSolarTerms(year int) [24]time.Time {
 	// 冬至(270°)在 year-1 12月，小寒(285°)在 year 1月，其余在 year 年内。
 
 	var terms [24]time.Time
-	terms[0] = SolarTermTime(year-1, JieQiLongitudes[21]) // 冬至 year-1
-	terms[1] = SolarTermTime(year, JieQiLongitudes[22])   // 小寒 year
-	terms[2] = SolarTermTime(year, JieQiLongitudes[23])   // 大寒 year
+	terms[0] = SolarTermTime(year-1, jieQiLongitudes[21]) // 冬至 year-1
+	terms[1] = SolarTermTime(year, jieQiLongitudes[22])   // 小寒 year
+	terms[2] = SolarTermTime(year, jieQiLongitudes[23])   // 大寒 year
 	for i := 3; i < 24; i++ {
-		terms[i] = SolarTermTime(year, JieQiLongitudes[i-3])
+		terms[i] = SolarTermTime(year, jieQiLongitudes[i-3])
 	}
 	return terms
 }

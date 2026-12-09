@@ -39,7 +39,9 @@ func BenchmarkComputeBond(b *testing.B) {
 	bch := benchChart(b, 1986, 8, 20, 12, 121.5)
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		ComputeBond(a, bch)
+		if _, err := ComputeBond(a, bch); err != nil {
+			b.Fatal(err)
+		}
 	}
 }
 

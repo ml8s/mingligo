@@ -39,15 +39,15 @@
           "field": "liu_chong",
           "group": "卯酉",
           "targets": [
-            "pattern"
+            "ge_ju_shen"
           ]
         },
         {
           "field": "zhi_liu_he",
           "group": "辰酉",
           "targets": [
-            "pattern",
-            "generator"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         }
       ]
@@ -150,9 +150,9 @@
           "field": "zhi_liu_he",
           "group": "辰酉",
           "targets": [
-            "controller",
-            "pattern",
-            "generator"
+            "ke_shen",
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         }
       ]

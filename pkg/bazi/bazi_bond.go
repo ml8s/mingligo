@@ -1,6 +1,10 @@
 package bazi
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"fmt"
+
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
 
 // Bond-side fact containers hold the two parties as nested objects, matching
 // the domain's readable output shape: a pillar is {zhu, gan, zhi}, not three
@@ -162,14 +166,25 @@ type Bond struct {
 	ShenshaCross ShenshaCross      `json:"shen_sha_cross"`
 }
 
-// ComputeBond compares two cores and returns a typed compatibility result.
-func ComputeBond(aCore, bCore Core) Bond {
+// ComputeBond compares two validated cores and returns a typed compatibility
+// result. Rule tables are loaded before projection so the public entry works
+// without an aggregate startup barrier.
+func ComputeBond(aCore, bCore Core) (Bond, error) {
+	if err := aCore.Validate(); err != nil {
+		return Bond{}, fmt.Errorf("chart a: %w", err)
+	}
+	if err := bCore.Validate(); err != nil {
+		return Bond{}, fmt.Errorf("chart b: %w", err)
+	}
+	if err := Load(); err != nil {
+		return Bond{}, err
+	}
 	return computeBondFromFacts(
 		aCore,
 		bCore,
 		computeBondChartFacts(aCore),
 		computeBondChartFacts(bCore),
-	)
+	), nil
 }
 
 // computeBondFromFacts is the pure composition layer: lean charts and their

@@ -1,6 +1,7 @@
 package ziwei
 
 import (
+	"errors"
 	"reflect"
 	"testing"
 	"time"
@@ -34,5 +35,13 @@ func TestComputeChartAtNormalizesOffset(t *testing.T) {
 
 	if !reflect.DeepEqual(canonical, offset) {
 		t.Fatal("offset serialization changed ziwei chart")
+	}
+}
+
+func TestComputeChartRejectsUnknownGender(t *testing.T) {
+	at := time.Date(1990, 5, 20, 4, 0, 0, 0, time.UTC)
+	chart, err := ComputeChart(at, 116.407526, "")
+	if chart.NianGan != 0 || !errors.Is(err, ganzhi.ErrUnknownSymbol) {
+		t.Fatalf("chart=%+v err=%v, want ErrUnknownSymbol", chart, err)
 	}
 }

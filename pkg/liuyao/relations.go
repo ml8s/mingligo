@@ -40,7 +40,7 @@ func branchRelations(left, right ganzhi.Zhi) []BranchRelationType {
 	if ganzhi.IsHai(left, right) {
 		relations = append(relations, "六害")
 	}
-	for _, group := range ganzhi.XingGroups {
+	for _, group := range ganzhi.XingTable() {
 		if len(group.Zhi) == 2 && group.Type == ganzhi.XingKindZi &&
 			left == right && containsZhi(group.Zhi, left) {
 			relations = append(relations, "自刑")

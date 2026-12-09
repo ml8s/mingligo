@@ -8,9 +8,9 @@ import (
 // civil date, and the true-solar 时辰 that defines the hour pillar. Values are
 // already human-readable so the domain output can be transmitted directly.
 type LiuShiChen struct {
-	StandardTime string `json:"standard_time"`
-	StandardDate string `json:"standard_date"`
-	Shichen      string `json:"shichen"`
+	StandardTime string     `json:"standard_time"`
+	StandardDate string     `json:"standard_date"`
+	Shichen      ganzhi.Zhi `json:"shichen"`
 }
 
 // LiuShi holds the hourly flow (流时) analysis: the current two-hour period's
@@ -19,7 +19,7 @@ type LiuShi struct {
 	Time               string         `json:"hour_range"`
 	ShiGan             ganzhi.Gan     `json:"gan"`
 	ShiZhi             ganzhi.Zhi     `json:"zhi"`
-	ShiShen            string         `json:"shi_shen"`
+	ShiShen            ganzhi.ShiShen `json:"shi_shen"`
 	ShengRi            int            `json:"sheng_ri"`
 	KeRi               int            `json:"ke_ri"`
 	GanRels            []GanRelation  `json:"gan_rels"`
@@ -52,7 +52,7 @@ func computeLiuShi(bz ganzhi.Bazi, t LiuShiTime, refs flowRefs) *LiuShi {
 	}
 
 	return &LiuShi{
-		Time:               ganzhi.HourRanges[int(shiZhi)-1],
+		Time:               ganzhi.HourRange(shiZhi),
 		ShiGan:             shiGan,
 		ShiZhi:             shiZhi,
 		ShiShen:            tgName,

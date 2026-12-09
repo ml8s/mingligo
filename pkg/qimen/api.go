@@ -312,11 +312,15 @@ func computeChartWithMethod(gt time.Time, st time.Time, method Method) (Chart, e
 	}
 	bz, termTime, chartTime := chartInputs(gt, st)
 	chart := computeChart(bz, termTime, chartTime, parsed)
-	chart.Provenance = evidenceFacts(
+	provenance, err := evidenceFacts(
 		"qimen.method_catalog", "qimen.ju_shu", "qimen.zhi_run", "qimen.quarter_method",
 		"qimen.gan_interaction", "qimen.men_interaction", "qimen.xing_interaction",
 		"qimen.gong_facts", "qimen.patterns_contract",
 	)
+	if err != nil {
+		return Chart{}, err
+	}
+	chart.Provenance = provenance
 	return chart, nil
 }
 
@@ -354,10 +358,14 @@ func computeChartWithYongShenAndMethod(
 	}
 	bz, termTime, chartTime := chartInputs(gt, st)
 	chart := computeChartWithYongShen(bz, termTime, chartTime, parsed, syms, birthDate)
-	chart.Provenance = evidenceFacts(
+	provenance, err := evidenceFacts(
 		"qimen.method_catalog", "qimen.ju_shu", "qimen.zhi_run", "qimen.quarter_method",
 		"qimen.gan_interaction", "qimen.men_interaction", "qimen.xing_interaction",
 		"qimen.gong_facts", "qimen.patterns_contract",
 	)
+	if err != nil {
+		return Chart{}, err
+	}
+	chart.Provenance = provenance
 	return chart, nil
 }

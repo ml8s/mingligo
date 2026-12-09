@@ -66,10 +66,11 @@ type GeJuView struct {
 
 // PatternView is one 格局 fact in the output view.
 type PatternView struct {
-	GeJuKind  string `json:"ge_ju_kind" jsonschema:"格局类型。"`
-	ZiLei     string `json:"zi_lei" jsonschema:"格局子类。"`
-	YaoWei    int    `json:"yao_wei" jsonschema:"爻位。"`
-	ShiZhenGe bool   `json:"shi_zhen_ge" jsonschema:"是否真格局。"`
+	GeJuKind  string            `json:"ge_ju_kind" jsonschema:"格局类型。"`
+	ZiLei     string            `json:"zi_lei" jsonschema:"格局子类。"`
+	YaoWei    int               `json:"yao_wei" jsonschema:"爻位。"`
+	ShiZhenGe bool              `json:"shi_zhen_ge" jsonschema:"是否真格局。"`
+	Basis     evidence.Evidence `json:"basis" jsonschema:"本条格局依据。"`
 }
 
 // FuShenItemView is one 伏神 fact in the output view.
@@ -170,7 +171,7 @@ type ChartView struct {
 	MaoDunXinHao  MaoDunXinHaoView  `json:"mao_dun_xin_hao" jsonschema:"矛盾信号。"`
 	GuaCi         *GuaCiView        `json:"gua_ci,omitempty" jsonschema:"卦辞。"`
 	FangFaKouJing FangFaKouJingView `json:"fang_fa_kou_jing" jsonschema:"方法口径。"`
-	Provenance    []evidence.Fact   `json:"evidence" jsonschema:"起卦、纳甲、周易文本、用神、格局与应期规则出处或工程口径。"`
+	Provenance    []evidence.Fact   `json:"evidence" jsonschema:"起卦、纳甲、周易文本、墓库、应期与用神取舍规则出处或工程口径；格局依据随格局明细输出。"`
 }
 
 func (c Chart) lineView(line Line, rel DayRelation, wangShuai ganzhi.WangShuai) LineView {
@@ -272,7 +273,7 @@ func (c Chart) View() ChartView {
 	for _, p := range c.Patterns {
 		view.GeJu.Patterns = append(view.GeJu.Patterns, PatternView{
 			GeJuKind: string(p.Type), ZiLei: string(p.SubType),
-			YaoWei: p.Position, ShiZhenGe: p.IsTrue,
+			YaoWei: p.Position, ShiZhenGe: p.IsTrue, Basis: p.Basis,
 		})
 	}
 	if c.GuaCi.Name != "" {

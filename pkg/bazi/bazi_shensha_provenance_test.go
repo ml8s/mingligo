@@ -412,7 +412,11 @@ func TestAuditedBatchFiveShenShaEvidence(t *testing.T) {
 		if err != nil {
 			t.Fatalf("encode lu zhi %q: %v", wantLu[name], err)
 		}
-		if got := ganzhi.ChangShengTable[g][3]; got != wantZhi {
+		stages, err := ganzhi.ChangShengStages(g)
+		if err != nil {
+			t.Fatalf("ChangShengStages(%s): %v", name, err)
+		}
+		if got := stages[3]; got != wantZhi {
 			t.Fatalf("%s lu=%v, want %v", name, got, wantZhi)
 		}
 		if ganzhi.GanYinYang(g) == ganzhi.Yin {

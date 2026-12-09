@@ -15,6 +15,8 @@ func BenchmarkComputeChart(b *testing.B) {
 	)
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		computeChartFromTimes(stgt, st, YongGuanGui, [6]int{7, 7, 7, 7, 7, 7})
+		if _, err := computeChartFromTimes(stgt, st, YongGuanGui, [6]int{7, 7, 7, 7, 7, 7}); err != nil {
+			b.Fatal(err)
+		}
 	}
 }

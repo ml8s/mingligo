@@ -19,6 +19,6 @@ func BenchmarkComputeLiuNian(b *testing.B) {
 	chart := benchLiuNianChart(b)
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		ComputeLiuNianForYear(chart.FlowContext(), 2026)
+		computeLiuNianForYear(chart.FlowContext(), 2026)
 	}
 }

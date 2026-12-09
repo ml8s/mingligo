@@ -86,15 +86,15 @@ func TestDayunStepForYear(t *testing.T) {
 		StartDate: "1990-01-01",
 		Direction: "顺排",
 		Steps: []DaYunStep{
-			{StartYear: 1990, EndYear: 1999, Name: "丁卯", ShiShen: "偏印运"},
-			{StartYear: 2000, EndYear: 2009, Name: "戊辰", ShiShen: "劫财运"},
-			{StartYear: 2010, EndYear: 2019, Name: "己巳", ShiShen: "比肩运"},
-			{StartYear: 2020, EndYear: 2029, Name: "庚午", ShiShen: "伤官运"},
-			{StartYear: 2030, EndYear: 2039, Name: "辛未", ShiShen: "食神运"},
-			{StartYear: 2040, EndYear: 2049, Name: "壬申", ShiShen: "正财运"},
-			{StartYear: 2050, EndYear: 2059, Name: "癸酉", ShiShen: "偏财运"},
-			{StartYear: 2060, EndYear: 2069, Name: "甲戌", ShiShen: "正官运"},
-			{StartYear: 2070, EndYear: 2079, Name: "乙亥", ShiShen: "七杀运"},
+			{StartYear: 1990, EndYear: 1999, Name: "丁卯"},
+			{StartYear: 2000, EndYear: 2009, Name: "戊辰"},
+			{StartYear: 2010, EndYear: 2019, Name: "己巳"},
+			{StartYear: 2020, EndYear: 2029, Name: "庚午"},
+			{StartYear: 2030, EndYear: 2039, Name: "辛未"},
+			{StartYear: 2040, EndYear: 2049, Name: "壬申"},
+			{StartYear: 2050, EndYear: 2059, Name: "癸酉"},
+			{StartYear: 2060, EndYear: 2069, Name: "甲戌"},
+			{StartYear: 2070, EndYear: 2079, Name: "乙亥"},
 		},
 	}
 	tests := []struct {
@@ -311,7 +311,7 @@ func TestLiuNian_YearFields(t *testing.T) {
 	if ln.Year != 2026 {
 		t.Errorf("Year = %d, want 2026", ln.Year)
 	}
-	if ln.ShiShen == "" {
+	if ln.ShiShen < 0 || ln.ShiShen > ganzhi.ShiShenZhengYin {
 		t.Error("ShiShen is empty")
 	}
 	if ln.LiuNianNaYin == "" {

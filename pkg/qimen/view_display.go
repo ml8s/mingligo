@@ -1,6 +1,9 @@
 package qimen
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
 
 // This file defines display mappings for machine-code values at the View
 // boundary only. Internal codes, rule tables, comparisons, map keys and MCP
@@ -123,8 +126,8 @@ type XingGongWuXingView struct {
 	TraditionalLabel string    `json:"traditional_label"`
 }
 
-// GanGongFactView is one heavenly-stem palace fact on a given layer.
-type GanGongFactView struct {
+// GanGongLayerView is one heavenly-stem palace layer.
+type GanGongLayerView struct {
 	Palace GongIndex `json:"gong"`
 	Layer  string    `json:"layer"`
 }
@@ -147,12 +150,12 @@ type AffectedSymbolView struct {
 
 // PatternView is one 格局 pattern finding in the view contract.
 type PatternView struct {
-	Kind        string      `json:"kind,omitempty"`
-	Name        string      `json:"name"`
-	Description string      `json:"description"`
-	YiJu        string      `json:"basis,omitempty"`
-	Auspicious  bool        `json:"auspicious"`
-	GongWei     []GongIndex `json:"gong_wei,omitempty"`
+	Kind        string            `json:"kind,omitempty"`
+	Name        string            `json:"name"`
+	Description string            `json:"description"`
+	Basis       evidence.Evidence `json:"basis" jsonschema:"行级命理证据。"`
+	Auspicious  bool              `json:"auspicious"`
+	GongWei     []GongIndex       `json:"gong_wei,omitempty"`
 }
 
 func gongProfileViews(src [9]GongProfile) [9]GongProfileView {
@@ -194,13 +197,13 @@ func xingGongWuXingViews(src []XingGongWuXing) []XingGongWuXingView {
 	return out
 }
 
-func ganGongFactViews(src []GanGongFact) []GanGongFactView {
+func ganGongLayerViews(src []GanGongLayer) []GanGongLayerView {
 	if src == nil {
 		return nil
 	}
-	out := make([]GanGongFactView, 0, len(src))
+	out := make([]GanGongLayerView, 0, len(src))
 	for _, f := range src {
-		out = append(out, GanGongFactView{Palace: f.Palace, Layer: displayFrom(layerDisplay, f.Layer)})
+		out = append(out, GanGongLayerView{Palace: f.Palace, Layer: displayFrom(layerDisplay, f.Layer)})
 	}
 	return out
 }
@@ -237,7 +240,8 @@ func patternViews(src []Pattern) []PatternView {
 	for _, p := range src {
 		out = append(out, PatternView{
 			Kind: displayFrom(patternKindDisplay, p.Kind), Name: p.Name,
-			Description: p.Description, YiJu: p.YiJu, Auspicious: p.Auspicious, GongWei: p.GongWei,
+			Description: p.Description, Basis: p.Basis,
+			Auspicious: p.Auspicious, GongWei: p.GongWei,
 		})
 	}
 	return out
@@ -245,9 +249,9 @@ func patternViews(src []Pattern) []PatternView {
 
 // StemPalaceView groups the stem facts of one palace on one layer.
 type StemPalaceView struct {
-	Palace    GongIndex         `json:"gong"`
-	Facts     []GanGongFactView `json:"facts"`
-	WangShuai GongWangShuai     `json:"wang_shuai"`
+	Palace    GongIndex          `json:"gong"`
+	LuoGong   []GanGongLayerView `json:"luo_gong"`
+	WangShuai GongWangShuai      `json:"wang_shuai"`
 }
 
 // YingQiCandidateView is one 应期 rule hit in the view contract.
@@ -286,8 +290,8 @@ type GengGeFactView struct {
 	EarthGan ganzhi.Gan `json:"earth_gan"`
 }
 
-// TianwangFactView is one 天网 fact in the view contract.
-type TianwangFactView struct {
+// TianWangFactView is one 天网 fact in the view contract.
+type TianWangFactView struct {
 	Kind           string     `json:"kind"`
 	Gan            ganzhi.Gan `json:"gan"`
 	Gong           GongIndex  `json:"gong"`
@@ -297,21 +301,21 @@ type TianwangFactView struct {
 
 // SpecializedContextView aggregates the specialized-context findings.
 type SpecializedContextView struct {
-	GengGe      []GengGeFactView   `json:"geng_ge"`
-	LostContext []LostContextFact  `json:"lost_facts"`
-	Thief       []ThiefFact        `json:"thief_facts"`
-	Tianwang    []TianwangFactView `json:"tianwang_facts"`
+	GengGe   []GengGeFactView   `json:"geng_ge"`
+	ShiWu    []LostContextFact  `json:"shi_wu"`
+	LiuZei   []ThiefFact        `json:"liu_zei"`
+	TianWang []TianWangFactView `json:"tian_wang"`
 }
 
 // YongShenResultView is the 用神 resolution result in the view contract.
 type YongShenResultView struct {
-	NianGanPalace    *GongIndex        `json:"nian_gan_gong,omitempty"`
-	NianGanGongFacts []GanGongFactView `json:"nian_gan_gong_facts,omitempty"`
-	Symbols          []SymbolResult    `json:"symbols"`
+	NianGanPalace  *GongIndex         `json:"nian_gan_gong,omitempty"`
+	NianGanLuoGong []GanGongLayerView `json:"nian_gan_luo_gong,omitempty"`
+	Symbols        []SymbolResult     `json:"symbols"`
 }
 
 func stemPalaceView(src StemPalace) StemPalaceView {
-	return StemPalaceView{Palace: src.Palace, Facts: ganGongFactViews(src.Facts), WangShuai: src.WangShuai}
+	return StemPalaceView{Palace: src.Palace, LuoGong: ganGongLayerViews(src.LuoGong), WangShuai: src.WangShuai}
 }
 
 func yingQiView(src YingQi) YingQiView {
@@ -339,7 +343,7 @@ func yingQiView(src YingQi) YingQiView {
 }
 
 func specializedContextView(src SpecializedContext) SpecializedContextView {
-	out := SpecializedContextView{LostContext: src.LostContext, Thief: src.Thief}
+	out := SpecializedContextView{ShiWu: src.ShiWu, LiuZei: src.LiuZei}
 	if src.GengGe != nil {
 		out.GengGe = make([]GengGeFactView, 0, len(src.GengGe))
 		for _, g := range src.GengGe {
@@ -349,10 +353,10 @@ func specializedContextView(src SpecializedContext) SpecializedContextView {
 			})
 		}
 	}
-	if src.Tianwang != nil {
-		out.Tianwang = make([]TianwangFactView, 0, len(src.Tianwang))
-		for _, t := range src.Tianwang {
-			out.Tianwang = append(out.Tianwang, TianwangFactView{
+	if src.TianWang != nil {
+		out.TianWang = make([]TianWangFactView, 0, len(src.TianWang))
+		for _, t := range src.TianWang {
+			out.TianWang = append(out.TianWang, TianWangFactView{
 				Kind: t.Kind, Gan: t.Gan, Gong: t.Gong, HourGong: t.HourGong,
 				RelationToHour: displayFrom(wuxingRelationDisplay, string(t.RelationToHour)),
 			})
@@ -366,7 +370,7 @@ func yongShenResultView(src *YongShenResult) *YongShenResultView {
 		return nil
 	}
 	return &YongShenResultView{
-		NianGanPalace: src.NianGanPalace, NianGanGongFacts: ganGongFactViews(src.NianGanGongFacts),
+		NianGanPalace: src.NianGanPalace, NianGanLuoGong: ganGongLayerViews(src.NianGanLuoGong),
 		Symbols: src.Symbols,
 	}
 }

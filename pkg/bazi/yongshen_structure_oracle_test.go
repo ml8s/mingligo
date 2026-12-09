@@ -57,17 +57,17 @@ func TestDomainOracle_BaziYongShenStructure(t *testing.T) {
 			if string(got.Pattern) != tc.ExpectedPattern || got.PatternGod != tc.ExpectedPatternGod {
 				t.Fatalf("pattern = %s/%s, want %s/%s", got.Pattern, got.PatternGod, tc.ExpectedPattern, tc.ExpectedPatternGod)
 			}
-			assertStrings(t, decodePillars(got.Structure.Pattern.TransparentPillars), tc.ExpectedTransparentPillars)
-			if got.Structure.Pattern.Timely != tc.ExpectedPatternTimely {
-				t.Fatalf("pattern timely = %v, want %v", got.Structure.Pattern.Timely, tc.ExpectedPatternTimely)
+			assertStrings(t, decodePillars(got.ShengKe.GeJuShen.TransparentPillars), tc.ExpectedTransparentPillars)
+			if got.ShengKe.GeJuShen.Timely != tc.ExpectedPatternTimely {
+				t.Fatalf("pattern timely = %v, want %v", got.ShengKe.GeJuShen.Timely, tc.ExpectedPatternTimely)
 			}
-			if !reflect.DeepEqual(got.Structure.Pattern.Roots, tc.ExpectedPatternRoots) {
-				t.Fatalf("pattern roots = %#v, want %#v", got.Structure.Pattern.Roots, tc.ExpectedPatternRoots)
+			if !reflect.DeepEqual(got.ShengKe.GeJuShen.Roots, tc.ExpectedPatternRoots) {
+				t.Fatalf("pattern roots = %#v, want %#v", got.ShengKe.GeJuShen.Roots, tc.ExpectedPatternRoots)
 			}
 			if tc.ExpectedControllerTransparent != nil {
-				assertStrings(t, decodePillars(got.Structure.Controller.TransparentPillars), tc.ExpectedControllerTransparent)
+				assertStrings(t, decodePillars(got.ShengKe.KeShen.TransparentPillars), tc.ExpectedControllerTransparent)
 			}
-			assertRelationLinks(t, got.Structure.GuanXiLinks, tc.ExpectedRelationLinks)
+			assertRelationLinks(t, got.ShengKe.GuanXiLinks, tc.ExpectedRelationLinks)
 		})
 	}
 	for _, tc := range doc.FuYiCases {

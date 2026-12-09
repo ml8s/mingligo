@@ -47,7 +47,8 @@ func computeChart(bz ganzhi.Bazi, lt tianwen.LunarTime) Chart {
 	)
 }
 
-// leap month belongs to the marked month; the second half belongs to the next.
+// publishedLunarMonth keeps a leap month in its marked month for the first
+// half and moves the second half to the following month.
 func publishedLunarMonth(lt tianwen.LunarTime) int {
 	if lt.Leap && lt.Day > 15 {
 		return lt.Month + 1

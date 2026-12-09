@@ -107,7 +107,7 @@ func huangDaoForDay(yueZhi, riZhuZhi ganzhi.Zhi) huangDaoStar {
 	return huangDaoStars[offset]
 }
 
-// ShiChenFortune computes the hour-by-hour fortune for a given day.
+// computeShiChen computes the hour-by-hour 黄道/建除 facts for a given day.
 func computeShiChen(_ ganzhi.Zhi, yueZhi ganzhi.Zhi, dayJianChu JianChu) []ShiChenFortune {
 	zhiNames := [12]string{"子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"}
 	timeRanges := [12]string{

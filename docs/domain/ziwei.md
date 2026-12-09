@@ -49,16 +49,23 @@ related chart facts defined by the implementation.
 Every matched `ge_ju` carries structured evidence:
 
 - `classic_core` requires a verified book, chapter, and quoted text.
-- `engine_model` explicitly discloses a compatibility or modern projection and
-  must begin with `MingliGo engine_model`; it is never presented as a classical
-  rule.
+- `classic_projection` projects a verified passage into a deterministic
+  condition and discloses that projection.
+- `product_projection` explicitly discloses a compatibility or modern judgment
+  and must begin with `MingliGo 产品事件简表`; it is never presented as a
+  classical rule.
 
 The initial audit found that `辅弼拱主` was firing from 左辅/右弼 in the life
 triad even when 紫微 was not in the life palace. 《紫微斗数全书·卷一·定贵局》
 defines the pattern as “紫微守命，二星来拱是也，夹之亦然.” The condition now
-requires 紫微 in the life palace. Patterns whose current condition is a modern
-or iztro-compatible projection remain `engine_model` until each rule can be
-audited against a checkable passage.
+requires 紫微 in the life palace and the cited flanking case is recognized.
+The former `紫微朝垣` was corrected to `紫府朝垣`: 《紫微斗数全书》 ties the
+formation to 紫府守命 at 寅/申 and an active Lu in the command triad; ordinary
+auspicious stars only enhance it and are not treated as the formation condition.
+`月朗天门` likewise follows the direct 定贵局 condition that 太阴守亥命.
+Patterns whose current condition is a modern or iztro-compatible projection
+remain `product_projection` until each rule can be audited against a checkable
+passage.
 
 ## Cycle APIs
 

@@ -34,16 +34,23 @@ type FlowContext struct {
 	BirthIsLeap     bool
 	ShiZhi          Zhi
 	MingGongZhi     Zhi
-	SiHuaPalaces    map[StarIndex]GongIndex
+	SiHuaPalaces    []SiHuaPalaceLink
+}
+
+// SiHuaPalaceLink is one value-coded natal transformation anchor. A slice
+// keeps FlowContext a value object instead of sharing a mutable map.
+type SiHuaPalaceLink struct {
+	Star   StarIndex
+	Palace GongIndex
 }
 
 // FlowContext extracts the narrow facts used by flow methods.
 func (c Chart) FlowContext() FlowContext {
-	siHuaPalaces := make(map[StarIndex]GongIndex)
+	siHuaPalaces := make([]SiHuaPalaceLink, 0, 4)
 	for _, palace := range c.GongWei {
 		for _, star := range palace.Stars {
-			if _, exists := siHuaPalaces[star.Star]; !exists {
-				siHuaPalaces[star.Star] = palace.Index
+			if _, exists := siHuaPalaceIndex(siHuaPalaces, star.Star); !exists {
+				siHuaPalaces = append(siHuaPalaces, SiHuaPalaceLink{Star: star.Star, Palace: palace.Index})
 			}
 		}
 	}
@@ -56,4 +63,13 @@ func (c Chart) FlowContext() FlowContext {
 		MingGongZhi:     c.GongWei[c.MingGong].Zhi,
 		SiHuaPalaces:    siHuaPalaces,
 	}
+}
+
+func siHuaPalaceIndex(links []SiHuaPalaceLink, star StarIndex) (GongIndex, bool) {
+	for _, link := range links {
+		if link.Star == star {
+			return link.Palace, true
+		}
+	}
+	return 0, false
 }

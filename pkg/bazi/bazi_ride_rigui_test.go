@@ -35,7 +35,7 @@ func TestRideRiguiBondUsesDayPillars(t *testing.T) {
 	}
 	a := pillarsCoreFromStrings(t, []string{"甲寅", "丙寅", "乙丑", "戊子"})
 	b := pillarsCoreFromStrings(t, []string{"甲寅", "丙寅", "庚辰", "壬申"})
-	bond := ComputeBond(a, b)
+	bond := mustComputeBond(t, a, b)
 	if bond.ShenshaCross.RiDe != (DayPillarPresence{A: false, B: true}) {
 		t.Fatalf("ri_de bond fact=%+v, want b-only day-pillar fact", bond.ShenshaCross.RiDe)
 	}

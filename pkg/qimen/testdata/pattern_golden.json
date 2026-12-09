@@ -10,7 +10,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“天遁”者，生门主兴隆合丙奇，临下六丁是也。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -30,7 +29,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "di-dun",
@@ -38,7 +37,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“地遁”者，开门合乙奇，临地下六己是也。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -58,7 +56,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "ren-dun",
@@ -66,7 +64,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“人遁”者，休门与丁奇合太阴是也。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -87,7 +84,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-de-shi",
@@ -95,7 +92,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -114,7 +110,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-de-shi-yi-xin",
@@ -122,7 +118,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -141,7 +136,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-de-shi-bing-wu",
@@ -149,7 +144,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -168,7 +162,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-de-shi-bing-geng",
@@ -176,7 +170,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -195,7 +188,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-de-shi-ding-ren",
@@ -203,7 +196,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -222,7 +214,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-de-shi-ding-gui",
@@ -230,7 +222,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -249,7 +240,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "yu-nu-shou-men",
@@ -257,7 +248,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "MingliGo engine_model：通行解释“值使门所落宫遇地盘丁奇”（非《奇门遁甲秘笈大全》原文定义）；该书卷十五作“甲己时在丙，乙庚时在辛，丙辛时在乙，丁壬时在己，戊癸时在壬。一云：兑宫有丁辛者吉”。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -277,7 +267,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "engine_model"
+      "basis_kind": "product_projection"
     },
     {
       "id": "fu-yin",
@@ -285,7 +275,6 @@
       "expected_palaces": [
         "坎"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“伏吟格”本星伏本宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天蓬",
@@ -304,7 +293,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "fan-yin",
@@ -312,7 +301,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“反吟格”星临对宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天蓬",
@@ -331,7 +319,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "qing-long-fan-shou",
@@ -339,7 +327,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“青龙回首格”天盘六戊，地盘六丙；《卷十六·三奇合格断》：“乙奇遇青龙返首……回首喜悦百易遂逐。”",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -358,7 +345,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "fei-niao-die-xue",
@@ -366,7 +353,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“飞鸟跌穴”丙加戊；《卷十六·三奇合格断》：“跌穴显灼事成就。”",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -385,7 +371,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "ying-ru-tai-bai",
@@ -393,7 +379,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“荧惑入太白”丙加庚。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -412,7 +397,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "tai-bai-ru-ying",
@@ -420,7 +405,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“太白入荧惑”庚加丙。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -439,7 +423,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-ru-mu-yi",
@@ -447,7 +431,6 @@
       "expected_palaces": [
         "坤"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“奇墓格”乙到临坤，丙奇临干，丁奇临艮；《三奇入墓歌》：“三奇入墓百不宜……诸般动作尽休休。”",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -466,7 +449,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-ru-mu-bing",
@@ -474,7 +457,6 @@
       "expected_palaces": [
         "乾"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“奇墓格”乙到临坤，丙奇临干，丁奇临艮；《三奇入墓歌》：“三奇入墓百不宜……诸般动作尽休休。”",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -493,7 +475,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "san-qi-ru-mu-ding",
@@ -501,7 +483,6 @@
       "expected_palaces": [
         "艮"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“奇墓格”乙到临坤，丙奇临干，丁奇临艮；《三奇入墓歌》：“三奇入墓百不宜……诸般动作尽休休。”",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -520,7 +501,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "liu-yi-ji-xing-wu-zhen",
@@ -528,7 +509,6 @@
       "expected_palaces": [
         "震"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -547,7 +527,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "liu-yi-ji-xing-ji-kun",
@@ -555,7 +535,6 @@
       "expected_palaces": [
         "坤"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -574,7 +553,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "liu-yi-ji-xing-geng-gen",
@@ -582,7 +561,6 @@
       "expected_palaces": [
         "艮"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -601,7 +579,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "liu-yi-ji-xing-xin-li",
@@ -609,7 +587,6 @@
       "expected_palaces": [
         "离"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -628,7 +605,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "liu-yi-ji-xing-ren-xun",
@@ -636,7 +613,6 @@
       "expected_palaces": [
         "巽"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -655,7 +631,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     },
     {
       "id": "liu-yi-ji-xing-gui-xun",
@@ -663,7 +639,6 @@
       "expected_palaces": [
         "巽"
       ],
-      "source_basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
       "pan": {
         "yin_dun": false,
         "duty_star": "天芮",
@@ -682,7 +657,7 @@
         ],
         "school": "zhuanpan"
       },
-      "basis_kind": "classic"
+      "basis_kind": "classic_core"
     }
   ]
 }

@@ -18,7 +18,7 @@ type LiuRi struct {
 	RiGan              ganzhi.Gan          `json:"gan"`
 	RiZhi              ganzhi.Zhi          `json:"zhi"`
 	DayNaYin           string              `json:"na_yin"`
-	ShiShen            string              `json:"shi_shen"`
+	ShiShen            ganzhi.ShiShen      `json:"shi_shen"`
 	ShengRi            int                 `json:"sheng_ri"`
 	KeRi               int                 `json:"ke_ri"`
 	GanRels            []GanRelation       `json:"gan_rels"`

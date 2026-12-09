@@ -9,7 +9,7 @@ import (
 // 扶抑喜忌（computeNormalYongJi）固化测试。
 // 入表前锁定当前命理输出：身强用克我者（官杀）、财生官杀为喜、印生我为忌；
 // 身弱用生我者（印）、比劫帮身为喜、官杀克我为忌；中和不扶抑。
-// 《子平真诠》扶抑用神。
+// 《千里命稿》扶抑原则的结构化投影。
 
 func TestNormalYongJi_StrongUsesController(t *testing.T) {
 	// 身强：用=克我者（官杀），喜=生克我者（财），忌=生我者（印）

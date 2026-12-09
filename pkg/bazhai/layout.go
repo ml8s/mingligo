@@ -34,6 +34,9 @@ type DoorStoveInfo struct {
 // ComputeLayout analyzes 门主灶 in八宅风水. Trigram inputs are domain symbols;
 // display text is only produced at the boundary.
 func ComputeLayout(mingGua, doorGua, masterGua, stoveGua luoshu.Trigram) (LayoutResult, error) {
+	if err := Load(); err != nil {
+		return LayoutResult{}, fmt.Errorf("bazhai: load: %w", err)
+	}
 	inputs := []struct {
 		name    string
 		trigram luoshu.Trigram
@@ -43,15 +46,20 @@ func ComputeLayout(mingGua, doorGua, masterGua, stoveGua luoshu.Trigram) (Layout
 	}
 	nums := make([]int, len(inputs))
 	for i, in := range inputs {
-		nums[i] = luoshu.TrigramNumber(in.trigram)
-		if nums[i] == 0 {
-			return LayoutResult{}, fmt.Errorf("invalid %s %q", in.name, in.trigram)
+		num, err := luoshu.TrigramNumber(in.trigram)
+		if err != nil {
+			return LayoutResult{}, fmt.Errorf("invalid %s %q: %w", in.name, in.trigram, err)
 		}
+		nums[i] = num
 	}
 	mg := nums[0]
 	mgGroup := LifeGroupEast
 	if westGroup[mg] {
 		mgGroup = LifeGroupWest
+	}
+	provenance, err := evidenceFacts("bazhai.east_west_groups", "bazhai.you_xing_patterns", "bazhai.you_xing_ratings", "bazhai.door_master_stove")
+	if err != nil {
+		return LayoutResult{}, err
 	}
 	return LayoutResult{
 		Group:      mgGroup,
@@ -59,7 +67,7 @@ func ComputeLayout(mingGua, doorGua, masterGua, stoveGua luoshu.Trigram) (Layout
 		Door:       evalPosition(nums[1], mg),
 		Master:     evalPosition(nums[2], mg),
 		Stove:      evalPosition(nums[3], mg),
-		Provenance: evidenceFacts("bazhai.east_west_groups", "bazhai.you_xing_patterns", "bazhai.you_xing_ratings", "bazhai.door_master_stove"),
+		Provenance: provenance,
 	}, nil
 }
 
@@ -74,9 +82,9 @@ func evalPosition(guaNum, mingGua int) DoorStoveInfo {
 	}
 	youxing, rating := youxingForGua(mingGua, guaNum)
 	return DoorStoveInfo{
-		Direction: luoshu.PalaceTable[guaNum].Direction,
-		GuaName:   luoshu.PalaceTable[guaNum].Name,
-		Wuxing:    ganzhi.DecodeWuxing(luoshu.PalaceTable[guaNum].Element),
+		Direction: luoshu.PalaceAt(guaNum).Direction,
+		GuaName:   luoshu.PalaceAt(guaNum).Name,
+		Wuxing:    ganzhi.DecodeWuxing(luoshu.PalaceAt(guaNum).Element),
 		YouXing:   youxing,
 		Rating:    rating,
 		GuaGroup:  group,

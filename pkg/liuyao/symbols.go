@@ -352,10 +352,15 @@ const (
 
 var yongShenNames = [7]string{"父母", "兄弟", "官鬼", "妻财", "子孙", "世爻", "应爻"}
 
-// DecodeYongShen decodes a YongShen symbol into its display text.
-
-// DecodeYongShen returns the Chinese name of a yong-shen symbol.
-func DecodeYongShen(v YongShen) string { return yongShenNames[v] }
+// DecodeYongShen returns the Chinese name of a yong-shen symbol. Unknown enum
+// values return the closed domain's empty marker instead of indexing outside
+// the symbol table.
+func DecodeYongShen(v YongShen) string {
+	if v < YongFumu || v > YongYingYao {
+		return ""
+	}
+	return yongShenNames[v]
+}
 
 // TargetRole is the role a line plays for a branch-relation fact.
 // Its value is the stable code used in output.

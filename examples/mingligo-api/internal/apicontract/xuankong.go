@@ -17,10 +17,6 @@ type (
 	XuankongLiunianInput = xuankongcontract.LiunianInput
 	// XuankongLiuNianSeries is the flow-year series view type.
 	XuankongLiuNianSeries = xuankongcontract.LiunianSeries
-	// XuankongMountainIndex is the 0-23 坐山/朝向 index.
-	XuankongMountainIndex = xuankongcontract.MountainIndex
-	// MountainIndex is the generic 0-23 mountain index alias.
-	MountainIndex = xuankongcontract.MountainIndex
 )
 
 // XuankongChartCompute returns the domain-aggregated 玄空 chart view.

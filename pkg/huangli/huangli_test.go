@@ -1,6 +1,7 @@
 package huangli
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -154,6 +155,13 @@ func TestQueryDate_InvalidDate(t *testing.T) {
 	_, err := QueryDate(tianwen.Date{Year: 2026, Month: 2, Day: 30})
 	if err == nil {
 		t.Fatal("expected error for invalid date")
+	}
+}
+
+func TestQueryDateRejectsMultipleEvents(t *testing.T) {
+	_, err := QueryDate(tianwen.NewDate(2026, 6, 28), "wedding", "signing")
+	if !errors.Is(err, ErrInvalidQuery) {
+		t.Fatalf("err=%v, want ErrInvalidQuery", err)
 	}
 }
 

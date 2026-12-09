@@ -206,7 +206,14 @@
       "ge_ju_kind": "冲合",
       "sub_type": "六冲",
       "position": 0,
-      "is_true": true
+      "is_true": true,
+      "basis": {
+        "basis_kind": "classic_projection",
+        "basis_source": "《增删卜易》",
+        "basis_chapter": "六合章第十九；六冲章第二十",
+        "basis_quote": "子与丑合、寅与亥合、卯与戌合、辰与酉合、巳与申合，午与未合；卦逢六合。六冲卦者，乾为天、坎为水、艮为山、震为雷、巽为风、离为火、坤为地、兑为泽，此八宫第一卦皆是六冲卦。",
+        "review_status": "verified"
+      }
     }
   ],
   "branch_relation_facts": [
@@ -269,7 +276,7 @@
   ],
   "tomb_school": {
     "di_zhi": "辰",
-    "school": "engine_default_chen"
+    "school": "zengshanbuyi_chen"
   },
   "san_he_candidates": [
     {
@@ -418,10 +425,10 @@
     {
       "id": "liuyao.casting_contract",
       "evidence": {
-        "basis_kind": "modern_projection",
-        "basis_source": "MingliGo casting contract",
-        "basis_quote": "三枚铜钱：正面=3，背面=2；6老阴、7少阳、8少阴、9老阳；老阴老阳发动。",
-        "review_status": "verified"
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "三枚铜钱六次投掷的产品输入契约；三背为老阳等读法不并入《增删卜易》纳甲主源。",
+        "review_status": "disclosed"
       }
     },
     {
@@ -429,8 +436,8 @@
       "evidence": {
         "basis_kind": "classic_core",
         "basis_source": "《增删卜易》",
-        "basis_chapter": "八宫世应",
-        "basis_quote": "八纯卦自初爻续变至五爻、返变四爻成游魂卦、内卦再变八纯成归魂卦，此八者构成各宫八卦象。八纯卦世在六爻，归魂卦世在三爻，其馀因八纯卦变动之爻成卦者，世在变动之爻。应世隔二爻。",
+        "basis_chapter": "八宫章第三；世应章第六",
+        "basis_quote": "八纯卦世在六爻，归魂卦世在三爻，其馀因八纯卦变动之爻成卦者，世在变动之爻。应世隔二爻。",
         "review_status": "verified"
       }
     },
@@ -439,8 +446,8 @@
       "evidence": {
         "basis_kind": "classic_core",
         "basis_source": "《增删卜易》",
-        "basis_chapter": "浑天甲子",
-        "basis_quote": "乾金甲子外壬午〈子寅辰﹐午申戌〉，坤土乙未加癸丑〈未巳卯﹐丑亥酉〉，震木庚子庚午临〈子寅辰﹐午申戌〉，巽木辛丑并辛未〈丑亥酉﹐未巳卯〉，坎水戊寅外戊申〈寅辰午﹐申戌子〉，离火己卯己酉寻〈卯丑亥﹐酉未巳〉，艮土丙辰外丙戌〈辰午申﹐戌子寅〉，兑金丁巳丁亥凭〈巳卯丑﹐亥酉未〉。",
+        "basis_chapter": "浑天甲子章第四",
+        "basis_quote": "乾金甲子外壬午〈子寅辰，午申戌〉，坤土乙未加癸丑〈未巳卯，丑亥酉〉；坎水戊寅外戊申〈寅辰午，申戌子〉，离火己卯己酉寻〈卯丑亥，酉未巳〉；艮土丙辰外丙戌〈辰午申，戌子寅〉，兑金丁巳丁亥凭〈巳卯丑，亥酉未〉。",
         "review_status": "verified"
       }
     },
@@ -449,8 +456,8 @@
       "evidence": {
         "basis_kind": "classic_core",
         "basis_source": "《周易》",
-        "basis_chapter": "卦辞爻辞",
-        "basis_quote": "六十四卦卦名、卦辞与爻辞按通行《周易》文本表收录。",
+        "basis_chapter": "卦爻辞",
+        "basis_quote": "卦名与卦爻辞直接引用。",
         "review_status": "verified"
       }
     },
@@ -459,7 +466,7 @@
       "evidence": {
         "basis_kind": "classic_core",
         "basis_source": "《增删卜易》",
-        "basis_chapter": "生旺墓绝",
+        "basis_chapter": "生旺墓绝章第又二十六",
         "basis_quote": "金长生在巳，旺在酉，墓在丑，绝在寅。木长生在亥，旺在卯，墓在未，绝在申。土水长生在申，旺在子，墓在辰，绝在巳。",
         "review_status": "verified"
       }
@@ -467,25 +474,21 @@
     {
       "id": "liuyao.timing_candidates",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：旬空填实、冲空、月破、静爻逢合等应期候选工程口径；只输出候选，不断定应期",
-        "review_status": "disclosed"
-      }
-    },
-    {
-      "id": "liuyao.patterns",
-      "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：六冲六合、三合、进退神、反伏吟等格局工程口径",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《增删卜易》",
+        "basis_chapter": "各门类应期总注章第又二十六",
+        "basis_quote": "静而逢值、逢冲……动而逢合逢值……月破喜逢填合……旬空最爱填冲……远事，定之于年月；近事，应之于日时。",
+        "review_status": "verified"
       }
     },
     {
       "id": "liuyao.yong_shen_selection",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：用神多现取舍工程口径；输出候选与依据链",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《增删卜易》",
+        "basis_chapter": "两现章第三十二",
+        "basis_quote": "用神两现者……按古法，舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，舍其被伤而用不伤。",
+        "review_status": "verified"
       }
     }
   ]

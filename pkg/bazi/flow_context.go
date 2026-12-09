@@ -9,11 +9,11 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 // It composes countGenRest (五行生克) and ShiShenFromGan (十神) — both pure —
 // and adds no layer-specific state.
 
-func flowDayMasterFacts(flowGan, dayMaster ganzhi.Gan) (sheng, ke int, shiShen string) {
+func flowDayMasterFacts(flowGan, dayMaster ganzhi.Gan) (sheng, ke int, shiShen ganzhi.ShiShen) {
 	flowElem := ganzhi.GanWuxing(flowGan)
 	dmElem := ganzhi.GanWuxing(dayMaster)
 	gen, rest := countGenRest(flowElem, dmElem)
-	return gen, rest, ganzhi.DecodeShiShen(ganzhi.ShiShenFromGan(dayMaster, flowGan))
+	return gen, rest, ganzhi.ShiShenFromGan(dayMaster, flowGan)
 }
 
 // analyzeFlowAgainstRef computes the two-layer (gan + zhi) interaction of a
@@ -44,7 +44,6 @@ type flowRefs struct {
 //   - 流时 passes the true-solar-day-based nianTime (as 流日 does)
 // keeping each layer's 大运/流年/流日 references on one consistent authority.
 
-// - 流月 passes the instant-based nianTime from resolveLiuNianTime
 func resolveFlowRefs(core Core, nianTime LiuNianTime, day ganzhi.Zhu) (flowRefs, error) {
 	dy, ln, err := liuRiDayunLiunian(core, nianTime)
 	if err != nil {

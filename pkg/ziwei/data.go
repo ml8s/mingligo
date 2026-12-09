@@ -70,20 +70,10 @@ var (
 	loadErr  error
 )
 
-var evidenceManifest []evidence.Fact
+var evidenceBundle *evidence.Bundle
 
-func evidenceFacts(ids ...string) []evidence.Fact {
-	byID := make(map[string]evidence.Fact, len(evidenceManifest))
-	for _, fact := range evidenceManifest {
-		byID[fact.ID] = fact
-	}
-	facts := make([]evidence.Fact, 0, len(ids))
-	for _, id := range ids {
-		if fact, ok := byID[id]; ok {
-			facts = append(facts, fact)
-		}
-	}
-	return facts
+func evidenceFacts(ids ...string) ([]evidence.Fact, error) {
+	return evidenceBundle.Select(ids...)
 }
 
 // Load parses the embedded ziwei tables. Idempotent; call from main/TestMain.
@@ -120,7 +110,11 @@ func loadEvidence() error {
 	if err != nil {
 		return err
 	}
-	evidenceManifest = facts
+	bundle, err := evidence.NewBundle(facts)
+	if err != nil {
+		return err
+	}
+	evidenceBundle = bundle
 	return nil
 }
 

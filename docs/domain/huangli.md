@@ -1,19 +1,19 @@
 # `pkg/huangli`
 
-`huangli` computes one-day 黄历 facts from a civil date string. It is a
-date-level domain: unlike birth charts, it does not take a longitude or derive a
+`huangli` computes one-day 黄历 facts from a civil date. It is a date-level
+domain: unlike birth charts, it does not take a longitude or derive a
 true-solar 时辰 for its primary day selection.
 
 ## API
 
 ```go
-day, err := huangli.QueryDate("2026-06-28")
+day, err := huangli.QueryDate(tianwen.NewDate(2026, 6, 28))
 ```
 
 To assess an event:
 
 ```go
-day, err := huangli.QueryDate("2026-06-28", "wedding")
+day, err := huangli.QueryDate(tianwen.NewDate(2026, 6, 28), "wedding")
 ```
 
 The event identifier is validated against the embedded event table. The result

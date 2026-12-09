@@ -140,7 +140,7 @@ func (c Chart) View() ChartView {
 		FuShi:   FuShiView{DutyStarPalace: c.DutyStarPalace, DutyDoorPalace: c.DutyDoorPalace},
 		ShenSha: ShenShaView{KongWangAffected: affectedSymbolViews(c.KongWangAffected), MaXingAffected: affectedSymbolViews(c.MaXingAffected)},
 		GeJu:    GeJuView{Patterns: patternViews(c.Patterns)},
-		YingQi:  yingQiView(c.YingQi), YongShen: yongShenResultView(c.YongShen), ZhuanZhan: specializedContextView(c.Specialized),
+		YingQi:  yingQiView(c.YingQi), YongShen: yongShenResultView(c.YongShen), ZhuanZhan: specializedContextView(c.ZhuanZhan),
 		Provenance: c.Provenance,
 	}
 }

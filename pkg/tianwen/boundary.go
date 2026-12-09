@@ -7,13 +7,16 @@ import (
 	"time"
 )
 
-// JieQiNames are the 24 solar-term names in JieQiLongitudes order (0=立春).
-var JieQiNames = [24]string{
+// jieQiNames are the 24 solar-term names in jieQiLongitudes order (0=立春).
+var jieQiNames = [24]string{
 	"立春", "雨水", "惊蛰", "春分", "清明", "谷雨",
 	"立夏", "小满", "芒种", "夏至", "小暑", "大暑",
 	"立秋", "处暑", "白露", "秋分", "寒露", "霜降",
 	"立冬", "小雪", "大雪", "冬至", "小寒", "大寒",
 }
+
+// JieQiNames returns a copy of the 24 solar-term names.
+func JieQiNames() [24]string { return jieQiNames }
 
 // Window is a half-open civil instant window [Start, End). A degenerate window
 // (End <= Start) represents an exact instant.
@@ -91,12 +94,6 @@ func (o BoundaryOptions) dayLocation() *time.Location {
 	return o.zone()
 }
 
-// AllBoundaryKinds is the union watched by subject_candidates: every boundary any
-// system cares about (see doc comment on each kind).
-var AllBoundaryKinds = []BoundaryKind{
-	BoundaryDay, BoundarySolarDay, BoundaryShichen, BoundarySolarTerm, BoundaryLunarYear,
-}
-
 // BoundariesInWindow returns the boundaries of the requested kinds strictly
 // inside the window (Start < At < End), sorted by instant.
 
@@ -163,11 +160,11 @@ func solarTermBoundaries(w Window, tz *time.Location, inside func(time.Time) boo
 	endYear := w.End.In(tz).Year()
 	var out []Boundary
 	for year := startYear - 1; year <= endYear+1; year++ {
-		for i, lon := range JieQiLongitudes {
+		for i, lon := range jieQiLongitudes {
 			at := SolarTermTime(year, lon)
 			if inside(at) {
 				out = append(out, Boundary{Kind: BoundarySolarTerm, At: at,
-					Label: JieQiNames[i] + " " + at.In(tz).Format("01-02 15:04:05")})
+					Label: jieQiNames[i] + " " + at.In(tz).Format("01-02 15:04:05")})
 			}
 		}
 	}

@@ -1,10 +1,171 @@
 [
-  {"id":"liuyao.casting_contract","evidence":{"basis_kind":"modern_projection","basis_source":"MingliGo casting contract","basis_quote":"三枚铜钱：正面=3，背面=2；6老阴、7少阳、8少阴、9老阳；老阴老阳发动。","review_status":"verified"}},
-  {"id":"liuyao.palace_and_world","evidence":{"basis_kind":"classic_core","basis_source":"《增删卜易》","basis_chapter":"八宫世应","basis_quote":"八纯卦自初爻续变至五爻、返变四爻成游魂卦、内卦再变八纯成归魂卦，此八者构成各宫八卦象。八纯卦世在六爻，归魂卦世在三爻，其馀因八纯卦变动之爻成卦者，世在变动之爻。应世隔二爻。","review_status":"verified"}},
-  {"id":"liuyao.najia","evidence":{"basis_kind":"classic_core","basis_source":"《增删卜易》","basis_chapter":"浑天甲子","basis_quote":"乾金甲子外壬午〈子寅辰﹐午申戌〉，坤土乙未加癸丑〈未巳卯﹐丑亥酉〉，震木庚子庚午临〈子寅辰﹐午申戌〉，巽木辛丑并辛未〈丑亥酉﹐未巳卯〉，坎水戊寅外戊申〈寅辰午﹐申戌子〉，离火己卯己酉寻〈卯丑亥﹐酉未巳〉，艮土丙辰外丙戌〈辰午申﹐戌子寅〉，兑金丁巳丁亥凭〈巳卯丑﹐亥酉未〉。","review_status":"verified"}},
-  {"id":"liuyao.zhou_yi_text","evidence":{"basis_kind":"classic_core","basis_source":"《周易》","basis_chapter":"卦辞爻辞","basis_quote":"六十四卦卦名、卦辞与爻辞按通行《周易》文本表收录。","review_status":"verified"}},
-  {"id":"liuyao.tomb_school","evidence":{"basis_kind":"classic_core","basis_source":"《增删卜易》","basis_chapter":"生旺墓绝","basis_quote":"金长生在巳，旺在酉，墓在丑，绝在寅。木长生在亥，旺在卯，墓在未，绝在申。土水长生在申，旺在子，墓在辰，绝在巳。","review_status":"verified"}},
-  {"id":"liuyao.timing_candidates","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：旬空填实、冲空、月破、静爻逢合等应期候选工程口径；只输出候选，不断定应期","review_status":"disclosed"}},
-  {"id":"liuyao.patterns","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：六冲六合、三合、进退神、反伏吟等格局工程口径","review_status":"disclosed"}},
-  {"id":"liuyao.yong_shen_selection","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：用神多现取舍工程口径；输出候选与依据链","review_status":"disclosed"}}
+  {
+    "id": "liuyao.casting_contract",
+    "evidence": {
+      "basis_kind": "product_projection",
+      "basis_source": "MingliGo 产品事件简表",
+      "basis_quote": "三枚铜钱六次投掷的产品输入契约；三背为老阳等读法不并入《增删卜易》纳甲主源。",
+      "review_status": "disclosed"
+    }
+  },
+  {
+    "id": "liuyao.palace_and_world",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "八宫章第三；世应章第六",
+      "basis_quote": "八纯卦世在六爻，归魂卦世在三爻，其馀因八纯卦变动之爻成卦者，世在变动之爻。应世隔二爻。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.najia",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "浑天甲子章第四",
+      "basis_quote": "乾金甲子外壬午〈子寅辰，午申戌〉，坤土乙未加癸丑〈未巳卯，丑亥酉〉；坎水戊寅外戊申〈寅辰午，申戌子〉，离火己卯己酉寻〈卯丑亥，酉未巳〉；艮土丙辰外丙戌〈辰午申，戌子寅〉，兑金丁巳丁亥凭〈巳卯丑，亥酉未〉。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.zhou_yi_text",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《周易》",
+      "basis_chapter": "卦爻辞",
+      "basis_quote": "卦名与卦爻辞直接引用。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.tomb_school",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "生旺墓绝章第又二十六",
+      "basis_quote": "金长生在巳，旺在酉，墓在丑，绝在寅。木长生在亥，旺在卯，墓在未，绝在申。土水长生在申，旺在子，墓在辰，绝在巳。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.timing_candidates",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "各门类应期总注章第又二十六",
+      "basis_quote": "静而逢值、逢冲……动而逢合逢值……月破喜逢填合……旬空最爱填冲……远事，定之于年月；近事，应之于日时。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.xun_kong",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "旬空章第二十六",
+      "basis_quote": "野鹤曰：旺不为空，动不为空，有日建动爻生扶者不为空，动而化空、伏而旺相，皆不为空。月破为空，有气不动亦为空，伏而被克亦为空，真空为空。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.yue_po",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "月破章第二十七",
+      "basis_quote": "月建冲之为月破。惟静而不动，又无日辰动爻生助者，则到底而破矣。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.fei_fu",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "飞伏神章第二十八",
+      "basis_quote": "若用神不现，即以日月为用神，倘日月非用神者，则本宫首卦寻之，因本宫首卦，父子财官六亲俱全之故耳。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.jin_tui",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "进神退神章第二十九",
+      "basis_quote": "进神退神者，爻之动而化也。进神：亥化子，寅化卯，巳化午，申化酉；退神：子化亥，卯化寅，午化巳，酉化申。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.chong_he",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "六合章第十九；六冲章第二十",
+      "basis_quote": "子与丑合、寅与亥合、卯与戌合、辰与酉合、巳与申合，午与未合；卦逢六合。六冲卦者，乾为天、坎为水、艮为山、震为雷、巽为风、离为火、坤为地、兑为泽，此八宫第一卦皆是六冲卦。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.fan_yin",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "反伏章第二十五",
+      "basis_quote": "卦有卦变，爻有爻变。又有外卦反伏而内卦不动者，又有内卦反伏而外卦不动者。反吟有冲有克。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.fu_yin",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "反伏章第二十五",
+      "basis_quote": "卦有卦变，爻有爻变。反伏者有内外伏吟者，内外忧郁呻吟之象。内卦动变伏吟，内则呻吟；外卦动变伏吟，外则忧郁。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.sui_gui_ru_mu",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "随鬼入墓章第三十",
+      "basis_quote": "古有日墓、动墓、化墓之三墓。世爻随鬼入墓、本命随鬼入墓、卦身随鬼入墓、世身随鬼入墓。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.du_fa_du_jing",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "独发章第三十一",
+      "basis_quote": "五爻俱动，一爻不动，谓之独静；五爻不动，一爻独动，谓之独发。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.patterns.liang_xian",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "两现章第三十二",
+      "basis_quote": "用神两现，如占父母，卦中两爻父母者是也。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "liuyao.yong_shen_selection",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《增删卜易》",
+      "basis_chapter": "两现章第三十二",
+      "basis_quote": "用神两现者……按古法，舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，舍其被伤而用不伤。",
+      "review_status": "verified"
+    }
+  }
 ]

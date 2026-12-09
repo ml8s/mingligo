@@ -78,8 +78,17 @@ func TestComputeMingGua_FormulaAnchors(t *testing.T) {
 
 // ComputeChart — 整合测试
 
+func mustComputeChartForYear(t testing.TB, gender ganzhi.Gender, birthYear int) Chart {
+	t.Helper()
+	chart, err := computeChartForYear(gender, birthYear)
+	if err != nil {
+		t.Fatalf("computeChartForYear: %v", err)
+	}
+	return chart
+}
+
 func TestComputeChart_Integration(t *testing.T) {
-	chart := computeChartForYear(ganzhi.Male, 1984)
+	chart := mustComputeChartForYear(t, ganzhi.Male, 1984)
 
 	if chart.MingGua.Gua.Name == "" {
 		t.Error("MingGua.Name is empty")
@@ -95,7 +104,7 @@ func TestComputeChart_Integration(t *testing.T) {
 // ComputeChart — 年星一致性
 
 func TestComputeChart_YearStarMatches(t *testing.T) {
-	chart := computeChartForYear(ganzhi.Female, 2024)
+	chart := mustComputeChartForYear(t, ganzhi.Female, 2024)
 
 	// 2024: 三碧入中
 
@@ -112,7 +121,7 @@ func TestComputeChart_YearStarMatches(t *testing.T) {
 // 飞星 — Star 对象完整性
 
 func TestComputeYearStars_StarIntegrity(t *testing.T) {
-	r := computeYearStars(1984)
+	r := mustComputeYearStars(t, 1984)
 
 	for _, ps := range r.Palaces {
 		if ps.Xing < 1 || ps.Xing > 9 {

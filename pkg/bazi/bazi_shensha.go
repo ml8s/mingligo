@@ -191,7 +191,7 @@ func addTianYi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjectio
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        "天乙贵人",
 				Category:    ShenShaCategoryJi,
-				Description: "主贵人相助，逢凶化吉",
+				Description: "天乙贵位命中；救应取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.tian_yi"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.tian_yi"),
 			})
@@ -216,7 +216,7 @@ func addTaiJi(bz ganzhi.Bazi, riYuan, nianGan ganzhi.Gan) [4][]ShenShaProjection
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        "太极贵人",
 				Category:    ShenShaCategoryJi,
-				Description: "主聪慧好学，宜研哲理玄学",
+				Description: "太极贵位命中；才智贵气取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.tai_ji"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.tai_ji"),
 			})
@@ -281,7 +281,7 @@ func appendTianChu(bz ganzhi.Bazi, refGan ganzhi.Gan) [4][]ShenShaProjection {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        "天厨贵人",
 				Category:    ShenShaCategoryJi,
-				Description: "主食禄福泽",
+				Description: "食神就禄位命中；食禄取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.tian_chu"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.tian_chu"),
 			})
@@ -313,7 +313,7 @@ func addWenChang(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addXueTang(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addNayinStageShenSha(bz, "学堂", "主学业聪颖", true, "bazi.shensha.natal.nayin.xuetang"))
+	out = mergeShenSha(out, addNayinStageShenSha(bz, "学堂", "年命纳音长生位命中；学业取象不作已完成判断", true, "bazi.shensha.natal.nayin.xuetang"))
 	return out
 }
 
@@ -329,7 +329,10 @@ func addLuShen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 func appendLuShen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
-	stageRow := ganzhi.ChangShengTable[riYuan]
+	stageRow, err := ganzhi.ChangShengStages(riYuan)
+	if err != nil {
+		return out
+	}
 	if len(stageRow) != 12 {
 		return out
 	}
@@ -338,7 +341,7 @@ func appendLuShen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        shenShaLuShen,
 				Category:    ShenShaCategoryJi,
-				Description: "日主临官之位，主福禄安康",
+				Description: "日干临官禄位命中；福禄取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.lu_shen"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.lu_shen"),
 			})
@@ -405,7 +408,7 @@ func addYangRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        "羊刃",
 				Category:    ShenShaCategoryXiong,
-				Description: "日干帝旺/刃位，主刚强果断，但易冲动",
+				Description: "日干刃位命中；刚断冲动取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.yang_ren"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.yang_ren"),
 			})
@@ -426,7 +429,7 @@ func addFeiRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	for pi, p := range zhus {
 		if feiRenLookup[riYuan] == p.Zhi {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "飞刃", Category: ShenShaCategoryXiong, Description: "羊刃冲位，主动荡急变",
+				Name: "飞刃", Category: ShenShaCategoryXiong, Description: "羊刃冲位命中；动荡取象不作已完成判断",
 				RuleID: ruleIDPtr(feiRenRuleID), Basis: shenshaEvidencePtr(feiRenRuleID),
 			})
 		}
@@ -443,7 +446,7 @@ func addWangShen(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjection {
 	for pi, p := range bz.Slice() {
 		if p.Zhi == target {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "亡神", Category: ShenShaCategoryXiong, Description: "主心机深虑，事多暗耗",
+				Name: "亡神", Category: ShenShaCategoryXiong, Description: "亡神位命中；暗耗取象不作已完成判断",
 				RuleID: ruleIDPtr("bazi.shensha.natal.branch.wang_shen"),
 				Basis:  shenshaEvidencePtr("bazi.shensha.natal.branch.wang_shen"),
 			})
@@ -524,7 +527,7 @@ func addTianDeHe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 				out[pi] = append(out[pi], ShenShaProjection{
 					Name:        shenShaTianDeHe,
 					Category:    ShenShaCategoryJi,
-					Description: "天德所合，主贵人助力",
+					Description: "天德合干命中；福佑取象不作已完成判断",
 					RuleID:      ruleIDPtr("bazi.shensha.natal.month.tian_de_he"),
 					Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.tian_de_he"),
 				})
@@ -553,7 +556,7 @@ func addTianDe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 				out[pi] = append(out[pi], ShenShaProjection{
 					Name:        shenShaTianDe,
 					Category:    ShenShaCategoryJi,
-					Description: "天德贵人，主福泽深厚，化险为夷",
+					Description: "天德命中；福佑取象不作已完成判断",
 					RuleID:      ruleIDPtr("bazi.shensha.natal.month.tian_de"),
 					Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.tian_de"),
 				})
@@ -575,7 +578,7 @@ func addYueDe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        shenShaYueDe,
 				Category:    ShenShaCategoryJi,
-				Description: "月德贵人，主月令之德，人缘佳",
+				Description: "月德干命中；福佑取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.month.yue_de"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.yue_de"),
 			})
@@ -597,7 +600,7 @@ func addYueDeHe(bz ganzhi.Bazi, yueZhi ganzhi.Zhi) [4][]ShenShaProjection {
 			out[pi] = append(out[pi], ShenShaProjection{
 				Name:        shenShaYueDeHe,
 				Category:    ShenShaCategoryJi,
-				Description: "月德所合，主贵人助力",
+				Description: "月德合干命中；福佑取象不作已完成判断",
 				RuleID:      ruleIDPtr("bazi.shensha.natal.month.yue_de_he"),
 				Basis:       shenshaEvidencePtr("bazi.shensha.natal.month.yue_de_he"),
 			})
@@ -631,37 +634,37 @@ func addTriadShenSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi, lookup map[ganzhi.Zhi]ga
 
 func addTaoHua(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, taohuaZhiMap, "桃花", ShenShaCategoryZhongXing, "主异性缘佳，浪漫多情", "bazi.shensha.natal.triad.taohua"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, taohuaZhiMap, "桃花", ShenShaCategoryZhongXing, "三合沐浴位命中；婚恋取象不作已完成判断", "bazi.shensha.natal.triad.taohua"))
 	return out
 }
 
 func addYiMa(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, yimaZhiMap, "驿马", ShenShaCategoryZhongXing, "主动荡、奔波、迁移", "bazi.shensha.natal.triad.yima"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, yimaZhiMap, "驿马", ShenShaCategoryZhongXing, "三合冲位命中；迁移取象不作已完成判断", "bazi.shensha.natal.triad.yima"))
 	return out
 }
 
 func addHuaGai(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, huagaiZhiMap, "华盖", ShenShaCategoryZhongXing, "主孤独清高，聪明好学，有艺术天赋", "bazi.shensha.natal.triad.huagai"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, huagaiZhiMap, "华盖", ShenShaCategoryZhongXing, "三合库位命中；孤高才艺取象不作已完成判断", "bazi.shensha.natal.triad.huagai"))
 	return out
 }
 
 func addJiangXing(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jiangxingLookup, "将星", ShenShaCategoryJi, "主领导才能，有权威", "bazi.shensha.natal.triad.jiangxing"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jiangxingLookup, "将星", ShenShaCategoryJi, "三合中位命中；权威取象不作已完成判断", "bazi.shensha.natal.triad.jiangxing"))
 	return out
 }
 
 func addJieSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jieshaZhi, "劫煞", ShenShaCategoryXiong, "主破财、意外、是非", "bazi.shensha.natal.triad.jiesha"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, jieshaZhi, "劫煞", ShenShaCategoryXiong, "三合绝位命中；破耗是非取象不作已完成判断", "bazi.shensha.natal.triad.jiesha"))
 	return out
 }
 
 func addZaiSha(bz ganzhi.Bazi, zhi [4]ganzhi.Zhi) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, addTriadShenSha(bz, zhi, zaishaZhi, "灾煞", ShenShaCategoryXiong, "主灾祸、疾病、横事", "bazi.shensha.natal.triad.zaisha"))
+	out = mergeShenSha(out, addTriadShenSha(bz, zhi, zaishaZhi, "灾煞", ShenShaCategoryXiong, "劫煞前一位命中；灾病取象不作已完成判断", "bazi.shensha.natal.triad.zaisha"))
 	return out
 }
 
@@ -700,7 +703,7 @@ func addHongLuanTianXi(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjectio
 		for pi, p := range zhus {
 			if p.Zhi == target {
 				out[pi] = append(out[pi], ShenShaProjection{
-					Name: "红鸾", Category: ShenShaCategoryJi, Description: "主婚喜、恋爱、添丁",
+					Name: "红鸾", Category: ShenShaCategoryJi, Description: "驾后红鸾位命中；婚恋取象不作已完成判断",
 					RuleID: ruleIDPtr("bazi.shensha.natal.branch.hong_luan"),
 					Basis:  shenshaEvidencePtr("bazi.shensha.natal.branch.hong_luan"),
 				})
@@ -711,7 +714,7 @@ func addHongLuanTianXi(bz ganzhi.Bazi, nianZhi ganzhi.Zhi) [4][]ShenShaProjectio
 		for pi, p := range zhus {
 			if p.Zhi == target {
 				out[pi] = append(out[pi], ShenShaProjection{
-					Name: "天喜", Category: ShenShaCategoryJi, Description: "主喜庆之事，婚恋吉兆",
+					Name: "天喜", Category: ShenShaCategoryJi, Description: "驾后天喜位命中；喜庆取象不作已完成判断",
 					RuleID: ruleIDPtr("bazi.shensha.natal.branch.tian_xi"),
 					Basis:  shenshaEvidencePtr("bazi.shensha.natal.branch.tian_xi"),
 				})
@@ -734,7 +737,7 @@ func addJinYu(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 		out[pi] = append(out[pi], ShenShaProjection{
 			Name:        "金舆",
 			Category:    ShenShaCategoryJi,
-			Description: "主财运、车辆、出行顺利",
+			Description: "金舆位命中；财舆出行取象不作已完成判断",
 			RuleID:      ruleIDPtr("bazi.shensha.natal.stem.jin_yu"),
 			Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.jin_yu"),
 		})
@@ -1070,7 +1073,7 @@ func zhiOffset(z ganzhi.Zhi, n int) ganzhi.Zhi {
 }
 
 func yuanChenZhi(nianZhi ganzhi.Zhi, nianGan ganzhi.Gan, gender ganzhi.Gender) ganzhi.Zhi {
-	for _, p := range ganzhi.ChongPairs {
+	for _, p := range ganzhi.ChongTable() {
 		if p.A == nianZhi {
 			return yuanChenOffset(p.B, nianGan, gender)
 		}

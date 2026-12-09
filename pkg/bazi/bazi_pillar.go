@@ -99,13 +99,18 @@ func xunKongPairLabel(gan ganzhi.Gan, zhi ganzhi.Zhi) string {
 // computeDayMasterTrend returns the day master's twelve-life stage on each pillar branch.
 
 func computeDayMasterTrend(bz ganzhi.Bazi) [4]string {
-	row := ganzhi.ChangShengTable[bz.Ri.Gan]
+	row, err := ganzhi.ChangShengStages(bz.Ri.Gan)
+	if err != nil {
+		return [4]string{}
+	}
 	var out [4]string
 	for i, pillar := range bz.Slice() {
 		for stage, branch := range row {
 			if branch == pillar.Zhi {
-				out[i] = ganzhi.StageNamesZH[stage]
-				break
+				if name, nameErr := ganzhi.LifeStageName(stage); nameErr == nil {
+					out[i] = name
+					break
+				}
 			}
 		}
 	}
@@ -182,14 +187,16 @@ func tenGodProjections(bz ganzhi.Bazi, hs [4]HiddenStemProjection) [4][]TenGodPr
 func computeSelfSitting(bz ganzhi.Bazi) [4]string {
 	var table [4]string
 	for i, z := range bz.Slice() {
-		stages, ok := ganzhi.ChangShengTable[z.Gan]
-		if !ok {
+		stages, err := ganzhi.ChangShengStages(z.Gan)
+		if err != nil {
 			continue
 		}
 		for stageIdx, b := range stages {
 			if b == z.Zhi {
-				table[i] = ganzhi.StageNamesZH[stageIdx]
-				break
+				if name, nameErr := ganzhi.LifeStageName(stageIdx); nameErr == nil {
+					table[i] = name
+					break
+				}
 			}
 		}
 	}

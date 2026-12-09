@@ -1,8 +1,8 @@
 [
-  {"id":"bazhai.ming_gua_formula","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：2000年前后的男女命卦通行计算口径；未取得《八宅明镜》带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"bazhai.east_west_groups","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：东四命与西四命分组表；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"bazhai.you_xing_patterns","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：命卦大游年八方向对照表；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"bazhai.you_xing_ratings","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：游星吉凶等级工程口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"bazhai.door_master_stove","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：门主灶同组异组判断工程口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}},
-  {"id":"bazhai.annual_purple_white","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：立春年紫白入中顺飞工程口径；未取得带篇名原文，不标为经典","review_status":"disclosed"}}
+  {"id":"bazhai.ming_gua_formula","evidence":{"basis_kind":"classic_projection","basis_source":"《八宅明镜》","basis_chapter":"卷上·三元命卦起例","basis_quote":"男之上元甲子起坎，中元甲子起巽，下元甲子起兑……女之上元甲子起中宫，中元起坤，下元起艮……男五寄坤女寄艮；上五中二下八女，男逆女顺是根源。立春年界为结构化投影。","review_status":"verified"}},
+  {"id":"bazhai.east_west_groups","evidence":{"basis_kind":"classic_core","basis_source":"《八宅明镜》","basis_chapter":"卷上·东西四命","basis_quote":"坎离震巽为东四命，乾坤艮兑为西四命。","review_status":"verified"}},
+  {"id":"bazhai.you_xing_patterns","evidence":{"basis_kind":"classic_projection","basis_source":"《八宅明镜》","basis_chapter":"卷上·大游年歌","basis_quote":"乾六天五祸绝延生，坎五天生延绝祸六；艮六绝祸生延天五，震延生祸绝五天六；巽天五六祸生绝延，离六五绝延祸生天；坤天延绝生祸五六，兑生祸延绝六五天。","review_status":"verified"}},
+  {"id":"bazhai.you_xing_ratings","evidence":{"basis_kind":"product_projection","basis_source":"MingliGo 产品事件简表","basis_quote":"大吉/吉/小吉/凶/大凶是产品展示分级；古籍主源只核对四吉四凶，不将分级伪托原文。","review_status":"disclosed"}},
+  {"id":"bazhai.door_master_stove","evidence":{"basis_kind":"product_projection","basis_source":"MingliGo 产品事件简表","basis_quote":"门主灶同组异组判断为产品契约；未收敛到《阳宅三要》同源原文，不引《八宅明镜》。","review_status":"disclosed"}},
+  {"id":"bazhai.annual_purple_white","evidence":{"basis_kind":"product_projection","basis_source":"MingliGo 产品事件简表","basis_quote":"立春年紫白入中顺飞是产品兼容排盘口径；不并入八宅古籍主源。","review_status":"disclosed"}}
 ]

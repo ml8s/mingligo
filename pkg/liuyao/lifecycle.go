@@ -44,13 +44,15 @@ func yangStemOfElement(element ganzhi.Wuxing) ganzhi.Gan {
 // lifeStageOf returns the twelve-life-cycle stage of element at branch.
 func lifeStageOf(element ganzhi.Wuxing, branch ganzhi.Zhi) LifeStage {
 	stem := yangStemOfElement(element)
-	stages, ok := ganzhi.ChangShengTable[stem]
-	if !ok {
+	stages, err := ganzhi.ChangShengStages(stem)
+	if err != nil {
 		return ""
 	}
 	for i, zhi := range stages {
-		if zhi == branch && i < len(ganzhi.StageNamesZH) {
-			return LifeStage(ganzhi.StageNamesZH[i])
+		if zhi == branch {
+			if name, nameErr := ganzhi.LifeStageName(i); nameErr == nil {
+				return LifeStage(name)
+			}
 		}
 	}
 	return ""

@@ -51,7 +51,9 @@ The chart also contains:
 - 纳音 relations;
 - 十二长生 positions;
 - zodiac;
-- relations such as 合, 会, 冲, 刑, 破, 害, and stem combinations;
+- relations such as 合, 会, 冲, 刑, 害, and stem combinations. A pair's
+  five-element mapping is displayed as a `化气倾向`, not as an unconditional
+  completed transformation;
 - ten-god states, element states, and Lu roots;
 - 官杀 and 财库 conclusions;
 - 扶抑, 调候, and 格局 evidence.
@@ -82,21 +84,22 @@ boundaries themselves.
 1. **扶抑 candidates** — strength evidence and favorable/unfavorable element
    candidates;
 2. **调候 candidates** — climate-adjustment evidence;
-3. **格局 evidence** — month-order structure, transparency, rooting, and pattern
+3. **格局 evidence** — month-order 生克, transparency, rooting, and pattern
    evidence.
 
 The core does not pretend that these always agree. A judgment product can consume
 the evidence and choose its school.
 
-### Engine-rule provenance
+### Strength provenance
 
 The current day-master strength, ten-god strength, 扶抑喜忌 summary, and 从格
-tables are disclosed engine models, not classical quotations. Each row carries
-`basis_kind=engine_model`, a `MingliGo engine_model` source, and
-`review_status=disclosed`; the loader rejects rows without that contract. The
-chart exposes the selected rule in `fu_yi.rule_basis` and each ten-god state in
-`rule_basis`, so consumers can distinguish a canonical quote from an explicit
-engineering approximation.
+tables follow audited provenance. Day-master strength, ten-god strength, and
+扶抑喜忌 cite the checked principles in 《千里命稿》 and are marked
+`modern_projection` because MingliGo adds the concrete root classes and support
+thresholds. 从格 keeps those numeric choices separate as `product_projection`;
+the loader rejects rows without that contract. The chart exposes the selected
+rule in `fu_yi.rule_basis` and each ten-god state in `rule_basis`, so consumers
+can distinguish a sourced projection from a product model.
 
 ### 调候 provenance
 
@@ -129,7 +132,9 @@ tracked in `docs/domain/bazi-tiaohou-conditions.md`.
 requires a verified `classic_projection` citation from 《子平真诠·论用神》 for
 the eight ordinary month-command patterns and exposes the selected citation as
 `ge_ju.basis`. 建禄/月刃 uses the same citation while remaining a separate
-month-lu/month-blade structure.
+month-lu/month-blade structure. The wire field is `ge_ju.sheng_ke`; its
+children are `ge_ju_shen`, `ke_shen`, and `sheng_shen`, not a generic
+`structure`/`controller`/`generator` container.
 
 `xiaoyun_rules.json` is split by school rather than mixing two methods in one
 start field. 《三命通会·论小运》 and 《星平会海·时起小运》 each carry their own
@@ -177,7 +182,7 @@ hiding it.
 `shensha_provenance.json` is the audited citation table for evidence-backed
 神煞 rules. The first six audited batches cover 桃花, 驿马, 华盖, 将星, 劫煞,
 亡神, 灾煞, 学堂, 天厨, 红鸾, 天喜, 十恶大败, 阳干飞刃, 天乙, 太极, 德秀,
-金舆, 羊刃, 天德, 天德合, 月德, 月德合, 禄神, 阴干飞刃, 文昌, 国印, 福星贵人, 阴差阳错, 血刃, 天赦, 四废, 词馆, 孤辰, 寡宿, 勾神, 绞神, 元辰, and 童子煞. Each row uses a stable `rule_id`, a verified classic, disclosed engine-model, or verified modern citation,
+金舆, 羊刃, 天德, 天德合, 月德, 月德合, 禄神, 阴干飞刃, 文昌, 国印, 福星贵人, 阴差阳错, 血刃, 天赦, 四废, 词馆, 孤辰, 寡宿, 勾神, 绞神, 元辰, and 童子煞. Each row uses a stable `rule_id`, a verified classic, disclosed product projection, or verified modern citation,
 and the same strict contract as other classical tables: no `pending_evidence`,
 no orphan rule IDs, no duplicate keys, and no missing source, chapter, or quote.
 Matching natal and flow projections expose `rule_id` and `basis`.
@@ -189,8 +194,8 @@ engine currently emits the presence fact and does not evaluate the qualifying
 clash/compression state as a completed judgment.
 
 No legacy 神煞 omit `rule_id` and `basis`; compatibility-only folk tables are
-explicitly classified as `engine_model` and are not presented as classical or
-modern literature-backed facts.
+explicitly classified as `product_projection` and are not presented as classical
+or modern literature-backed facts.
 
 ## Validation
 

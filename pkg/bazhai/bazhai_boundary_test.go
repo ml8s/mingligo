@@ -1,6 +1,7 @@
 package bazhai
 
 import (
+	"errors"
 	"testing"
 	"time"
 
@@ -48,5 +49,12 @@ func TestComputeChartAtUsesLichunYear(t *testing.T) {
 	if chart.MingGua.Gua.Name != want.Gua.Name || chart.MingGua.Group != LifeGroup(want.Group) {
 		t.Fatalf("立春 after term 命卦 = %s/%s, want 2024 %s/%s",
 			chart.MingGua.Gua.Name, chart.MingGua.Group, want.Gua.Name, want.Group)
+	}
+}
+
+func TestComputeChartRejectsUnknownGender(t *testing.T) {
+	chart, err := ComputeChart(time.Date(1984, 2, 15, 8, 0, 0, 0, time.UTC), "")
+	if chart.MingGua.Gua.Name != "" || !errors.Is(err, ganzhi.ErrUnknownSymbol) {
+		t.Fatalf("chart=%+v err=%v, want ErrUnknownSymbol", chart, err)
 	}
 }

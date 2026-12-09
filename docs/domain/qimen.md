@@ -92,11 +92,25 @@ Depending on method and scope, the result can include:
 - 空亡 and 旺衰;
 - nine palaces with earth plate, heaven plate, stars, doors, and spirits;
 - 天禽寄宫 rules;
-- pattern detections and structured evidence;
+- pattern detections with row-level structured evidence (`basis_kind`,
+  source/chapter/quote, and review status);
 - 用神 palace results for question symbols and year-life stems.
 
 Method metadata remains on the chart so a rendered board can be reproduced and
 audited.
+
+## View naming
+
+`ChartView` is the official wire shape and groups facts by 命理子域:
+
+- `gan_luo_gong.ri_gan_gong.luo_gong` / `shi_gan_gong.luo_gong` list the
+  heaven/earth layers of a stem placement;
+- `yong_shen.nian_gan_luo_gong` lists all layers occupied by a year-life stem;
+- `zhuan_zhan` holds the specialized readings as `geng_ge`, `shi_wu`,
+  `liu_zei`, and `tian_wang`.
+
+The old generic keys `facts`, `nian_gan_gong_facts`, and `special_facts` are
+not part of the official View contract.
 
 ## Validation
 
@@ -109,7 +123,7 @@ Qimen has one of the strongest external-fixture matrices in the repository:
 - 茅山 vectors from `deminzhang/qimen-go`;
 - 金函玉镜 vectors from `kentang2017/kinqimen`;
 - quarter vectors and twelve-minute quarter vectors with recorded provenance;
-- audited classical pattern vectors with `basis_kind=classic` and the one
-  explicitly disclosed `engine_model` vector.
+- audited classical pattern vectors with `basis_kind=classic_core` and the one
+  explicitly disclosed `product_projection` vector.
 
 See [`../VALIDATION.md`](../VALIDATION.md#qimen) for exact counts and licenses.

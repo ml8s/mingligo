@@ -9,7 +9,9 @@ flying stars.
 
 ### 24 mountains
 
-`Mountains24Table` contains all 24 mountains, each spanning 15 degrees:
+`Mountains24()` returns a copy of all 24 mountains, and
+`MountainByIndex` returns one mountain or `fengshui.ErrInvalidMountain`.
+The loader-owned table is not mutable. It contains records spanning 15 degrees:
 
 - index `0` starts at 子 / north `0°`;
 - every record has angle, element, yin/yang, trigram, and 三元龙
@@ -18,8 +20,17 @@ flying stars.
 
 ### Purple-white stars
 
-The star table maps numbers 1–9 to names, colors, and elements. The 洛书 flying
-order is shared by annual and 玄空 calculations.
+`StarByNumber` maps numbers 1–9 to names, colors, and elements. `FlyingOrder`
+returns a copy of the 洛书 flying order shared by annual and 玄空 calculations.
+Both tables are loaded from `data/purple_white.json` and validated before use.
+玄空 board output reports理气 facts; it does not emit redesign/remedial advice.
+
+### Evidence
+
+`pkg/fengshui/data/evidence.json` binds the 24-mountain sequence, trigram
+groups, yin/yang, 三元龙, angle convention, and purple-white vocabulary to
+registered authorities. The equal-angle grid is explicitly a modern sourced
+projection, not a classical textual claim.
 
 ## `pkg/bazhai` — 八宅
 
@@ -38,8 +49,8 @@ then produce:
 - annual purple-white flying stars;
 - year-boundary metadata.
 
-The low-level entry `ComputeMingGua(gender, birthYear)` accepts an already
-resolved 立春 year.
+The already-resolved-立春 helper is internal; the public standard-time entry
+owns year resolution and evidence loading.
 
 ### 门主灶
 
@@ -94,7 +105,7 @@ A `xuankong.Chart` includes:
 ## `pkg/fengshui` — annual flying stars
 
 ```go
-board := fengshui.ComputeAnnualFlyingStars(year)
+board, err := fengshui.ComputeAnnualFlyingStars(year)
 ```
 
 The board records:
@@ -103,5 +114,6 @@ The board records:
 - center star;
 - `lichun` year boundary;
 - nine palace stars with number, name, element, and 入中 status.
+- a direct `evidence` contract for the structured annual projection.
 
 The same purple-white implementation is reused by 八宅 annual stars.

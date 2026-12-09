@@ -19,10 +19,8 @@ const (
 	StatusSourcedProjection Status = "sourced_projection"
 	// StatusCompatibilityProjection keeps a source-library compatibility fact.
 	StatusCompatibilityProjection Status = "compatibility_projection"
-	// StatusProductProjection is an explicit product mapping.
+	// StatusProductProjection is an explicit disclosed product mapping.
 	StatusProductProjection Status = "product_projection"
-	// StatusDisclosedEngineModel is an unlabeled implementation convention.
-	StatusDisclosedEngineModel Status = "disclosed_engine_model"
 )
 
 // Authority names the single authority for a stable fact family. It does not
@@ -48,8 +46,6 @@ func StatusForKind(kind Kind) (Status, bool) {
 		return StatusCompatibilityProjection, true
 	case KindProductProjection:
 		return StatusProductProjection, true
-	case KindEngineModel:
-		return StatusDisclosedEngineModel, true
 	default:
 		return "", false
 	}
@@ -133,12 +129,67 @@ func (a Authority) Validate() error {
 		if a.PrimarySource == "MingliGo" {
 			return fmt.Errorf("sourced authority %q must name an external source", a.FactFamily)
 		}
-	case StatusProductProjection, StatusDisclosedEngineModel:
+	case StatusProductProjection:
 		if a.PrimarySource != "MingliGo" {
 			return fmt.Errorf("disclosed authority %q must use MingliGo as source", a.FactFamily)
 		}
 	default:
 		return fmt.Errorf("invalid authority status %q", a.Status)
+	}
+	return nil
+}
+
+// CheckFact binds one loaded manifest fact to its registered authority. It
+// rejects both status drift and a row source that the authority does not cover.
+func (a Authority) CheckFact(fact Fact) error {
+	if fact.ID != a.FactFamily {
+		return fmt.Errorf("fact %q is not authority %q", fact.ID, a.FactFamily)
+	}
+	return a.CheckEvidence(fact.Evidence)
+}
+
+// CheckEvidence binds a table row to a registered table-level authority when
+// rows have their own stable rule IDs but belong to one audited fact family.
+func (a Authority) CheckEvidence(evidence Evidence) error {
+	if err := evidence.Validate(); err != nil {
+		return err
+	}
+	wantStatus, ok := StatusForKind(evidence.Kind)
+	if !ok {
+		return fmt.Errorf("evidence has unmapped kind %q", evidence.Kind)
+	}
+	if a.Status != wantStatus {
+		return fmt.Errorf("evidence status %q does not match authority %q", wantStatus, a.Status)
+	}
+
+	switch a.Status {
+	case StatusCanonical, StatusCompatibilityProjection:
+		covered := evidence.Source == a.PrimarySource
+		if a.Status == StatusCanonical && !covered {
+			for _, source := range strings.Split(a.PrimarySource, "；") {
+				if evidence.Source == source {
+					covered = true
+					break
+				}
+			}
+		}
+		if !covered {
+			return fmt.Errorf("evidence source %q is not authority source %q", evidence.Source, a.PrimarySource)
+		}
+	case StatusSourcedProjection:
+		if evidence.Source == a.PrimarySource {
+			return nil
+		}
+		for _, source := range strings.Split(a.PrimarySource, "；") {
+			if evidence.Source == source {
+				return nil
+			}
+		}
+		return fmt.Errorf("evidence source %q is not covered by authority %q", evidence.Source, a.PrimarySource)
+	case StatusProductProjection:
+		if evidence.Source != "MingliGo 产品事件简表" {
+			return fmt.Errorf("product evidence must use the disclosed MingliGo source")
+		}
 	}
 	return nil
 }

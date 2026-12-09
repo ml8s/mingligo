@@ -9,7 +9,7 @@ import (
 )
 
 // Kind identifies whether a rule is classical, sourced modern, compatibility,
-// product, or an explicit engine projection. Values are stable wire facts.
+// or a product projection. Values are stable wire facts.
 type Kind string
 
 const (
@@ -23,13 +23,13 @@ const (
 	KindModernProjection Kind = "modern_projection"
 	// KindCompatibilityProjection records a source-library compatibility fact.
 	KindCompatibilityProjection Kind = "compatibility_projection"
-	// KindEngineModel is an unlabeled implementation convention.
-	KindEngineModel Kind = "engine_model"
 	// KindProductProjection is a product-level mapping, not a metaphysical rule.
 	KindProductProjection Kind = "product_projection"
 )
 
-// Evidence is the one provenance value shared by domain packages.
+// Evidence is the one provenance value shared by domain packages. Domain
+// aliases must not redefine the wire shape; they may only add stricter
+// domain-specific validation for their own fact families.
 type Evidence struct {
 	Kind         Kind   `json:"basis_kind" yaml:"basis_kind"`
 	Source       string `json:"basis_source" yaml:"source"`
@@ -76,16 +76,6 @@ func CompatibilityProjection(source, scope string) Evidence {
 	}
 }
 
-// Engine creates a disclosed implementation convention. Scope must name the
-// actual condition; it must not imply an external source.
-func Engine(scope string) Evidence {
-	return Evidence{
-		Kind:         KindEngineModel,
-		Source:       "MingliGo engine_model：" + scope + "；未取得可核对原文，不标为经典或外部文献",
-		ReviewStatus: "disclosed",
-	}
-}
-
 // Product creates a disclosed product mapping.
 func Product(scope string) Evidence {
 	return Evidence{
@@ -110,10 +100,6 @@ func (e Evidence) Validate() error {
 	case KindCompatibilityProjection:
 		if e.ReviewStatus != "verified" || e.Source == "" || e.Quote == "" {
 			return fmt.Errorf("compatibility evidence requires verified source and scope")
-		}
-	case KindEngineModel:
-		if e.ReviewStatus != "disclosed" || !strings.HasPrefix(e.Source, "MingliGo engine_model") {
-			return fmt.Errorf("engine evidence must be disclosed and prefixed")
 		}
 	case KindProductProjection:
 		if e.ReviewStatus != "disclosed" || e.Source != "MingliGo 产品事件简表" {
@@ -154,6 +140,68 @@ func Load(data []byte, required ...string) ([]Fact, error) {
 		if !seen[id] {
 			return nil, fmt.Errorf("missing required evidence id %q", id)
 		}
+	}
+	return facts, nil
+}
+
+// Bundle is an immutable, indexed view of one domain's validated evidence
+// manifest. Domains select facts through it so an unknown ID cannot silently
+// disappear from output.
+type Bundle struct {
+	facts []Fact
+	byID  map[string]Fact
+}
+
+// NewBundle validates and indexes a loaded manifest.
+func NewBundle(facts []Fact) (*Bundle, error) {
+	bundle := &Bundle{
+		facts: append([]Fact(nil), facts...),
+		byID:  make(map[string]Fact, len(facts)),
+	}
+	for i, fact := range bundle.facts {
+		if err := fact.Validate(); err != nil {
+			return nil, fmt.Errorf("evidence[%d]: %w", i, err)
+		}
+		if _, exists := bundle.byID[fact.ID]; exists {
+			return nil, fmt.Errorf("duplicate evidence id %q", fact.ID)
+		}
+		bundle.byID[fact.ID] = fact
+	}
+	return bundle, nil
+}
+
+// Facts returns a copy of the complete manifest in loader order.
+func (b *Bundle) Facts() []Fact {
+	if b == nil {
+		return nil
+	}
+	return append([]Fact(nil), b.facts...)
+}
+
+// Fact returns one manifest fact by stable ID.
+func (b *Bundle) Fact(id string) (Fact, error) {
+	if b == nil {
+		return Fact{}, fmt.Errorf("evidence bundle is empty")
+	}
+	fact, ok := b.byID[id]
+	if !ok {
+		return Fact{}, fmt.Errorf("unknown evidence id %q", id)
+	}
+	return fact, nil
+}
+
+// Select returns facts in caller order and rejects every missing ID.
+func (b *Bundle) Select(ids ...string) ([]Fact, error) {
+	if b == nil {
+		return nil, fmt.Errorf("evidence bundle is empty")
+	}
+	facts := make([]Fact, 0, len(ids))
+	for _, id := range ids {
+		fact, err := b.Fact(id)
+		if err != nil {
+			return nil, err
+		}
+		facts = append(facts, fact)
 	}
 	return facts, nil
 }

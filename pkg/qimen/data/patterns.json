@@ -2,7 +2,6 @@
   {
     "name": "天遁",
     "description": "天盘丙奇、生门、地盘丁奇同宫，得日月精华，宜上书求官、行商隐伏",
-    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“天遁”者，生门主兴隆合丙奇，临下六丁是也。",
     "auspicious": true,
     "conditions": [
       {
@@ -17,12 +16,15 @@
         ]
       }
     ],
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“天遁”者，生门主兴隆合丙奇，临下六丁是也。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·奇门吉格"
   },
   {
     "name": "地遁",
     "description": "天盘乙奇、开门、地盘己土同宫，宜设伏安营、埋藏修造",
-    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“地遁”者，开门合乙奇，临地下六己是也。",
     "auspicious": true,
     "conditions": [
       {
@@ -37,12 +39,15 @@
         ]
       }
     ],
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“地遁”者，开门合乙奇，临地下六己是也。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·奇门吉格"
   },
   {
     "name": "人遁",
     "description": "天盘丁奇、休门、太阴同宫，宜和谈联姻、阴柔谋事",
-    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“人遁”者，休门与丁奇合太阴是也。",
     "auspicious": true,
     "conditions": [
       {
@@ -57,12 +62,15 @@
         ]
       }
     ],
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“人遁”者，休门与丁奇合太阴是也。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·奇门吉格"
   },
   {
     "name": "三奇得使",
     "description": "乙/丙/丁奇分别加对应甲使仪；属原文吉格，具体吉效应须结合用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
     "auspicious": true,
     "conditions": [
       {
@@ -93,12 +101,15 @@
         ]
       }
     ],
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“三奇得使格”乙加午甲午、戌甲戌二宫，丙奇加子甲子、申甲申二宫，丁奇加寅甲寅、辰甲辰。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·奇门吉格"
   },
   {
     "name": "玉女守门",
-    "description": "engine_model：值使门临地盘丁奇；不附加经典宜事断语",
-    "basis": "MingliGo engine_model：通行解释“值使门所落宫遇地盘丁奇”（非《奇门遁甲秘笈大全》原文定义）；该书卷十五作“甲己时在丙，乙庚时在辛，丙辛时在乙，丁壬时在己，戊癸时在壬。一云：兑宫有丁辛者吉”。",
+    "description": "product_projection：值使门临地盘丁奇；不附加经典宜事断语",
     "auspicious": true,
     "requires_duty_door": true,
     "conditions": [
@@ -108,56 +119,76 @@
         ]
       }
     ],
-    "basis_kind": "engine_model"
+    "basis_kind": "product_projection",
+    "basis_source": "MingliGo 产品事件简表",
+    "basis_quote": "通行解释“值使门所落宫遇地盘丁奇”（非《奇门遁甲秘笈大全》原文定义）；该书卷十五作“甲己时在丙，乙庚时在辛，丙辛时在乙，丁壬时在己，戊癸时在壬。一云：兑宫有丁辛者吉”。",
+    "review_status": "disclosed"
   },
   {
     "name": "伏吟",
     "description": "本星伏本宫，原文定义为伏吟格；吉凶须结合用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“伏吟格”本星伏本宫。",
     "auspicious": false,
     "duty_star_position": "home",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“伏吟格”本星伏本宫。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·凶格"
   },
   {
     "name": "反吟",
     "description": "本星临对宫，原文定义为反吟格；吉凶须结合用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“反吟格”星临对宫。",
     "auspicious": false,
     "duty_star_position": "opposite",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“反吟格”星临对宫。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·凶格"
   },
   {
     "name": "青龙返首",
     "description": "原文作青龙回首：天盘戊加地盘丙；卷十六记“回首喜悦百易遂逐”，仍须结合用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“青龙回首格”天盘六戊，地盘六丙；《卷十六·三奇合格断》：“乙奇遇青龙返首……回首喜悦百易遂逐。”",
     "gan_interaction": "青龙返首",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“青龙回首格”天盘六戊，地盘六丙；“乙奇遇青龙返首……回首喜悦百易遂逐。”",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·奇门吉格；卷十六·三奇合格断"
   },
   {
     "name": "飞鸟跌穴",
     "description": "天盘丙加地盘戊；卷十六记“跌穴显灼事成就”，仍须结合用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·奇门吉格》：“飞鸟跌穴”丙加戊；《卷十六·三奇合格断》：“跌穴显灼事成就。”",
     "gan_interaction": "飞鸟跌穴",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“飞鸟跌穴”丙加戊；“跌穴显灼事成就。”",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·奇门吉格；卷十六·三奇合格断"
   },
   {
     "name": "荧入太白",
     "description": "原文作荧惑入太白：丙加庚；现表名沿用简写，吉凶须结合局与用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“荧惑入太白”丙加庚。",
     "gan_interaction": "荧入太白",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“荧惑入太白”丙加庚。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·凶格"
   },
   {
     "name": "太白入荧",
     "description": "原文作太白入荧惑：庚加丙；现表名沿用简写，吉凶须结合局与用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“太白入荧惑”庚加丙。",
     "gan_interaction": "太白入荧",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“太白入荧惑”庚加丙。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·凶格"
   },
   {
     "name": "三奇入墓",
     "description": "原文奇墓格：乙坤、丙乾、丁艮；歌诀言百不宜、诸般动作尽休休",
-    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“奇墓格”乙到临坤，丙奇临干，丁奇临艮；《三奇入墓歌》：“三奇入墓百不宜……诸般动作尽休休。”",
     "auspicious": false,
     "conditions": [
       {
@@ -186,12 +217,15 @@
       }
     ],
     "kind": "san_qi_ru_mu",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》；《三奇入墓歌》",
+    "basis_quote": "“奇墓格”乙到临坤，丙奇临干，丁奇临艮；“三奇入墓百不宜……诸般动作尽休休。”",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·凶格；《三奇入墓歌》"
   },
   {
     "name": "六仪击刑",
     "description": "原文六仪刑击格列戊震、己坤、庚艮、辛离、壬癸巽；凶效应须结合用神另断",
-    "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
     "auspicious": false,
     "conditions": [
       {
@@ -244,6 +278,10 @@
       }
     ],
     "kind": "liu_yi_ji_xing",
-    "basis_kind": "classic"
+    "basis_kind": "classic_core",
+    "basis_source": "《奇门遁甲秘笈大全》",
+    "basis_quote": "“六仪刑击格”甲子戊直符加三宫，甲戌己值符加二宫，甲申庚加八宫，甲午辛加九宫，甲辰壬加四宫，甲寅癸值符加四宫。",
+    "review_status": "verified",
+    "basis_chapter": "卷十五·凶格"
   }
 ]

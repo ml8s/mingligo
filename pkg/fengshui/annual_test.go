@@ -20,7 +20,10 @@ func TestComputeAnnualFlyingStars_RuZhong_KnownYears(t *testing.T) {
 		{2025, "二黑巨门"}, // 2024 三碧 → 逆行 → 2025 二黑
 	}
 	for _, tt := range tests {
-		board := ComputeAnnualFlyingStars(tt.year)
+		board, err := ComputeAnnualFlyingStars(tt.year)
+		if err != nil {
+			t.Fatalf("year %d: %v", tt.year, err)
+		}
 		if board.RuZhong != tt.wantName {
 			t.Errorf("year %d: 入中星 = %s, want %s", tt.year, board.RuZhong, tt.wantName)
 		}
@@ -35,12 +38,18 @@ func TestComputeAnnualFlyingStars_RuZhong_KnownYears(t *testing.T) {
 
 func TestComputeAnnualFlyingStars_Pre1864(t *testing.T) {
 	// 1864 前按 60 年甲子周期回推：1804 = 1864-60（上元甲子前推一轮，七赤入中）
-	board := ComputeAnnualFlyingStars(1804)
+	board, err := ComputeAnnualFlyingStars(1804)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if board.RuZhong != "七赤破军" {
 		t.Errorf("year 1804: 入中星 = %s, want 七赤破军", board.RuZhong)
 	}
 	// 1844 = 1864 前 20 年，逆推 20 年：一白 → 九紫 → 八白 → 七赤 → 六白 → 五黄 → 四绿 → 三碧
-	board = ComputeAnnualFlyingStars(1844)
+	board, err = ComputeAnnualFlyingStars(1844)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if board.RuZhong != "三碧禄存" {
 		t.Errorf("year 1844: 入中星 = %s, want 三碧禄存", board.RuZhong)
 	}
@@ -50,7 +59,10 @@ func TestComputeAnnualFlyingStars_Distribution_1984(t *testing.T) {
 	// 1984 七赤入中，按洛书顺序飞布：
 	// 中5=七赤、乾6=八白、兑7=九紫、艮8=一白、离9=二黑、坎1=三碧、坤2=四绿、震3=五黄、巽4=六白
 	want := map[int]int{1: 3, 2: 4, 3: 5, 4: 6, 5: 7, 6: 8, 7: 9, 8: 1, 9: 2}
-	board := ComputeAnnualFlyingStars(1984)
+	board, err := ComputeAnnualFlyingStars(1984)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if board.RuZhong != "七赤破军" {
 		t.Fatalf("1984 入中星 = %s, want 七赤破军", board.RuZhong)
 	}
@@ -84,7 +96,10 @@ func TestComputeAnnualFlyingStars_Distribution_1984(t *testing.T) {
 }
 
 func TestComputeAnnualFlyingStars_NamesAndElements(t *testing.T) {
-	board := ComputeAnnualFlyingStars(2024) // 三碧入中
+	board, err := ComputeAnnualFlyingStars(2024) // 三碧入中
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, s := range board.GongWei {
 		ref := StarByNumber(s.Xing)
 		if s.XingName != ref.Name {

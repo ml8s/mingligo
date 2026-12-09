@@ -37,10 +37,16 @@ type XiaoXianItem struct {
 // ComputeXiaoXianSeries computes a sequence of 小限 palace facts, one per
 // lunar year starting from the resolved lunar year of standard.
 func ComputeXiaoXianSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]XiaoXianItem, error) {
+	if err := ctx.Validate(); err != nil {
+		return nil, err
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	p, err := tianwen.NewLunarProjector(tianwen.LunarBasisLocalAstronomical, loc)

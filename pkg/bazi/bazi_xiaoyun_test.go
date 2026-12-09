@@ -90,12 +90,12 @@ func TestXiaoYun_ShiShen(t *testing.T) {
 		Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: ganzhi.ZhiZi},
 	}
 	sets := computeXiaoYun(bz, ganzhi.Male, 1)
-	if sets[0].Zhus[0].ShiShen != "食神" {
-		t.Errorf("甲日 丙岁 十神 = %s, want 食神", sets[0].Zhus[0].ShiShen)
+	if got := sets[0].Zhus[0].ShiShen; got != ganzhi.ShiShenShiShen {
+		t.Errorf("甲日 丙岁 十神 = %s, want 食神", got)
 	}
 	// 流派二（星平会海）：时柱丙寅起（阳男顺，首岁仍丙寅）→ 丙=食神
-	if sets[1].Zhus[0].ShiShen != "食神" {
-		t.Errorf("甲日 丙岁 十神 = %s, want 食神", sets[1].Zhus[0].ShiShen)
+	if got := sets[1].Zhus[0].ShiShen; got != ganzhi.ShiShenShiShen {
+		t.Errorf("甲日 丙岁 十神 = %s, want 食神", got)
 	}
 }
 

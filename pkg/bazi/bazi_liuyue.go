@@ -20,8 +20,8 @@ type LiuYue struct {
 	Month              int                 `json:"month"`
 	YueGan             ganzhi.Gan          `json:"gan"`
 	YueZhi             ganzhi.Zhi          `json:"zhi"`
-	YueGanWuxing       string              `json:"gan_wuxing"`
-	ShiShen            string              `json:"shi_shen"`
+	YueGanWuxing       ganzhi.Wuxing       `json:"gan_wuxing"`
+	ShiShen            ganzhi.ShiShen      `json:"shi_shen"`
 	ShengRi            int                 `json:"sheng_ri"`
 	KeRi               int                 `json:"ke_ri"`
 	GanRels            []GanRelation       `json:"gan_rels"`
@@ -54,14 +54,14 @@ func computeLiuYue(bz ganzhi.Bazi, t LiuYueTime, refs flowRefs) (*LiuYue, error)
 
 	shensha := computeDynamicShenSha(ShenShaFlowMonth, mp.Zhi, bazi[0].Zhi, bazi[2].Zhi, riYuan)
 
-	monthElemStr := ganzhi.DecodeWuxing(ganzhi.GanWuxing(mp.Gan))
+	monthElem := ganzhi.GanWuxing(mp.Gan)
 
 	return &LiuYue{
 		Year:               t.Date.Year,
 		Month:              t.Date.Month,
 		YueGan:             mp.Gan,
 		YueZhi:             mp.Zhi,
-		YueGanWuxing:       monthElemStr,
+		YueGanWuxing:       monthElem,
 		ShiShen:            tgName,
 		ShengRi:            gen,
 		KeRi:               rest,

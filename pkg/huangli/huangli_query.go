@@ -1,6 +1,7 @@
 package huangli
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 
@@ -53,8 +54,17 @@ func renYuanName(ry renYuanSiLing) string {
 
 // QueryDate returns huangli info for a single civil date.
 
-// QueryDate returns one-day 黄历 facts for a civil date string.
+// ErrInvalidQuery marks malformed query calls, including more than one event
+// selector passed to the variadic compatibility entry.
+var ErrInvalidQuery = errors.New("invalid huangli query")
+
+// QueryDate returns one-day 黄历 facts for a civil date. At most one event
+// selector is accepted; a second selector is an input error, not an ignored
+// argument.
 func QueryDate(date tianwen.Date, event ...string) (Day, error) {
+	if len(event) > 1 {
+		return Day{}, fmt.Errorf("%w: expected 0 or 1 event, got %d", ErrInvalidQuery, len(event))
+	}
 	if err := tianwen.CheckSupportedTime(date.Time()); err != nil {
 		return Day{}, err
 	}
@@ -89,6 +99,16 @@ func QueryDate(date tianwen.Date, event ...string) (Day, error) {
 	}
 
 	entry.ShiChen = computeShiChen(dpi.Zhi, yueZhi, entry.JianChu)
+	provenance, err := evidenceFacts(
+		"huangli.jianchu_sequence", "huangli.jianchu_events", "huangli.huangdao_stars",
+		"huangli.huangdao_start", "huangli.xi_shen_direction",
+		"huangli.cai_shen_direction", "huangli.fu_shen_direction", "huangli.peng_zu",
+		"huangli.mansions", "huangli.shi_chen",
+	)
+	if err != nil {
+		return Day{}, err
+	}
+	entry.Provenance = provenance
 	if len(event) > 0 {
 		var err error
 		entry, err = withEventRule(entry, event[0])
@@ -123,12 +143,6 @@ func withEventRule(entry Day, event string) (Day, error) {
 		entry.Suitability = "两可"
 		entry.EventReason = "产品投影：建除「" + decodeJianChu(entry.JianChu) + "」无明确适配或冲突。"
 	}
-	entry.Provenance = evidenceFacts(
-		"huangli.jianchu_sequence", "huangli.jianchu_events", "huangli.huangdao_stars",
-		"huangli.huangdao_start", "huangli.xi_shen_direction",
-		"huangli.cai_shen_direction", "huangli.fu_shen_direction", "huangli.peng_zu",
-		"huangli.mansions", "huangli.shi_chen",
-	)
 	return entry, nil
 }
 

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "luoshu.structure",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《御定星历考原》",
+      "basis_chapter": "卷二·年神方位·三元年九星",
+      "basis_quote": "洛书戴九履一左三右七二四为肩六八为足五数居中纵横斜皆成十五。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "luoshu.palace_sequence",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《御定星历考原》",
+      "basis_chapter": "卷二·年神方位·三元年九星",
+      "basis_quote": "一白居坎二黑居坤三碧居震四绿居巽五黄居中六白居干七赤居兑八白居艮九紫居离。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "luoshu.palace_yinyang",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷一·本原一·后天八卦方位",
+      "basis_quote": "乾坎艮震为阳，巽离坤兑为阴。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "luoshu.palace_attributes",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《五行大义》",
+      "basis_chapter": "卷四·论八卦八风",
+      "basis_quote": "艮东北主立春，震东方主春分，巽东南主立夏，离南方主夏至，坤西南主立秋，兑西方主秋分，干西北主立冬，坎北方主冬至；干兑金，坎水，震巽木，离火，坤艮土。",
+      "review_status": "verified"
+    }
+  }
+]

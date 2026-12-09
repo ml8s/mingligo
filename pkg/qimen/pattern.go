@@ -35,8 +35,8 @@ func findPatterns(chart Board) []Pattern {
 
 func newPattern(rule patternRule, palaces []GongIndex) Pattern {
 	return Pattern{
-		Kind: rule.Kind, Name: rule.Name, Description: rule.Description, YiJu: rule.YiJu,
-		Auspicious: rule.Auspicious, GongWei: palaces,
+		Kind: rule.Kind, Name: rule.Name, Description: rule.Description,
+		Basis: rule.Evidence, Auspicious: rule.Auspicious, GongWei: palaces,
 	}
 }
 

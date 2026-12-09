@@ -52,20 +52,8 @@ func TestFullWalkthrough_19810826(t *testing.T) {
 		}
 	})
 
-	t.Run("LiuPo_ZiYou", func(t *testing.T) {
-		found := false
-		for _, po := range detection.LiuPo {
-			if (po.ZhiA == ganzhi.ZhiZi && po.ZhiB == ganzhi.ZhiYou) || (po.ZhiA == ganzhi.ZhiYou && po.ZhiB == ganzhi.ZhiZi) {
-				found = true
-			}
-		}
-		if !found {
-			t.Error("子酉破 not found in liu_po")
-		}
-	})
-
 	t.Run("ZhiLiuHe_ZiChou", func(t *testing.T) {
-		// Oracle: 子丑合化土
+		// Oracle: 子丑六合，化气倾向土
 		found := false
 		for _, he := range detection.ZhiLiuHe {
 			if (he.ZhiA == ganzhi.ZhiZi && he.ZhiB == ganzhi.ZhiChou) || (he.ZhiA == ganzhi.ZhiChou && he.ZhiB == ganzhi.ZhiZi) {

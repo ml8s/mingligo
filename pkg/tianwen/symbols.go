@@ -44,8 +44,7 @@ var jieQiNamesFromDongZhi = [24]string{
 	"处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪",
 }
 
-// DecodeJieQi decodes a JieQi symbol into its display text.
-
+// String returns the solar term's display name.
 func (j JieQi) String() string { return DecodeJieQi(j) }
 
 // DecodeJieQi returns the Chinese name of a solar term.
@@ -58,11 +57,8 @@ func DecodeJieQi(j JieQi) string {
 
 // Longitude returns the solar longitude of the term (multiple of 15°).
 func (j JieQi) Longitude() float64 {
-	return JieQiLongitudes[(int(j)+21)%24]
+	return jieQiLongitudes[(int(j)+21)%24]
 }
-
-// JieQiOfLongitude maps a solar longitude (multiple of 15°) to its canonical
-// JieQi (冬至=0). Returns ok=false for invalid longitudes.
 
 // JieQiOfLongitude returns the solar-term index for a target longitude.
 func JieQiOfLongitude(longitude float64) (JieQi, bool) {
@@ -71,8 +67,6 @@ func JieQiOfLongitude(longitude float64) (JieQi, bool) {
 	}
 	return JieQi(int(math.Mod(longitude-270+360, 360) / 15)), true
 }
-
-// EncodeJieQi maps a Chinese solar-term name back to its canonical symbol.
 
 // EncodeJieQi parses a solar-term symbol from its Chinese name.
 func EncodeJieQi(name string) (JieQi, bool) {

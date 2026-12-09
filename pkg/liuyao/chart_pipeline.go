@@ -4,18 +4,9 @@ import (
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
-func validateYaoValues(yaos [6]int) bool {
-	for _, value := range yaos {
-		if value < 6 || value > 9 {
-			return false
-		}
-	}
-	return true
-}
-
 func newBaseChart(yaos [6]int, bz ganzhi.Bazi) Chart {
 	chart := computeGuaPan(shakeCoinsFixed(yaos), bz.Ri)
-	chart.TombSchool = TombSchool{EarthBranch: "辰", School: "engine_default_chen"}
+	chart.TombSchool = TombSchool{EarthBranch: "辰", School: "zengshanbuyi_chen"}
 	chart.YueZhi = bz.Yue.Zhi
 	chart.YueGan = bz.Yue.Gan
 	chart.XunKong = ganzhi.XunKong(bz.Ri.Gan, bz.Ri.Zhi)

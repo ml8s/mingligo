@@ -17,8 +17,14 @@ func chartFromGanZhi(t testing.TB, nianGan, nianZhi, yueGan, yueZhi, riGan, riZh
 		Shi:  ganzhi.Zhu{Gan: ganzhi.Gan(shiGan), Zhi: ganzhi.Zhi(shiZhi)},
 	}
 	when := time.Date(2000, 1, 1, 12, 0, 0, 0, time.UTC)
-	st := time.Time(when)
-	chartVal, err := ComputeChartFromCore(computeCore(time.Time(when), st, bz, g))
+	core := Core{
+		Pillars:        bz.Slice(),
+		NaYin:          computeNaYin(bz),
+		Gender:         g,
+		BirthYear:      when.Year(),
+		YueLingSegment: YueLingSegment{MonthZhi: bz.Yue.Zhi, Kind: YueLingFirstHalf},
+	}
+	chartVal, err := ComputeChartFromCore(core)
 	if err != nil {
 		t.Fatalf("compute chart: %v", err)
 	}

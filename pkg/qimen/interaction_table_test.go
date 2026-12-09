@@ -99,7 +99,7 @@ func TestGanInteractionDisplayNameIsMechanical(t *testing.T) {
 	}
 }
 
-func TestGanGongFactsPreserveHeavenAndEarthLayers(t *testing.T) {
+func TestGanGongLayersPreserveHeavenAndEarth(t *testing.T) {
 	heavenMoving, err := ganzhi.EncodeGan("壬")
 	if err != nil {
 		t.Fatal(err)
@@ -109,7 +109,7 @@ func TestGanGongFactsPreserveHeavenAndEarthLayers(t *testing.T) {
 		{TianPan: []TianPanSymbol{{Gan: heavenMoving, Star: StarTianPeng}}},
 	}}
 
-	got := findGanGongFacts(p, heavenMoving)
+	got := findGanGongLayers(p, heavenMoving)
 	if len(got) != 2 || got[0].Palace != GongKun || got[0].Layer != "heaven" ||
 		got[1].Palace != GongKan || got[1].Layer != "earth" {
 		t.Fatalf("gan palace facts = %+v, want heaven@坤 and earth@坎", got)

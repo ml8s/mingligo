@@ -143,5 +143,9 @@ func ZiweiBond(_ context.Context, input ZiweiBondInput) (ziwei.BondView, error) 
 	if err != nil {
 		return ziwei.BondView{}, fmt.Errorf("ziwei.bond: chart b: %w", err)
 	}
-	return ziwei.ComputeBond(chartA.BondSideFacts(), chartB.BondSideFacts()).View(), nil
+	bond, err := ziwei.ComputeBond(chartA.BondSideFacts(), chartB.BondSideFacts())
+	if err != nil {
+		return ziwei.BondView{}, fmt.Errorf("ziwei.bond: %w", err)
+	}
+	return bond.View(), nil
 }

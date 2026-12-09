@@ -1,6 +1,7 @@
 package ziwei
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -41,12 +42,6 @@ func computeChartFromLunarTime(lt tianwen.LunarTime, gender ganzhi.Gender) Chart
 	chart.MingZhu = starName(soulStar(chart.GongWei[0].Zhi))
 	chart.ShenZhu = starName(bodyStar(nianZhi))
 	chart = fillChartAreas(chart)
-	chart.Provenance = evidenceFacts(
-		"ziwei.natal_placement", "ziwei.si_hua", "ziwei.ziwei_start",
-		"ziwei.lu_cun", "ziwei.tian_kui_tian_yue", "ziwei.tian_ma",
-		"ziwei.main_brightness", "ziwei.minor_brightness", "ziwei.xiaoxian_start",
-		"ziwei.da_xian_direction", "ziwei.ming_shen_zhu", "ziwei.zhou_yi_borrowing",
-	)
 	return chart
 }
 
@@ -57,6 +52,9 @@ func ComputeChart(
 	longitude float64,
 	gender ganzhi.Gender,
 ) (Chart, error) {
+	if err := gender.Validate(); err != nil {
+		return Chart{}, fmt.Errorf("ziwei: %w", err)
+	}
 	if err := tianwen.CheckLongitude(longitude); err != nil {
 		return Chart{}, err
 	}
@@ -64,6 +62,17 @@ func ComputeChart(
 }
 
 // ComputeChartWithBasis is ComputeChart with an explicit lunar basis.
+func ComputeChartWithBasis(
+	standard time.Time,
+	longitude float64,
+	gender ganzhi.Gender,
+	basis tianwen.LunarBasis,
+) (Chart, error) {
+	if err := gender.Validate(); err != nil {
+		return Chart{}, fmt.Errorf("ziwei: %w", err)
+	}
+	return computeChartWithBasis(standard, longitude, gender, basis)
+}
 
 func computeChartWithBasis(
 	standard time.Time,
@@ -95,7 +104,16 @@ func computeChartWithBasis(
 	// The projector already validated the civil-date projection, so validating
 	// the resulting lunar date again would repeat expensive new-moon and
 	// leap-month work.
-
 	chart := computeChartFromLunarTime(lunar, gender)
+	provenance, err := evidenceFacts(
+		"ziwei.natal_placement", "ziwei.si_hua", "ziwei.ziwei_start",
+		"ziwei.lu_cun", "ziwei.tian_kui_tian_yue", "ziwei.tian_ma",
+		"ziwei.main_brightness", "ziwei.minor_brightness", "ziwei.xiaoxian_start",
+		"ziwei.da_xian_direction", "ziwei.ming_shen_zhu", "ziwei.zhou_yi_borrowing",
+	)
+	if err != nil {
+		return Chart{}, err
+	}
+	chart.Provenance = provenance
 	return chart, nil
 }

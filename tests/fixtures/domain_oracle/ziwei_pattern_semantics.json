@@ -105,7 +105,7 @@
         {"name": "命宫", "stars": [{"name": "紫微"}]},
         {"name": "财帛", "stars": [{"name": "左辅"}]}
       ],
-      "expected_absent": ["紫微朝垣"]
+      "expected_absent": ["紫府朝垣"]
     },
     {
       "id": "tianxiang-in-command-is-not-fuxiang-court",

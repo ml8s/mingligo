@@ -202,25 +202,25 @@ type YongShenResult struct {
 }
 
 // computeChart computes a complete 六爻 chart from bazi, question type, and yaos (required).
-func computeChart(bz ganzhi.Bazi, yongShen YongShen, yaos [6]int) Chart {
-	if !validateYaoValues(yaos) {
-		return Chart{}
-	}
-
+func computeChart(bz ganzhi.Bazi, yongShen YongShen, yaos [6]int) (Chart, error) {
 	chart := newBaseChart(yaos, bz)
 	chart = withYaoStrength(chart)
 	chart = withYongshen(chart, yongShen)
 	chart = withAdvancedFacts(chart, yongShen)
 	chart = withGuaCi(chart)
-	chart.Provenance = evidenceFacts(
+	provenance, err := evidenceFacts(
 		"liuyao.casting_contract", "liuyao.palace_and_world", "liuyao.najia",
 		"liuyao.zhou_yi_text", "liuyao.tomb_school", "liuyao.timing_candidates",
-		"liuyao.patterns", "liuyao.yong_shen_selection",
+		"liuyao.yong_shen_selection",
 	)
-	return chart
+	if err != nil {
+		return Chart{}, err
+	}
+	chart.Provenance = provenance
+	return chart, nil
 }
 
-// computeLineDerived fills per-line deterministic states: 月破（月建冲）、本爻发动、
+// withLineDerived fills per-line deterministic states: 月破（月建冲）、本爻发动、
 // 以及各动爻对本爻的生克方向。变卦仅保留动变事实，不参与主用神定位。
 func withLineDerived(p Chart) Chart {
 	mark := func(lines *[6]Line) {

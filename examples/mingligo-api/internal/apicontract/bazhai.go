@@ -15,14 +15,10 @@ import (
 
 // BazhaiSubjectInput is the shared natal subject of the bazhai capabilities.
 type (
-	// BazhaiSubjectInput is the shared natal subject of the bazhai capabilities.
-	BazhaiSubjectInput = bazhaicontract.SubjectInput
 	// BazhaiChartInput is the request input of the bazhai_chart capability.
 	BazhaiChartInput = bazhaicontract.ChartInput
 	// BazhaiLayoutInput is the request input of the bazhai_layout capability.
 	BazhaiLayoutInput = bazhaicontract.LayoutInput
-	// EightGuaName is the 八卦 name wire type.
-	EightGuaName = bazhaicontract.EightGuaName
 )
 
 // BazhaiChart returns the domain-aggregated Bazhai chart view.

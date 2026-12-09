@@ -25,7 +25,7 @@ func TestBond_SixPalacePairs(t *testing.T) {
 		t.Run(fmt.Sprintf("%02d", i+1), func(t *testing.T) {
 			ca := chartFrom(t, tc.a, tc.at, tc.ag)
 			cb := chartFrom(t, tc.b, tc.bt, tc.bg)
-			bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+			bd := mustComputeBond(t, ca.BondSideFacts(), cb.BondSideFacts())
 
 			pairs := [6]BondPalacePair{
 				bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
@@ -60,12 +60,21 @@ func TestBond_SixPalacePairs(t *testing.T) {
 	}
 }
 
+func mustComputeBond(t *testing.T, a, b BondSideFacts) Bond {
+	t.Helper()
+	bond, err := ComputeBond(a, b)
+	if err != nil {
+		t.Fatalf("ComputeBond: %v", err)
+	}
+	return bond
+}
+
 func TestBond_EmptySpousePalaceStatus(t *testing.T) {
 	// Fixture selected so that at least one side's spouse palace has no
 	// major star.
 	ca := chartFrom(t, "1994-6-25", 11, "男")
 	cb := chartFrom(t, "1997-5-8", 2, "女")
-	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	bd := mustComputeBond(t, ca.BondSideFacts(), cb.BondSideFacts())
 	if bd.FuQiGong.A.MajorState != string(majorStarNone) &&
 		bd.FuQiGong.B.MajorState != string(majorStarNone) {
 		t.Fatalf("fixture expected at least one empty spouse palace: %+v", bd.FuQiGong)
@@ -78,7 +87,7 @@ func TestBond_EmptySpousePalaceStatus(t *testing.T) {
 func TestBond_PalaceRelationSameZhi(t *testing.T) {
 	// Same birth data → all six palaces must be 同宫.
 	ca := chartFrom(t, "2000-7-17", 2, "女")
-	bd := ComputeBond(ca.BondSideFacts(), ca.BondSideFacts())
+	bd := mustComputeBond(t, ca.BondSideFacts(), ca.BondSideFacts())
 	for _, ref := range [6]BondPalacePair{
 		bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
 		bd.CaiBoGong, bd.FuDeGong, bd.GuanLuGong,
@@ -92,7 +101,7 @@ func TestBond_PalaceRelationSameZhi(t *testing.T) {
 func TestBond_CrossSiHuaDirectional(t *testing.T) {
 	ca := chartFrom(t, "2000-7-17", 2, "女")
 	cb := chartFrom(t, "1983-11-29", 5, "男")
-	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	bd := mustComputeBond(t, ca.BondSideFacts(), cb.BondSideFacts())
 	var fromA, fromB int
 	for _, cs := range bd.CrossSiHua {
 		switch cs.From {
@@ -113,7 +122,7 @@ func TestBond_CrossSiHuaDirectional(t *testing.T) {
 func TestBond_StarFactsCarryBrightnessAndSiHua(t *testing.T) {
 	ca := chartFrom(t, "2000-7-17", 2, "女")
 	cb := chartFrom(t, "1983-11-29", 5, "男")
-	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	bd := mustComputeBond(t, ca.BondSideFacts(), cb.BondSideFacts())
 	var foundBrightness, foundSiHua bool
 	for _, pair := range [6]BondPalacePair{
 		bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
@@ -160,7 +169,7 @@ func chartFrom(t *testing.T, lunar string, ti int, gender string) Chart {
 func TestBond_MinorStarsWithoutComputedBrightnessHaveNoLiDu(t *testing.T) {
 	ca := chartFrom(t, "2000-7-17", 2, "女")
 	cb := chartFrom(t, "1983-11-29", 5, "男")
-	bd := ComputeBond(ca.BondSideFacts(), cb.BondSideFacts())
+	bd := mustComputeBond(t, ca.BondSideFacts(), cb.BondSideFacts())
 	for _, pair := range []BondPalacePair{
 		bd.MingGong, bd.FuQiGong, bd.ZiNvGong,
 		bd.CaiBoGong, bd.FuDeGong, bd.GuanLuGong,

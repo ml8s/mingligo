@@ -13,8 +13,8 @@ func TestLiuYaoProvenance(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ComputeChart: %v", err)
 	}
-	if len(chart.Provenance) != 8 {
-		t.Fatalf("provenance facts=%d, want 8", len(chart.Provenance))
+	if len(chart.Provenance) != 7 {
+		t.Fatalf("provenance facts=%d, want 7", len(chart.Provenance))
 	}
 	for _, fact := range chart.Provenance {
 		if err := fact.Validate(); err != nil {
@@ -27,7 +27,7 @@ func TestLiuYaoEvidenceHasAuthorityContract(t *testing.T) {
 	if err := Load(); err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	for _, fact := range evidenceManifest {
+	for _, fact := range evidenceBundle.Facts() {
 		authority, ok, err := evidence.AuthorityFor(fact.ID)
 		if err != nil {
 			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
@@ -35,15 +35,64 @@ func TestLiuYaoEvidenceHasAuthorityContract(t *testing.T) {
 		if !ok {
 			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
 		}
-		wantStatus, ok := evidence.StatusForKind(fact.Evidence.Kind)
+		if err := authority.CheckFact(fact); err != nil {
+			t.Fatalf("authority contract for %s: %v", fact.ID, err)
+		}
+	}
+}
+
+func TestLiuYaoPatternEvidenceHasAuthorityContract(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	for _, fact := range evidenceBundle.Facts() {
+		if !strings.HasPrefix(fact.ID, "liuyao.patterns.") {
+			continue
+		}
+		authority, ok, err := evidence.AuthorityFor(fact.ID)
+		if err != nil {
+			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
+		}
 		if !ok {
-			t.Fatalf("fact %s has unmapped evidence kind %s", fact.ID, fact.Evidence.Kind)
+			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
 		}
-		if authority.Status != wantStatus {
-			t.Fatalf("authority %s status=%s, want %s", fact.ID, authority.Status, wantStatus)
+		if err := authority.CheckFact(fact); err != nil {
+			t.Fatalf("pattern authority contract for %s: %v", fact.ID, err)
 		}
-		if authority.Domain != "liuyao" {
-			t.Fatalf("authority %s domain=%s, want liuyao", fact.ID, authority.Domain)
+	}
+}
+
+func TestLiuYaoPatternEvidenceBinding(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	byID := make(map[string]evidence.Fact, len(evidenceBundle.Facts()))
+	for _, fact := range evidenceBundle.Facts() {
+		byID[fact.ID] = fact
+	}
+	for _, typ := range []PatternType{
+		PatternXunKong, PatternYuePo, PatternFeiFu, PatternJinTui, PatternChongHe,
+		PatternFanYin, PatternFuYin, PatternSuiGuiRuMu, PatternDuFa,
+		PatternDuJing, PatternLiangXian,
+	} {
+		id, err := patternEvidenceID(typ)
+		if err != nil {
+			t.Fatalf("pattern evidence id for %s: %v", typ, err)
+		}
+		fact, ok := byID[id]
+		if !ok {
+			t.Fatalf("pattern %s references missing manifest id %s", typ, id)
+		}
+		pattern := newPattern(typ, "测试", 1, true)
+		if pattern.Basis != fact.Evidence {
+			t.Fatalf("pattern %s basis=%+v, want manifest evidence %+v", typ, pattern.Basis, fact.Evidence)
+		}
+		authority, ok, err := evidence.AuthorityFor(id)
+		if err != nil || !ok {
+			t.Fatalf("AuthorityFor(%s) ok=%v err=%v", id, ok, err)
+		}
+		if err := authority.CheckEvidence(pattern.Basis); err != nil {
+			t.Fatalf("pattern %s authority evidence: %v", typ, err)
 		}
 	}
 }
@@ -52,8 +101,8 @@ func TestLiuYaoSourcedPlacementEvidence(t *testing.T) {
 	if err := Load(); err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	byID := make(map[string]evidence.Fact, len(evidenceManifest))
-	for _, fact := range evidenceManifest {
+	byID := make(map[string]evidence.Fact, len(evidenceBundle.Facts()))
+	for _, fact := range evidenceBundle.Facts() {
 		byID[fact.ID] = fact
 	}
 	for _, id := range []string{"liuyao.najia", "liuyao.palace_and_world", "liuyao.tomb_school"} {

@@ -29,6 +29,12 @@ func pillarsCoreFromStrings(t *testing.T, pillars []string) Core {
 		core.NaYin[index] = ganzhi.NayinLabel(gan, zhi)
 	}
 	core.Gender = ganzhi.Male
+	core.BirthYear = 1984
+	core.YueLingSegment = YueLingSegment{
+		MonthZhi:     core.Pillars[1].Zhi,
+		Kind:         YueLingFirstHalf,
+		BoundaryTerm: "test-anchor",
+	}
 	return core
 }
 
@@ -75,9 +81,13 @@ func TestCoreIsNotMutatedByDerivedMethods(t *testing.T) {
 		}
 		computeLiuShi(core.ToBazi(), resolveTestLiuShi(t, 2026, 6, 15, 12, 30), flowRefs{})
 		computeXiaoYun(core.ToBazi(), core.Gender, 3)
-		ComputeBond(core, core)
+		if _, err := ComputeBond(core, core); err != nil {
+			t.Fatal(err)
+		}
 		computeXiaoYun(core.ToBazi(), core.Gender, 3)
-		ComputeBond(core, core)
+		if _, err := ComputeBond(core, core); err != nil {
+			t.Fatal(err)
+		}
 
 		if !reflect.DeepEqual(core, want) {
 			t.Fatal("a derived method mutated Core")

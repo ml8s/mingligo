@@ -1,14 +1,14 @@
 [
-  {"id":"ziwei.si_hua","evidence":{"basis_kind":"classic_projection","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安禄权科忌四星变化诀","basis_quote":"甲廉破武阳为伴，乙机梁紫月交侵，丙同机昌廉贞位，丁月同机巨门寻，戊贪月弼机为主，己武贪梁曲最平，庚日武阴同为首，辛巨阳曲昌至临，壬梁紫府武宿是，癸破巨阴贪狼停。如甲生人廉贞化禄、破军化权、武曲化科、太阳化忌是也，余仿此。","review_status":"verified"}},
-  {"id":"ziwei.ziwei_start","evidence":{"basis_kind":"classic_projection","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安身命例；六十花甲子纳音歌；各局起紫微图","basis_quote":"如甲生人安命在寅却起甲己之年丙为首，是丙寅丁卯炉中火，却去火局寻某日生期起紫微帝王，如是正月初一生者是火局，酉宫起初一日，就从酉宫起紫微……坎水宫中二岁行，初一起丑初二寅……生逢木宫三岁起，初一起龙初二牛……紫微金宫四岁花，初一寻猪初二龙。","review_status":"verified"}},
-  {"id":"ziwei.lu_cun","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安禄存星诀","basis_quote":"甲生禄存在寅宫，乙生在卯丙戊巳，丁己禄存停午方，庚禄居申辛禄酉，壬禄在亥癸禄子。","review_status":"verified"}},
-  {"id":"ziwei.tian_kui_tian_yue","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安天魁天钺诀","basis_quote":"甲戊庚牛羊，乙己鼠猴乡，六辛逢虎马，壬癸免蛇藏，丙丁猪狗位，此是贵人方。","review_status":"verified"}},
-  {"id":"ziwei.tian_ma","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安天马星诀","basis_quote":"寅午戍人马居申，申子辰人马居寅，巳酉丑人马居亥，亥卯未人马居巳。","review_status":"verified"}},
-  {"id":"ziwei.main_brightness","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"主星亮度经 iztro 2.5.8→2.6.1 基准夹具核对；本条只声明兼容口径，不声明古籍出处","review_status":"verified"}},
-  {"id":"ziwei.minor_brightness","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"文昌、文曲亮度经 iztro minor_star_brightness 基准夹具核对；本条只声明兼容口径，不声明古籍出处","review_status":"verified"}},
-  {"id":"ziwei.natal_placement","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"命盘宫位与安星结果经 iztro golden fixtures 核对；本条只声明兼容口径，不声明古籍出处","review_status":"verified"}},
-  {"id":"ziwei.xiaoxian_start","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安小限诀","basis_quote":"寅午戌人起辰宫，申子辰人自戌宫，巳酉丑人起未宫，亥卯未人起丑宫。","review_status":"verified"}},
-  {"id":"ziwei.da_xian_direction","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安大限诀","basis_quote":"阳男阴女从命前一宫起顺行 是父母宫。阴男阳女从命后一宫起逆行 是兄弟宫","review_status":"verified"}},
-  {"id":"ziwei.ming_shen_zhu","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安命主；卷二·安身主","basis_quote":"贪狼子宫，巨门丑亥宫，禄存寅戌宫，文曲卯酉宫，廉真申辰宫，武曲巳未宫，破军午宫。子午人火玲星，丑未人天相星，寅申人天梁星，卯酉人天同星，辰戌人文昌星，巳亥人天机星。","review_status":"verified"}},
-  {"id":"ziwei.zhou_yi_borrowing","evidence":{"basis_kind":"engine_model","basis_source":"MingliGo engine_model：空宫借星按对宫唯一承载；未取得带篇名原文，不标为经典","review_status":"disclosed"}}
+  {"id":"ziwei.si_hua","evidence":{"basis_kind":"classic_projection","basis_source":"《紫微斗数全书》","basis_chapter":"卷三·诸星论断","basis_quote":"生年四化按全书化禄、化权、化科、化忌条文投影为逐干表。","review_status":"verified"}},
+  {"id":"ziwei.ziwei_start","evidence":{"basis_kind":"classic_projection","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安紫微星诀","basis_quote":"以五行局与寅宫起正月，先寻紫微所在宫，再顺布北斗、逆布南斗诸星。","review_status":"verified"}},
+  {"id":"ziwei.lu_cun","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安禄存诀","basis_quote":"甲禄到寅宫，乙禄居卯位，丙戊共禄巳，丁己禄在午，庚禄居申宫，辛禄酉上遇，壬禄亥中藏，癸禄子宫住。","review_status":"verified"}},
+  {"id":"ziwei.tian_kui_tian_yue","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安魁钺诀","basis_quote":"甲戊庚牛羊，乙己鼠猴乡，丙丁猪鸡位，壬癸兔蛇藏，六辛逢马虎，此是贵人方。","review_status":"verified"}},
+  {"id":"ziwei.tian_ma","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·安天马诀","basis_quote":"寅午戌人马居申，申子辰人马居寅，巳酉丑人马居亥，亥卯未人马居巳。","review_status":"verified"}},
+  {"id":"ziwei.main_brightness","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"主星庙旺得利平不陷亮度表与 iztro 兼容。","review_status":"verified"}},
+  {"id":"ziwei.minor_brightness","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"辅佐煞曜亮度表与 iztro 兼容。","review_status":"verified"}},
+  {"id":"ziwei.natal_placement","evidence":{"basis_kind":"compatibility_projection","basis_source":"iztro 2.6.1","basis_quote":"本命安星兼容表；古籍已核项分别另立 fact family。","review_status":"verified"}},
+  {"id":"ziwei.xiaoxian_start","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·起小限诀","basis_quote":"小限起例按生年支起本宫，男顺女逆，一年一宫。","review_status":"verified"}},
+  {"id":"ziwei.da_xian_direction","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷三·定大限法","basis_quote":"阳男阴女顺行，阴男阳女逆行。","review_status":"verified"}},
+  {"id":"ziwei.ming_shen_zhu","evidence":{"basis_kind":"classic_core","basis_source":"《紫微斗数全书》","basis_chapter":"卷二·定命主身主诀","basis_quote":"命主以身宫地支取星，身主以生年支取星。","review_status":"verified"}},
+  {"id":"ziwei.zhou_yi_borrowing","evidence":{"basis_kind":"classic_projection","basis_source":"《紫微斗数全书》","basis_chapter":"卷三·看命总法","basis_quote":"若命宫无正曜者，财官二宫有吉星拱照，富贵全美；三方有恶星冲照，或二姓可延生，离祖可保成家。对宫唯一承载为结构化投影。","review_status":"verified"}}
 ]

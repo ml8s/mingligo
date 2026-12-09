@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
@@ -60,15 +61,9 @@ var gejuRulesJSON []byte
 
 var xiaoyunRulesJSON []byte
 
-// ClassicEvidence is a machine-checkable citation for a rule projected from a
-// classical text. Data loaders must reject entries without this contract.
-type ClassicEvidence struct {
-	Kind         string `json:"basis_kind"`
-	Source       string `json:"basis_source"`
-	Chapter      string `json:"basis_chapter"`
-	Quote        string `json:"basis_quote"`
-	ReviewStatus string `json:"review_status"`
-}
+// ClassicEvidence is the shared machine-checkable citation contract reused by
+// Bazi rule tables and row-level bases. Loaders still enforce Bazi scope.
+type ClassicEvidence = evidence.Evidence
 
 // TiaoHouEvidence is row-level provenance for a 调候 primary/secondary choice.
 type TiaoHouEvidence = ClassicEvidence
@@ -404,7 +399,7 @@ func loadGeJuRules() error {
 	return nil
 }
 
-// yongJiRule 扶抑喜忌规则（《子平真诠》）：身强/身弱 → 用/喜/忌的五行关系。
+// yongJiRule 扶抑喜忌规则（《千里命稿》）：身强/身弱 → 用/喜/忌的五行关系。
 
 type yongJiRule struct {
 	Yong      RelationKind
@@ -424,6 +419,8 @@ func loadYongJiRules() error {
 		Basis        string `json:"basis"`
 		BasisKind    string `json:"basis_kind"`
 		BasisSource  string `json:"basis_source"`
+		BasisChapter string `json:"basis_chapter"`
+		BasisQuote   string `json:"basis_quote"`
 		ReviewStatus string `json:"review_status"`
 	}
 	if err := json.Unmarshal(yongjiRulesJSON, &raw); err != nil {
@@ -447,7 +444,10 @@ func loadYongJiRules() error {
 		if !ok {
 			return fmt.Errorf("invalid yongji ji %q", r.Ji)
 		}
-		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		provenance := RuleProvenance{
+			Kind: evidence.Kind(r.BasisKind), Source: r.BasisSource, Chapter: r.BasisChapter,
+			Quote: r.BasisQuote, ReviewStatus: r.ReviewStatus,
+		}
 		if err := validateRuleProvenance(provenance); err != nil {
 			return fmt.Errorf("yongji strength %q: %w", r.Strength, err)
 		}
@@ -456,7 +456,7 @@ func loadYongJiRules() error {
 	return nil
 }
 
-// tenGodStrengthRule 十神强度判定规则（《子平真诠》旺衰强弱）。
+// tenGodStrengthRule 十神强度判定规则（《千里命稿》旺衰强弱）。
 // 省略的字段为任意；season 取 element 的季节旺弱（strong/weak）。
 
 type tenGodStrengthRule struct {
@@ -465,7 +465,6 @@ type tenGodStrengthRule struct {
 	Season      *bool
 	Transparent *bool
 	Rooted      *bool
-	Source      string
 	RuleBasis   RuleProvenance
 }
 
@@ -478,9 +477,10 @@ func loadTenGodStrengthRules() error {
 		Season       string `json:"season,omitempty"`
 		Transparent  bool   `json:"transparent,omitempty"`
 		Rooted       bool   `json:"rooted,omitempty"`
-		Source       string `json:"source"`
 		BasisKind    string `json:"basis_kind"`
 		BasisSource  string `json:"basis_source"`
+		BasisChapter string `json:"basis_chapter"`
+		BasisQuote   string `json:"basis_quote"`
 		ReviewStatus string `json:"review_status"`
 	}
 	if err := json.Unmarshal(tenGodStrengthRulesJSON, &raw); err != nil {
@@ -488,11 +488,14 @@ func loadTenGodStrengthRules() error {
 	}
 	tenGodStrengthRules = make([]tenGodStrengthRule, 0, len(raw))
 	for _, r := range raw {
-		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		provenance := RuleProvenance{
+			Kind: evidence.Kind(r.BasisKind), Source: r.BasisSource, Chapter: r.BasisChapter,
+			Quote: r.BasisQuote, ReviewStatus: r.ReviewStatus,
+		}
 		if err := validateRuleProvenance(provenance); err != nil {
 			return fmt.Errorf("ten god strength rule %d: %w", r.Rule, err)
 		}
-		rule := tenGodStrengthRule{Rule: r.Rule, Kind: r.Kind, Source: r.Source, RuleBasis: provenance}
+		rule := tenGodStrengthRule{Rule: r.Rule, Kind: r.Kind, RuleBasis: provenance}
 		switch r.Season {
 		case "strong":
 			rule.Season = boolPtr(true)
@@ -557,13 +560,6 @@ func loadTiaohou() error {
 			}
 			if e.Chapter == "" || len([]rune(e.Quote)) < 4 {
 				return fmt.Errorf("tiaohou %s%s classic evidence requires chapter and quote", e.RiYuan, e.MonthBranch)
-			}
-		case "engine_model":
-			if !strings.HasPrefix(e.Source, "MingliGo engine_model") {
-				return fmt.Errorf("tiaohou %s%s engine source = %q", e.RiYuan, e.MonthBranch, e.Source)
-			}
-			if e.ReviewStatus != "disclosed" {
-				return fmt.Errorf("tiaohou %s%s engine evidence is %q, want disclosed", e.RiYuan, e.MonthBranch, e.ReviewStatus)
 			}
 		default:
 			return fmt.Errorf("tiaohou %s%s invalid basis_kind %q", e.RiYuan, e.MonthBranch, e.Kind)
@@ -1223,26 +1219,23 @@ func parseShenshaProvenanceRules(dec *json.Decoder, rules map[string]ClassicEvid
 	return nil
 }
 
-func validateClassicShenshaEvidence(ruleID string, evidence ClassicEvidence) error {
-	switch evidence.Kind {
+func validateClassicShenshaEvidence(ruleID string, item ClassicEvidence) error {
+	switch item.Kind {
 	case "classic_core", "classic_projection", "modern_core", "modern_projection":
-		if evidence.ReviewStatus != "verified" {
-			return fmt.Errorf("shensha %s review status %q, want verified", ruleID, evidence.ReviewStatus)
+		if item.ReviewStatus != "verified" {
+			return fmt.Errorf("shensha %s review status %q, want verified", ruleID, item.ReviewStatus)
 		}
-	case "engine_model":
-		if evidence.ReviewStatus != "disclosed" {
-			return fmt.Errorf("shensha %s review status %q, want disclosed", ruleID, evidence.ReviewStatus)
-		}
-		if !strings.HasPrefix(evidence.Source, "MingliGo engine_model") {
-			return fmt.Errorf("shensha %s engine model requires MingliGo engine_model source", ruleID)
+	case "product_projection":
+		if item.ReviewStatus != "disclosed" || item.Source != "MingliGo 产品事件简表" {
+			return fmt.Errorf("shensha %s product projection requires disclosed MingliGo product source", ruleID)
 		}
 	default:
-		return fmt.Errorf("shensha %s invalid basis_kind %q", ruleID, evidence.Kind)
+		return fmt.Errorf("shensha %s invalid basis_kind %q", ruleID, item.Kind)
 	}
-	if evidence.Source == "" || evidence.Chapter == "" || len([]rune(evidence.Quote)) < 4 {
+	if item.Source == "" || item.Chapter == "" || len([]rune(item.Quote)) < 4 {
 		return fmt.Errorf("shensha %s requires source, chapter, and quote", ruleID)
 	}
-	return nil
+	return item.Validate()
 }
 
 func expectJSONDelimiter(dec *json.Decoder, want json.Delim) error {

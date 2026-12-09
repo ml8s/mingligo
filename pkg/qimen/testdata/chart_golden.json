@@ -459,7 +459,13 @@
     {
       "name": "反吟",
       "description": "本星临对宫，原文定义为反吟格；吉凶须结合用神另断",
-      "basis": "《奇门遁甲秘笈大全·卷十五·凶格》：“反吟格”星临对宫。",
+      "basis": {
+        "basis_kind": "classic_core",
+        "basis_source": "《奇门遁甲秘笈大全》",
+        "basis_chapter": "卷十五·凶格",
+        "basis_quote": "“反吟格”星临对宫。",
+        "review_status": "verified"
+      },
       "auspicious": false,
       "gong_wei": [
         "震"
@@ -768,7 +774,7 @@
   },
   "ri_gan_gong": {
     "gong": "震",
-    "facts": [
+    "luo_gong": [
       {
         "gong": "震",
         "layer": "heaven"
@@ -786,7 +792,7 @@
   },
   "shi_gan_gong": {
     "gong": "兑",
-    "facts": [
+    "luo_gong": [
       {
         "gong": "兑",
         "layer": "heaven"
@@ -1428,7 +1434,7 @@
   ],
   "zhi_fu_xing_gong": "震",
   "zhi_shi_men_gong": "震",
-  "special_facts": {
+  "zhuan_zhan": {
     "geng_ge": [
       {
         "level": "month",
@@ -1437,14 +1443,14 @@
         "earth_gan": "辛"
       }
     ],
-    "lost_facts": [
+    "shi_wu": [
       {
         "gong": "兑",
         "men": "伤门",
         "wang_shuai": "死"
       }
     ],
-    "thief_facts": [
+    "liu_zei": [
       {
         "role": "小贼",
         "symbol": "玄武",
@@ -1460,71 +1466,84 @@
         "lucky_ge_ju_names": []
       }
     ],
-    "tianwang_facts": []
+    "tian_wang": []
   },
   "evidence": [
     {
       "id": "qimen.method_catalog",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：排盘 scope/school/dingju 组合合法性方法目录",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "API scope/school/dingju 组合合法性目录；这是接口契约，不是古籍命理事实。",
         "review_status": "disclosed"
       }
     },
     {
       "id": "qimen.ju_shu",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：阳遁阴遁与三元定局工程口径",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《烟波钓叟歌》",
+        "basis_chapter": "起宫定局总纲",
+        "basis_quote": "次将八卦分八节，一气统三为正宗。阴阳二遁分顺逆，一气三元人莫测。",
+        "review_status": "verified"
       }
     },
     {
       "id": "qimen.zhi_run",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：符头与置闰工程口径",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《烟波钓叟歌》",
+        "basis_chapter": "接气超神",
+        "basis_quote": "五日都来接一元，接气超神为准则。",
+        "review_status": "verified"
       }
     },
     {
       "id": "qimen.quarter_method",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：时家刻家等细分周期定局工程口径",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "刻家、十分钟周期等细分定局是产品扩展，不并入《烟波钓叟歌》时家口径。",
         "review_status": "disclosed"
       }
     },
     {
       "id": "qimen.gan_interaction",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：天盘干与地盘干关系表",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "天地盘干关系是语境事实表；具体典籍格局在 patterns 行级分别引用原文。",
         "review_status": "disclosed"
       }
     },
     {
       "id": "qimen.men_interaction",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：八门生克与状态表",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《烟波钓叟歌》",
+        "basis_chapter": "八门吉凶宜事",
+        "basis_quote": "八门若遇开休生，诸事逢之总趁情。伤宜捕猎终须获，杜好邀遮及隐形。景上投书并破阵，惊能擒讼有声名。若开死门何所主，只宜吊死与行刑。",
+        "review_status": "verified"
       }
     },
     {
       "id": "qimen.xing_interaction",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：九星生克与状态表",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《烟波钓叟歌》",
+        "basis_chapter": "九星吉凶五行",
+        "basis_quote": "蓬任冲辅禽阳星，英芮柱心阴宿名。辅禽心星为上吉，冲任小吉未全亨。大凶蓬芮不堪使，小凶英柱不精明。坎蓬水星离英火，中宫坤艮土为营。干兑为金震巽木，旺相休囚看重轻。",
+        "review_status": "verified"
       }
     },
     {
       "id": "qimen.gong_facts",
       "evidence": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：九宫象义与宫位关系工程口径",
-        "review_status": "disclosed"
+        "basis_kind": "classic_projection",
+        "basis_source": "《烟波钓叟歌》",
+        "basis_chapter": "九宫八节总纲",
+        "basis_quote": "先须掌上排九宫，纵横十五图其中。次将八卦分八节，一气统三为正宗。认取九宫为九星，八门又逐九宫行。",
+        "review_status": "verified"
       }
     },
     {
@@ -1533,7 +1552,7 @@
         "basis_kind": "classic_projection",
         "basis_source": "《奇门遁甲秘笈大全》",
         "basis_chapter": "卷十五·奇门吉格；卷十五·凶格",
-        "basis_quote": "每条 pattern 表内另附书名、篇名、原文或显式 engine_model 披露；本合同只约束该行级证据结构。",
+        "basis_quote": "每条 pattern 表内另附书名、篇名、原文或显式 product_projection 披露；本合同只约束该行级证据结构。",
         "review_status": "verified"
       }
     }

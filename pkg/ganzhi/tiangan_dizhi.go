@@ -118,14 +118,32 @@ func (bz Bazi) Validate() error {
 
 // -- primitive lookups --
 
-// GanWuxing returns the five-phase element for a heavenly gan.
-func GanWuxing(g Gan) Wuxing { return ganWuxingBiao[g] }
+// GanWuxing returns the five-phase element for a heavenly gan. Invalid enum
+// values return the closed domain's zero element instead of panicking.
+func GanWuxing(g Gan) Wuxing {
+	if err := g.Validate(); err != nil {
+		return 0
+	}
+	return ganWuxingBiao[g]
+}
 
-// GanYinYang returns the yin-yang classification for a heavenly gan.
-func GanYinYang(g Gan) YinYang { return YinYang(ganYinYangBiao[g]) }
+// GanYinYang returns the yin-yang classification for a heavenly gan. Invalid
+// enum values return the zero yin classification instead of panicking.
+func GanYinYang(g Gan) YinYang {
+	if err := g.Validate(); err != nil {
+		return Yin
+	}
+	return YinYang(ganYinYangBiao[g])
+}
 
-// ZhiWuxing returns the five-phase element for an earthly zhi.
-func ZhiWuxing(z Zhi) Wuxing { return zhiWuxingBiao[z] }
+// ZhiWuxing returns the five-phase element for an earthly zhi. Invalid enum
+// values return the closed domain's zero element instead of panicking.
+func ZhiWuxing(z Zhi) Wuxing {
+	if err := z.Validate(); err != nil {
+		return 0
+	}
+	return zhiWuxingBiao[z]
+}
 
 // -- five-phase cycle --
 
@@ -160,6 +178,10 @@ func SixtyCycleIndex(gan Gan, zhi Zhi) int {
 
 // SixtyToZhu converts a 0-based sixty-cycle index to a Zhu.
 func SixtyToZhu(idx int) Zhu {
+	if idx < 0 {
+		return Zhu{}
+	}
+	idx %= 60
 	g := Gan((idx % 10) + 1)
 	z := Zhi((idx % 12) + 1)
 	return Zhu{Gan: g, Zhi: z}
@@ -195,6 +217,9 @@ func LuZhi(g Gan) Zhi {
 //
 // 口诀：甲子旬空戌亥、甲戌旬空申酉、甲申旬空午未、甲午旬空辰巳、甲辰旬空寅卯、甲寅旬空子丑。
 func XunKong(gan Gan, zhi Zhi) [2]Zhi {
+	if gan.Validate() != nil || zhi.Validate() != nil {
+		return [2]Zhi{}
+	}
 	xun := SixtyCycleIndex(gan, zhi) / 10
 	tbl := [6][2]Zhi{
 		{11, 12}, // 甲子旬: 戌亥
@@ -213,16 +238,27 @@ var xunNames = [6]string{
 
 // XunName returns the ten-day xun containing a sexagenary pillar.
 func XunName(gan Gan, zhi Zhi) string {
+	if gan.Validate() != nil || zhi.Validate() != nil {
+		return ""
+	}
 	return xunNames[SixtyCycleIndex(gan, zhi)/10]
 }
 
 // -- hours --
 
-// HourRanges maps each earthly zhi to its two-hour range.
-var HourRanges = [12]string{
+// hourRanges maps each earthly zhi to its two-hour range.
+var hourRanges = [12]string{
 	"23:00-01:00", "01:00-03:00", "03:00-05:00", "05:00-07:00",
 	"07:00-09:00", "09:00-11:00", "11:00-13:00", "13:00-15:00",
 	"15:00-17:00", "17:00-19:00", "19:00-21:00", "21:00-23:00",
+}
+
+// HourRange returns the two-hour range for a valid earthly branch.
+func HourRange(z Zhi) string {
+	if err := z.Validate(); err != nil {
+		return ""
+	}
+	return hourRanges[int(z)-1]
 }
 
 // -- name arrays (referenced by symbols.go) --

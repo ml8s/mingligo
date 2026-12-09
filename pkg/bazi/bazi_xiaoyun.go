@@ -4,11 +4,11 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 
 // XiaoYunZhu is a single year of minor fortune (小运).
 type XiaoYunZhu struct {
-	Age     int        `json:"age"`
-	Gan     ganzhi.Gan `json:"gan"`
-	Zhi     ganzhi.Zhi `json:"zhi"`
-	Name    string     `json:"name"`
-	ShiShen string     `json:"shi_shen"`
+	Age     int            `json:"age"`
+	Gan     ganzhi.Gan     `json:"gan"`
+	Zhi     ganzhi.Zhi     `json:"zhi"`
+	Name    string         `json:"name"`
+	ShiShen ganzhi.ShiShen `json:"shi_shen"`
 }
 
 // XiaoYunSet 是一个流派（起法）的整段小运。
@@ -43,7 +43,7 @@ func computeXiaoYun(bz ganzhi.Bazi, gender ganzhi.Gender, maxAge int) []XiaoYunS
 				Gan:     zhu.Gan,
 				Zhi:     zhu.Zhi,
 				Name:    name,
-				ShiShen: ganzhi.DecodeShiShen(tg),
+				ShiShen: tg,
 			})
 		}
 		return zhus

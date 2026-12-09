@@ -70,7 +70,7 @@ func computeSanYuan(monthZhu ganzhi.Zhu, nianGan ganzhi.Gan, timeZhi ganzhi.Zhi)
 // with the day stem and day branch respectively.
 func computeTaiXi(dayZhu ganzhi.Zhu) ganzhi.Zhu {
 	gan := dayZhu.Gan
-	for _, pair := range ganzhi.GanHes {
+	for _, pair := range ganzhi.GanHeTable() {
 		if dayZhu.Gan == pair.A {
 			gan = pair.B
 			break
@@ -81,7 +81,7 @@ func computeTaiXi(dayZhu ganzhi.Zhu) ganzhi.Zhu {
 		}
 	}
 	zhi := dayZhu.Zhi
-	for _, pair := range ganzhi.ZhiHes {
+	for _, pair := range ganzhi.ZhiHeTable() {
 		if dayZhu.Zhi == pair.A {
 			zhi = pair.B
 			break

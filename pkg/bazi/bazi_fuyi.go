@@ -27,7 +27,7 @@ func fuYi(
 			Ji:          congJi,
 			Strength:    decodeStrengthLevel(strength.Label),
 			Pattern:     string(pat),
-			ModelID:     "mingligo_congge_engine_model",
+			ModelID:     "mingligo_congge_product_model",
 			Basis:       basis,
 			RuleBasis:   congRule.Provenance,
 		}
@@ -44,7 +44,7 @@ func fuYi(
 		Xi:          xi,
 		Ji:          ji,
 		Strength:    decodeStrengthLevel(strength.Label),
-		ModelID:     "mingligo_fuyi_engine_model",
+		ModelID:     "mingligo_fuyi_product_model",
 		Basis:       basis,
 		RuleBasis:   ruleBasis,
 	}
@@ -57,8 +57,9 @@ func computeNormalYongJi(riYuan ganzhi.Gan, strength StrengthLevel) (CandidateWu
 	rule, ok := yongJiRules[strength]
 	if !ok {
 		return candidateNone, candidateNone, candidateNone, RuleProvenance{
-			Kind:         "engine_model",
-			Source:       "MingliGo engine_model：扶抑规则未命中兜底判定",
+			Kind:         "product_projection",
+			Source:       "MingliGo 产品事件简表",
+			Quote:        "扶抑规则未命中兜底判定",
 			ReviewStatus: "disclosed",
 		}
 	}

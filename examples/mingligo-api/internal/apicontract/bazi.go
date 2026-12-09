@@ -66,7 +66,11 @@ func BaziBond(_ context.Context, input BaziBondInput) (bazi.BondView, error) {
 	if err != nil {
 		return bazi.BondView{}, fmt.Errorf("bazi.bond: chart b: %w", err)
 	}
-	return bazi.ComputeBond(coreA, coreB).View(), nil
+	bond, err := bazi.ComputeBond(coreA, coreB)
+	if err != nil {
+		return bazi.BondView{}, fmt.Errorf("bazi.bond: %w", err)
+	}
+	return bond.View(), nil
 }
 
 // BaziLiunian is the atomic liu-nian domain capability.

@@ -14,28 +14,62 @@ var ErrUnknownSymbol = errors.New("unknown ganzhi symbol")
 
 // GanName returns the Chinese character for a heavenly gan (e.g. "甲").
 
-// DecodeGan returns the Chinese name of a heavenly stem.
-func DecodeGan(g Gan) string { return ganNames[g] }
+// DecodeGan returns the Chinese name of a heavenly stem. Invalid enum values
+// return an empty projection instead of indexing outside the symbol table.
+func DecodeGan(g Gan) string {
+	if err := g.Validate(); err != nil {
+		return ""
+	}
+	return ganNames[g]
+}
 
 func (g Gan) String() string { return DecodeGan(g) }
+
+// Validate reports whether g is one of the ten canonical heavenly stems.
+func (g Gan) Validate() error {
+	if g < GanJia || g > GanGui {
+		return fmt.Errorf("%w: gan %d outside [1,10]", ErrUnknownSymbol, int(g))
+	}
+	return nil
+}
 
 // GanName returns the Chinese name of a heavenly stem.
 func GanName(g Gan) string { return DecodeGan(g) }
 
 // ZhiName returns the Chinese character for an earthly zhi (e.g. "子").
 
-// DecodeZhi returns the Chinese name of an earthly branch.
-func DecodeZhi(z Zhi) string { return zhiNames[z] }
+// DecodeZhi returns the Chinese name of an earthly branch. Invalid enum values
+// return an empty projection instead of indexing outside the symbol table.
+func DecodeZhi(z Zhi) string {
+	if err := z.Validate(); err != nil {
+		return ""
+	}
+	return zhiNames[z]
+}
 
 func (z Zhi) String() string { return DecodeZhi(z) }
+
+// Validate reports whether z is one of the twelve canonical earthly branches.
+func (z Zhi) Validate() error {
+	if z < ZhiZi || z > ZhiHai {
+		return fmt.Errorf("%w: zhi %d outside [1,12]", ErrUnknownSymbol, int(z))
+	}
+	return nil
+}
 
 // ZhiName returns the Chinese name of an earthly branch.
 func ZhiName(z Zhi) string { return DecodeZhi(z) }
 
 // ZhiAnimal returns the zodiac animal for an earthly zhi (e.g. "鼠" for 子).
 
-// ZhiAnimal returns the zodiac animal for an earthly branch.
-func ZhiAnimal(z Zhi) string { return zhiAnimals[z] }
+// ZhiAnimal returns the zodiac animal for an earthly branch. Invalid enum
+// values return an empty projection instead of panicking.
+func ZhiAnimal(z Zhi) string {
+	if err := z.Validate(); err != nil {
+		return ""
+	}
+	return zhiAnimals[z]
+}
 
 func (w Wuxing) String() string { return DecodeWuxing(w) }
 
@@ -57,6 +91,16 @@ func DecodeWuxing(w Wuxing) string {
 }
 
 func (g Gender) String() string { return string(g) }
+
+// Validate reports whether g is one of the two canonical genders.
+func (g Gender) Validate() error {
+	switch g {
+	case Male, Female:
+		return nil
+	default:
+		return fmt.Errorf("%w: unknown gender: %q", ErrUnknownSymbol, string(g))
+	}
+}
 
 // -- Text → Symbol -----------------------------------------------------------
 
@@ -372,8 +416,14 @@ const (
 var xingKindCodes = [...]string{"", "wuli", "wuen", "shishi", "zi"}
 var xingKindNames = [...]string{"", "无礼之刑", "无恩之刑", "恃势之刑", "自刑"}
 
-// DecodeXingKind returns the Chinese name of a 刑 type.
-func DecodeXingKind(x XingKind) string { return xingKindNames[x] }
+// DecodeXingKind returns the Chinese name of a 刑 type. Invalid enum values
+// return an empty projection instead of panicking.
+func DecodeXingKind(x XingKind) string {
+	if x < xingUnknown || x > XingKindZi {
+		return ""
+	}
+	return xingKindNames[x]
+}
 
 func encodeXingKind(code string) (XingKind, bool) {
 	for i, c := range xingKindCodes {

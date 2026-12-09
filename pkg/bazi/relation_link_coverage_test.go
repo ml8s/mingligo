@@ -26,7 +26,7 @@ func TestRelationLinksPointToCanonicalGuanXi(t *testing.T) {
 		}
 		var links []RelationLink
 		links = append(links, chart.FuYi.Basis.GuanXiLinks...)
-		links = append(links, chart.GeJu.Structure.GuanXiLinks...)
+		links = append(links, chart.GeJu.ShengKe.GuanXiLinks...)
 		links = append(links, chart.TiaoHou.Primary.GuanXiLinks...)
 		if chart.TiaoHou.Secondary != nil {
 			links = append(links, chart.TiaoHou.Secondary.GuanXiLinks...)

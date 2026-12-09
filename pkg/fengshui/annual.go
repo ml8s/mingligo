@@ -1,6 +1,11 @@
 package fengshui
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"fmt"
+
+	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
 
 // AnnualFlyingStar holds one star's position in the 紫白流年飞星 board.
 type AnnualFlyingStar struct {
@@ -17,6 +22,7 @@ type AnnualBoard struct {
 	RuZhong      string             `json:"ru_zhong"`
 	YearBoundary string             `json:"year_boundary"`
 	GongWei      []AnnualFlyingStar `json:"gong_wei"`
+	Provenance   []evidence.Fact    `json:"evidence"`
 }
 
 // ComputeAnnualFlyingStars computes the 紫白流年飞星 board for a year.
@@ -24,7 +30,11 @@ type AnnualBoard struct {
 // 口诀（《沈氏玄空》）：上元甲子(1864)一白入中，中元甲子(1924)四绿入中，
 // 下元甲子(1984)七赤入中，逐年逆行。1864 之前的年份按 60 年甲子周期向前回推。
 // 八宅「流年紫白」与玄空「流年飞星」共享本实现。
-func ComputeAnnualFlyingStars(year int) AnnualBoard {
+func ComputeAnnualFlyingStars(year int) (AnnualBoard, error) {
+	annualBasis, err := annualEvidence()
+	if err != nil {
+		return AnnualBoard{}, fmt.Errorf("fengshui: annual evidence: %w", err)
+	}
 	var jiaZiYear, jiaZiStar int
 	switch {
 	case year >= 1984:
@@ -56,6 +66,7 @@ func ComputeAnnualFlyingStars(year int) AnnualBoard {
 		RuZhong:      centerStar.Name,
 		YearBoundary: "立春",
 		GongWei:      make([]AnnualFlyingStar, 0, 9),
+		Provenance:   []evidence.Fact{annualBasis},
 	}
 
 	board.GongWei = append(board.GongWei, AnnualFlyingStar{
@@ -66,7 +77,8 @@ func ComputeAnnualFlyingStars(year int) AnnualBoard {
 		RuZhong:  true,
 	})
 
-	for i, pn := range LuoshuFlyOrder {
+	flightOrder := FlyingOrder()
+	for i, pn := range flightOrder {
 		starNum := (centerNum + i + 1) % 9
 		if starNum == 0 {
 			starNum = 9
@@ -81,5 +93,5 @@ func ComputeAnnualFlyingStars(year int) AnnualBoard {
 		})
 	}
 
-	return board
+	return board, nil
 }

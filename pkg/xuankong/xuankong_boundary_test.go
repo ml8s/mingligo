@@ -1,6 +1,7 @@
 package xuankong
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/ml8s/mingligo/pkg/tianwen"
@@ -31,6 +32,13 @@ func TestComputeChartAtUsesLichunYear(t *testing.T) {
 	}
 }
 
+func TestComputeLiuNianRejectsIncompleteChart(t *testing.T) {
+	_, err := computeLiuNianForYear(2024, &Chart{})
+	if !errors.Is(err, ErrInvalidChart) {
+		t.Fatalf("err=%v, want ErrInvalidChart", err)
+	}
+}
+
 func TestComputeLiuNianAtStandardUsesLichunYear(t *testing.T) {
 	cst := time.FixedZone("CST", 8*3600)
 	before := time.Date(2024, 1, 15, 12, 0, 0, 0, cst)
@@ -38,7 +46,10 @@ func TestComputeLiuNianAtStandardUsesLichunYear(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	result := ComputeLiuNianForYear(ly.Year, nil)
+	result, err := computeLiuNianForYear(ly.Year, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if result.Year != 2023 {
 		t.Fatalf("before 立春 year = %d, want 2023", result.Year)
 	}

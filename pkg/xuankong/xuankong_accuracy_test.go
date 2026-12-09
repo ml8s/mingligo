@@ -96,7 +96,7 @@ func TestMountainPalace(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		m := fengshui.Mountains24Table[tt.mountainIdx]
+		m := fengshui.MountainAt(tt.mountainIdx)
 		t.Run(m.Name, func(t *testing.T) {
 			got := mountainPalace(tt.mountainIdx)
 			if got != tt.wantPalace {

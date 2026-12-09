@@ -32,8 +32,6 @@ func ComputeChartWithMethod(
 
 // ComputeChartWithYongShenAndMethod is the explicit-time entry for the
 // yong-shen analysis.
-
-// ComputeChartWithYongShenAndMethod is the explicit-time entry for the
 func ComputeChartWithYongShenAndMethod(
 	standard time.Time,
 	longitude float64,
@@ -41,6 +39,9 @@ func ComputeChartWithYongShenAndMethod(
 	birthDate BirthDate,
 	method Method,
 ) (Chart, error) {
+	if err := validateYongShenInput(symbols, birthDate); err != nil {
+		return Chart{}, err
+	}
 	gt, st, err := civilSolar(standard, longitude)
 	if err != nil {
 		return Chart{}, err
@@ -49,12 +50,13 @@ func ComputeChartWithYongShenAndMethod(
 }
 
 // ComputeJinhanChart is the explicit-time entry for the Golden Mirror chart.
-
-// ComputeJinhanChart is the explicit-time entry for the Golden Mirror chart.
 func ComputeJinhanChart(
 	standard time.Time,
 	longitude float64,
 ) (JinhanChart, error) {
+	if err := Load(); err != nil {
+		return JinhanChart{}, err
+	}
 	gt, st, err := civilSolar(standard, longitude)
 	if err != nil {
 		return JinhanChart{}, err

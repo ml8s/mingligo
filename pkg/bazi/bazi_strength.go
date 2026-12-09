@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
@@ -34,7 +35,6 @@ type congGeRule struct {
 	Yong       YongXiJiKind
 	Xi         YongXiJiKind
 	Ji         YongXiJiKind
-	Source     string
 	Provenance RuleProvenance
 }
 
@@ -70,29 +70,26 @@ var (
 	congGeRules   []congGeRule
 )
 
-// RuleProvenance marks machine logic as a disclosed engine model or a verified
-// classic projection. Runtime rules without this contract must not load.
-type RuleProvenance struct {
-	Kind         string `json:"basis_kind"`
-	Source       string `json:"basis_source"`
-	ReviewStatus string `json:"review_status"`
-}
+// RuleProvenance is the shared evidence value constrained by Bazi's stricter
+// same-scope rule. It is not a second provenance wire contract.
+type RuleProvenance = evidence.Evidence
 
 func validateRuleProvenance(p RuleProvenance) error {
+	if err := p.Validate(); err != nil {
+		return err
+	}
 	switch p.Kind {
-	case "engine_model":
-		if !strings.HasPrefix(p.Source, "MingliGo engine_model") {
-			return fmt.Errorf("engine source %q", p.Source)
-		}
-		if p.ReviewStatus != "disclosed" {
-			return fmt.Errorf("engine review status %q, want disclosed", p.ReviewStatus)
-		}
 	case "classic_projection":
-		if p.ReviewStatus != "verified" {
-			return fmt.Errorf("classic projection review status %q, want verified", p.ReviewStatus)
+		// Shared validation already enforces book, chapter, quote, and review.
+	case "modern_projection":
+		if !strings.Contains(p.Source, "《") || !strings.Contains(p.Source, "》") ||
+			p.Chapter == "" || len([]rune(p.Quote)) < 4 {
+			return fmt.Errorf("modern source %q", p.Source)
 		}
-	default:
-		return fmt.Errorf("invalid basis_kind %q", p.Kind)
+	case "product_projection":
+		if p.Source != "MingliGo 产品事件简表" || len([]rune(p.Quote)) < 4 {
+			return fmt.Errorf("product source %q", p.Source)
+		}
 	}
 	return nil
 }
@@ -108,13 +105,18 @@ func loadStrengthRules() error {
 		Note         string   `json:"note"`
 		BasisKind    string   `json:"basis_kind"`
 		BasisSource  string   `json:"basis_source"`
+		BasisChapter string   `json:"basis_chapter"`
+		BasisQuote   string   `json:"basis_quote"`
 		ReviewStatus string   `json:"review_status"`
 	}
 	if err := json.Unmarshal(strengthRulesJSON, &raw); err != nil {
 		return fmt.Errorf("unmarshal: %w", err)
 	}
 	for _, r := range raw {
-		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		provenance := RuleProvenance{
+			Kind: evidence.Kind(r.BasisKind), Source: r.BasisSource, Chapter: r.BasisChapter,
+			Quote: r.BasisQuote, ReviewStatus: r.ReviewStatus,
+		}
 		if err := validateRuleProvenance(provenance); err != nil {
 			return fmt.Errorf("strength rule %d: %w", r.Rule, err)
 		}
@@ -161,9 +163,9 @@ func loadCongGeRules() error {
 		Yong         string `json:"yong"`
 		Xi           string `json:"xi"`
 		Ji           string `json:"ji"`
-		Source       string `json:"source"`
 		BasisKind    string `json:"basis_kind"`
 		BasisSource  string `json:"basis_source"`
+		BasisQuote   string `json:"basis_quote"`
 		ReviewStatus string `json:"review_status"`
 	}
 	if err := json.Unmarshal(congGeRulesJSON, &raw); err != nil {
@@ -174,11 +176,14 @@ func loadCongGeRules() error {
 		if !ok {
 			return fmt.Errorf("invalid congge type %q", r.Type)
 		}
-		provenance := RuleProvenance{Kind: r.BasisKind, Source: r.BasisSource, ReviewStatus: r.ReviewStatus}
+		provenance := RuleProvenance{
+			Kind: evidence.Kind(r.BasisKind), Source: r.BasisSource, Quote: r.BasisQuote,
+			ReviewStatus: r.ReviewStatus,
+		}
 		if err := validateRuleProvenance(provenance); err != nil {
 			return fmt.Errorf("congge rule %d: %w", r.Rule, err)
 		}
-		rule := congGeRule{Rule: r.Rule, Type: congKind, Source: r.Source, Provenance: provenance}
+		rule := congGeRule{Rule: r.Rule, Type: congKind, Provenance: provenance}
 		if rule.Conditions.Root, ok = encodeRootKind(r.Conditions.Root); !ok {
 			return fmt.Errorf("congge rule %d: invalid root %q", r.Rule, r.Conditions.Root)
 		}
@@ -368,8 +373,9 @@ func lookupStrength(rootType RootKind, season ganzhi.WangShuai, yinBiCount int) 
 		return rule.Strength, rule.Provenance
 	}
 	return strengthWeak, RuleProvenance{
-		Kind:         "engine_model",
-		Source:       "MingliGo engine_model：未命中显式强弱规则的兜底判定",
+		Kind:         "product_projection",
+		Source:       "MingliGo 产品事件简表",
+		Quote:        "未命中显式强弱规则的兜底判定",
 		ReviewStatus: "disclosed",
 	}
 }

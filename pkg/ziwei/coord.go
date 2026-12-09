@@ -89,22 +89,27 @@ type FlowTransformation struct {
 	Palace GongIndex `json:"gong"`
 }
 
-// newFlowTransformations projects the transformation map into a stable,
+// newFlowTransformations projects the transformation links into a stable,
 // palace-resolved fact list. It never emits two maps for one fact.
 
 func newFlowTransformations(
-	transformations siHuaResult, palaces map[StarIndex]GongIndex,
+	transformations siHuaResult, palaces []SiHuaPalaceLink,
 ) []FlowTransformation {
 	result := make([]FlowTransformation, 0, len(transformations))
 	for star, hua := range transformations {
 		result = append(result, FlowTransformation{
-			Star: star, Hua: hua, Palace: palaces[star],
+			Star: star, Hua: hua, Palace: siHuaPalaceValue(palaces, star),
 		})
 	}
 	sort.Slice(result, func(i, j int) bool {
 		return starName(result[i].Star) < starName(result[j].Star)
 	})
 	return result
+}
+
+func siHuaPalaceValue(links []SiHuaPalaceLink, star StarIndex) GongIndex {
+	palace, _ := siHuaPalaceIndex(links, star)
+	return palace
 }
 
 // flowStarKindOf extracts the FlowStarKind from a period-prefixed display name.

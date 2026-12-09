@@ -38,7 +38,6 @@ const (
 	relLiuChong     GanZhiRelationKind = "六冲"
 	relXing         GanZhiRelationKind = "相刑"
 	relLiuHai       GanZhiRelationKind = "六害"
-	relPo           GanZhiRelationKind = "破"
 )
 
 // zhuInteraction holds gan and zhi relations for one pillar against the bazi chart.
@@ -57,10 +56,10 @@ func analyzeGanRelation(a, b ganzhi.Gan) GanRelation {
 		return r
 	}
 
-	for _, p := range ganzhi.GanHes {
+	for _, p := range ganzhi.GanHeTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			r.Kind = relGanHe
-			r.Relation = fmt.Sprintf("%s%s合化%s", ganzhi.GanName(a), ganzhi.GanName(b), ganzhi.DecodeWuxing(p.Result))
+			r.Relation = fmt.Sprintf("%s%s合（化气倾向%s）", ganzhi.GanName(a), ganzhi.GanName(b), ganzhi.DecodeWuxing(p.Result))
 			return r
 		}
 	}
@@ -107,10 +106,17 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 		return r
 	}
 
-	for _, p := range ganzhi.ZhiHes {
+	for _, p := range ganzhi.ZhiHeTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			r.Kind = relLiuHe
-			r.Detail = fmt.Sprintf("%s%s合化%s", ganzhi.ZhiName(a), ganzhi.ZhiName(b), ganzhi.DecodeWuxing(p.Result))
+			switch {
+			case p.HasResult:
+				r.Detail = fmt.Sprintf("%s%s合（化气倾向%s）", ganzhi.ZhiName(a), ganzhi.ZhiName(b), ganzhi.DecodeWuxing(p.Result))
+			case p.SunMoon:
+				r.Detail = fmt.Sprintf("%s%s合（日/月）", ganzhi.ZhiName(a), ganzhi.ZhiName(b))
+			default:
+				r.Detail = fmt.Sprintf("%s%s合", ganzhi.ZhiName(a), ganzhi.ZhiName(b))
+			}
 			return r
 		}
 	}
@@ -119,7 +125,7 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 		return rel
 	}
 
-	for _, p := range ganzhi.ChongPairs {
+	for _, p := range ganzhi.ChongTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			r.Kind = relLiuChong
 			r.Detail = fmt.Sprintf("%s%s相冲", ganzhi.ZhiName(a), ganzhi.ZhiName(b))
@@ -133,7 +139,7 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 	if ganzhi.IsXing(a, b) {
 		r.Kind = relXing
 		xType := "刑"
-		for _, x := range ganzhi.XingGroups {
+		for _, x := range ganzhi.XingTable() {
 			if containsPair(x.Zhi, a, b) {
 				xType = ganzhi.DecodeXingKind(x.Type)
 				break
@@ -143,7 +149,7 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 		return r
 	}
 
-	for _, p := range ganzhi.HaiPairs {
+	for _, p := range ganzhi.HaiTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			r.Kind = relLiuHai
 			r.Detail = fmt.Sprintf("%s%s相害", ganzhi.ZhiName(a), ganzhi.ZhiName(b))
@@ -153,12 +159,6 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 
 	if rel, ok := pairTripleHuiRelation(a, b); ok {
 		return rel
-	}
-
-	if ganzhi.IsPo(a, b) {
-		r.Kind = relPo
-		r.Detail = fmt.Sprintf("%s%s相破", ganzhi.ZhiName(a), ganzhi.ZhiName(b))
-		return r
 	}
 
 	r.Kind = relNone
@@ -171,7 +171,7 @@ func analyzeZhiRelation(a, b ganzhi.Zhi) ZhiRelation {
 // it. The first and last branches form the classical arch candidate only.
 func pairTripleHeRelation(a, b ganzhi.Zhi) (ZhiRelation, bool) {
 	r := ZhiRelation{ZhiA: a, ZhiB: b}
-	for _, tr := range ganzhi.TripleHeList {
+	for _, tr := range ganzhi.TripleHeTable() {
 		if !containsPair(tr.Zhi, a, b) {
 			continue
 		}
@@ -201,7 +201,7 @@ func pairTripleHeRelation(a, b ganzhi.Zhi) (ZhiRelation, bool) {
 // candidate. Other two-branch subsets are not a 三会 and return no relation.
 func pairTripleHuiRelation(a, b ganzhi.Zhi) (ZhiRelation, bool) {
 	r := ZhiRelation{ZhiA: a, ZhiB: b}
-	for _, group := range ganzhi.TripleHuiList {
+	for _, group := range ganzhi.TripleHuiTable() {
 		if (a == group.Zhi[0] && b == group.Zhi[2]) || (a == group.Zhi[2] && b == group.Zhi[0]) {
 			r.Kind = relSanHuiGong
 			r.Detail = fmt.Sprintf("%s%s拱%s，%s方候选", ganzhi.ZhiName(a), ganzhi.ZhiName(b), ganzhi.ZhiName(group.Zhi[1]), ganzhi.DecodeWuxing(group.Element))

@@ -24,6 +24,9 @@ func ComputeChart(
 	longitude float64,
 	gender ganzhi.Gender,
 ) (Chart, error) {
+	if err := gender.Validate(); err != nil {
+		return Chart{}, fmt.Errorf("bazi: %w", err)
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return Chart{}, err
 	}
@@ -40,6 +43,9 @@ func ComputeCore(
 	longitude float64,
 	gender ganzhi.Gender,
 ) (Core, error) {
+	if err := gender.Validate(); err != nil {
+		return Core{}, fmt.Errorf("bazi: %w", err)
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return Core{}, err
 	}
@@ -55,13 +61,20 @@ func computeCoreFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) (Cor
 	if err := Load(); err != nil {
 		return Core{}, err
 	}
-	return computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender), nil
+	core, err := computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender)
+	if err != nil {
+		return Core{}, err
+	}
+	return core, nil
 }
 
 // ComputeChartFromCore fills the complete chart from a narrow natal core. It
 // loads the embedded tables first, so callers never observe silently empty
 // 神煞 / 规则 tables regardless of load order.
 func ComputeChartFromCore(core Core) (Chart, error) {
+	if err := core.Validate(); err != nil {
+		return Chart{}, err
+	}
 	if err := Load(); err != nil {
 		return Chart{}, err
 	}
@@ -77,21 +90,21 @@ func ComputeChartFromCore(core Core) (Chart, error) {
 	return chart, nil
 }
 
-// applyChartExtra derives the supplementary 三元 / 胎元 / 命宫 / 纳音 projections.
+// withChartExtra derives the supplementary 三元 / 胎元 / 命宫 / 纳音 projections.
 func withChartExtra(chart Chart, core Core) Chart {
 	chart = withChartExtraFields(chart, core)
 	chart.Zodiac = ganzhi.ZhiAnimal(core.ToBazi().Nian.Zhi)
 	return chart
 }
 
-// applyInteractions derives the complete stem/branch interaction groups.
+// withInteractions derives the complete stem/branch interaction groups.
 func withInteractions(chart Chart, bz ganzhi.Bazi) Chart {
 	detection := detectRelations(bz)
 	chart.GuanXi = buildNatalRelationsFromDetection(bz, detection)
 	return chart
 }
 
-// applyYongshenEvidence derives fuYi/TiaoHou candidates and GeJu structure.
+// withYongshenEvidence derives fuYi/TiaoHou candidates and GeJu structure.
 func withYongshenEvidence(chart Chart, core Core, analysis PillarAnalysis) Chart {
 	chart.FuYi, chart.TiaoHou, chart.GeJu = computeYongShenEvidenceFromAnalysis(core, analysis, chart.GuanXi)
 	chart.ShenShaSchool = ShenShaSchool{
@@ -101,7 +114,7 @@ func withYongshenEvidence(chart Chart, core Core, analysis PillarAnalysis) Chart
 	return chart
 }
 
-// applyDerivedFacts derives the read-only facts consumed by judgment layers.
+// withDerivedFacts derives the read-only facts consumed by judgment layers.
 func withDerivedFacts(chart Chart) Chart {
 	var elementStates map[ganzhi.Wuxing]ElementState
 	chart.TenGodStates, elementStates = computeTenGodStates(chart)
@@ -119,7 +132,11 @@ func withDerivedFacts(chart Chart) Chart {
 // computeChartFromTimes is the internal chart primitive for already-projected times.
 // (年/月柱) and true-solar time (日/时柱).
 func computeChartFromTimes(gt time.Time, st time.Time, gender ganzhi.Gender) (Chart, error) {
-	return ComputeChartFromCore(computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender))
+	core, err := computeCore(gt, st, tianwen.ComputeBazi(gt, st), gender)
+	if err != nil {
+		return Chart{}, err
+	}
+	return ComputeChartFromCore(core)
 }
 
 func withDaYunRoots(chart Chart, bz ganzhi.Bazi) Chart {
@@ -232,7 +249,7 @@ func computeLiuShiFromStandard(core Core, standard time.Time, loc *time.Location
 	result.ShiChen = LiuShiChen{
 		StandardTime: t.Standard.In(loc).Format(time.RFC3339Nano),
 		StandardDate: t.StandardDate.String(),
-		Shichen:      ganzhi.ZhiName(t.Shichen),
+		Shichen:      t.Shichen,
 	}
 	return result, nil
 }

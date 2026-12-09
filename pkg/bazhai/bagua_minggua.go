@@ -17,13 +17,13 @@ type gua struct {
 
 // guaTable maps 洛书数 (1-9) to trigrams, sourced from the shared luoshu table
 // (names/wuxing/yin_yang) so there is a single 洛书九宫 truth. 中宫 (5) 的寄宫
-// 由 ComputeMingGua 显式重映射（男寄坤/女寄艮），此处不再重复。
+// 由 computeMingGua 显式重映射（男寄坤/女寄艮），此处不再重复。
 
 var guaTable [10]gua
 
 func buildGuaTable() {
 	for n := 1; n <= 9; n++ {
-		p := luoshu.PalaceTable[n]
+		p := luoshu.PalaceAt(n)
 		guaTable[n] = gua{Index: n, Name: p.Name, Wuxing: ganzhi.DecodeWuxing(p.Element), YinYang: p.YinYang}
 	}
 }
@@ -36,7 +36,8 @@ type MingGua struct {
 	Provenance   []evidence.Fact `json:"evidence"`
 }
 
-// ComputeMingGua computes the 命卦 from gender and birth year.
+// computeMingGua computes the 命卦 from gender and an already resolved 立春
+// year. ComputeChart owns the standard-time public entry.
 //
 // 公式（《八宅明镜》通行算法，2000 年为分界）：
 //	2000 年前：男 (100-年后两位)%9；女 (年后两位-4)%9
@@ -76,7 +77,6 @@ func computeMingGua(gender ganzhi.Gender, birthYear int) MingGua {
 	}
 	return MingGua{
 		Gua: g, Group: group, YearBoundary: "立春",
-		Provenance: evidenceFacts("bazhai.ming_gua_formula", "bazhai.east_west_groups"),
 	}
 }
 

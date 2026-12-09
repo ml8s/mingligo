@@ -32,7 +32,7 @@ var reasonDisplay = map[string]string{
 var targetDisplay = map[string]string{
 	"day_master": "日主", "yin_bi": "印比", "day_branch": "日支",
 	"day_master_root": "日主根", "primary": "主", "secondary": "辅",
-	"pattern": "格局", "controller": "制化", "generator": "生扶",
+	"ge_ju_shen": "格局", "ke_shen": "制化", "sheng_shen": "生扶",
 }
 
 var patternSourceDisplay = map[string]string{
@@ -259,8 +259,8 @@ func fuYiBasisView(b FuYiBasis) FuYiBasisView {
 	}
 }
 
-// ElementStructureView is one 格局-side element structure.
-type ElementStructureView struct {
+// WuxingStateView is one 格局-side five-element state.
+type WuxingStateView struct {
 	Wuxing             ganzhi.Wuxing        `json:"wuxing"`
 	TransparentPillars []PillarIndex        `json:"transparent_pillars"`
 	Roots              []StemOccurrenceView `json:"roots"`
@@ -269,27 +269,27 @@ type ElementStructureView struct {
 	Strength           string               `json:"strength"`
 }
 
-// GeJuStructureView is the 格局 structure: pattern, controller, generator.
-type GeJuStructureView struct {
-	Pattern     ElementStructureView `json:"ge_ju_shen"`
-	Controller  ElementStructureView `json:"controller"`
-	Generator   ElementStructureView `json:"generator"`
-	GuanXiLinks []RelationLinkView   `json:"guan_xi_links"`
+// GeJuShengKeView is the 格局-side 生克 relation.
+type GeJuShengKeView struct {
+	GeJuShen    WuxingStateView    `json:"ge_ju_shen"`
+	KeShen      WuxingStateView    `json:"ke_shen"`
+	ShengShen   WuxingStateView    `json:"sheng_shen"`
+	GuanXiLinks []RelationLinkView `json:"guan_xi_links"`
 }
 
 // GeJuResultView is the aggregated 格局 verdict with its evidence.
 type GeJuResultView struct {
-	Pattern          GeJuKind          `json:"ge_ju"`
-	GeShenTou        bool              `json:"ge_shen_tou"`
-	Usage            string            `json:"usage"`
-	Basis            ClassicEvidence   `json:"basis" jsonschema:"格局顺逆用经典证据。"`
-	PatternGod       string            `json:"ge_ju_shen,omitempty"`
-	PatternGodTenGod string            `json:"ge_ju_shen_shi_shen,omitempty"`
-	PatternGodSource string            `json:"ge_ju_shen_source"`
-	Structure        GeJuStructureView `json:"structure"`
+	Pattern          GeJuKind        `json:"ge_ju"`
+	GeShenTou        bool            `json:"ge_shen_tou"`
+	Usage            string          `json:"usage"`
+	Basis            ClassicEvidence `json:"basis" jsonschema:"格局顺逆用经典证据。"`
+	PatternGod       string          `json:"ge_ju_shen,omitempty"`
+	PatternGodTenGod string          `json:"ge_ju_shen_shi_shen,omitempty"`
+	PatternGodSource string          `json:"ge_ju_shen_source"`
+	ShengKe          GeJuShengKeView `json:"sheng_ke"`
 }
 
-func elementStructureView(e ElementStructure) ElementStructureView {
+func wuxingStateView(e WuxingState) WuxingStateView {
 	roots := make([]StemOccurrenceView, 0, len(e.Roots))
 	for _, r := range e.Roots {
 		zhu := decodePillarIndex(r.Pillar)
@@ -298,7 +298,7 @@ func elementStructureView(e ElementStructure) ElementStructureView {
 		src := displayFromBazi(tenGodSourceDisplay, string(r.Source))
 		roots = append(roots, StemOccurrenceView{Pillar: &zhu, Branch: &zhi, Stem: &gan, Source: &src})
 	}
-	return ElementStructureView{
+	return WuxingStateView{
 		Wuxing: e.Wuxing, TransparentPillars: e.TransparentPillars, Roots: roots,
 		Season: e.Season, Timely: e.Timely, Strength: displayFromBazi(strengthDisplay, e.Strength),
 	}
@@ -310,11 +310,11 @@ func geJuResultView(g GeJuResult) GeJuResultView {
 		Basis:      g.Basis,
 		PatternGod: g.PatternGod, PatternGodTenGod: g.PatternGodTenGod,
 		PatternGodSource: displayFromBazi(patternSourceDisplay, g.PatternGodSource),
-		Structure: GeJuStructureView{
-			Pattern:     elementStructureView(g.Structure.Pattern),
-			Controller:  elementStructureView(g.Structure.Controller),
-			Generator:   elementStructureView(g.Structure.Generator),
-			GuanXiLinks: relationLinkViews(g.Structure.GuanXiLinks),
+		ShengKe: GeJuShengKeView{
+			GeJuShen:    wuxingStateView(g.ShengKe.GeJuShen),
+			KeShen:      wuxingStateView(g.ShengKe.KeShen),
+			ShengShen:   wuxingStateView(g.ShengKe.ShengShen),
+			GuanXiLinks: relationLinkViews(g.ShengKe.GuanXiLinks),
 		},
 	}
 }
@@ -378,7 +378,7 @@ func daYunView(d *DaYun) *DaYunView {
 		sv := DaYunStepView{
 			Gan: s.Gan, Zhi: s.Zhi, StartDate: s.StartDate, EndDate: s.EndDate,
 			StartYear: s.StartYear, EndYear: s.EndYear, Name: s.Name,
-			Element: s.Element, ShiShen: s.ShiShen, Rooted: s.Rooted,
+			Element: s.Element.String(), ShiShen: s.ShiShen.String() + "运", Rooted: s.Rooted,
 		}
 		if s.RootRefs != nil {
 			sv.RootRefs = make([]DaYunRootRefView, 0, len(s.RootRefs))

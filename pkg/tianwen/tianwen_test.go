@@ -10,7 +10,7 @@ import (
 func SolarTermIndex(year, month, day int) int {
 	lon := solarLongitude(time.Date(year, time.Month(month), day, 12, 0, 0, 0, time.UTC))
 	for i := 0; i < 24; i++ {
-		if angleInRange(lon, JieQiLongitudes[(i+21)%24], JieQiLongitudes[(i+22)%24]) {
+		if angleInRange(lon, jieQiLongitudes[(i+21)%24], jieQiLongitudes[(i+22)%24]) {
 			return i
 		}
 	}

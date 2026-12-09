@@ -119,7 +119,7 @@ func computeTenGodStates(c Chart) ([]TenGodState, map[ganzhi.Wuxing]ElementState
 			continue
 		}
 		element := elements[accumulator.wuxing]
-		// 十神强度按 ten_god_strength_rules 表判定（《子平真诠》旺衰强弱：
+		// 十神强度按 ten_god_strength_rules 表判定（《千里命稿》旺衰强弱：
 		// 得令且透/根为强，失令且不透不根为弱；旺而不强判 neutral）。
 
 		strength := "neutral"
@@ -141,8 +141,9 @@ func computeTenGodStates(c Chart) ([]TenGodState, map[ganzhi.Wuxing]ElementState
 		}
 		if strengthBasis.Kind == "" {
 			strengthBasis = RuleProvenance{
-				Kind:         "engine_model",
-				Source:       "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+				Kind:         "product_projection",
+				Source:       "MingliGo 产品事件简表",
+				Quote:        "十神强弱未命中显式规则的兜底判定",
 				ReviewStatus: "disclosed",
 			}
 		}
@@ -426,25 +427,15 @@ func buildNatalRelationsFromDetection(bz ganzhi.Bazi, detection RelationDetectio
 	for _, pillar := range bz.Slice() {
 		zhiCounts[pillar.Zhi]++
 	}
-	for _, group := range ganzhi.XingGroups {
+	for _, group := range ganzhi.XingTable() {
 		if group.Type == ganzhi.XingKindZi || !allBranchesPresent(zhiCounts, group.Zhi) {
 			continue
 		}
 		groupLabel := xingGroupLabel(group.Zhi)
-		members := make([]NatalRelationMember, 0, len(group.Zhi))
-		for _, branch := range group.Zhi {
-			members = append(members, NatalRelationMember{
-				Pillar: pillarWithZhi(bz, branch),
-				Zhi:    branch,
-			})
-		}
+		members := membersWithBranches(bz, group.Zhi...)
 		add(NatalRelationFact{
 			ID: "liu_xing:" + groupLabel, Kind: relationKindLiuXing, Group: groupLabel, Members: members,
 		})
-	}
-	for _, relation := range detection.LiuPo {
-		group := canonicalZhiPairGroup(relationKindLiuPo, relation.ZhiA, relation.ZhiB)
-		add(newZhiPairFact(relationKindLiuPo, group, relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, relation.Element))
 	}
 	sort.Slice(facts, func(i, j int) bool {
 		if facts[i].Kind != facts[j].Kind {
@@ -492,13 +483,7 @@ func newZhiPairFact(kind NatalRelationKind, group string, zhiA ganzhi.Zhi, pilla
 
 func newTripleRelationFact(kind NatalRelationKind, bz ganzhi.Bazi, relation TripleRelationDetection) NatalRelationFact {
 	group := branchGroupLabel(relation.Branches)
-	members := make([]NatalRelationMember, 0, len(relation.Branches))
-	for _, branch := range relation.Branches {
-		members = append(members, NatalRelationMember{
-			Pillar: pillarWithZhi(bz, branch),
-			Zhi:    branch,
-		})
-	}
+	members := membersWithBranches(bz, relation.Branches...)
 	return NatalRelationFact{
 		ID:      decodeNatalRelationKind(kind) + ":" + group,
 		Kind:    kind,
@@ -511,25 +496,19 @@ func newTripleRelationFact(kind NatalRelationKind, bz ganzhi.Bazi, relation Trip
 func canonicalZhiPairGroup(kind NatalRelationKind, a, b ganzhi.Zhi) string {
 	switch kind {
 	case relationKindZhiLiuHe:
-		for _, relation := range ganzhi.ZhiHes {
+		for _, relation := range ganzhi.ZhiHeTable() {
 			if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
 				return ganzhi.ZhiName(relation.A) + ganzhi.ZhiName(relation.B)
 			}
 		}
 	case relationKindLiuChong:
-		for _, relation := range ganzhi.ChongPairs {
+		for _, relation := range ganzhi.ChongTable() {
 			if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
 				return ganzhi.ZhiName(relation.A) + ganzhi.ZhiName(relation.B)
 			}
 		}
 	case relationKindLiuHai:
-		for _, relation := range ganzhi.HaiPairs {
-			if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
-				return ganzhi.ZhiName(relation.A) + ganzhi.ZhiName(relation.B)
-			}
-		}
-	case relationKindLiuPo:
-		for _, relation := range ganzhi.PoPairs {
+		for _, relation := range ganzhi.HaiTable() {
 			if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
 				return ganzhi.ZhiName(relation.A) + ganzhi.ZhiName(relation.B)
 			}
@@ -542,7 +521,7 @@ func canonicalXingGroup(a, b ganzhi.Zhi) string {
 	if a == b {
 		return ganzhi.ZhiName(a) + ganzhi.ZhiName(b)
 	}
-	for _, group := range ganzhi.XingGroups {
+	for _, group := range ganzhi.XingTable() {
 		if group.Type == ganzhi.XingKindZi {
 			continue
 		}
@@ -559,20 +538,21 @@ func canonicalXingGroup(a, b ganzhi.Zhi) string {
 	return ""
 }
 
-func pillarWithZhi(bz ganzhi.Bazi, target ganzhi.Zhi) PillarIndex {
-	for index, pillar := range bz.Slice() {
-		if pillar.Zhi == target {
-			return PillarIndex(index)
+func membersWithBranches(bz ganzhi.Bazi, branches ...ganzhi.Zhi) []NatalRelationMember {
+	members := make([]NatalRelationMember, 0, len(branches))
+	for _, branch := range branches {
+		for _, pillar := range pillarsWithAnyZhi(bz, branch) {
+			members = append(members, NatalRelationMember{Pillar: pillar, Zhi: branch})
 		}
 	}
-	return 0
+	return members
 }
 
 // ganHeGroupLabel canonicalizes an observed adjacent stem pair to the table's
 // stable group order. Non-adjacent stems never enter this function.
 
 func ganHeGroupLabel(a, b ganzhi.Gan) string {
-	for _, relation := range ganzhi.GanHes {
+	for _, relation := range ganzhi.GanHeTable() {
 		if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
 			return ganzhi.GanName(relation.A) + ganzhi.GanName(relation.B)
 		}
@@ -581,7 +561,7 @@ func ganHeGroupLabel(a, b ganzhi.Gan) string {
 }
 
 func ganChongGroupLabel(a, b ganzhi.Gan) string {
-	for _, relation := range ganzhi.GanChongPairs {
+	for _, relation := range ganzhi.GanChongTable() {
 		if (relation.A == a && relation.B == b) || (relation.A == b && relation.B == a) {
 			return ganzhi.GanName(relation.A) + ganzhi.GanName(relation.B)
 		}

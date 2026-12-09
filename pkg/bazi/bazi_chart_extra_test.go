@@ -6,16 +6,28 @@ import (
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
+func completeChartCore(ch Chart) Core {
+	core := ch.Core()
+	core.NaYin = computeNaYin(ch.ToBazi())
+	return core
+}
+
 func TestChartExtra_SanYuan(t *testing.T) {
 	// 甲子年 丙寅月 戊辰日 庚申时 → known chart
 	ch := Chart{
-		Nian: Pillar{Zhu: zh("甲", "子")},
-		Yue:  Pillar{Zhu: zh("丙", "寅")},
-		Ri:   Pillar{Zhu: zh("戊", "辰")},
-		Shi:  Pillar{Zhu: zh("庚", "申")},
+		Nian:      Pillar{Zhu: zh("甲", "子")},
+		Yue:       Pillar{Zhu: zh("丙", "寅")},
+		Ri:        Pillar{Zhu: zh("戊", "辰")},
+		Shi:       Pillar{Zhu: zh("庚", "申")},
+		Gender:    ganzhi.Male,
+		BirthYear: 1984,
+		YueLingSegment: YueLingSegment{
+			MonthZhi: ganzhi.ZhiYin,
+			Kind:     YueLingFirstHalf,
+		},
 	}
 
-	chart, err := ComputeChartFromCore(ch.Core())
+	chart, err := ComputeChartFromCore(completeChartCore(ch))
 	if err != nil {
 		t.Fatalf("compute chart: %v", err)
 	}
@@ -38,13 +50,19 @@ func TestChartExtra_SanYuan(t *testing.T) {
 
 func TestChartExtra_ChangSheng(t *testing.T) {
 	ch := Chart{
-		Nian: Pillar{Zhu: zh("甲", "子")},
-		Yue:  Pillar{Zhu: zh("丙", "寅")},
-		Ri:   Pillar{Zhu: zh("戊", "辰")},
-		Shi:  Pillar{Zhu: zh("庚", "申")},
+		Nian:      Pillar{Zhu: zh("甲", "子")},
+		Yue:       Pillar{Zhu: zh("丙", "寅")},
+		Ri:        Pillar{Zhu: zh("戊", "辰")},
+		Shi:       Pillar{Zhu: zh("庚", "申")},
+		Gender:    ganzhi.Male,
+		BirthYear: 1984,
+		YueLingSegment: YueLingSegment{
+			MonthZhi: ganzhi.ZhiYin,
+			Kind:     YueLingFirstHalf,
+		},
 	}
 
-	chart, err := ComputeChartFromCore(ch.Core())
+	chart, err := ComputeChartFromCore(completeChartCore(ch))
 	if err != nil {
 		t.Fatalf("compute chart: %v", err)
 	}
@@ -59,13 +77,19 @@ func TestChartExtra_ChangSheng(t *testing.T) {
 
 func TestChartExtra_NayinRel(t *testing.T) {
 	ch := Chart{
-		Nian: Pillar{Zhu: zh("甲", "子")},
-		Yue:  Pillar{Zhu: zh("丙", "寅")},
-		Ri:   Pillar{Zhu: zh("戊", "辰")},
-		Shi:  Pillar{Zhu: zh("庚", "申")},
+		Nian:      Pillar{Zhu: zh("甲", "子")},
+		Yue:       Pillar{Zhu: zh("丙", "寅")},
+		Ri:        Pillar{Zhu: zh("戊", "辰")},
+		Shi:       Pillar{Zhu: zh("庚", "申")},
+		Gender:    ganzhi.Male,
+		BirthYear: 1984,
+		YueLingSegment: YueLingSegment{
+			MonthZhi: ganzhi.ZhiYin,
+			Kind:     YueLingFirstHalf,
+		},
 	}
 
-	chart, err := ComputeChartFromCore(ch.Core())
+	chart, err := ComputeChartFromCore(completeChartCore(ch))
 	if err != nil {
 		t.Fatalf("compute chart: %v", err)
 	}
@@ -82,13 +106,19 @@ func TestChartExtra_NayinRel(t *testing.T) {
 
 func TestChartExtra_AllFieldsPresent(t *testing.T) {
 	ch := Chart{
-		Nian: Pillar{Zhu: zh("甲", "子")},
-		Yue:  Pillar{Zhu: zh("丙", "寅")},
-		Ri:   Pillar{Zhu: zh("戊", "辰")},
-		Shi:  Pillar{Zhu: zh("庚", "申")},
+		Nian:      Pillar{Zhu: zh("甲", "子")},
+		Yue:       Pillar{Zhu: zh("丙", "寅")},
+		Ri:        Pillar{Zhu: zh("戊", "辰")},
+		Shi:       Pillar{Zhu: zh("庚", "申")},
+		Gender:    ganzhi.Male,
+		BirthYear: 1984,
+		YueLingSegment: YueLingSegment{
+			MonthZhi: ganzhi.ZhiYin,
+			Kind:     YueLingFirstHalf,
+		},
 	}
 
-	chart, err := ComputeChartFromCore(ch.Core())
+	chart, err := ComputeChartFromCore(completeChartCore(ch))
 	if err != nil {
 		t.Fatalf("compute chart: %v", err)
 	}

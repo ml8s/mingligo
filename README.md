@@ -136,7 +136,7 @@ available to callers.
 
 | Package | Facts computed |
 | --- | --- |
-| `bazi` | 四柱, 藏干, 十神, 神煞, 合会冲刑破害, 大运/流年/流月/流日/流时/小运, 胎元/命宫/身宫, 扶抑/调候/格局 evidence |
+| `bazi` | 四柱, 藏干, 十神, 神煞, 合会冲刑害, 大运/流年/流月/流日/流时/小运, 胎元/命宫/身宫, 扶抑/调候/格局 evidence |
 | `ziwei` | 紫微命盘, lunar basis selection, 大限/流年/流月/流日/流时, 合盘 |
 
 ### Divination and calendars

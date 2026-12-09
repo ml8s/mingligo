@@ -39,7 +39,8 @@ func resolveYueLingSegment(instant time.Time) YueLingSegment {
 		return YueLingSegment{}
 	}
 	termIndex := window.Index*2 + 1
-	if termIndex < 0 || termIndex >= len(tianwen.JieQiNames) {
+	names := tianwen.JieQiNames()
+	if termIndex < 0 || termIndex >= len(names) {
 		return YueLingSegment{}
 	}
 	boundary := nearestSolarTerm(instant, termIndex)
@@ -53,7 +54,7 @@ func resolveYueLingSegment(instant time.Time) YueLingSegment {
 	return YueLingSegment{
 		MonthZhi:     ganzhi.Zhi((window.Index+2)%12 + 1),
 		Kind:         kind,
-		BoundaryTerm: tianwen.JieQiNames[termIndex],
+		BoundaryTerm: names[termIndex],
 	}
 }
 
@@ -62,7 +63,7 @@ func resolveYueLingSegment(instant time.Time) YueLingSegment {
 func nearestSolarTerm(instant time.Time, termIndex int) time.Time {
 	var nearest time.Time
 	for year := instant.Year() - 1; year <= instant.Year()+1; year++ {
-		at := tianwen.SolarTermTime(year, tianwen.JieQiLongitudes[termIndex])
+		at := tianwen.SolarTermTime(year, tianwen.JieQiLongitudes()[termIndex])
 		if nearest.IsZero() || absDuration(instant.Sub(at)) < absDuration(instant.Sub(nearest)) {
 			nearest = at
 		}

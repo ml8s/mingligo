@@ -19,7 +19,7 @@ func TestGoldenComputeChart(t *testing.T) {
 		time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)),
 		116.4, 8,
 	)
-	chart := computeChartFromTimes(stgt, st, YongGuanGui, [6]int{7, 7, 7, 7, 7, 7})
+	chart := mustComputeChartFromTimes(t, stgt, st, YongGuanGui, [6]int{7, 7, 7, 7, 7, 7})
 
 	// 命理锚点断言（独立于 golden 文件——UPDATE_GOLDEN=1 时同样执行）。
 	assertChartAnchors(t, chart)
@@ -69,4 +69,13 @@ func assertChartAnchors(t *testing.T, chart Chart) {
 	if chart.YongShen.Name != "官鬼" {
 		t.Errorf("yong_shen = %s, want 官鬼（yong_shen 参数）", chart.YongShen.Name)
 	}
+}
+
+func mustComputeChartFromTimes(t testing.TB, gt, st time.Time, yongShen YongShen, yaos [6]int) Chart {
+	t.Helper()
+	chart, err := computeChartFromTimes(gt, st, yongShen, yaos)
+	if err != nil {
+		t.Fatalf("computeChartFromTimes: %v", err)
+	}
+	return chart
 }

@@ -2,25 +2,6 @@ package ganzhi
 
 import "slices"
 
-// PoPairs lists 地支相破 pairs (子酉, 寅亥, 辰丑, 午卯, 申巳, 戌未).
-var PoPairs = []ZhiPair{
-	{A: 1, B: 10}, // 子酉
-	{A: 3, B: 12}, // 寅亥
-	{A: 5, B: 2},  // 辰丑
-	{A: 7, B: 4},  // 午卯
-	{A: 9, B: 6},  // 申巳
-	{A: 11, B: 8}, // 戌未
-}
-
-// GanChongPairs lists 天干相冲 pairs (甲庚, 乙辛, 丙壬, 丁癸).
-// 戊己居中无冲。
-var GanChongPairs = []GanPair{
-	{A: GanJia, B: GanGeng}, // 甲庚
-	{A: GanYi, B: GanXin},   // 乙辛
-	{A: GanBing, B: GanRen}, // 丙壬
-	{A: GanDing, B: GanGui}, // 丁癸
-}
-
 func inZhiList(zhi []Zhi, b Zhi) bool {
 	return slices.Contains(zhi, b)
 }
@@ -29,7 +10,7 @@ func inZhiList(zhi []Zhi, b Zhi) bool {
 
 // IsGanHe returns true if the two gan form a 天干五合 pair.
 func IsGanHe(a, b Gan) bool {
-	for _, p := range GanHes {
+	for _, p := range GanHeTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return true
 		}
@@ -39,7 +20,7 @@ func IsGanHe(a, b Gan) bool {
 
 // IsGanChong returns true if the two gan form a 天干相冲 pair.
 func IsGanChong(a, b Gan) bool {
-	for _, p := range GanChongPairs {
+	for _, p := range GanChongTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return true
 		}
@@ -49,7 +30,7 @@ func IsGanChong(a, b Gan) bool {
 
 // IsZhiHe returns true if the two zhi form a 地支六合 pair.
 func IsZhiHe(a, b Zhi) bool {
-	for _, p := range ZhiHes {
+	for _, p := range ZhiHeTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return true
 		}
@@ -67,7 +48,7 @@ func ChongZhi(z Zhi) Zhi {
 
 // IsLiuChong returns true if the two zhi form a 六冲 pair.
 func IsLiuChong(a, b Zhi) bool {
-	for _, p := range ChongPairs {
+	for _, p := range ChongTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return true
 		}
@@ -77,7 +58,7 @@ func IsLiuChong(a, b Zhi) bool {
 
 // IsXing returns true if the two zhi are in a 相刑 relation.
 func IsXing(a, b Zhi) bool {
-	for _, x := range XingGroups {
+	for _, x := range XingTable() {
 		if x.Type == XingKindZi {
 			if a == b && inZhiList(x.Zhi, a) {
 				return true
@@ -93,17 +74,7 @@ func IsXing(a, b Zhi) bool {
 
 // IsHai returns true if the two zhi form a 六害 pair.
 func IsHai(a, b Zhi) bool {
-	for _, p := range HaiPairs {
-		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
-			return true
-		}
-	}
-	return false
-}
-
-// IsPo returns true if the two zhi form a 相破 pair.
-func IsPo(a, b Zhi) bool {
-	for _, p := range PoPairs {
+	for _, p := range HaiTable() {
 		if (a == p.A && b == p.B) || (a == p.B && b == p.A) {
 			return true
 		}

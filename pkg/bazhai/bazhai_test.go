@@ -6,6 +6,15 @@ import (
 	"github.com/ml8s/mingligo/pkg/fengshui"
 )
 
+func mustComputeYearStars(t testing.TB, year int) yearStarResult {
+	t.Helper()
+	result, err := computeYearStars(year)
+	if err != nil {
+		t.Fatalf("computeYearStars(%d): %v", year, err)
+	}
+	return result
+}
+
 // =============================================================================
 // 紫白年飞星 — 入中星验证
 
@@ -38,7 +47,7 @@ func TestComputeYearStars_CenterStarKnownYears(t *testing.T) {
 	}
 
 	for _, tt := range tests {
-		r := computeYearStars(tt.year)
+		r := mustComputeYearStars(t, tt.year)
 		wantName := fengshui.StarByNumber(tt.wantCenterNum).Name
 		if r.RuZhong != wantName {
 			t.Errorf("year %d: center star = %s, want %d(%s)",
@@ -70,7 +79,7 @@ func TestComputeYearStars_FullDistribution_1984(t *testing.T) {
 		9: 2, // 离 二黑
 	}
 
-	r := computeYearStars(1984)
+	r := mustComputeYearStars(t, 1984)
 	for _, ps := range r.Palaces {
 		expectedNum, ok := want[ps.GongNum]
 		if !ok {
@@ -92,7 +101,7 @@ func TestComputeYearStars_FullDistribution_2024(t *testing.T) {
 		1: 8, 2: 9, 3: 1, 4: 2, 5: 3, 6: 4, 7: 5, 8: 6, 9: 7,
 	}
 
-	r := computeYearStars(2024)
+	r := mustComputeYearStars(t, 2024)
 	for _, ps := range r.Palaces {
 		if expectedNum := want[ps.GongNum]; ps.Xing != expectedNum {
 			t.Errorf("palace %d: star=%d(%s), want %d",
@@ -104,7 +113,7 @@ func TestComputeYearStars_FullDistribution_2024(t *testing.T) {
 // 紫白年飞星 — 九宫全
 
 func TestComputeYearStars_AllNinePalaces(t *testing.T) {
-	r := computeYearStars(1984)
+	r := mustComputeYearStars(t, 1984)
 	seen := make(map[int]bool)
 	for _, ps := range r.Palaces {
 		if ps.GongNum < 1 || ps.GongNum > 9 {
@@ -129,14 +138,14 @@ func TestComputeYearStars_Pre1864(t *testing.T) {
 	// 1804 = 上元甲子前推60年 = 七赤入中
 	// 紫白年飞星 — 1864年前 (上元前)
 
-	r := computeYearStars(1804)
+	r := mustComputeYearStars(t, 1804)
 	if r.RuZhong != "七赤破军" {
 		t.Errorf("year 1804: center star=%s, want 七赤", r.RuZhong)
 	}
 
 	// 1844年 (1864前20年): 逆推得三碧入中
 
-	r = computeYearStars(1844)
+	r = mustComputeYearStars(t, 1844)
 	if r.RuZhong != "三碧禄存" {
 		t.Errorf("year 1844: center star=%s, want 三碧", r.RuZhong)
 	}

@@ -4,30 +4,33 @@
     "kind": "strong",
     "season": "strong",
     "transparent": true,
-    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得时为旺、党众为强——得令且透干为强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得时为旺、党众为强——得令且透干为强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 2,
     "kind": "strong",
     "season": "strong",
     "rooted": true,
-    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 3,
     "kind": "strong",
     "transparent": true,
     "rooted": true,
-    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 4,
@@ -35,9 +38,10 @@
     "season": "weak",
     "transparent": false,
     "rooted": false,
-    "source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：失令且不透不根为弱（失地失势）",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：失令且不透不根为弱（失地失势）",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   }
 ]

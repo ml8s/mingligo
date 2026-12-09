@@ -79,10 +79,12 @@ final reading.
 Provenance follows the evidence classes described in
 [`evidence-audit.md`](evidence-audit.md). A rule may claim a classic source only
 when the implementation condition is supported by the cited passage; otherwise
-it stays an explicit `engine_model`.
+it stays an explicit `product_projection`.
 The shared loader rejects malformed evidence, duplicate evidence IDs, and
 missing domain-required IDs. Chart/layout/day outputs expose the applicable
 facts under `evidence`.
+The authority registry additionally binds every manifest fact to its registered
+domain, audit status, and covered source.
 
 ### Domain output: aggregated facts, not a display model
 

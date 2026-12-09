@@ -12,7 +12,7 @@ var lunarMonths = [13]string{
 }
 
 func IsTripleHe(a, b Zhi) bool {
-	for _, tr := range TripleHeList {
+	for _, tr := range TripleHeTable() {
 		if inZhiList(tr.Zhi, a) && inZhiList(tr.Zhi, b) {
 			return true
 		}
@@ -21,7 +21,7 @@ func IsTripleHe(a, b Zhi) bool {
 }
 
 func IsTripleHui(a, b Zhi) bool {
-	for _, tr := range TripleHuiList {
+	for _, tr := range TripleHuiTable() {
 		if inZhiList(tr.Zhi, a) && inZhiList(tr.Zhi, b) {
 			return true
 		}
@@ -50,7 +50,7 @@ func zhiLunarMonth(z Zhi) (string, bool) {
 func zhiLunarMonthLabel(z Zhi) string { s, ok := zhiLunarMonth(z); return zhiLabel(s, ok) }
 func zhiHourRange(z Zhi) (string, bool) {
 	if int(z) >= 1 && int(z) <= 12 {
-		return HourRanges[z-1], true
+		return HourRange(z), true
 	}
 	return "", false
 }
@@ -58,53 +58,6 @@ func zhiHourRange(z Zhi) (string, bool) {
 // ZhiHourRangeLabel returns the two-hour range for a zhi, or "未知" if invalid.
 
 func ZhiHourRangeLabel(z Zhi) string { s, ok := zhiHourRange(z); return zhiLabel(s, ok) }
-
-// IsPo — 相破
-
-func TestIsPo_AllPairs(t *testing.T) {
-	// 地支相破: 子酉, 寅亥, 辰丑, 午卯, 申巳, 戌未
-	// =============================================================================
-	// IsPo — 相破
-
-	pairs := []ZhiPair{
-		{A: ZhiZi, B: ZhiYou},    // 子酉
-		{A: ZhiYin, B: ZhiHai},   // 寅亥
-		{A: ZhiChen, B: ZhiChou}, // 辰丑
-		{A: ZhiWu, B: ZhiMao},    // 午卯
-		{A: ZhiShen, B: ZhiSi},   // 申巳
-		{A: ZhiXu, B: ZhiWei},    // 戌未
-	}
-	for _, p := range pairs {
-		a, b := p.A, p.B
-		if !IsPo(a, b) {
-			t.Errorf("IsPo(%s,%s)=false, want true", ZhiName(a), ZhiName(b))
-		}
-		if !IsPo(b, a) {
-			t.Errorf("IsPo(%s,%s)=false, want true (reversed)", ZhiName(b), ZhiName(a))
-		}
-	}
-}
-
-func TestIsPo_NonPairs(t *testing.T) {
-	nonPairs := []ZhiPair{
-		{A: ZhiZi, B: ZhiChou}, // 子丑合不是破
-		{A: ZhiYin, B: ZhiMao}, // 寅卯会不是破
-		{A: ZhiZi, B: ZhiWu},   // 子午冲不是破
-	}
-	for _, p := range nonPairs {
-		if IsPo(p.A, p.B) {
-			t.Errorf("IsPo(%s,%s)=true, want false", ZhiName(p.A), ZhiName(p.B))
-		}
-	}
-}
-
-func TestIsPo_SameZhi(t *testing.T) {
-	for _, z := range []Zhi{ZhiZi, ZhiYin, ZhiWu} {
-		if IsPo(z, z) {
-			t.Errorf("IsPo(%s,%s)=true, same zhi should be false", ZhiName(z), ZhiName(z))
-		}
-	}
-}
 
 // NayinLabel — 纳音
 
@@ -240,19 +193,36 @@ func TestRenYuanSiLingFenYeForZhi_All(t *testing.T) {
 		}
 		totalDays := 0
 		for _, p := range phases {
-			if p.Gan < 1 || p.Gan > 10 {
+			if p.Gan != 0 && (p.Gan < 1 || p.Gan > 10) {
 				t.Errorf("%s phase gan=%d invalid", ZhiName(z), p.Gan)
+			}
+			if p.GanName == "" {
+				t.Errorf("%s phase gan_name is empty", ZhiName(z))
 			}
 			if p.Days <= 0 {
 				t.Errorf("%s phase days=%d <= 0", ZhiName(z), p.Days)
 			}
 			totalDays += p.Days
 		}
-		// Should be 30 or 31 days
-
-		if totalDays < 29 || totalDays > 31 {
-			t.Errorf("%s total days=%d, expected 29-31", ZhiName(z), totalDays)
+		if totalDays != 30 {
+			t.Errorf("%s total days=%d, want 30", ZhiName(z), totalDays)
 		}
+	}
+}
+
+func TestRenYuanSiLingFenYeForZhi_ShenCompositePhase(t *testing.T) {
+	phases := RenYuanSiLingFenYeForZhi(ZhiShen)
+	if len(phases) != 3 {
+		t.Fatalf("申月 phases len=%d, want 3", len(phases))
+	}
+	if phases[0].Gan != 0 || phases[0].GanName != "戊己" || phases[0].Days != 10 {
+		t.Fatalf("申月[0]=%+v, want composite 戊己 10 days", phases[0])
+	}
+	if phases[1].Gan != GanRen || phases[1].Days != 3 {
+		t.Fatalf("申月[1]=%+v, want 壬 3 days", phases[1])
+	}
+	if phases[2].Gan != GanGeng || phases[2].Days != 17 {
+		t.Fatalf("申月[2]=%+v, want 庚 17 days", phases[2])
 	}
 }
 
@@ -271,6 +241,34 @@ func TestRenYuanSiLingFenYeForZhi_Known(t *testing.T) {
 	}
 	if phases[2].Gan != GanJia || phases[2].Days != 16 {
 		t.Errorf("寅月[2]: gan=%s days=%d, want 甲 16", phases[2].GanName, phases[2].Days)
+	}
+}
+
+func TestRenYuanSiLingFenYeForZhi_SourceTable(t *testing.T) {
+	expected := map[Zhi][][2]any{
+		ZhiZi:   {{"壬", 10}, {"癸", 20}},
+		ZhiChou: {{"癸", 9}, {"辛", 3}, {"己", 18}},
+		ZhiYin:  {{"戊", 7}, {"丙", 7}, {"甲", 16}},
+		ZhiMao:  {{"甲", 10}, {"乙", 20}},
+		ZhiChen: {{"乙", 9}, {"癸", 3}, {"戊", 18}},
+		ZhiSi:   {{"戊", 5}, {"庚", 9}, {"丙", 16}},
+		ZhiWu:   {{"丙", 10}, {"己", 9}, {"丁", 11}},
+		ZhiWei:  {{"丁", 9}, {"乙", 3}, {"己", 18}},
+		ZhiShen: {{"戊己", 10}, {"壬", 3}, {"庚", 17}},
+		ZhiYou:  {{"庚", 10}, {"辛", 20}},
+		ZhiXu:   {{"辛", 9}, {"丁", 3}, {"戊", 18}},
+		ZhiHai:  {{"戊", 7}, {"甲", 5}, {"壬", 18}},
+	}
+	for zhi, rows := range expected {
+		phases := RenYuanSiLingFenYeForZhi(zhi)
+		if len(phases) != len(rows) {
+			t.Fatalf("%s phases len=%d, want %d", ZhiName(zhi), len(phases), len(rows))
+		}
+		for i, row := range rows {
+			if phases[i].GanName != row[0] || phases[i].Days != row[1] {
+				t.Fatalf("%s[%d]=%+v, want %v", ZhiName(zhi), i, phases[i], row)
+			}
+		}
 	}
 }
 
@@ -567,15 +565,31 @@ func TestZhi_UnmarshalJSON_Invalid(t *testing.T) {
 // LoadHeHua — 合化结果验证
 
 func TestZhiHe_Result(t *testing.T) {
-	for _, zh := range ZhiHes {
-		if zh.Result < 1 || zh.Result > 5 {
-			t.Errorf("ZhiHe(%s,%s): invalid result %d", ZhiName(zh.A), ZhiName(zh.B), zh.Result)
+	results := 0
+	sunMoon := 0
+	for _, zh := range ZhiHeTable() {
+		switch {
+		case zh.HasResult:
+			results++
+			if zh.Result < 1 || zh.Result > 5 {
+				t.Errorf("ZhiHe(%s,%s): invalid result %d", ZhiName(zh.A), ZhiName(zh.B), zh.Result)
+			}
+			if zh.SunMoon {
+				t.Errorf("ZhiHe(%s,%s): cannot be both result and sun-moon", ZhiName(zh.A), ZhiName(zh.B))
+			}
+		case zh.SunMoon:
+			sunMoon++
+		default:
+			t.Errorf("ZhiHe(%s,%s): missing transformation", ZhiName(zh.A), ZhiName(zh.B))
 		}
+	}
+	if results != 5 || sunMoon != 1 {
+		t.Fatalf("zhi he transformations results=%d sun-moon=%d, want 5/1", results, sunMoon)
 	}
 }
 
 func TestGanHe_Result(t *testing.T) {
-	for _, gh := range GanHes {
+	for _, gh := range GanHeTable() {
 		if gh.Result < 1 || gh.Result > 5 {
 			t.Errorf("GanHe(%s,%s): invalid result %d", GanName(gh.A), GanName(gh.B), gh.Result)
 		}
@@ -585,7 +599,7 @@ func TestGanHe_Result(t *testing.T) {
 func TestTripleHe_Consistency(t *testing.T) {
 	// 三合局每局3个地支
 
-	for _, th := range TripleHeList {
+	for _, th := range TripleHeTable() {
 		if len(th.Zhi) != 3 {
 			t.Errorf("TripleHe element=%d: got %d zhi, want 3", th.Element, len(th.Zhi))
 		}
@@ -598,7 +612,7 @@ func TestTripleHe_Consistency(t *testing.T) {
 func TestTripleHui_Consistency(t *testing.T) {
 	// 三会局每局3个连续地支
 
-	for _, th := range TripleHuiList {
+	for _, th := range TripleHuiTable() {
 		if len(th.Zhi) != 3 {
 			t.Errorf("TripleHui element=%d: got %d zhi, want 3", th.Element, len(th.Zhi))
 		}
@@ -607,13 +621,13 @@ func TestTripleHui_Consistency(t *testing.T) {
 
 // NaYinTable — 纳音验证
 
-func TestNayinTable_All60(t *testing.T) {
-	if len(NayinTable) != 60 {
-		t.Errorf("NayinTable len=%d, want 60", len(NayinTable))
+func TestNayinRows_All60(t *testing.T) {
+	if len(NayinRows()) != 60 {
+		t.Errorf("NayinRows() len=%d, want 60", len(NayinRows()))
 	}
 	for i := 0; i < 60; i++ {
-		if name, ok := NayinTable[i]; !ok || name == "" {
-			t.Errorf("NayinTable[%d] missing", i)
+		if name, ok := NayinRows()[i]; !ok || name == "" {
+			t.Errorf("NayinRows()[%d] missing", i)
 		}
 	}
 }
@@ -625,9 +639,9 @@ func TestChangShengTable_AllGan(t *testing.T) {
 	// ChangShengTable — 十二长生
 
 	for g := GanJia; g <= GanGui; g++ {
-		stages, ok := ChangShengTable[g]
-		if !ok {
-			t.Errorf("ChangShengTable[%s] missing", GanName(g))
+		stages, err := ChangShengStages(g)
+		if err != nil {
+			t.Errorf("ChangShengStages[%s] missing: %v", GanName(g), err)
 			continue
 		}
 		if len(stages) != 12 {
@@ -636,54 +650,54 @@ func TestChangShengTable_AllGan(t *testing.T) {
 	}
 }
 
-func TestStageNamesZH(t *testing.T) {
-	if len(StageNamesZH) != 12 {
-		t.Errorf("StageNamesZH len=%d, want 12", len(StageNamesZH))
+func TestLifeStageNames(t *testing.T) {
+	if len(LifeStageNames()) != 12 {
+		t.Errorf("LifeStageNames() len=%d, want 12", len(LifeStageNames()))
 	}
 	expected := [12]string{
 		"长生", "沐浴", "冠带", "临官", "帝旺",
 		"衰", "病", "死", "墓", "绝", "胎", "养",
 	}
 	for i, want := range expected {
-		if StageNamesZH[i] != want {
-			t.Errorf("StageNamesZH[%d]=%s, want %s", i, StageNamesZH[i], want)
+		if LifeStageNames()[i] != want {
+			t.Errorf("LifeStageNames()[%d]=%s, want %s", i, LifeStageNames()[i], want)
 		}
 	}
 }
 
-// ChongPairs — 六冲对
+// ChongTable() — 六冲对
 
-func TestChongPairs_Count(t *testing.T) {
-	if len(ChongPairs) != 6 {
-		t.Errorf("ChongPairs len=%d, want 6", len(ChongPairs))
+func TestChongTableCount(t *testing.T) {
+	if len(ChongTable()) != 6 {
+		t.Errorf("ChongTable() len=%d, want 6", len(ChongTable()))
 	}
 }
 
-func TestHaiPairs_Count(t *testing.T) {
-	if len(HaiPairs) != 6 {
-		t.Errorf("HaiPairs len=%d, want 6", len(HaiPairs))
+func TestHaiTableCount(t *testing.T) {
+	if len(HaiTable()) != 6 {
+		t.Errorf("HaiTable() len=%d, want 6", len(HaiTable()))
 	}
 }
 
-func TestZhiHes_Count(t *testing.T) {
-	if len(ZhiHes) != 6 {
-		t.Errorf("ZhiHes len=%d, want 6", len(ZhiHes))
+func TestZhiHeTableCount(t *testing.T) {
+	if len(ZhiHeTable()) != 6 {
+		t.Errorf("ZhiHeTable() len=%d, want 6", len(ZhiHeTable()))
 	}
 }
 
-func TestGanHes_Count(t *testing.T) {
-	if len(GanHes) != 5 {
-		t.Errorf("GanHes len=%d, want 5", len(GanHes))
+func TestGanHeTableCount(t *testing.T) {
+	if len(GanHeTable()) != 5 {
+		t.Errorf("GanHeTable() len=%d, want 5", len(GanHeTable()))
 	}
 }
 
-// XingGroups — 刑
+// XingTable() — 刑
 
-func TestXingGroups_NotEmpty(t *testing.T) {
-	if len(XingGroups) == 0 {
-		t.Error("XingGroups is empty")
+func TestXingTableNotEmpty(t *testing.T) {
+	if len(XingTable()) == 0 {
+		t.Error("XingTable() is empty")
 	}
-	for _, x := range XingGroups {
+	for _, x := range XingTable() {
 		if x.Type == xingUnknown {
 			t.Error("XingGroup has empty type")
 		}

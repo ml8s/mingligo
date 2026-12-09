@@ -16,8 +16,9 @@ type StemOccurrence struct {
 	Source TenGodSource `json:"source"`
 }
 
-// ElementStructure is an atomic element projection used by the fuYi, TiaoHou, and GeJu projections. It never asserts final pattern success or failure.
-type ElementStructure struct {
+// WuxingState is an atomic five-element projection. It never asserts final
+// pattern success or failure.
+type WuxingState struct {
 	Wuxing             ganzhi.Wuxing    `json:"wuxing"`
 	TransparentPillars []PillarIndex    `json:"transparent_pillars"`
 	Roots              []StemOccurrence `json:"roots"`
@@ -35,7 +36,7 @@ type RelationLink struct {
 
 // TargetedRelationEvidence is an internal targeted projection used while building links.
 // Targets are supplied by the calling evidence projection (for example
-// pattern/controller/generator).
+// ge_ju_shen/ke_shen/sheng_shen).
 type TargetedRelationEvidence struct {
 	Kind     NatalRelationKind
 	Group    string
@@ -45,14 +46,14 @@ type TargetedRelationEvidence struct {
 	Targets  []string
 }
 
-// GeJuStructure records the month-command element, its controller and its
-// generator. These are structural inputs only; classical success, failure and
+// GeJuShengKe records the month-command element and its controlling/generating
+// elements. These are structural inputs only; classical success, failure and
 // rescue conclusions remain outside this candidate model.
-type GeJuStructure struct {
-	Pattern     ElementStructure `json:"ge_ju_shen"`
-	Controller  ElementStructure `json:"controller"`
-	Generator   ElementStructure `json:"generator"`
-	GuanXiLinks []RelationLink   `json:"guan_xi_links"`
+type GeJuShengKe struct {
+	GeJuShen    WuxingState    `json:"ge_ju_shen"`
+	KeShen      WuxingState    `json:"ke_shen"`
+	ShengShen   WuxingState    `json:"sheng_shen"`
+	GuanXiLinks []RelationLink `json:"guan_xi_links"`
 }
 
 // FuYiBasis exposes the actual inputs of the qualitative strength lookup and
@@ -74,28 +75,28 @@ type TiaoHouAvailability struct {
 	GuanXiLinks []RelationLink   `json:"guan_xi_links"`
 }
 
-func buildGeJuStructure(
+func buildGeJuShengKe(
 	bz ganzhi.Bazi, patternGan *ganzhi.Gan, patternElem ganzhi.Wuxing, relations []NatalRelationFact,
-) GeJuStructure {
+) GeJuShengKe {
 	controller := elementThatControls(patternElem)
 	generator := elementThatGenerates(patternElem)
-	return GeJuStructure{
-		Pattern:    buildElementStructure(bz, patternElem, patternGan),
-		Controller: buildElementStructure(bz, controller, nil),
-		Generator:  buildElementStructure(bz, generator, nil),
+	return GeJuShengKe{
+		GeJuShen:  buildWuxingState(bz, patternElem, patternGan),
+		KeShen:    buildWuxingState(bz, controller, nil),
+		ShengShen: buildWuxingState(bz, generator, nil),
 		GuanXiLinks: relationLinks(buildTargetedRelationEvidence(relations,
 			func(_ PillarIndex, gan ganzhi.Gan) []string {
 				return elementTargets(ganzhi.GanWuxing(gan), map[ganzhi.Wuxing]string{
-					patternElem: "pattern",
-					controller:  "controller",
-					generator:   "generator",
+					patternElem: "ge_ju_shen",
+					controller:  "ke_shen",
+					generator:   "sheng_shen",
 				})
 			},
 			func(pillar PillarIndex) []string {
 				return branchElementTargets(bz, int(pillar), map[ganzhi.Wuxing]string{
-					patternElem: "pattern",
-					controller:  "controller",
-					generator:   "generator",
+					patternElem: "ge_ju_shen",
+					controller:  "ke_shen",
+					generator:   "sheng_shen",
 				})
 			},
 		)),
@@ -212,26 +213,26 @@ func buildTiaoHouAvailability(
 	return availability
 }
 
-func buildElementStructure(bz ganzhi.Bazi, elem ganzhi.Wuxing, exact *ganzhi.Gan) ElementStructure {
-	structure := ElementStructure{
+func buildWuxingState(bz ganzhi.Bazi, elem ganzhi.Wuxing, exact *ganzhi.Gan) WuxingState {
+	state := WuxingState{
 		Wuxing:             elem,
 		TransparentPillars: transparentPillars(bz, elem, exact),
 		Roots:              hiddenStemOccurrences(bz, elem),
 	}
 	season := ganzhi.WangShuaiOf(elem, bz.Yue.Zhi)
-	structure.Season = season
-	structure.Timely = season == ganzhi.WSWang || season == ganzhi.WSXiang
+	state.Season = season
+	state.Timely = season == ganzhi.WSWang || season == ganzhi.WSXiang
 	switch {
-	case structure.Timely:
-		structure.Strength = "strong"
-	case len(structure.TransparentPillars) > 0 && len(structure.Roots) > 0:
-		structure.Strength = "strong"
-	case isDeadOrTrappedSeason(season) && len(structure.TransparentPillars) == 0 && len(structure.Roots) == 0:
-		structure.Strength = "weak"
+	case state.Timely:
+		state.Strength = "strong"
+	case len(state.TransparentPillars) > 0 && len(state.Roots) > 0:
+		state.Strength = "strong"
+	case isDeadOrTrappedSeason(season) && len(state.TransparentPillars) == 0 && len(state.Roots) == 0:
+		state.Strength = "weak"
 	default:
-		structure.Strength = "neutral"
+		state.Strength = "neutral"
 	}
-	return structure
+	return state
 }
 
 func transparentPillars(bz ganzhi.Bazi, elem ganzhi.Wuxing, exact *ganzhi.Gan) []PillarIndex {
@@ -453,7 +454,7 @@ func canonicalRelationReference(value TargetedRelationEvidence) (NatalRelationFa
 			{Pillar: value.Pillars[0], Gan: value.Stems[0]},
 			{Pillar: value.Pillars[1], Gan: value.Stems[1]},
 		}
-	case relationKindZhiLiuHe, relationKindLiuChong, relationKindLiuHai, relationKindLiuPo:
+	case relationKindZhiLiuHe, relationKindLiuChong, relationKindLiuHai:
 		if len(value.Branches) != 2 || len(value.Pillars) != 2 {
 			return NatalRelationFact{}, false
 		}
@@ -466,7 +467,7 @@ func canonicalRelationReference(value TargetedRelationEvidence) (NatalRelationFa
 		fact.Group = canonicalXingGroup(value.Branches[0], value.Branches[1])
 		fact.Members = zhiMembers(value.Pillars, value.Branches)
 	case relationKindSanHe, relationKindSanHePartial, relationKindSanHui:
-		fact.Group = branchGroupLabel(value.Branches)
+		fact.Group = value.Group
 		fact.Members = zhiMembers(value.Pillars, value.Branches)
 	default:
 		return NatalRelationFact{}, false

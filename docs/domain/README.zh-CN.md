@@ -69,7 +69,7 @@ typed struct / JSON
 - 天干、地支、五行、阴阳；
 - 六十甲子；
 - 藏干、纳音、十二长生；
-- 合会冲刑破害；
+- 合会冲刑害；
 - 人元司令分野。
 
 其他领域不再各自实现一张藏干表或冲合表。
@@ -111,7 +111,7 @@ chart := bazi.ComputeChart(standardTime, longitude, gender)
 - 藏干、十神、纳音；
 - 旬空、自坐、十二长生；
 - 神煞；
-- 合会冲刑破害；
+- 合会冲刑害；
 - 大运、流年、流月、流日、流时、小运；
 - 胎元、命宫、身宫；
 - 扶抑、调候、格局证据。
@@ -186,7 +186,7 @@ chart, err := qimen.ComputeChartWithMethod(standardTime, longitude, method)
 黄历是日期级领域：
 
 ```go
-day, err := huangli.QueryDate("2026-06-28", "wedding")
+day, err := huangli.QueryDate(tianwen.NewDate(2026, 6, 28), "wedding")
 ```
 
 输出包括：

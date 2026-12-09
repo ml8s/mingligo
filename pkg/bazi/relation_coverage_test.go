@@ -110,19 +110,11 @@ func TestNatalRelationsCoverLegacyRelationArrays(t *testing.T) {
 			for _, relation := range detection.LiuXing {
 				pair("liu_xing", relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, wuxingOutput(relation.Element))
 			}
-			for _, relation := range detection.LiuPo {
-				pair("liu_po", relation.ZhiA, relation.PillarA, relation.ZhiB, relation.PillarB, wuxingOutput(relation.Element))
-			}
 			triple := func(kind string, relations []TripleRelationDetection) {
 				t.Helper()
 				for _, relation := range relations {
 					group := branchGroupLabel(relation.Branches)
-					members := make([]NatalRelationMember, 0, len(relation.Branches))
-					for _, branch := range relation.Branches {
-						members = append(members, NatalRelationMember{
-							Pillar: pillarWithZhi(chart.ToBazi(), branch), Zhi: branch,
-						})
-					}
+					members := membersWithBranches(chart.ToBazi(), relation.Branches...)
 					requireRelation(NatalRelationFact{
 						ID: kind + ":" + group, Kind: mustEncodeNatalKind(kind), Group: group,
 						Members: members, Wuxing: relation.Element.String(),

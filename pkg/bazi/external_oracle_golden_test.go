@@ -205,10 +205,11 @@ func includesOracleShensha(got, oracle []string) bool {
 
 func externalCanonicalChart(t testing.TB, bz ganzhi.Bazi, gender ganzhi.Gender, birthYear int) Chart {
 	core := Core{
-		Pillars:   bz.Slice(),
-		NaYin:     computeNaYin(bz),
-		Gender:    gender,
-		BirthYear: birthYear,
+		Pillars:        bz.Slice(),
+		NaYin:          computeNaYin(bz),
+		Gender:         gender,
+		BirthYear:      birthYear,
+		YueLingSegment: YueLingSegment{MonthZhi: bz.Yue.Zhi, Kind: YueLingFirstHalf},
 	}
 	chartVal, err := ComputeChartFromCore(core)
 	if err != nil {

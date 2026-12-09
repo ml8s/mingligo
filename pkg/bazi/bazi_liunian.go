@@ -20,9 +20,9 @@ type LiuNian struct {
 	Year              int                 `json:"year"`
 	NianGan           ganzhi.Gan          `json:"gan"`
 	NianZhi           ganzhi.Zhi          `json:"zhi"`
-	NianGanWuxing     string              `json:"gan_wuxing"`
+	NianGanWuxing     ganzhi.Wuxing       `json:"gan_wuxing"`
 	LiuNianNaYin      string              `json:"na_yin"`
-	ShiShen           string              `json:"shi_shen"`
+	ShiShen           ganzhi.ShiShen      `json:"shi_shen"`
 	ShengRi           int                 `json:"sheng_ri"`
 	KeRi              int                 `json:"ke_ri"`
 	NatalInteractions []zhuInteraction    `json:"natal_interactions"`
@@ -46,7 +46,7 @@ func computeLiuNian(bz ganzhi.Bazi, t LiuNianTime, currentDaYun *DaYunStep) (*Li
 		Year:          t.LichunYear,
 		NianGan:       nianGan,
 		NianZhi:       nianZhi,
-		NianGanWuxing: ganzhi.DecodeWuxing(ganzhi.GanWuxing(nianGan)),
+		NianGanWuxing: ganzhi.GanWuxing(nianGan),
 		LiuNianNaYin:  naYin,
 		ShiShen:       tgName,
 		ShengRi:       gen,
@@ -67,7 +67,7 @@ func computeLiuNian(bz ganzhi.Bazi, t LiuNianTime, currentDaYun *DaYunStep) (*Li
 		dyZhu := ganzhi.Zhu{Gan: currentDaYun.Gan, Zhi: currentDaYun.Zhi}
 		dyGanRels, dyZhiRels := analyzeZhuWithBazi(dyZhu, bz)
 		r.DaYunInteractions = []zhuInteraction{{
-			ZhuLabel: currentDaYun.ShiShen + "(" + currentDaYun.Name + ")",
+			ZhuLabel: currentDaYun.ShiShen.String() + "运(" + currentDaYun.Name + ")",
 			GanRels:  dyGanRels,
 			ZhiRels:  dyZhiRels,
 		}}

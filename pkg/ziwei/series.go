@@ -12,10 +12,16 @@ const MaxSeriesCount = 50
 
 // ComputeLiuNianSeries computes a sequence of flow-year results.
 func ComputeLiuNianSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]LiuNian, error) {
+	if err := ctx.Validate(); err != nil {
+		return nil, err
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	p, err := tianwen.NewLunarProjector(tianwen.LunarBasisLocalAstronomical, loc)
@@ -45,10 +51,16 @@ func ComputeLiuNianSeries(ctx FlowContext, standard time.Time, loc *time.Locatio
 
 // ComputeLiuYueSeries computes a sequence of flow-month results.
 func ComputeLiuYueSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]LiuYue, error) {
+	if err := ctx.Validate(); err != nil {
+		return nil, err
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	p, err := tianwen.NewLunarProjector(tianwen.LunarBasisLocalAstronomical, loc)
@@ -78,10 +90,16 @@ func ComputeLiuYueSeries(ctx FlowContext, standard time.Time, loc *time.Location
 
 // ComputeLiuRiSeries computes a sequence of flow-day results.
 func ComputeLiuRiSeries(ctx FlowContext, standard time.Time, loc *time.Location, count int) ([]LiuRi, error) {
+	if err := ctx.Validate(); err != nil {
+		return nil, err
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	items := make([]LiuRi, 0, count)
@@ -111,10 +129,16 @@ func ComputeLiuRiSeries(ctx FlowContext, standard time.Time, loc *time.Location,
 
 // ComputeLiuShiSeries computes a sequence of flow-hour results.
 func ComputeLiuShiSeries(ctx FlowContext, standard time.Time, loc *time.Location, longitude float64, count int) ([]LiuShi, error) {
+	if err := ctx.Validate(); err != nil {
+		return nil, err
+	}
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return nil, err
 	}
 	if err := validateSeriesCount(count); err != nil {
+		return nil, err
+	}
+	if err := Load(); err != nil {
 		return nil, err
 	}
 	items := make([]LiuShi, 0, count)

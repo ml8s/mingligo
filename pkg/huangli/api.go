@@ -6,5 +6,5 @@
 //
 // Functions
 //
-//	QueryDate(date string, event string) → (Day, error)
+//	QueryDate(date tianwen.Date, event ...string) → (Day, error)
 package huangli

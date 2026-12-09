@@ -1,6 +1,10 @@
 package ziwei
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"fmt"
+
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
 
 // This file implements the 紫微合盘 (cross-chart bond) in four orthogonal
 // layers that mirror the practitioner's reading workflow:
@@ -135,7 +139,16 @@ func (c Chart) BondSideFacts() BondSideFacts {
 // ComputeBond returns the full cross-chart bond from two complete side
 // facts. It computes Layer 2 (palace pairs with structural relation and
 // derived status) and Layer 3 (directional cross-sihua projections).
-func ComputeBond(a, b BondSideFacts) Bond {
+func ComputeBond(a, b BondSideFacts) (Bond, error) {
+	if err := a.Validate(); err != nil {
+		return Bond{}, fmt.Errorf("chart a: %w", err)
+	}
+	if err := b.Validate(); err != nil {
+		return Bond{}, fmt.Errorf("chart b: %w", err)
+	}
+	if err := Load(); err != nil {
+		return Bond{}, err
+	}
 	pairs := bondPalacePairs(a, b)
 	cross := bondCrossSiHua(a, b)
 	return Bond{
@@ -146,7 +159,7 @@ func ComputeBond(a, b BondSideFacts) Bond {
 		FuDeGong:   pairs[4],
 		GuanLuGong: pairs[5],
 		CrossSiHua: cross,
-	}
+	}, nil
 }
 
 func bondPalacePairs(a, b BondSideFacts) [6]BondPalacePair {

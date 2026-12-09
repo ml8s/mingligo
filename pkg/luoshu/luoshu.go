@@ -9,14 +9,20 @@ package luoshu
 import (
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"sync"
+
+	"github.com/ml8s/mingligo/pkg/evidence"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
 //go:embed data/luoshu.json
 var luoshuJSON []byte
+
+//go:embed data/evidence.json
+var evidenceJSON []byte
 
 // Palace is one of the nine Luoshu palaces. Field names/tags are the shared
 // wire contract consumed by fengshui, bazhai, xuankong and qimen.
@@ -28,74 +34,150 @@ type Palace struct {
 	YinYang   string        `json:"yin_yang,omitempty"`
 }
 
-// PalaceTable holds all nine palaces indexed by palace number (1-9).
-var PalaceTable [10]Palace
+var requiredEvidence = []string{
+	"luoshu.structure",
+	"luoshu.palace_sequence",
+	"luoshu.palace_yinyang",
+	"luoshu.palace_attributes",
+}
+
+// ErrInvalidPalace marks a Luoshu palace number outside [1,9].
+var ErrInvalidPalace = errors.New("invalid luoshu palace")
+
+// palaceTable holds all nine palaces indexed by palace number (1-9). It is
+// unexported so callers cannot mutate the shared loader state.
+var palaceTable [10]Palace
+var evidenceBundle *evidence.Bundle
 
 var (
 	loadOnce sync.Once
 	loadErr  error
 )
 
-// Load parses the embedded luoshu table. Idempotent; call from main/TestMain.
+// Palaces returns a copy of the validated table. Loader state is not exposed.
+func Palaces() ([]Palace, error) {
+	if err := Load(); err != nil {
+		return nil, err
+	}
+	if evidenceBundle == nil {
+		return nil, fmt.Errorf("luoshu evidence bundle is empty")
+	}
+	return append([]Palace(nil), palaceTable[1:10]...), nil
+}
+
+// PalaceByNumber returns the palace for 1-9 and classifies out-of-range input.
+func PalaceByNumber(n int) (Palace, error) {
+	if err := Load(); err != nil {
+		return Palace{}, err
+	}
+	if n < 1 || n > 9 {
+		return Palace{}, fmt.Errorf("%w: %d", ErrInvalidPalace, n)
+	}
+	return palaceTable[n], nil
+}
+
+// PalaceAt returns the palace for 1-9 or the zero value. Use PalaceByNumber
+// when an out-of-range selector must be classified as input error.
+func PalaceAt(n int) Palace {
+	palace, _ := PalaceByNumber(n)
+	return palace
+}
+
+// Load parses and validates the embedded luoshu table. Idempotent and
+// fail-closed; globals are installed only after a complete parse.
 func Load() error {
 	loadOnce.Do(func() {
-		var rows []struct {
-			Number    int    `json:"number"`
-			Name      string `json:"name"`
-			Direction string `json:"direction"`
-			Wuxing    string `json:"wuxing"`
-			YinYang   string `json:"yin_yang"`
-		}
-		if err := json.Unmarshal(luoshuJSON, &rows); err != nil {
-			loadErr = fmt.Errorf("luoshu: parse data/luoshu.json: %w", err)
+		facts, err := evidence.Load(evidenceJSON, requiredEvidence...)
+		if err != nil {
+			loadErr = fmt.Errorf("luoshu evidence: %w", err)
 			return
 		}
-		for _, row := range rows {
-			if row.Number < 1 || row.Number > 9 {
-				loadErr = fmt.Errorf("luoshu: palace number out of range: %d", row.Number)
-				return
-			}
-			if PalaceTable[row.Number].Number != 0 {
-				loadErr = fmt.Errorf("luoshu: duplicate palace number: %d", row.Number)
-				return
-			}
-			element, err := ganzhi.EncodeWuxing(row.Wuxing)
-			if err != nil {
-				loadErr = fmt.Errorf("luoshu: palace %d: %w", row.Number, err)
-				return
-			}
-			PalaceTable[row.Number] = Palace{
-				Number:    row.Number,
-				Name:      row.Name,
-				Direction: row.Direction,
-				Element:   element,
-				YinYang:   row.YinYang,
-			}
+		bundle, err := evidence.NewBundle(facts)
+		if err != nil {
+			loadErr = fmt.Errorf("luoshu evidence: %w", err)
+			return
 		}
-		for n := 1; n <= 9; n++ {
-			if PalaceTable[n].Name == "" {
-				loadErr = fmt.Errorf("luoshu: missing palace %d", n)
-				return
-			}
+		table, err := parseLuoshu(luoshuJSON)
+		if err != nil {
+			loadErr = fmt.Errorf("luoshu: %w", err)
+			return
 		}
+		palaceTable = table
+		evidenceBundle = bundle
 	})
 	return loadErr
 }
 
-// ByNumber returns the palace for a given number (1-9), or the zero value.
-func ByNumber(n int) Palace {
-	if n >= 1 && n <= 9 {
-		return PalaceTable[n]
+func parseLuoshu(raw []byte) ([10]Palace, error) {
+	var table [10]Palace
+	var rows []struct {
+		Number    int    `json:"number"`
+		Name      string `json:"name"`
+		Direction string `json:"direction"`
+		Wuxing    string `json:"wuxing"`
+		YinYang   string `json:"yin_yang"`
 	}
-	return Palace{}
-}
-
-// TrigramNumber returns the palace number for a Trigram symbol, or 0 if unknown.
-func TrigramNumber(trigram Trigram) int {
-	for _, palace := range PalaceTable {
-		if Trigram(palace.Name) == trigram {
-			return palace.Number
+	if err := json.Unmarshal(raw, &rows); err != nil {
+		return table, fmt.Errorf("parse data/luoshu.json: %w", err)
+	}
+	seenNames := make(map[string]bool, 9)
+	seenDirections := make(map[string]bool, 9)
+	for _, row := range rows {
+		if row.Number < 1 || row.Number > 9 {
+			return table, fmt.Errorf("palace number %d outside [1,9]", row.Number)
+		}
+		if table[row.Number] != (Palace{}) {
+			return table, fmt.Errorf("duplicate palace number %d", row.Number)
+		}
+		if row.Name == "" || seenNames[row.Name] {
+			return table, fmt.Errorf("palace %d name %q is empty or duplicate", row.Number, row.Name)
+		}
+		seenNames[row.Name] = true
+		if row.Direction == "" || seenDirections[row.Direction] {
+			return table, fmt.Errorf("palace %d direction %q is empty or duplicate", row.Number, row.Direction)
+		}
+		seenDirections[row.Direction] = true
+		element, err := ganzhi.EncodeWuxing(row.Wuxing)
+		if err != nil {
+			return table, fmt.Errorf("palace %d: %w", row.Number, err)
+		}
+		if row.Number == 5 {
+			if row.Name != "中" || row.Direction != "中" || row.YinYang != "" {
+				return table, fmt.Errorf("palace 5 must be the empty center")
+			}
+		} else {
+			if _, ok := EncodeTrigram(row.Name); !ok {
+				return table, fmt.Errorf("palace %d has invalid trigram %q", row.Number, row.Name)
+			}
+			if _, err := ganzhi.EncodeYinYang(row.YinYang); err != nil {
+				return table, fmt.Errorf("palace %d: %w", row.Number, err)
+			}
+		}
+		table[row.Number] = Palace{
+			Number: row.Number, Name: row.Name, Direction: row.Direction,
+			Element: element, YinYang: row.YinYang,
 		}
 	}
-	return 0
+	if len(rows) != 9 {
+		return table, fmt.Errorf("data has %d palaces, want 9", len(rows))
+	}
+	return table, nil
+}
+
+// TrigramNumber returns the palace number for a Trigram symbol. Unknown
+// symbols and loader failures are classified as errors instead of silently
+// becoming palace zero.
+func TrigramNumber(trigram Trigram) (int, error) {
+	if err := Load(); err != nil {
+		return 0, fmt.Errorf("luoshu: %w", err)
+	}
+	if _, ok := EncodeTrigram(string(trigram)); !ok {
+		return 0, fmt.Errorf("%w: trigram %q", ErrInvalidPalace, trigram)
+	}
+	for _, palace := range palaceTable[1:10] {
+		if Trigram(palace.Name) == trigram {
+			return palace.Number, nil
+		}
+	}
+	return 0, fmt.Errorf("%w: trigram %q", ErrInvalidPalace, trigram)
 }

@@ -320,7 +320,7 @@ func computeMovingTransformations(chart Chart) []MovingTransformation {
 
 func computeSanHeCandidates(chart Chart) []SanHeCandidate {
 	var facts []SanHeCandidate
-	for _, group := range ganzhi.TripleHeList {
+	for _, group := range ganzhi.TripleHeTable() {
 		linePositions := make([]int, 0, len(group.Zhi))
 		lineBranches := make([]ganzhi.Zhi, 0, len(group.Zhi))
 		seen := map[ganzhi.Zhi]bool{}

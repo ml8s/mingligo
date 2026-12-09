@@ -23,14 +23,14 @@ func computeGongJia(bz ganzhi.Bazi) []GongJia {
 		kind    string
 		element ganzhi.Wuxing
 	}{}
-	for _, group := range ganzhi.TripleHeList {
+	for _, group := range ganzhi.TripleHeTable() {
 		key := struct{ a, b, mid ganzhi.Zhi }{group.Zhi[0], group.Zhi[2], group.Zhi[1]}
 		classical[key] = struct {
 			kind    string
 			element ganzhi.Wuxing
 		}{"三合拱", group.Element}
 	}
-	for _, group := range ganzhi.TripleHuiList {
+	for _, group := range ganzhi.TripleHuiTable() {
 		key := struct{ a, b, mid ganzhi.Zhi }{group.Zhi[0], group.Zhi[2], group.Zhi[1]}
 		classical[key] = struct {
 			kind    string

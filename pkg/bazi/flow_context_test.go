@@ -19,8 +19,8 @@ func TestFlowDayMasterFactsExhaustive(t *testing.T) {
 				t.Errorf("flow=%v dm=%v: got gen/rest=%d/%d want %d/%d",
 					flow, dm, sheng, ke, wantGen, wantRest)
 			}
-			if want := ganzhi.DecodeShiShen(ganzhi.ShiShenFromGan(dm, flow)); shiShen != want {
-				t.Errorf("flow=%v dm=%v: shi_shen=%q want %q", flow, dm, shiShen, want)
+			if want := ganzhi.ShiShenFromGan(dm, flow); shiShen != want {
+				t.Errorf("flow=%v dm=%v: shi_shen=%v want %v", flow, dm, shiShen, want)
 			}
 		}
 	}
@@ -41,7 +41,7 @@ func TestFlowDayMasterFactsKnownCases(t *testing.T) {
 	}
 	for _, tc := range cases {
 		sheng, ke, shiShen := flowDayMasterFacts(tc.flow, tc.dm)
-		if sheng != tc.sheng || ke != tc.ke || shiShen != tc.shiShen {
+		if sheng != tc.sheng || ke != tc.ke || shiShen.String() != tc.shiShen {
 			t.Errorf("flow=%v dm=%v: got %d/%d/%q want %d/%d/%q",
 				tc.flow, tc.dm, sheng, ke, shiShen, tc.sheng, tc.ke, tc.shiShen)
 		}

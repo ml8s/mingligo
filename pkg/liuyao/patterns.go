@@ -1,13 +1,63 @@
 package liuyao
 
-import "github.com/ml8s/mingligo/pkg/ganzhi"
+import (
+	"fmt"
+
+	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/ganzhi"
+)
 
 // Pattern 特殊格局
 type Pattern struct {
-	Type     PatternType    `json:"ge_ju_kind"` // 格局类型
-	SubType  PatternSubType `json:"sub_type"`   // 子类型（如真空/假空）
-	Position int            `json:"position"`   // 相关爻位（0=全卦）
-	IsTrue   bool           `json:"is_true"`    // 结构是否有实质效力（空破区分真假，其余表示已成立）
+	Type     PatternType       `json:"ge_ju_kind"` // 格局类型
+	SubType  PatternSubType    `json:"sub_type"`   // 子类型（如真空/假空）
+	Position int               `json:"position"`   // 相关爻位（0=全卦）
+	IsTrue   bool              `json:"is_true"`    // 结构是否有实质效力（空破区分真假，其余表示已成立）
+	Basis    evidence.Evidence `json:"basis"`      // 本条格局的行级依据
+}
+
+// patternEvidenceID maps one output pattern to its auditable rule row.
+func patternEvidenceID(typ PatternType) (string, error) {
+	switch typ {
+	case PatternXunKong:
+		return "liuyao.patterns.xun_kong", nil
+	case PatternYuePo:
+		return "liuyao.patterns.yue_po", nil
+	case PatternFeiFu:
+		return "liuyao.patterns.fei_fu", nil
+	case PatternJinTui:
+		return "liuyao.patterns.jin_tui", nil
+	case PatternChongHe:
+		return "liuyao.patterns.chong_he", nil
+	case PatternFanYin:
+		return "liuyao.patterns.fan_yin", nil
+	case PatternFuYin:
+		return "liuyao.patterns.fu_yin", nil
+	case PatternSuiGuiRuMu:
+		return "liuyao.patterns.sui_gui_ru_mu", nil
+	case PatternDuFa, PatternDuJing:
+		return "liuyao.patterns.du_fa_du_jing", nil
+	case PatternLiangXian:
+		return "liuyao.patterns.liang_xian", nil
+	default:
+		return "", fmt.Errorf("liuyao: unknown pattern type %q", typ)
+	}
+}
+
+// newPattern fails closed: a pattern fact cannot exist without its evidence.
+func newPattern(typ PatternType, sub PatternSubType, position int, isTrue bool) Pattern {
+	id, err := patternEvidenceID(typ)
+	if err != nil {
+		return Pattern{Type: typ, SubType: sub, Position: position, IsTrue: isTrue}
+	}
+	fact, err := evidenceBundle.Fact(id)
+	if err != nil {
+		return Pattern{Type: typ, SubType: sub, Position: position, IsTrue: isTrue}
+	}
+	return Pattern{
+		Type: typ, SubType: sub, Position: position, IsTrue: isTrue,
+		Basis: fact.Evidence,
+	}
 }
 
 // jinShenTable 固定进神同五行地支顺行；不用五行生克近似。
@@ -127,12 +177,9 @@ func computeXunKong(p Chart, yongShen YongShen) []Pattern {
 		subType = "真空"
 	}
 
-	patterns = append(patterns, Pattern{
-		Type:     PatternXunKong,
-		SubType:  PatternSubType(subType),
-		Position: yongPos,
-		IsTrue:   isTrueVacant,
-	})
+	patterns = append(patterns, newPattern(
+		PatternXunKong, PatternSubType(subType), yongPos, isTrueVacant,
+	))
 
 	return patterns
 }
@@ -170,12 +217,9 @@ func computeYuePo(p Chart, yongShen YongShen) []Pattern {
 		subType = "真破"
 	}
 
-	patterns = append(patterns, Pattern{
-		Type:     PatternYuePo,
-		SubType:  PatternSubType(subType),
-		Position: yongPos,
-		IsTrue:   isTruePo,
-	})
+	patterns = append(patterns, newPattern(
+		PatternYuePo, PatternSubType(subType), yongPos, isTruePo,
+	))
 
 	return patterns
 }
@@ -200,12 +244,9 @@ func computeFeiFu(p Chart, yongShen YongShen) []Pattern {
 		fuZhi := fuShen.Zhi
 		flying := p.Lines[fuShen.Position-1]
 		relation := feiFuRelation(flying.Wuxing, ganzhi.ZhiWuxing(fuZhi))
-		patterns = append(patterns, Pattern{
-			Type:     PatternFeiFu,
-			SubType:  PatternSubType(decodeFeiFuRelation(relation)),
-			Position: fuShen.Position,
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(
+			PatternFeiFu, PatternSubType(decodeFeiFuRelation(relation)), fuShen.Position, true,
+		))
 	}
 
 	return patterns
@@ -246,12 +287,9 @@ func computeJinTui(p Chart, yongShen YongShen) []Pattern {
 	}
 
 	if subType != "" {
-		patterns = append(patterns, Pattern{
-			Type:     PatternJinTui,
-			SubType:  PatternSubType(subType),
-			Position: yongPos,
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(
+			PatternJinTui, PatternSubType(subType), yongPos, true,
+		))
 	}
 
 	return patterns
@@ -271,24 +309,14 @@ func computeChongHe(p Chart, _ YongShen) []Pattern {
 
 	if p.BenGua.isLiuChong() {
 		isLiuChong = true
-		patterns = append(patterns, Pattern{
-			Type:     PatternChongHe,
-			SubType:  "六冲",
-			Position: 0,
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(PatternChongHe, "六冲", 0, true))
 	}
 
 	// 本卦六合检查
 
 	if p.BenGua.isLiuHe() {
 		isLiuHe = true
-		patterns = append(patterns, Pattern{
-			Type:     PatternChongHe,
-			SubType:  "六合",
-			Position: 0,
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(PatternChongHe, "六合", 0, true))
 	}
 	if p.BianGua != 0 {
 		benChong, benHe := p.BenGua.isLiuChong(), p.BenGua.isLiuHe()
@@ -303,9 +331,9 @@ func computeChongHe(p Chart, _ YongShen) []Pattern {
 			{"六合变六合", benHe && bianHe},
 		} {
 			if tc.matched {
-				patterns = append(patterns, Pattern{
-					Type: PatternChongHe, SubType: PatternSubType(tc.subType), Position: 0, IsTrue: true,
-				})
+				patterns = append(patterns, newPattern(
+					PatternChongHe, PatternSubType(tc.subType), 0, true,
+				))
 			}
 		}
 	}
@@ -335,19 +363,9 @@ func computeFanFuYin(p Chart, _ YongShen) []Pattern {
 			bianLine := p.BianLines[position-1]
 			switch {
 			case line.Zhi == bianLine.Zhi:
-				patterns = append(patterns, Pattern{
-					Type:     PatternFuYin,
-					SubType:  "伏吟",
-					Position: 0,
-					IsTrue:   true,
-				})
+				patterns = append(patterns, newPattern(PatternFuYin, "伏吟", 0, true))
 			case ganzhi.IsLiuChong(line.Zhi, bianLine.Zhi):
-				patterns = append(patterns, Pattern{
-					Type:     PatternFanYin,
-					SubType:  "反吟",
-					Position: 0,
-					IsTrue:   true,
-				})
+				patterns = append(patterns, newPattern(PatternFanYin, "反吟", 0, true))
 			}
 		}
 	}
@@ -361,24 +379,24 @@ func computeFanFuYin(p Chart, _ YongShen) []Pattern {
 	outerFanYin := fanFuYinScope(p, 3, 6, PatternFanYin)
 
 	if innerFuYin && outerFuYin {
-		patterns = append(patterns, Pattern{Type: PatternFuYin, SubType: "全卦伏吟", Position: 0, IsTrue: true})
+		patterns = append(patterns, newPattern(PatternFuYin, "全卦伏吟", 0, true))
 	} else {
 		if innerFuYin {
-			patterns = append(patterns, Pattern{Type: PatternFuYin, SubType: "内卦伏吟", Position: 0, IsTrue: true})
+			patterns = append(patterns, newPattern(PatternFuYin, "内卦伏吟", 0, true))
 		}
 		if outerFuYin {
-			patterns = append(patterns, Pattern{Type: PatternFuYin, SubType: "外卦伏吟", Position: 0, IsTrue: true})
+			patterns = append(patterns, newPattern(PatternFuYin, "外卦伏吟", 0, true))
 		}
 	}
 
 	if innerFanYin && outerFanYin {
-		patterns = append(patterns, Pattern{Type: PatternFanYin, SubType: "全卦反吟", Position: 0, IsTrue: true})
+		patterns = append(patterns, newPattern(PatternFanYin, "全卦反吟", 0, true))
 	} else {
 		if innerFanYin {
-			patterns = append(patterns, Pattern{Type: PatternFanYin, SubType: "内卦反吟", Position: 0, IsTrue: true})
+			patterns = append(patterns, newPattern(PatternFanYin, "内卦反吟", 0, true))
 		}
 		if outerFanYin {
-			patterns = append(patterns, Pattern{Type: PatternFanYin, SubType: "外卦反吟", Position: 0, IsTrue: true})
+			patterns = append(patterns, newPattern(PatternFanYin, "外卦反吟", 0, true))
 		}
 	}
 
@@ -424,12 +442,9 @@ func computeSuiGuiRuMu(p Chart, yongShen YongShen) []Pattern {
 		return patterns
 	}
 	for _, source := range line.MuKuTypes {
-		patterns = append(patterns, Pattern{
-			Type:     PatternSuiGuiRuMu,
-			SubType:  PatternSubType(muKuSourceLabel(source)),
-			Position: yongPos,
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(
+			PatternSuiGuiRuMu, PatternSubType(muKuSourceLabel(source)), yongPos, true,
+		))
 	}
 
 	return patterns
@@ -445,12 +460,7 @@ func computeDuFaDuJing(p Chart, _ YongShen) []Pattern {
 	// 独发：五静一动
 
 	if dongCount == 1 {
-		patterns = append(patterns, Pattern{
-			Type:     PatternDuFa,
-			SubType:  "独发",
-			Position: p.DongYao[0],
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(PatternDuFa, "独发", p.DongYao[0], true))
 	}
 
 	// 独静：五动一静
@@ -467,12 +477,7 @@ func computeDuFaDuJing(p Chart, _ YongShen) []Pattern {
 				}
 			}
 			if !isDong {
-				patterns = append(patterns, Pattern{
-					Type:     PatternDuJing,
-					SubType:  "独静",
-					Position: i,
-					IsTrue:   true,
-				})
+				patterns = append(patterns, newPattern(PatternDuJing, "独静", i, true))
 				break
 			}
 		}
@@ -496,12 +501,7 @@ func computeLiangXian(p Chart, yongShen YongShen) []Pattern {
 	}
 
 	if count >= 2 {
-		patterns = append(patterns, Pattern{
-			Type:     PatternLiangXian,
-			SubType:  "用神两现",
-			Position: 0,
-			IsTrue:   true,
-		})
+		patterns = append(patterns, newPattern(PatternLiangXian, "用神两现", 0, true))
 	}
 
 	return patterns

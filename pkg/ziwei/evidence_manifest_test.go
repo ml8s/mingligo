@@ -29,7 +29,7 @@ func TestZiweiEvidenceManifestHasNoDuplicateIDs(t *testing.T) {
 		t.Fatalf("Load: %v", err)
 	}
 	seen := map[string]bool{}
-	for _, fact := range evidenceManifest {
+	for _, fact := range evidenceBundle.Facts() {
 		if seen[fact.ID] {
 			t.Fatalf("duplicate evidence id %s", fact.ID)
 		}
@@ -41,7 +41,7 @@ func TestZiweiEvidenceHasAuthorityContract(t *testing.T) {
 	if err := Load(); err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	for _, fact := range evidenceManifest {
+	for _, fact := range evidenceBundle.Facts() {
 		authority, ok, err := evidence.AuthorityFor(fact.ID)
 		if err != nil {
 			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
@@ -49,15 +49,8 @@ func TestZiweiEvidenceHasAuthorityContract(t *testing.T) {
 		if !ok {
 			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
 		}
-		wantStatus, ok := evidence.StatusForKind(fact.Evidence.Kind)
-		if !ok {
-			t.Fatalf("fact %s has unmapped evidence kind %s", fact.ID, fact.Evidence.Kind)
-		}
-		if authority.Status != wantStatus {
-			t.Fatalf("authority %s status=%s, want %s", fact.ID, authority.Status, wantStatus)
-		}
-		if authority.Domain != "ziwei" {
-			t.Fatalf("authority %s domain=%s, want ziwei", fact.ID, authority.Domain)
+		if err := authority.CheckFact(fact); err != nil {
+			t.Fatalf("authority contract for %s: %v", fact.ID, err)
 		}
 	}
 }
@@ -66,8 +59,8 @@ func TestZiweiSourcedPlacementEvidence(t *testing.T) {
 	if err := Load(); err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	byID := make(map[string]evidence.Fact, len(evidenceManifest))
-	for _, fact := range evidenceManifest {
+	byID := make(map[string]evidence.Fact, len(evidenceBundle.Facts()))
+	for _, fact := range evidenceBundle.Facts() {
 		byID[fact.ID] = fact
 	}
 	for _, id := range []string{
@@ -95,9 +88,9 @@ func TestZiweiStartIsSourcedClassicProjection(t *testing.T) {
 		t.Fatalf("Load: %v", err)
 	}
 	var start *evidence.Fact
-	for i := range evidenceManifest {
-		if evidenceManifest[i].ID == "ziwei.ziwei_start" {
-			start = &evidenceManifest[i]
+	for i := range evidenceBundle.Facts() {
+		if evidenceBundle.Facts()[i].ID == "ziwei.ziwei_start" {
+			start = &evidenceBundle.Facts()[i]
 		}
 	}
 	if start == nil {

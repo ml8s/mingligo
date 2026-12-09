@@ -91,8 +91,8 @@ func (r *LunarReference) month11K(year int) float64 {
 func (r *LunarReference) zhongQiDates(anchorYear int) []Date {
 	dates := make([]Date, 0, 26)
 	for year := anchorYear; year <= anchorYear+1; year++ {
-		for i := 1; i < len(JieQiLongitudes); i += 2 {
-			dates = append(dates, r.dateOf(SolarTermTime(year, JieQiLongitudes[i])))
+		for i := 1; i < len(jieQiLongitudes); i += 2 {
+			dates = append(dates, r.dateOf(SolarTermTime(year, jieQiLongitudes[i])))
 		}
 	}
 	sort.Slice(dates, func(i, j int) bool { return dates[i].Before(dates[j]) })

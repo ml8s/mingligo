@@ -33,7 +33,7 @@
 | `bazi.shensha.natal.stem.lu_shen` | 禄神 | classic_core | 《三命通会》卷三·论十干禄 |
 | `bazi.shensha.natal.stem.fei_ren.yin` | 阴干飞刃 | classic_projection | 《三命通会》卷三·论羊刃第五十二 |
 | `bazi.shensha.natal.stem.wen_chang` | 文昌 | classic_projection | 《命理探源》论文昌·引《紫微斗数》诀 |
-| `bazi.shensha.natal.stem.guo_yin` | 国印 | engine_model | MingliGo 神煞工程口径披露 |
+| `bazi.shensha.natal.stem.guo_yin` | 国印 | product_projection | MingliGo 外部排盘兼容契约 |
 | `bazi.shensha.natal.stem.fu_xing` | 福星贵人 | modern_projection | 《四柱预测学》福星贵人 |
 | `bazi.shensha.natal.day.yin_cha_yang_cuo` | 阴差阳错 | classic_core | 《三命通会》卷三·论阴阳差错煞 |
 | `bazi.shensha.natal.stem.xue_ren` | 血刃 | classic_projection | 《五行精纪》卷二十四引《林开五命》 |
@@ -47,9 +47,9 @@
 | `bazi.shensha.natal.branch.tian_luo` | 天罗 | classic_projection | 《三命通会》卷三·论天罗地网第六十 |
 | `bazi.shensha.natal.branch.di_wang` | 地网 | classic_projection | 《三命通会》卷三·论天罗地网第六十 |
 | `bazi.shensha.natal.branch.yuan_chen` | 元辰 | classic_projection | 《三命通会》卷三·论元辰第五十四 |
-| `bazi.shensha.natal.day.tong_zi` | 童子煞 | engine_model | MingliGo 神煞工程口径披露 |
+| `bazi.shensha.natal.day.tong_zi` | 童子煞 | product_projection | MingliGo 外部排盘兼容契约 |
 
-`classic_projection`、`modern_projection` 与 `engine_model` 的范围已写进对应实现注释：
+`classic_projection`、`modern_projection` 与 `product_projection` 的范围已写进对应实现注释：
 
 - 天乙：卷内汇录《三车一览》《广录》诸说，再投影为日干/年干双查。
 - 学堂：原文以年命纳音长生示例，实现为四柱存在性检查。
@@ -66,7 +66,7 @@
 - 禄神：原文逐干直表；实现映射为十干临官位。
 - 阴干飞刃：原文以十干正位和“禄前一辰为羊刃，对冲为飞刃”给出通用口径；实现为阴干飞刃表。卷内《子平》“五阴干无刃”是另一口径，已按阳刃/飞刃分规则披露，不混并。
 - 文昌：《命理探源》转录题为《紫微斗数》的口诀，再解释为八字“以日主为主”的用法。实现采用这一解释层并投影到四柱支；不是现代紫微斗数命盘规则，也与《三命通会》所列另一文昌贵表不混表。
-- 国印：现行逐干表按日干参照与固定偏移做存在性投影。未取得可逐字核对的古籍原表，因此不得标为 `classic_projection`；合同中显式标为 `engine_model`，掌印取象不作为已完成吉凶判断。
+- 国印：现行逐干表按日干参照与固定偏移做存在性投影。古籍“禄前九位”属星命体系且以年干为主，与现行日干表不同口径；因此不得标为 `classic_projection`，合同降级为 `product_projection`，掌印取象不作为已完成吉凶判断。
 - 福星贵人：采用《四柱预测学》逐干查法；实现按日干参照，原文还允许年干参照，因此标为 `modern_projection`。《渊海子平》《三命通会》另有异口径，不与现行表混并，福断语不作为已完成吉凶判断。
 - 阴差阳错：《三命通会》原作“阴阳差错煞”，十二日柱可直读原文；生产名保留通称“阴差阳错”。原文男女断语带性别条件，当前只输出日柱存在事实，不展开婚姻判断。
 - 血刃：《五行精纪》卷二十四引《林开五命》明确“血刃者禄前一辰是也”。实现按日干取十干禄前一辰，再在四柱地支上做存在性投影；不采用《星学大成》的星盘年起的“定血刃”，血光外伤断语不作为已完成吉凶判断。
@@ -77,7 +77,7 @@
 - 勾/绞：原文按阳男阴女、阴男阳女互换前后三辰；实现按年干阴阳、性别与年支偏移投影到四柱支，断语只披露存在事实。
 - 天罗/地网：原文界定戌亥为天罗、辰巳为地网；实现沿用通行纳音过滤投影为年命火见戌亥、水土见辰巳，四柱存在性命中，凶断只披露存在事实。
 - 元辰：原文以年支对冲后按阳男阴女/阴男阳女取前、后一位；实现按冲位与性别偏移投影到四柱支，凶断只披露存在事实。
-- 童子煞：未取得可核对的书名、篇名与原文，因此不标 `classic_*` 或 `modern_*`；现行流传表显式降级为 `engine_model`，只作兼容性存在事实。
+- 童子煞：未取得可核对的权威书名、篇名与原文，因此不标 `classic_*` 或 `modern_*`；现行流传表显式降级为 `product_projection`，只作外部排盘兼容存在事实。
 
 ## 流运证据合同
 
@@ -104,6 +104,15 @@
 
 流运描述只披露“流运支/干命中”的事实；吉凶和趋避断语不作为已完成判断。
 
+## 命理事实 / 取象断语边界
+
+八字神煞的 `description` 现在统一落在事实边界：先说明命中结构（如“三合中位命中”“日干刃位
+命中”），再用“取象不作已完成判断”声明解释范围。所有 `主……` 形式的未限定吉凶断语已移出
+MingliGo；counsel 只能把这些取象作为候选取象，不得当作引擎给出的终局结论。
+
+`TestShenShaDescriptionsStayAtFactBoundary` 会扫描 golden 盘的每条神煞，拒绝未携带
+`rule_id` / `basis` 的命中，也拒绝以“主……”或“，主……”承载未限定断语的 description。
+
 流年值年神煞的 projection 范围：
 
 - 病符：原文为择岁方位神煞，定义“常居岁后一辰”；实现投影为流年支后一位与四柱支的存在性命中，病灾断语不作为已完成判断。
@@ -115,7 +124,7 @@
 
 跨体系依据不是禁止项，但必须同时满足三条：
 
-1. `basis_kind` 只能是投影层（`classic_projection` / `modern_projection`）或显式 `engine_model`，不得标成本体系 `classic_core`。
+1. `basis_kind` 只能是投影层（`classic_projection` / `modern_projection`）或显式 `product_projection`，不得标成本体系 `classic_core`。
 2. 出处、章节和引文必须暴露原始体系；不得把其他体系的书名、宫位、方位或断语改写成八字原生依据。
 3. 实现注释与本文档必须写清投影边界，吉凶断语不因借用自动升级为已完成判断。
 
@@ -144,4 +153,4 @@
 ## 未证据化 legacy 债务
 
 已清零。生产 `ShenShaProjection` 的全部命中均携带 `rule_id` 与 `basis`；
-`engine_model` 规则只作显式工程口径披露，不伪装为古籍证据。
+无文献支撑的兼容规则只作显式产品口径披露，不伪装为古籍证据。

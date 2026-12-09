@@ -2,6 +2,7 @@ package xuankong
 
 import (
 	"testing"
+	"time"
 
 	"github.com/ml8s/mingligo/pkg/fengshui"
 )
@@ -9,7 +10,10 @@ import (
 // TestComputeLiuNian_NoChart：只给年份 → 纯流年飞星盘，无宅盘叠加。
 
 func TestComputeLiuNian_NoChart(t *testing.T) {
-	res := ComputeLiuNianForYear(2024, nil)
+	res, err := computeLiuNianForYear(2024, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if res.Year != 2024 {
 		t.Errorf("year = %d, want 2024", res.Year)
 	}
@@ -22,22 +26,22 @@ func TestComputeLiuNian_NoChart(t *testing.T) {
 	if len(res.HouseOverlay) != 0 {
 		t.Errorf("house_overlay len = %d, want 0 (no chart)", len(res.HouseOverlay))
 	}
+	if len(res.Provenance) != 1 || res.Provenance[0].ID != "fengshui.annual_purple_white" {
+		t.Fatalf("provenance=%+v, want annual purple-white contract", res.Provenance)
+	}
 }
 
 // TestComputeLiuNian_HouseOverlay：流年星落宫全量叠加，不预设星曜固有吉凶。
 
 func TestComputeLiuNian_HouseOverlay(t *testing.T) {
-	chart := &Chart{}
-	for i := 0; i < 9; i++ {
-		n := i + 1
-		chart.Palaces[i] = xuanKongStar{
-			PalaceNum:    n,
-			PeriodStar:   fengshui.StarByNumber(n),
-			MountainStar: fengshui.StarByNumber(n),
-			FacingStar:   fengshui.StarByNumber(n),
-		}
+	chart, err := ComputeChart(time.Date(2024, 3, 1, 12, 0, 0, 0, time.UTC), 0, 12)
+	if err != nil {
+		t.Fatal(err)
 	}
-	res := ComputeLiuNianForYear(2024, chart)
+	res, err := computeLiuNianForYear(2024, &chart)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	if len(res.HouseOverlay) != 9 {
 		t.Fatalf("house_overlay len = %d, want 9", len(res.HouseOverlay))
@@ -61,17 +65,14 @@ func TestComputeLiuNian_HouseOverlay(t *testing.T) {
 // TestComputeLiuNian_HouseOverlay_2027：另一个年份锚点。
 
 func TestComputeLiuNian_HouseOverlay_2027(t *testing.T) {
-	chart := &Chart{}
-	for i := 0; i < 9; i++ {
-		n := i + 1
-		chart.Palaces[i] = xuanKongStar{
-			PalaceNum:    n,
-			PeriodStar:   fengshui.StarByNumber(n),
-			MountainStar: fengshui.StarByNumber(n),
-			FacingStar:   fengshui.StarByNumber(n),
-		}
+	chart, err := ComputeChart(time.Date(2027, 3, 1, 12, 0, 0, 0, time.UTC), 0, 12)
+	if err != nil {
+		t.Fatal(err)
 	}
-	res := ComputeLiuNianForYear(2027, chart)
+	res, err := computeLiuNianForYear(2027, &chart)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	if len(res.HouseOverlay) != 9 {
 		t.Fatalf("2027 house_overlay len = %d, want 9", len(res.HouseOverlay))

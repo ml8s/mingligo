@@ -1,26 +1,45 @@
 {
+  "qi_gua": {
+    "qi_gua_ji_lu": {
+      "fang_shi": "yaos",
+      "yao_xu": "bottom_up",
+      "yao_zhi": [
+        7,
+        8,
+        7,
+        8,
+        7,
+        8
+      ],
+      "dong_yao": []
+    },
+    "qi_gua_qing_jing": {
+      "shi_jian": "2026-10-01T10:00:00+08:00",
+      "jing_du": 116.4,
+      "qu_yong": "官鬼"
+    }
+  },
   "chart": {
-    "gua_name": "既济",
-    "bian_gua": null,
-    "gong": "坎",
-    "gong_wuxing": "水",
-    "lines": [
+    "ben_gua": {
+      "gua_ming": "既济",
+      "gong": "坎",
+      "gong_wuxing": "水"
+    },
+    "liu_yao": [
       {
-        "position": 1,
-        "yao_value": 7,
+        "yao_wei": 1,
+        "yao_zhi": 7,
         "gan_zhi": "己卯",
         "wuxing": "木",
         "liu_qin": "子孙",
         "liu_shou": "勾陈",
-        "ri_chen_relations": {
-          "relations": [
-            "克"
-          ]
-        },
+        "ri_chen_guan_xi": [
+          "克"
+        ],
         "wang_shuai": "死",
         "chang_sheng_yue": "胎",
-        "flags": {
-          "moving": false,
+        "xiang": {
+          "dong": false,
           "yue_po": true,
           "xun_kong": true,
           "mu_ku": false,
@@ -29,21 +48,19 @@
         }
       },
       {
-        "position": 2,
-        "yao_value": 8,
+        "yao_wei": 2,
+        "yao_zhi": 8,
         "gan_zhi": "己丑",
         "wuxing": "土",
         "liu_qin": "官鬼",
         "liu_shou": "螣蛇",
-        "ri_chen_relations": {
-          "relations": [
-            "平"
-          ]
-        },
+        "ri_chen_guan_xi": [
+          "平"
+        ],
         "wang_shuai": "休",
         "chang_sheng_yue": "死",
-        "flags": {
-          "moving": false,
+        "xiang": {
+          "dong": false,
           "yue_po": false,
           "xun_kong": false,
           "mu_ku": false,
@@ -52,22 +69,20 @@
         }
       },
       {
-        "position": 3,
-        "yao_value": 7,
+        "yao_wei": 3,
+        "yao_zhi": 7,
         "gan_zhi": "己亥",
         "wuxing": "水",
         "liu_qin": "兄弟",
         "shi_ying": "世",
         "liu_shou": "白虎",
-        "ri_chen_relations": {
-          "relations": [
-            "生"
-          ]
-        },
+        "ri_chen_guan_xi": [
+          "生"
+        ],
         "wang_shuai": "相",
         "chang_sheng_yue": "沐浴",
-        "flags": {
-          "moving": false,
+        "xiang": {
+          "dong": false,
           "yue_po": false,
           "xun_kong": false,
           "mu_ku": false,
@@ -76,21 +91,19 @@
         }
       },
       {
-        "position": 4,
-        "yao_value": 8,
+        "yao_wei": 4,
+        "yao_zhi": 8,
         "gan_zhi": "戊申",
         "wuxing": "金",
         "liu_qin": "父母",
         "liu_shou": "玄武",
-        "ri_chen_relations": {
-          "relations": [
-            "扶"
-          ]
-        },
+        "ri_chen_guan_xi": [
+          "扶"
+        ],
         "wang_shuai": "旺",
         "chang_sheng_yue": "帝旺",
-        "flags": {
-          "moving": false,
+        "xiang": {
+          "dong": false,
           "yue_po": false,
           "xun_kong": false,
           "mu_ku": false,
@@ -99,21 +112,19 @@
         }
       },
       {
-        "position": 5,
-        "yao_value": 7,
+        "yao_wei": 5,
+        "yao_zhi": 7,
         "gan_zhi": "戊戌",
         "wuxing": "土",
         "liu_qin": "官鬼",
         "liu_shou": "青龙",
-        "ri_chen_relations": {
-          "relations": [
-            "平"
-          ]
-        },
+        "ri_chen_guan_xi": [
+          "平"
+        ],
         "wang_shuai": "休",
         "chang_sheng_yue": "死",
-        "flags": {
-          "moving": false,
+        "xiang": {
+          "dong": false,
           "yue_po": false,
           "xun_kong": false,
           "mu_ku": false,
@@ -122,22 +133,20 @@
         }
       },
       {
-        "position": 6,
-        "yao_value": 8,
+        "yao_wei": 6,
+        "yao_zhi": 8,
         "gan_zhi": "戊子",
         "wuxing": "水",
         "liu_qin": "兄弟",
         "shi_ying": "应",
         "liu_shou": "朱雀",
-        "ri_chen_relations": {
-          "relations": [
-            "生"
-          ]
-        },
+        "ri_chen_guan_xi": [
+          "生"
+        ],
         "wang_shuai": "相",
         "chang_sheng_yue": "沐浴",
-        "flags": {
-          "moving": false,
+        "xiang": {
+          "dong": false,
           "yue_po": false,
           "xun_kong": false,
           "mu_ku": false,
@@ -146,233 +155,29 @@
         }
       }
     ],
-    "bian_lines": [],
-    "ri_gan": "戊",
-    "ri_zhi": "申",
-    "yue_gan": "丁",
-    "yue_zhi": "酉",
-    "xun_kong": [
-      "寅",
-      "卯"
-    ],
-    "ge_ju": [
-      {
-        "id": "pattern-1",
-        "ge_ju_kind": "两现",
-        "sub_type": "用神两现",
-        "position": 0,
-        "is_true": true
-      }
-    ],
-    "yong_shen": {
-      "name": "官鬼",
-      "position": 2,
-      "wang_shuai": "休",
-      "liu_shou": "螣蛇",
-      "chang_sheng": "死"
-    },
-    "gua_ci": {
-      "name": "既济",
-      "text": "亨小，利贞。初吉终乱",
-      "yao_ci": [
-        "曳其轮，濡其尾，无咎",
-        "妇丧其茀，勿逐，七日得",
-        "高宗伐鬼方，三年克之，小人勿用",
-        "繻有衣袽，终日戒",
-        "东邻杀牛，不如西邻之禴祭，实受其福",
-        "濡其首，厉"
+    "bian_yao": [],
+    "ri_chen_yue_jian": {
+      "ri_chen": {
+        "gan": "戊",
+        "zhi": "申"
+      },
+      "yue_jian": {
+        "gan": "丁",
+        "zhi": "酉"
+      },
+      "xun_kong": [
+        "寅",
+        "卯"
       ]
     },
-    "analysis": {
-      "hidden_lines": [
-        {
-          "position": 3,
-          "liu_qin": "妻财",
-          "gan": "戊",
-          "zhi": "午",
-          "wuxing": "火",
-          "flying_position": 3,
-          "flying_liu_qin": "兄弟",
-          "flying_gan": "己",
-          "flying_zhi": "亥",
-          "flying_wuxing": "水",
-          "fei_fu_relation": "飞来克伏",
-          "exit_condition": "待飞神受冲或合化，伏神旺相方可出伏"
-        }
-      ],
-      "zhi_relation_facts": [
-        {
-          "left_position": 1,
-          "right_position": 5,
-          "relations": [
-            "六合"
-          ],
-          "basis": [
-            "left=卯",
-            "right=戌"
-          ]
-        },
-        {
-          "left_position": 2,
-          "right_position": 5,
-          "relations": [
-            "刑（成组候选）"
-          ],
-          "targets": [
-            "yong_shen"
-          ],
-          "basis": [
-            "left=丑",
-            "right=戌"
-          ]
-        },
-        {
-          "left_position": 2,
-          "right_position": 6,
-          "relations": [
-            "六合"
-          ],
-          "targets": [
-            "yong_shen",
-            "other"
-          ],
-          "basis": [
-            "left=丑",
-            "right=子"
-          ]
-        },
-        {
-          "left_position": 3,
-          "right_position": 4,
-          "relations": [
-            "六害"
-          ],
-          "targets": [
-            "world"
-          ],
-          "basis": [
-            "left=亥",
-            "right=申"
-          ]
-        }
-      ],
-      "tomb_school": {
-        "di_zhi": "辰",
-        "school": "engine_default_chen"
-      },
-      "san_he_candidates": [
-        {
-          "positions": [
-            4,
-            6
-          ],
-          "zhi": [
-            "申",
-            "子"
-          ],
-          "wuxing": "水",
-          "complete": false,
-          "moving_count": 0,
-          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
-          "line_complete": false,
-          "day_present": true,
-          "month_present": false,
-          "missing": [
-            "辰"
-          ],
-          "static_count": 2,
-          "void_count": 0,
-          "break_count": 0,
-          "activated": false,
-          "targets": [
-            "other"
-          ],
-          "conclusion_scope": "structure_candidate_only_not_outcome"
-        },
-        {
-          "positions": [
-            1,
-            3
-          ],
-          "zhi": [
-            "卯",
-            "亥"
-          ],
-          "wuxing": "木",
-          "complete": false,
-          "moving_count": 0,
-          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
-          "line_complete": false,
-          "day_present": false,
-          "month_present": false,
-          "missing": [
-            "未"
-          ],
-          "static_count": 2,
-          "void_count": 1,
-          "break_count": 1,
-          "activated": false,
-          "targets": [
-            "world"
-          ],
-          "conclusion_scope": "structure_candidate_only_not_outcome"
-        },
-        {
-          "positions": [
-            5
-          ],
-          "zhi": [
-            "戌"
-          ],
-          "wuxing": "火",
-          "complete": false,
-          "moving_count": 0,
-          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
-          "line_complete": false,
-          "day_present": false,
-          "month_present": false,
-          "missing": [
-            "寅",
-            "午"
-          ],
-          "static_count": 1,
-          "void_count": 0,
-          "break_count": 0,
-          "activated": false,
-          "conclusion_scope": "structure_candidate_only_not_outcome"
-        },
-        {
-          "positions": [
-            2
-          ],
-          "zhi": [
-            "丑"
-          ],
-          "wuxing": "金",
-          "complete": false,
-          "moving_count": 0,
-          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
-          "line_complete": false,
-          "day_present": false,
-          "month_present": true,
-          "missing": [
-            "巳"
-          ],
-          "static_count": 1,
-          "void_count": 0,
-          "break_count": 0,
-          "activated": false,
-          "targets": [
-            "yong_shen"
-          ],
-          "conclusion_scope": "structure_candidate_only_not_outcome"
-        }
-      ],
-      "yong_shen_force_chain": {
-        "yong_shen": "官鬼",
+    "yong_shen": {
+      "gua_ming": "官鬼",
+      "yao_wei": 2,
+      "wang_shuai": "休",
+      "liu_shou": "螣蛇",
+      "chang_sheng": "死",
+      "liang_chain": {
         "yong_wuxing": "土",
-        "position": 2,
-        "is_hidden": false,
         "entries": [
           {
             "role": "用神",
@@ -440,44 +245,317 @@
           }
         ]
       },
-      "yong_shen_candidates": [
+      "candidates": [
         {
-          "position": 2,
+          "yao_wei": 2,
           "zhi": "丑",
           "is_hidden": false,
-          "selected": true,
+          "xuan_zhong": true,
           "wang_shuai": "休",
-          "reason": "用神两现，按旺衰、动静、破空、被伤取舍"
+          "li_you": "用神两现，按旺衰、动静、破空、被伤取舍"
         },
         {
-          "position": 5,
+          "yao_wei": 5,
           "zhi": "戌",
           "is_hidden": false,
-          "selected": false,
+          "xuan_zhong": false,
           "wang_shuai": "休",
-          "reason": "未选；列出以供复核"
+          "li_you": "未选；列出以供复核"
         }
       ]
-    }
-  },
-  "event": {
-    "casting": {
-      "mode": "yaos",
-      "order": "bottom_up",
-      "yaos": [
-        7,
-        8,
-        7,
-        8,
-        7,
-        8
-      ],
-      "dong_yao": []
     },
-    "casting_context": {
-      "standard_time": "2026-10-01T10:00:00+08:00",
-      "longitude": 116.4,
-      "yong_shen": "官鬼"
-    }
+    "ge_ju": {
+      "ge_ju_ming_xi": [
+        {
+          "ge_ju_kind": "两现",
+          "zi_lei": "用神两现",
+          "yao_wei": 0,
+          "shi_zhen_ge": true,
+          "basis": {
+            "basis_kind": "classic_projection",
+            "basis_source": "《增删卜易》",
+            "basis_chapter": "两现章第三十二",
+            "basis_quote": "用神两现，如占父母，卦中两爻父母者是也。",
+            "review_status": "verified"
+          }
+        }
+      ],
+      "san_he_candidates": [
+        {
+          "positions": [
+            4,
+            6
+          ],
+          "zhi": [
+            "申",
+            "子"
+          ],
+          "wuxing": "水",
+          "complete": false,
+          "moving_count": 0,
+          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
+          "line_complete": false,
+          "day_present": true,
+          "month_present": false,
+          "missing": [
+            "辰"
+          ],
+          "static_count": 2,
+          "void_count": 0,
+          "break_count": 0,
+          "activated": false,
+          "targets": [
+            "应爻"
+          ],
+          "conclusion_scope": "仅结构候选（非吉凶结论）"
+        },
+        {
+          "positions": [
+            1,
+            3
+          ],
+          "zhi": [
+            "卯",
+            "亥"
+          ],
+          "wuxing": "木",
+          "complete": false,
+          "moving_count": 0,
+          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
+          "line_complete": false,
+          "day_present": false,
+          "month_present": false,
+          "missing": [
+            "未"
+          ],
+          "static_count": 2,
+          "void_count": 1,
+          "break_count": 1,
+          "activated": false,
+          "targets": [
+            "世爻"
+          ],
+          "conclusion_scope": "仅结构候选（非吉凶结论）"
+        },
+        {
+          "positions": [
+            5
+          ],
+          "zhi": [
+            "戌"
+          ],
+          "wuxing": "火",
+          "complete": false,
+          "moving_count": 0,
+          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
+          "line_complete": false,
+          "day_present": false,
+          "month_present": false,
+          "missing": [
+            "寅",
+            "午"
+          ],
+          "static_count": 1,
+          "void_count": 0,
+          "break_count": 0,
+          "activated": false,
+          "conclusion_scope": "仅结构候选（非吉凶结论）"
+        },
+        {
+          "positions": [
+            2
+          ],
+          "zhi": [
+            "丑"
+          ],
+          "wuxing": "金",
+          "complete": false,
+          "moving_count": 0,
+          "qualification": "卦爻支数不足三，只作半合 / 聚气候选，不作成局结论",
+          "line_complete": false,
+          "day_present": false,
+          "month_present": true,
+          "missing": [
+            "巳"
+          ],
+          "static_count": 1,
+          "void_count": 0,
+          "break_count": 0,
+          "activated": false,
+          "targets": [
+            "用神"
+          ],
+          "conclusion_scope": "仅结构候选（非吉凶结论）"
+        }
+      ]
+    },
+    "fu_shen": {
+      "fu_shen_biao": [
+        {
+          "position": 3,
+          "liu_qin": "妻财",
+          "gan": "戊",
+          "zhi": "午",
+          "wuxing": "火",
+          "flying_position": 3,
+          "flying_liu_qin": "兄弟",
+          "flying_gan": "己",
+          "flying_zhi": "亥",
+          "flying_wuxing": "水",
+          "fei_fu_relation": "飞来克伏",
+          "exit_condition": "待飞神受冲或合化，伏神旺相方可出伏"
+        }
+      ]
+    },
+    "shi_qi": {},
+    "dong_yao_guan_xi": {},
+    "zhi_guan_xi": {
+      "guan_xi": [
+        {
+          "left_position": 1,
+          "right_position": 5,
+          "relations": [
+            "六合"
+          ],
+          "basis": [
+            "left=卯",
+            "right=戌"
+          ]
+        },
+        {
+          "left_position": 2,
+          "right_position": 5,
+          "relations": [
+            "刑（成组候选）"
+          ],
+          "targets": [
+            "用神"
+          ],
+          "basis": [
+            "left=丑",
+            "right=戌"
+          ]
+        },
+        {
+          "left_position": 2,
+          "right_position": 6,
+          "relations": [
+            "六合"
+          ],
+          "targets": [
+            "用神",
+            "应爻"
+          ],
+          "basis": [
+            "left=丑",
+            "right=子"
+          ]
+        },
+        {
+          "left_position": 3,
+          "right_position": 4,
+          "relations": [
+            "六害"
+          ],
+          "targets": [
+            "世爻"
+          ],
+          "basis": [
+            "left=亥",
+            "right=申"
+          ]
+        }
+      ]
+    },
+    "mao_dun_xin_hao": {},
+    "gua_ci": {
+      "gua_ming": "既济",
+      "gua_ci": "亨小，利贞。初吉终乱",
+      "yao_ci": [
+        "曳其轮，濡其尾，无咎",
+        "妇丧其茀，勿逐，七日得",
+        "高宗伐鬼方，三年克之，小人勿用",
+        "繻有衣袽，终日戒",
+        "东邻杀牛，不如西邻之禴祭，实受其福",
+        "濡其首，厉"
+      ]
+    },
+    "fang_fa_kou_jing": {
+      "mu_ku_liu_pai": {
+        "di_zhi": "辰",
+        "school": "zengshanbuyi_chen"
+      }
+    },
+    "evidence": [
+      {
+        "id": "liuyao.casting_contract",
+        "evidence": {
+          "basis_kind": "product_projection",
+          "basis_source": "MingliGo 产品事件简表",
+          "basis_quote": "三枚铜钱六次投掷的产品输入契约；三背为老阳等读法不并入《增删卜易》纳甲主源。",
+          "review_status": "disclosed"
+        }
+      },
+      {
+        "id": "liuyao.palace_and_world",
+        "evidence": {
+          "basis_kind": "classic_core",
+          "basis_source": "《增删卜易》",
+          "basis_chapter": "八宫章第三；世应章第六",
+          "basis_quote": "八纯卦世在六爻，归魂卦世在三爻，其馀因八纯卦变动之爻成卦者，世在变动之爻。应世隔二爻。",
+          "review_status": "verified"
+        }
+      },
+      {
+        "id": "liuyao.najia",
+        "evidence": {
+          "basis_kind": "classic_core",
+          "basis_source": "《增删卜易》",
+          "basis_chapter": "浑天甲子章第四",
+          "basis_quote": "乾金甲子外壬午〈子寅辰，午申戌〉，坤土乙未加癸丑〈未巳卯，丑亥酉〉；坎水戊寅外戊申〈寅辰午，申戌子〉，离火己卯己酉寻〈卯丑亥，酉未巳〉；艮土丙辰外丙戌〈辰午申，戌子寅〉，兑金丁巳丁亥凭〈巳卯丑，亥酉未〉。",
+          "review_status": "verified"
+        }
+      },
+      {
+        "id": "liuyao.zhou_yi_text",
+        "evidence": {
+          "basis_kind": "classic_core",
+          "basis_source": "《周易》",
+          "basis_chapter": "卦爻辞",
+          "basis_quote": "卦名与卦爻辞直接引用。",
+          "review_status": "verified"
+        }
+      },
+      {
+        "id": "liuyao.tomb_school",
+        "evidence": {
+          "basis_kind": "classic_core",
+          "basis_source": "《增删卜易》",
+          "basis_chapter": "生旺墓绝章第又二十六",
+          "basis_quote": "金长生在巳，旺在酉，墓在丑，绝在寅。木长生在亥，旺在卯，墓在未，绝在申。土水长生在申，旺在子，墓在辰，绝在巳。",
+          "review_status": "verified"
+        }
+      },
+      {
+        "id": "liuyao.timing_candidates",
+        "evidence": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《增删卜易》",
+          "basis_chapter": "各门类应期总注章第又二十六",
+          "basis_quote": "静而逢值、逢冲……动而逢合逢值……月破喜逢填合……旬空最爱填冲……远事，定之于年月；近事，应之于日时。",
+          "review_status": "verified"
+        }
+      },
+      {
+        "id": "liuyao.yong_shen_selection",
+        "evidence": {
+          "basis_kind": "classic_projection",
+          "basis_source": "《增删卜易》",
+          "basis_chapter": "两现章第三十二",
+          "basis_quote": "用神两现者……按古法，舍其休囚而用旺相，舍其静爻而用动爻，舍其月破而用不破，舍其旬空而用不空，舍其被伤而用不伤。",
+          "review_status": "verified"
+        }
+      }
+    ]
   }
 }

@@ -14,7 +14,7 @@ import (
 
 func Test24Mountains_AngleConsistency(t *testing.T) {
 	// 每山 15°, index*15 = angle
-	for i, m := range Mountains24Table {
+	for i, m := range mustMountains(t) {
 		if m.Index != i {
 			t.Errorf("mountain %s: index=%d, want %d", m.Name, m.Index, i)
 		}
@@ -37,7 +37,7 @@ func Test24Mountains_PrincipalDirections(t *testing.T) {
 		{18, "酉", 270},
 	}
 	for _, tt := range tests {
-		m := Mountains24Table[tt.index]
+		m := MountainAt(tt.index)
 		if m.Name != tt.name || m.Angle != tt.angle {
 			t.Errorf("index %d: got %s(%d°), want %s(%d°)",
 				tt.index, m.Name, m.Angle, tt.name, tt.angle)
@@ -56,7 +56,11 @@ func Test24Mountains_OppositePairs(t *testing.T) {
 	for _, pair := range pairs {
 		// Find both in the table
 		var idxA, idxB int
-		for _, m := range Mountains24Table {
+		mountains, err := Mountains24()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, m := range mountains {
 			if m.Name == pair[0] {
 				idxA = m.Index
 			}
@@ -78,7 +82,7 @@ func Test24Mountains_OppositePairs(t *testing.T) {
 func Test24Mountains_YuanLongCount(t *testing.T) {
 	// 天地人三元各 8 山
 	var tian, di, ren int
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		switch m.YuanLong {
 		case "天元龙":
 			tian++
@@ -105,7 +109,7 @@ func Test24Mountains_TianYuanLong(t *testing.T) {
 		"子": true, "午": true, "卯": true, "酉": true,
 		"乾": true, "坤": true, "艮": true, "巽": true,
 	}
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if m.YuanLong == YuanLongTian {
 			if !tianNames[m.Name] {
 				t.Errorf("%s is marked 天元龙 but should not be", m.Name)
@@ -134,7 +138,11 @@ func Test24Mountains_TrigramAssignment(t *testing.T) {
 	for trigram, expected := range trigramMountains {
 		for _, name := range expected {
 			found := false
-			for _, m := range Mountains24Table {
+			mountains, err := Mountains24()
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, m := range mountains {
 				if m.Name == name && m.Trigram == trigram {
 					found = true
 					break
@@ -162,7 +170,7 @@ func Test24Mountains_TrigramYuanLong(t *testing.T) {
 		"庚": "地元龙", "酉": "天元龙", "辛": "人元龙", // 兑
 		"戌": "地元龙", "乾": "天元龙", "亥": "人元龙", // 乾
 	}
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if e, ok := expected[m.Name]; ok && m.YuanLong != e {
 			t.Errorf("%s: yuanlong=%s, want %s", m.Name, m.YuanLong, e)
 		}
@@ -194,7 +202,11 @@ func Test24Mountains_WuxingAssignment(t *testing.T) {
 	}
 	for _, w := range ref {
 		found := false
-		for _, m := range Mountains24Table {
+		mountains, err := Mountains24()
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, m := range mountains {
 			if m.Name == w.name {
 				if m.Element != w.wuxing {
 					t.Errorf("%s: wuxing=%s, want %s", m.Name, m.Element, w.wuxing)
@@ -212,7 +224,7 @@ func Test24Mountains_WuxingAssignment(t *testing.T) {
 func Test24Mountains_DiTianRenYinYang(t *testing.T) {
 	// 四正卦(坎震离兑): 天元=阴
 	zhengGua := map[luoshu.Trigram]bool{"坎": true, "震": true, "离": true, "兑": true}
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		if m.YuanLong != YuanLongTian {
 			continue
 		}
@@ -237,19 +249,19 @@ func Test24Mountains_DiTianRenYinYang(t *testing.T) {
 func TestPalaceByNumber_Range(t *testing.T) {
 	// Valid range
 	for i := 1; i <= 9; i++ {
-		p := luoshu.ByNumber(i)
+		p := luoshu.PalaceAt(i)
 		if p.Number != i {
-			t.Errorf("luoshu.ByNumber(%d).Number = %d", i, p.Number)
+			t.Errorf("luoshu.PalaceAt(%d).Number = %d", i, p.Number)
 		}
 		if p.Name == "" {
-			t.Errorf("luoshu.ByNumber(%d): empty name", i)
+			t.Errorf("luoshu.PalaceAt(%d): empty name", i)
 		}
 	}
 	// Out of range
 	for _, n := range []int{0, 10, -1, 100} {
-		p := luoshu.ByNumber(n)
+		p := luoshu.PalaceAt(n)
 		if p.Number != 0 {
-			t.Errorf("luoshu.ByNumber(%d) should return zero value, got number=%d", n, p.Number)
+			t.Errorf("luoshu.PalaceAt(%d) should return zero value, got number=%d", n, p.Number)
 		}
 	}
 }
@@ -260,9 +272,9 @@ func TestPalaceTable_Directions(t *testing.T) {
 		6: "西北", 7: "西", 8: "东北", 9: "南",
 	}
 	for i := 1; i <= 9; i++ {
-		if luoshu.PalaceTable[i].Direction != expected[i] {
+		if luoshu.PalaceAt(i).Direction != expected[i] {
 			t.Errorf("palace %d(%s): direction=%s, want %s",
-				i, luoshu.PalaceTable[i].Name, luoshu.PalaceTable[i].Direction, expected[i])
+				i, luoshu.PalaceAt(i).Name, luoshu.PalaceAt(i).Direction, expected[i])
 		}
 	}
 }
@@ -275,9 +287,9 @@ func TestPalaceTable_Wuxing(t *testing.T) {
 		7: ganzhi.WxJin, 8: ganzhi.WxTu, 9: ganzhi.WxHuo,
 	}
 	for i := 1; i <= 9; i++ {
-		if luoshu.PalaceTable[i].Element != expected[i] {
+		if luoshu.PalaceAt(i).Element != expected[i] {
 			t.Errorf("palace %d(%s): wuxing=%s, want %s",
-				i, luoshu.PalaceTable[i].Name, luoshu.PalaceTable[i].Element, expected[i])
+				i, luoshu.PalaceAt(i).Name, luoshu.PalaceAt(i).Element, expected[i])
 		}
 	}
 }
@@ -307,9 +319,9 @@ func TestStarTable_Colors(t *testing.T) {
 		6: "白", 7: "赤", 8: "白", 9: "紫",
 	}
 	for i := 1; i <= 9; i++ {
-		if StarTable[i].Color != colors[i] {
+		if StarByNumber(i).Color != colors[i] {
 			t.Errorf("star %d(%s): color=%s, want %s",
-				i, StarTable[i].Name, StarTable[i].Color, colors[i])
+				i, StarByNumber(i).Name, StarByNumber(i).Color, colors[i])
 		}
 	}
 }
@@ -322,9 +334,9 @@ func TestStarTable_Wuxing(t *testing.T) {
 		7: ganzhi.WxJin, 8: ganzhi.WxTu, 9: ganzhi.WxHuo,
 	}
 	for i := 1; i <= 9; i++ {
-		if StarTable[i].Element != expected[i] {
+		if StarByNumber(i).Element != expected[i] {
 			t.Errorf("star %d(%s): wuxing=%s, want %s",
-				i, StarTable[i].Name, StarTable[i].Element, expected[i])
+				i, StarByNumber(i).Name, StarByNumber(i).Element, expected[i])
 		}
 	}
 }
@@ -335,14 +347,14 @@ func TestStarTable_Wuxing(t *testing.T) {
 
 func TestLuoshuFlyOrder_NoCenter(t *testing.T) {
 	// 洛书飞星路线不含中宫(5), 顺序: 6→7→8→9→1→2→3→4
-	for _, n := range LuoshuFlyOrder {
+	for _, n := range FlyingOrder() {
 		if n == 5 || n < 1 || n > 9 {
 			t.Errorf("LuoshuFlyOrder contains invalid value %d", n)
 		}
 	}
 	// Verify all 8 non-center numbers present exactly once
 	seen := make(map[int]bool)
-	for _, n := range LuoshuFlyOrder {
+	for _, n := range FlyingOrder() {
 		if seen[n] {
 			t.Errorf("LuoshuFlyOrder: duplicate %d", n)
 		}
@@ -364,11 +376,11 @@ func TestLuoshuFlyOrder_NoCenter(t *testing.T) {
 
 func Test24Mountains_CircularIndex(t *testing.T) {
 	// 验证山的索引循环: 壬(23)下一个是子(0)
-	if Mountains24Table[23].Name != "壬" {
-		t.Errorf("index 23 should be 壬, got %s", Mountains24Table[23].Name)
+	if MountainAt(23).Name != "壬" {
+		t.Errorf("index 23 should be 壬, got %s", MountainAt(23).Name)
 	}
-	if Mountains24Table[0].Name != "子" {
-		t.Errorf("index 0 should be 子, got %s", Mountains24Table[0].Name)
+	if MountainAt(0).Name != "子" {
+		t.Errorf("index 0 should be 子, got %s", MountainAt(0).Name)
 	}
 }
 
@@ -409,7 +421,7 @@ func Test24Mountains_ZhiAndGanMountains(t *testing.T) {
 	}
 
 	catCount := map[category]int{}
-	for _, m := range Mountains24Table {
+	for _, m := range mustMountains(t) {
 		c := classify(m.Name)
 		catCount[c]++
 	}

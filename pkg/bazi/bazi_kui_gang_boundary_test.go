@@ -44,7 +44,7 @@ func TestKuiGangBondUsesDayPillars(t *testing.T) {
 	}
 	a := pillarsCoreFromStrings(t, []string{"甲子", "丙寅", "庚辰", "壬申"})
 	b := pillarsCoreFromStrings(t, []string{"庚戌", "庚辰", "甲子", "壬申"})
-	bond := ComputeBond(a, b)
+	bond := mustComputeBond(t, a, b)
 	if bond.ShenshaCross.KuiGang != (DayPillarPresence{A: true, B: false}) {
 		t.Fatalf("KuiGang bond fact=%+v, want a-only day-pillar fact", bond.ShenshaCross.KuiGang)
 	}

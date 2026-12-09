@@ -2906,8 +2906,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": "object"
@@ -2972,8 +2970,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": "object"
@@ -3019,8 +3015,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": "object"
@@ -3927,7 +3921,6 @@
                         "zhi_liu_he",
                         "liu_chong",
                         "liu_hai",
-                        "liu_po",
                         "liu_xing",
                         "gan_he",
                         "gan_he_candidate",
@@ -4242,8 +4235,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -4279,8 +4270,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -4320,8 +4309,6 @@
                           "required": [
                             "basis_kind",
                             "basis_source",
-                            "basis_chapter",
-                            "basis_quote",
                             "review_status"
                           ],
                           "type": [
@@ -4579,8 +4566,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -4616,8 +4601,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -4657,8 +4640,6 @@
                           "required": [
                             "basis_kind",
                             "basis_source",
-                            "basis_chapter",
-                            "basis_quote",
                             "review_status"
                           ],
                           "type": [
@@ -4916,8 +4897,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -4953,8 +4932,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -4994,8 +4971,6 @@
                           "required": [
                             "basis_kind",
                             "basis_source",
-                            "basis_chapter",
-                            "basis_quote",
                             "review_status"
                           ],
                           "type": [
@@ -5253,8 +5228,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -5290,8 +5263,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": [
@@ -5331,8 +5302,6 @@
                           "required": [
                             "basis_kind",
                             "basis_source",
-                            "basis_chapter",
-                            "basis_quote",
                             "review_status"
                           ],
                           "type": [
@@ -5661,8 +5630,6 @@
                 "required": [
                   "basis_kind",
                   "basis_source",
-                  "basis_chapter",
-                  "basis_quote",
                   "review_status"
                 ],
                 "type": [
@@ -5750,7 +5717,13 @@
                       "additionalProperties": false,
                       "description": "十神强弱规则证据。",
                       "properties": {
+                        "basis_chapter": {
+                          "type": "string"
+                        },
                         "basis_kind": {
+                          "type": "string"
+                        },
+                        "basis_quote": {
                           "type": "string"
                         },
                         "basis_source": {
@@ -6003,7 +5976,13 @@
                     "additionalProperties": false,
                     "description": "扶抑或从格规则证据。",
                     "properties": {
+                      "basis_chapter": {
+                        "type": "string"
+                      },
                       "basis_kind": {
+                        "type": "string"
+                      },
+                      "basis_quote": {
                         "type": "string"
                       },
                       "basis_source": {
@@ -6074,8 +6053,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": "object"
@@ -6095,212 +6072,10 @@
                   "ge_shen_tou": {
                     "type": "boolean"
                   },
-                  "structure": {
+                  "sheng_ke": {
                     "additionalProperties": false,
                     "properties": {
-                      "controller": {
-                        "additionalProperties": false,
-                        "properties": {
-                          "roots": {
-                            "items": {
-                              "additionalProperties": false,
-                              "properties": {
-                                "gan": {
-                                  "description": "天干。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                },
-                                "lai_yuan": {
-                                  "description": "来源。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                },
-                                "zhi": {
-                                  "description": "地支。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                },
-                                "zhu": {
-                                  "description": "柱位。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "zhu",
-                                "zhi",
-                                "gan",
-                                "lai_yuan"
-                              ],
-                              "type": "object"
-                            },
-                            "type": [
-                              "null",
-                              "array"
-                            ]
-                          },
-                          "season": {
-                            "enum": [
-                              "旺",
-                              "相",
-                              "休",
-                              "囚",
-                              "死"
-                            ],
-                            "type": "string"
-                          },
-                          "strength": {
-                            "type": "string"
-                          },
-                          "timely": {
-                            "type": "boolean"
-                          },
-                          "transparent_pillars": {
-                            "items": {
-                              "enum": [
-                                "nian",
-                                "yue",
-                                "ri",
-                                "shi"
-                              ],
-                              "type": "string"
-                            },
-                            "type": [
-                              "null",
-                              "array"
-                            ]
-                          },
-                          "wuxing": {
-                            "enum": [
-                              "木",
-                              "火",
-                              "土",
-                              "金",
-                              "水"
-                            ],
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "wuxing",
-                          "transparent_pillars",
-                          "roots",
-                          "season",
-                          "timely",
-                          "strength"
-                        ],
-                        "type": "object"
-                      },
                       "ge_ju_shen": {
-                        "additionalProperties": false,
-                        "properties": {
-                          "roots": {
-                            "items": {
-                              "additionalProperties": false,
-                              "properties": {
-                                "gan": {
-                                  "description": "天干。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                },
-                                "lai_yuan": {
-                                  "description": "来源。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                },
-                                "zhi": {
-                                  "description": "地支。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                },
-                                "zhu": {
-                                  "description": "柱位。",
-                                  "type": [
-                                    "null",
-                                    "string"
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "zhu",
-                                "zhi",
-                                "gan",
-                                "lai_yuan"
-                              ],
-                              "type": "object"
-                            },
-                            "type": [
-                              "null",
-                              "array"
-                            ]
-                          },
-                          "season": {
-                            "enum": [
-                              "旺",
-                              "相",
-                              "休",
-                              "囚",
-                              "死"
-                            ],
-                            "type": "string"
-                          },
-                          "strength": {
-                            "type": "string"
-                          },
-                          "timely": {
-                            "type": "boolean"
-                          },
-                          "transparent_pillars": {
-                            "items": {
-                              "enum": [
-                                "nian",
-                                "yue",
-                                "ri",
-                                "shi"
-                              ],
-                              "type": "string"
-                            },
-                            "type": [
-                              "null",
-                              "array"
-                            ]
-                          },
-                          "wuxing": {
-                            "enum": [
-                              "木",
-                              "火",
-                              "土",
-                              "金",
-                              "水"
-                            ],
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "wuxing",
-                          "transparent_pillars",
-                          "roots",
-                          "season",
-                          "timely",
-                          "strength"
-                        ],
-                        "type": "object"
-                      },
-                      "generator": {
                         "additionalProperties": false,
                         "properties": {
                           "roots": {
@@ -6428,12 +6203,214 @@
                           "null",
                           "array"
                         ]
+                      },
+                      "ke_shen": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "roots": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "gan": {
+                                  "description": "天干。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "lai_yuan": {
+                                  "description": "来源。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "zhi": {
+                                  "description": "地支。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "zhu": {
+                                  "description": "柱位。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "zhu",
+                                "zhi",
+                                "gan",
+                                "lai_yuan"
+                              ],
+                              "type": "object"
+                            },
+                            "type": [
+                              "null",
+                              "array"
+                            ]
+                          },
+                          "season": {
+                            "enum": [
+                              "旺",
+                              "相",
+                              "休",
+                              "囚",
+                              "死"
+                            ],
+                            "type": "string"
+                          },
+                          "strength": {
+                            "type": "string"
+                          },
+                          "timely": {
+                            "type": "boolean"
+                          },
+                          "transparent_pillars": {
+                            "items": {
+                              "enum": [
+                                "nian",
+                                "yue",
+                                "ri",
+                                "shi"
+                              ],
+                              "type": "string"
+                            },
+                            "type": [
+                              "null",
+                              "array"
+                            ]
+                          },
+                          "wuxing": {
+                            "enum": [
+                              "木",
+                              "火",
+                              "土",
+                              "金",
+                              "水"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "wuxing",
+                          "transparent_pillars",
+                          "roots",
+                          "season",
+                          "timely",
+                          "strength"
+                        ],
+                        "type": "object"
+                      },
+                      "sheng_shen": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "roots": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "gan": {
+                                  "description": "天干。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "lai_yuan": {
+                                  "description": "来源。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "zhi": {
+                                  "description": "地支。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                },
+                                "zhu": {
+                                  "description": "柱位。",
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "zhu",
+                                "zhi",
+                                "gan",
+                                "lai_yuan"
+                              ],
+                              "type": "object"
+                            },
+                            "type": [
+                              "null",
+                              "array"
+                            ]
+                          },
+                          "season": {
+                            "enum": [
+                              "旺",
+                              "相",
+                              "休",
+                              "囚",
+                              "死"
+                            ],
+                            "type": "string"
+                          },
+                          "strength": {
+                            "type": "string"
+                          },
+                          "timely": {
+                            "type": "boolean"
+                          },
+                          "transparent_pillars": {
+                            "items": {
+                              "enum": [
+                                "nian",
+                                "yue",
+                                "ri",
+                                "shi"
+                              ],
+                              "type": "string"
+                            },
+                            "type": [
+                              "null",
+                              "array"
+                            ]
+                          },
+                          "wuxing": {
+                            "enum": [
+                              "木",
+                              "火",
+                              "土",
+                              "金",
+                              "水"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "wuxing",
+                          "transparent_pillars",
+                          "roots",
+                          "season",
+                          "timely",
+                          "strength"
+                        ],
+                        "type": "object"
                       }
                     },
                     "required": [
                       "ge_ju_shen",
-                      "controller",
-                      "generator",
+                      "ke_shen",
+                      "sheng_shen",
                       "guan_xi_links"
                     ],
                     "type": "object"
@@ -6448,7 +6425,7 @@
                   "usage",
                   "basis",
                   "ge_ju_shen_source",
-                  "structure"
+                  "sheng_ke"
                 ],
                 "type": "object"
               },
@@ -6492,8 +6469,6 @@
                     "required": [
                       "basis_kind",
                       "basis_source",
-                      "basis_chapter",
-                      "basis_quote",
                       "review_status"
                     ],
                     "type": "object"
@@ -6534,8 +6509,6 @@
                           "required": [
                             "basis_kind",
                             "basis_source",
-                            "basis_chapter",
-                            "basis_quote",
                             "review_status"
                           ],
                           "type": "object"
@@ -7909,8 +7882,6 @@
                         "required": [
                           "basis_kind",
                           "basis_source",
-                          "basis_chapter",
-                          "basis_quote",
                           "review_status"
                         ],
                         "type": [
@@ -8967,8 +8938,6 @@
                         "required": [
                           "basis_kind",
                           "basis_source",
-                          "basis_chapter",
-                          "basis_quote",
                           "review_status"
                         ],
                         "type": [
@@ -10961,8 +10930,6 @@
                         "required": [
                           "basis_kind",
                           "basis_source",
-                          "basis_chapter",
-                          "basis_quote",
                           "review_status"
                         ],
                         "type": [
@@ -11154,8 +11121,6 @@
                   "required": [
                     "basis_kind",
                     "basis_source",
-                    "basis_chapter",
-                    "basis_quote",
                     "review_status"
                   ],
                   "type": "object"
@@ -12242,7 +12207,7 @@
                 "type": "object"
               },
               "evidence": {
-                "description": "起卦、纳甲、周易文本、用神、格局与应期规则出处或工程口径。",
+                "description": "起卦、纳甲、周易文本、墓库、应期与用神取舍规则出处或工程口径；格局依据随格局明细输出。",
                 "items": {
                   "additionalProperties": false,
                   "properties": {
@@ -12401,6 +12366,33 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
+                        "basis": {
+                          "additionalProperties": false,
+                          "description": "本条格局依据。",
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "review_status"
+                          ],
+                          "type": "object"
+                        },
                         "ge_ju_kind": {
                           "description": "格局类型。",
                           "type": "string"
@@ -12422,7 +12414,8 @@
                         "ge_ju_kind",
                         "zi_lei",
                         "yao_wei",
-                        "shi_zhen_ge"
+                        "shi_zhen_ge",
+                        "basis"
                       ],
                       "type": "object"
                     },
@@ -12702,7 +12695,7 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
-                        "facts": {
+                        "guan_xi": {
                           "items": {
                             "type": "string"
                           },
@@ -14557,7 +14550,21 @@
                     "additionalProperties": false,
                     "description": "日干落宫。",
                     "properties": {
-                      "facts": {
+                      "gong": {
+                        "enum": [
+                          "坎",
+                          "坤",
+                          "震",
+                          "巽",
+                          "中",
+                          "乾",
+                          "兑",
+                          "艮",
+                          "离"
+                        ],
+                        "type": "string"
+                      },
+                      "luo_gong": {
                         "items": {
                           "additionalProperties": false,
                           "properties": {
@@ -14589,20 +14596,6 @@
                           "null",
                           "array"
                         ]
-                      },
-                      "gong": {
-                        "enum": [
-                          "坎",
-                          "坤",
-                          "震",
-                          "巽",
-                          "中",
-                          "乾",
-                          "兑",
-                          "艮",
-                          "离"
-                        ],
-                        "type": "string"
                       },
                       "wang_shuai": {
                         "additionalProperties": false,
@@ -14652,7 +14645,7 @@
                     },
                     "required": [
                       "gong",
-                      "facts",
+                      "luo_gong",
                       "wang_shuai"
                     ],
                     "type": "object"
@@ -14686,7 +14679,21 @@
                     "additionalProperties": false,
                     "description": "时干落宫。",
                     "properties": {
-                      "facts": {
+                      "gong": {
+                        "enum": [
+                          "坎",
+                          "坤",
+                          "震",
+                          "巽",
+                          "中",
+                          "乾",
+                          "兑",
+                          "艮",
+                          "离"
+                        ],
+                        "type": "string"
+                      },
+                      "luo_gong": {
                         "items": {
                           "additionalProperties": false,
                           "properties": {
@@ -14718,20 +14725,6 @@
                           "null",
                           "array"
                         ]
-                      },
-                      "gong": {
-                        "enum": [
-                          "坎",
-                          "坤",
-                          "震",
-                          "巽",
-                          "中",
-                          "乾",
-                          "兑",
-                          "艮",
-                          "离"
-                        ],
-                        "type": "string"
                       },
                       "wang_shuai": {
                         "additionalProperties": false,
@@ -14781,7 +14774,7 @@
                     },
                     "required": [
                       "gong",
-                      "facts",
+                      "luo_gong",
                       "wang_shuai"
                     ],
                     "type": "object"
@@ -14807,7 +14800,31 @@
                           "type": "boolean"
                         },
                         "basis": {
-                          "type": "string"
+                          "additionalProperties": false,
+                          "description": "行级命理证据。",
+                          "properties": {
+                            "basis_chapter": {
+                              "type": "string"
+                            },
+                            "basis_kind": {
+                              "type": "string"
+                            },
+                            "basis_quote": {
+                              "type": "string"
+                            },
+                            "basis_source": {
+                              "type": "string"
+                            },
+                            "review_status": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "basis_kind",
+                            "basis_source",
+                            "review_status"
+                          ],
+                          "type": "object"
                         },
                         "description": {
                           "type": "string"
@@ -14842,6 +14859,7 @@
                       "required": [
                         "name",
                         "description",
+                        "basis",
                         "auspicious"
                       ],
                       "type": "object"
@@ -16305,7 +16323,7 @@
                       "string"
                     ]
                   },
-                  "nian_gan_gong_facts": {
+                  "nian_gan_luo_gong": {
                     "items": {
                       "additionalProperties": false,
                       "properties": {
@@ -16502,42 +16520,7 @@
                       "array"
                     ]
                   },
-                  "lost_facts": {
-                    "items": {
-                      "additionalProperties": false,
-                      "properties": {
-                        "gong": {
-                          "enum": [
-                            "坎",
-                            "坤",
-                            "震",
-                            "巽",
-                            "中",
-                            "乾",
-                            "兑",
-                            "艮",
-                            "离"
-                          ],
-                          "type": "string"
-                        },
-                        "men": {
-                          "type": "string"
-                        },
-                        "wang_shuai": {
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "gong"
-                      ],
-                      "type": "object"
-                    },
-                    "type": [
-                      "null",
-                      "array"
-                    ]
-                  },
-                  "thief_facts": {
+                  "liu_zei": {
                     "items": {
                       "additionalProperties": false,
                       "properties": {
@@ -16588,7 +16571,42 @@
                       "array"
                     ]
                   },
-                  "tianwang_facts": {
+                  "shi_wu": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "gong": {
+                          "enum": [
+                            "坎",
+                            "坤",
+                            "震",
+                            "巽",
+                            "中",
+                            "乾",
+                            "兑",
+                            "艮",
+                            "离"
+                          ],
+                          "type": "string"
+                        },
+                        "men": {
+                          "type": "string"
+                        },
+                        "wang_shuai": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "gong"
+                      ],
+                      "type": "object"
+                    },
+                    "type": [
+                      "null",
+                      "array"
+                    ]
+                  },
+                  "tian_wang": {
                     "items": {
                       "additionalProperties": false,
                       "properties": {
@@ -16659,9 +16677,9 @@
                 },
                 "required": [
                   "geng_ge",
-                  "lost_facts",
-                  "thief_facts",
-                  "tianwang_facts"
+                  "shi_wu",
+                  "liu_zei",
+                  "tian_wang"
                 ],
                 "type": "object"
               }
@@ -17783,6 +17801,52 @@
             "items": {
               "additionalProperties": false,
               "properties": {
+                "evidence": {
+                  "description": "流年紫白规则出处或工程口径。",
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "evidence": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "basis_chapter": {
+                            "type": "string"
+                          },
+                          "basis_kind": {
+                            "type": "string"
+                          },
+                          "basis_quote": {
+                            "type": "string"
+                          },
+                          "basis_source": {
+                            "type": "string"
+                          },
+                          "review_status": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "basis_kind",
+                          "basis_source",
+                          "review_status"
+                        ],
+                        "type": "object"
+                      },
+                      "id": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "evidence"
+                    ],
+                    "type": "object"
+                  },
+                  "type": [
+                    "null",
+                    "array"
+                  ]
+                },
                 "gong_wei": {
                   "description": "九宫流年紫白星。",
                   "items": {
@@ -17899,7 +17963,8 @@
                 "nian",
                 "ru_zhong",
                 "gong_wei",
-                "nian_jie"
+                "nian_jie",
+                "evidence"
               ],
               "type": "object"
             },

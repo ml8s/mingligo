@@ -1,0 +1,80 @@
+[
+  {
+    "id": "fengshui.annual_purple_white",
+    "evidence": {
+      "basis_kind": "product_projection",
+      "basis_source": "MingliGo 产品事件简表",
+      "basis_quote": "立春年界、三元甲子入中与洛书顺飞的结构化排盘口径；不并入单一古籍吉凶断语。",
+      "review_status": "disclosed"
+    }
+  },
+  {
+    "id": "fengshui.mountains24_sequence",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《天玉经》",
+      "basis_chapter": "内传上",
+      "basis_quote": "自子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥壬。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "fengshui.mountains24_gua_groups",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《入地眼全书》",
+      "basis_chapter": "阳宅卷十·阳宅门路灶宫星生克方位总论",
+      "basis_quote": "戌乾亥皆乾宅；壬子癸皆坎宅；丑艮寅皆艮宅；甲卯乙皆震宅；辰巽巳皆巽宅；丙午丁皆离宅；未坤申皆坤宅；庚酉辛皆兑宅。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "fengshui.mountains24_yin_yang",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《沈氏玄空学》",
+      "basis_chapter": "卷一·论向水",
+      "basis_quote": "以甲庚壬丙、乾坤艮巽、寅申巳亥为阳出脉，乙辛丁癸、子午卯酉、辰戌丑未为阴出脉。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "fengshui.mountains24_yuan_long",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《沈氏玄空学》",
+      "basis_chapter": "卷五·玄空用法只重一卦",
+      "basis_quote": "以子、午、卯、酉、乾、巽、艮、坤为天元龙；甲、庚、壬、丙、辰、戌、丑、未为地元龙；乙、辛、丁、癸、寅、申、巳、亥为人元龙。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "fengshui.mountains24_angles",
+    "evidence": {
+      "basis_kind": "modern_projection",
+      "basis_source": "Lunisolar Direction24 API 文档",
+      "basis_quote": "360度均分为24份，从子山0度开始，顺时针行走，每山15度。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "fengshui.purple_white_stars",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《御定星历考原》",
+      "basis_chapter": "卷二·年神方位·三元年九星",
+      "basis_quote": "一白居坎……九紫居离；九星之次则一贪狼二巨门三禄存四文曲五廉贞六武曲七破军八左辅九右弼。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "fengshui.purple_white_flight_order",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《御定星历考原》",
+      "basis_chapter": "卷二·年神方位·三元年九星",
+      "basis_quote": "一白入中宫，二黑居干，三碧居兑，四绿居艮，五黄居离，六白居坎，七赤居坤，八白居震，九紫居巽。",
+      "review_status": "verified"
+    }
+  }
+]

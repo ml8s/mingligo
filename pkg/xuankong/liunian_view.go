@@ -1,5 +1,7 @@
 package xuankong
 
+import "github.com/ml8s/mingligo/pkg/evidence"
+
 // Domain-owned output view of the xuankong.liunian series. jsonschema tags
 // are inert metadata read only when a consumer reflects the type for its schema.
 
@@ -35,6 +37,7 @@ type LiuNianOutputView struct {
 	GongWei            [9]AnnualStarView  `json:"gong_wei" jsonschema:"九宫流年紫白星。"`
 	LiuNianXingLinGong []HouseOverlayView `json:"liu_nian_xing_lin_gong,omitempty" jsonschema:"全部流年星落宫对照宅盘该宫三星；不预设星曜固有吉凶。"`
 	NianJie            LiuNianJieView     `json:"nian_jie" jsonschema:"玄空流年立春年界。"`
+	Provenance         []evidence.Fact    `json:"evidence" jsonschema:"流年紫白规则出处或工程口径。"`
 }
 
 // View projects the LiuNianResult onto the domain output view.
@@ -47,6 +50,7 @@ func (v LiuNianResult) View() LiuNianOutputView {
 			LichunStart: v.NianJie.LichunStart, LichunEnd: v.NianJie.LichunEnd,
 			BoundaryDay: v.NianJie.BoundaryDay,
 		},
+		Provenance: v.Provenance,
 	}
 	for i, star := range v.GongWei {
 		if i >= 9 {

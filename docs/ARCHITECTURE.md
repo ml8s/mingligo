@@ -39,6 +39,11 @@
 
 符号在归属域定义、跨包复用（如 `GongIndex`/`Trigram`/`ganzhi.YinYang`），不重复造。**所有命运算子都在符号空间内计算**——全局扫描确认零中文字符串参与运算；文本只在输出边界 decode 出来（string 底层符号直接输出文本，bool 符号经 MarshalJSON）。
 
+流期核心也遵守同一规则：`LiuNian` / `LiuYue` / `LiuRi` / `LiuShi` / `XiaoYun`
+的十神、五行与时辰字段均为 `ganzhi.ShiShen`、`ganzhi.Wuxing`、`ganzhi.Zhi`，
+View 才 decode 为文本。大运步骤同样以符号保存十神与五行，避免“计算后转字符串、
+输出前再编码”的往返。
+
 ## 3. 双向映射（唯一边界）
 
 以**符号系统为中心**定义方向：
@@ -80,8 +85,13 @@ decode: 符号 → 文本   （系统解码出人类语言；输出边界）
 | `tianwen.ErrInvalidDate` | 公历日期不存在（如 2 月 30 日） |
 | `ganzhi.ErrUnknownSymbol` | 文本无法解码为封闭干支/五行/性别符号 |
 
-各域在核心哨兵之上补充自己的输入哨兵：`liuyao.ErrInvalidCasting`、
-`qimen.ErrUnknownMethod`。加载嵌入表失败返回 error（构建期已校验，运行时不可达）。
+各域在核心哨兵之上补充自己的输入哨兵：
+`liuyao.ErrInvalidCasting`、`liuyao.ErrInvalidChart`、
+`qimen.ErrUnknownMethod`、`qimen.ErrInvalidYongShen`、
+`huangli.ErrInvalidQuery`、`bazi.ErrInvalidCore`、
+`ziwei.ErrInvalidCore`、`ziwei.ErrInvalidFlowContext`、
+`ziwei.ErrInvalidBondSideFacts`。加载嵌入表失败返回 error（构建期已校验，
+运行时不可达）。
 
 - **公共 API 零 panic**：`pkg/*` 全部代码（含导出入口）不调用 `panic`。
 - **嵌入数据完整性**：表在加载时校验，损坏即构建缺陷；加载失败以 error
@@ -106,7 +116,7 @@ fail-closed 处理，绝不静默降级。
 - **API contract 是唯一 wire 约束来源**：符号类型由 domain 拥有，其 wire enum、长度、范围和 oneOf 分支统一登记在 API contract；不得在 adapter 侧再造第二套命理契约。
 - **命名规则：标准时主入口 = 对外统一接口 = 裸名**（`ComputeChart` / `ComputeLiuNianSeries`），不带任何锚后缀；变体一律显式后缀——`ForYear`（按年粗锚）、`FromTime`/`FromCore`（已解析锚）、`With*`（带选项）、`Series`（批量）。`At` 后缀已全仓废弃。流层对外导出面只含 series 与 chart/bond 等非序列方法；单项、resolve、next、变体一律非导出。
 - **值语义：必选锚参数一律值传递**（`Chart` / `LongitudeRange` / `Yuan` 等值入值出，全仓零就地修改）；可选锚/可选事实用指针编码（nil = 不存在或不适用，如流年超出大运、无宅盘叠加模式、可选互动基准），由入口 nil 守卫消化。
-- 注：bond（合婚）、atomic 流盘序列、liuyao_qigua（起卦）能力均已 View 化——合婚用 `bazi.BondView`/`ziwei.BondView`，流盘按流年/月/日/时/小运发布独立 series View，起卦输出用 `liuyao.QiguaView`，六爻 request/output schema 由 `examples/mingligo-api/internal/apicontract/liuyao` 拥有。领域系列/事件对象以显式映射为主，关键命理事实不经 roundtrip；time_now/city_info 是领域边界信息能力，其 wire contract 由 API contract 层拥有。
+- 注：bond（合婚）、atomic 流盘序列、liuyao_qigua（起卦）能力均已 View 化——合婚用 `bazi.BondView`/`ziwei.BondView`，流盘按流年/月/日/时/小运发布独立 series View，起卦输出用 `liuyao.QiguaView`，六爻 request/output schema 由 `examples/mingligo-api/internal/apicontract/liuyao` 拥有。领域系列/事件对象以显式映射为主，关键命理事实不经 roundtrip；time_now/city_info 是领域边界信息能力，其 wire contract 由 API contract 层拥有。Bazi 合盘的 wire 投影仍暂由 `Bond.View()` 映射，其 JSON roundtrip 清理是下一批 contract 收口。
 
 ### 流盘骨架（四层一致性）
 
@@ -122,7 +132,7 @@ fail-closed 处理，绝不静默降级。
 
 **规则表来源与流派口径声明（深度评审 C6 修订）**：
 
-- 现代工程规则（非古籍原文）：`strength_rules.json`、`ten_god_strength_rules.json`、`congge_rules.json` 和扶抑喜忌摘要规则均已携带 `basis_kind=engine_model`、`review_status=disclosed`。`source` / `basis_source` 以 `MingliGo engine_model` 开头。数值阈值（印比≥2、透干≥2 等）与布尔组合均为工程设定，仅借古典概念命名，古籍并无对应条文。loader 拒绝缺少该合同的规则；运行结果暴露选中的 `rule_basis`。
+- 规则来源分层：`strength_rules.json`、`ten_god_strength_rules.json` 和扶抑喜忌表引用《千里命稿》已核对原则，标记 `modern_projection`；根别、印比计数与五行展开等量化投影仍由该表披露。`congge_rules.json` 的数值从格判定为 `product_projection`。loader 按上述合同 fail-closed；运行结果暴露选中的 `rule_basis`。
 - 紫微亮度：`miao_wang.json` 采用 iztro 现代七级表（庙/旺/得/利/平/不/陷），不是《紫微斗数全书》原表；至少 6 宫与全书不同。
 - 紫微壬干四化：数据用左辅化科（北派口径），《紫微斗数全书》作天府化科。这是派别差异而非计算错误，当前实现固定采用北派。
 - 八宅伏位：四吉星之末，等级"小吉"（第四吉星），不是"平"。
@@ -188,7 +198,7 @@ MingliGo 只做**确定性排盘计算**：领域输出是符号空间上的**�
 | 项 | 判定 | 理由 |
 |---|---|---|
 | `NatalRelationMember`/`StemOccurrence`/`TargetedRelationEvidence` 的干支 | 已符号化 | 曾被 `EncodeGan/Zhi` 反解参与运算，是符号→string→符号往返 |
-| `ElementStructure.Wuxing/Season` | 已符号化 | 用解码文本比较旺衰；改符号后直接比较 |
+| `WuxingState.Wuxing/Season` | 已符号化 | 用解码文本比较旺衰；改符号后直接比较 |
 | `rel*` 干支关系、`cat*` 神煞吉凶 | 已符号化 | 封闭命理概念具名化 |
 | `CandidateWuxing`/`TenGodSource`/`TripleRelationKind`/`GanZhiRelationKind`/`PatternSubType`/`StarLei` | 已符号化 | 封闭集具名（string 底层，值即文本），即使只喂输出 |
 | `FuYiResult.WangShuai`/`WuxingCount` 的 string key | 真边界 | wire 契约强制 string-keyed map；符号 key 会输出数字破坏契约。消费端用 `fuYiWangShuaiAt` 单一边界 helper 转符号 |

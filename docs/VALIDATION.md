@@ -175,7 +175,7 @@ and hashes are embedded in fixtures.
 | `jinhan_golden.json` | `kentang2017/kinqimen`, MIT declared by README | 9 | 金函玉镜 |
 | `quarter_golden.json` | proprietary web execution facts | 5 | 十分钟三元刻家 |
 | `twelve_minute_quarter_golden.json` | Horosa AGPL-3.0 execution facts | 8 | 十二分钟十分局刻家 |
-| `pattern_golden.json` | Audited classical/engine-model pattern definitions | 25 | Pattern definitions |
+| `pattern_golden.json` | Audited classical/product-projection pattern definitions | 25 | Pattern definitions |
 
 Provenance rules recorded in the fixtures:
 
@@ -249,6 +249,16 @@ File: `pkg/xuankong/testdata/flying_star_matrix_golden.json`
 
 The current implementation intentionally covers lower-plate forward direction.
 Replacement-star boards are not implied by this fixture.
+
+## Fengshui shared core
+
+File: `tests/fixtures/domain_oracle/fengshui_core.json`
+
+- verifies the 24-mountain order, 三元龙, yin/yang, element, and trigram facts;
+- anchors 八宅 命卦, 大游年, annual purple-white centers, and 1984 distribution;
+- anchors 三元九运 and 玄空 four-situation cases;
+- records that annual purple-white direct output remains a disclosed product
+  projection, while Xuankong's lower-plate rule remains separately sourced.
 
 ## Reference project index
 

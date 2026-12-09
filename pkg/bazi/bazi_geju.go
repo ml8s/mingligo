@@ -90,7 +90,7 @@ func GeJu(
 		PatternGod:       ganzhi.GanName(patternGan),
 		PatternGodTenGod: ganzhi.DecodeShiShen(patternShiShen),
 		PatternGodSource: patternSource,
-		Structure:        buildGeJuStructure(bz, &patternGan, patternElem, relations),
+		ShengKe:          buildGeJuShengKe(bz, &patternGan, patternElem, relations),
 	}
 }
 
@@ -105,14 +105,17 @@ func jianLuYueRen(bz ganzhi.Bazi, isYueRen bool, relations []NatalRelationFact) 
 		Usage:            "逆用",
 		Basis:            geJuEvidence,
 		PatternGodSource: map[bool]string{true: "month_blade", false: "month_lu"}[isYueRen],
-		Structure:        buildGeJuStructure(bz, nil, dmElem, relations),
+		ShengKe:          buildGeJuShengKe(bz, nil, dmElem, relations),
 	}
 }
 
 // jianLuYueRenZhi checks if a zhi is the day master's 临官(禄) or 帝旺(刃).
 
 func jianLuYueRenZhi(riGan ganzhi.Gan, yueZhi ganzhi.Zhi) (isLu, isYueRen bool) {
-	stages := ganzhi.ChangShengTable[riGan]
+	stages, err := ganzhi.ChangShengStages(riGan)
+	if err != nil {
+		return false, false
+	}
 	if len(stages) < 5 {
 		return false, false
 	}

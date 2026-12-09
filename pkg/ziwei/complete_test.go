@@ -143,7 +143,7 @@ func TestComplete(t *testing.T) {
 
 			// 流年盘（命主特定）
 
-			ln := ComputeLiuNianForYear(fc.FlowContext(), 2026)
+			ln := computeLiuNianForYear(fc.FlowContext(), 2026)
 			assertFlowPalaces(t, "流年", ln.GongWei, tc.YFlow, &pass, &fail)
 			// 流月/日/时盘共用目标农历日。
 

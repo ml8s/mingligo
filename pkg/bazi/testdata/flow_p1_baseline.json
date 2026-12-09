@@ -48,7 +48,7 @@
         "zhi_a": "戌",
         "zhi_b": "卯",
         "relation_kind": "六合",
-        "relation_explanation": "戌卯合化火"
+      "relation_explanation": "戌卯合（化气倾向火）"
       },
       {
         "zhi_a": "戌",
@@ -126,8 +126,8 @@
       {
         "zhi_a": "午",
         "zhi_b": "卯",
-        "relation_kind": "破",
-        "relation_explanation": "午卯相破"
+        "relation_kind": "无",
+        "relation_explanation": "无特殊关系"
       },
       {
         "zhi_a": "午",

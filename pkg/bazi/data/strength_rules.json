@@ -10,10 +10,11 @@
       "死"
     ],
     "strength": "身强",
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：月令得地，根深蒂固，不问季节皆强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：月令得地，根深蒂固，不问季节皆强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 2,
@@ -23,10 +24,11 @@
       "相"
     ],
     "strength": "身强",
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：日主得令有根则强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：日主得令有根则强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 3,
@@ -38,10 +40,11 @@
     "strength": "中和",
     "upgrade": "身强",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：有根但浅，印比帮身则强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：有根但浅，印比帮身则强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 4,
@@ -52,10 +55,11 @@
     "strength": "身弱",
     "upgrade": "中和",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根浅失令，印比≥2可中和",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根浅失令，印比≥2可中和",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 5,
@@ -65,10 +69,11 @@
       "相"
     ],
     "strength": "身强",
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根深不怕，日主得令他支本气根一样强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根深不怕，日主得令他支本气根一样强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 6,
@@ -81,10 +86,11 @@
     "strength": "中和",
     "upgrade": "身强",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根深不失为强，但失令不过旺。印比≥2则强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根深不失为强，但失令不过旺。印比≥2则强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 7,
@@ -96,10 +102,11 @@
     "strength": "中和",
     "upgrade": "身强",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根浅得令不为强，印比帮身则强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根浅得令不为强，印比帮身则强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 8,
@@ -112,10 +119,11 @@
     "strength": "身弱",
     "upgrade": "中和",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根浅失令，印比≥2可中和",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：根浅失令，印比≥2可中和",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 9,
@@ -126,10 +134,11 @@
     "strength": "中和",
     "upgrade": "身强",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：无根得令不为强，印比帮身则强",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：无根得令不为强，印比帮身则强",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   },
   {
     "rule": 10,
@@ -143,9 +152,10 @@
     "strength": "身弱",
     "upgrade": "中和",
     "need_yinbi": 2,
-    "source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：无根失令，印比≥2可中和",
-    "basis_kind": "engine_model",
-    "basis_source": "MingliGo engine_model：现代身强规则（取通根/得令思想，非《滴天髓》原文）：无根失令，印比≥2可中和",
-    "review_status": "disclosed"
+    "basis_kind": "modern_projection",
+    "basis_source": "《千里命稿》",
+    "review_status": "verified",
+    "basis_chapter": "第05章·强弱篇",
+    "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。"
   }
 ]

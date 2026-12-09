@@ -138,13 +138,17 @@ func TestDomainOracle_NayinXunKongChangSheng(t *testing.T) {
 			t.Fatal(err2)
 		}
 		want := 0
-		for i, stage := range StageNamesZH {
+		for i, stage := range LifeStageNames() {
 			if stage == tc.Stage {
 				want = i
 				break
 			}
 		}
-		if gotStage := ChangShengTable[g][want]; gotStage != z {
+		stages, stageErr := ChangShengStages(g)
+		if stageErr != nil {
+			t.Fatal(stageErr)
+		}
+		if gotStage := stages[want]; gotStage != z {
 			t.Errorf("%s stage %s = %s, want %s", tc.Stem, tc.Stage, ZhiName(gotStage), tc.Branch)
 		}
 	}

@@ -69,8 +69,8 @@ func TestLiuNian_Golden(t *testing.T) {
 			}
 
 			// 流年干对日主的十神（shi_shen）
-			if ln.ShiShen != gc.ShiShen {
-				t.Errorf("shi_shen = %q, want %q", ln.ShiShen, gc.ShiShen)
+			if got := ln.ShiShen.String(); got != gc.ShiShen {
+				t.Errorf("shi_shen = %q, want %q", got, gc.ShiShen)
 			}
 			// 流年神煞（name 集合，忽略顺序）
 			got := map[ShenShaName]bool{}

@@ -23,7 +23,7 @@ func palaceZhi(p GongIndex) ganzhi.Zhi {
 
 // palaceWuxing returns the 洛书九宫 palace five-element (shared luoshu table).
 func palaceWuxing(p GongIndex) ganzhi.Wuxing {
-	return luoshu.ByNumber(int(p)).Element
+	return luoshu.PalaceAt(int(p)).Element
 }
 
 func palaceIdentity(p GongIndex) PalaceIdentity {

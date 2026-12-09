@@ -3,57 +3,57 @@
     "domain": "bazhai",
     "fact_family": "bazhai.annual_purple_white",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "年紫白飞星",
-    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+    "notes": "产品兼容排盘口径；不并入八宅古籍主源。"
   },
   {
     "domain": "bazhai",
     "fact_family": "bazhai.door_master_stove",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "门主灶判断",
-    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+    "notes": "同组异组产品判断；未收敛到《阳宅三要》同源原文。"
   },
   {
     "domain": "bazhai",
     "fact_family": "bazhai.east_west_groups",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《八宅明镜》",
+    "status": "canonical",
     "scope": "东四/西四分组",
-    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+    "notes": "已核对卷上“坎离震巽为东四命，乾坤艮兑为西四命”。"
   },
   {
     "domain": "bazhai",
     "fact_family": "bazhai.ming_gua_formula",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《八宅明镜》",
+    "status": "sourced_projection",
     "scope": "命卦推算口径",
-    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+    "notes": "已核对卷上排山掌三元起例；“立春年界”为工程投影。"
   },
   {
     "domain": "bazhai",
     "fact_family": "bazhai.you_xing_patterns",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《八宅明镜》",
+    "status": "sourced_projection",
     "scope": "大游年方位组合",
-    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+    "notes": "已核对卷上大游年歌并逐格投影。"
   },
   {
     "domain": "bazhai",
     "fact_family": "bazhai.you_xing_ratings",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "游星吉凶等级",
-    "notes": "未取得《八宅明镜》可核对原文；显式工程口径"
+    "notes": "产品展示分级；古籍四吉四凶不映射为大吉/吉/小吉/凶/大凶。"
   },
   {
     "domain": "bazi",
     "fact_family": "bazi.congge_rules",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "从格判定工程规则",
-    "notes": "数值阈值与组合为工程设定"
+    "notes": "数值阈值与组合是产品判定模型，不引《滴天髓》或《子平真诠》。"
   },
   {
     "domain": "bazi",
@@ -97,19 +97,19 @@
   },
   {
     "domain": "bazi",
-    "fact_family": "bazi.shensha.classic",
-    "primary_source": "《三命通会》等多源经典",
-    "status": "sourced_projection",
-    "scope": "已核对经典神煞",
-    "notes": "逐条出处见 shensha_provenance"
+    "fact_family": "bazi.shensha.guo_yin",
+    "primary_source": "MingliGo",
+    "status": "product_projection",
+    "scope": "国印贵人兼容表",
+    "notes": "《星学大成》原文以年干为主，现行日干表无同口径权威文本；保留外部排盘兼容事实。"
   },
   {
     "domain": "bazi",
-    "fact_family": "bazi.shensha.engine",
+    "fact_family": "bazi.shensha.tong_zi",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "未取得可核对原文的神煞",
-    "notes": "现行国印与童子煞保留为显式工程口径"
+    "status": "product_projection",
+    "scope": "童子煞兼容表",
+    "notes": "民间通行口诀未见权威文献；仅作为外部排盘兼容事实，不输出命理断语。"
   },
   {
     "domain": "bazi",
@@ -122,66 +122,50 @@
   {
     "domain": "bazi",
     "fact_family": "bazi.strength_rules",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "日主旺衰工程规则",
-    "notes": "数值阈值与组合为工程设定"
+    "primary_source": "《千里命稿》",
+    "status": "sourced_projection",
+    "scope": "日主旺衰投影",
+    "notes": "强弱篇月令/帮扶/得气已核对；量化根别与印比阈值是工程投影。"
   },
   {
     "domain": "bazi",
     "fact_family": "bazi.ten_god_strength_rules",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "十神旺衰工程规则",
-    "notes": "数值阈值与组合为工程设定"
-  },
-  {
-    "domain": "bazi",
-    "fact_family": "bazi.tiaohou",
-    "primary_source": "《穷通宝鉴》",
-    "status": "canonical",
-    "scope": "调候宜忌总表",
-    "notes": "按十干月令条文"
-  },
-  {
-    "domain": "bazi",
-    "fact_family": "bazi.tiaohou_conditions",
-    "primary_source": "《穷通宝鉴》",
+    "primary_source": "《千里命稿》",
     "status": "sourced_projection",
-    "scope": "调候条件投影",
-    "notes": "逐条条文投影为结构化条件"
+    "scope": "十神旺衰投影",
+    "notes": "强弱篇得令/帮扶/得气已核对；透干与根别量化为工程投影。"
   },
   {
     "domain": "bazi",
     "fact_family": "bazi.xiaoyun_rules",
     "primary_source": "《三命通会》；《星平会海》",
-    "status": "sourced_projection",
-    "scope": "小运起例",
+    "status": "canonical",
+    "scope": "小运起例直接条文",
     "notes": "双源分规则，不合并口径"
   },
   {
     "domain": "bazi",
     "fact_family": "bazi.yongji_rules",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "扶抑喜忌工程规则",
-    "notes": "借用思想，不逐条对应古籍原文"
+    "primary_source": "《千里命稿》",
+    "status": "sourced_projection",
+    "scope": "扶抑喜忌投影",
+    "notes": "身强喜抑、身弱喜扶已核对；候选到五行的展开为工程投影。"
   },
   {
     "domain": "huangli",
     "fact_family": "huangli.cai_shen_direction",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "财神方位",
-    "notes": "未取得同源可核对原文；显式工程口径"
+    "notes": "黄历产品方位契约；未收敛到单一权威通书版本，不引古籍。"
   },
   {
     "domain": "huangli",
     "fact_family": "huangli.fu_shen_direction",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "福神方位",
-    "notes": "未取得同源可核对原文；显式工程口径"
+    "notes": "黄历产品方位契约；未收敛到单一权威通书版本，不引古籍。"
   },
   {
     "domain": "huangli",
@@ -243,17 +227,97 @@
     "domain": "huangli",
     "fact_family": "huangli.xi_shen_direction",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "喜神方位",
-    "notes": "古籍有起法线索，未核得完整逐干表原文"
+    "notes": "黄历产品方位契约；未收敛到单一权威通书版本，不引古籍。"
   },
   {
     "domain": "liuyao",
     "fact_family": "liuyao.casting_contract",
-    "primary_source": "MingliGo casting contract",
-    "status": "sourced_projection",
+    "primary_source": "MingliGo",
+    "status": "product_projection",
     "scope": "起卦读数契约",
-    "notes": ""
+    "notes": "三枚铜钱读数与输入契约是产品约定，不是古籍命理事实。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.xun_kong",
+    "scope": "旬空真假",
+    "notes": "结构化识别投影：引文含真假空标准；本表只实现用神爻口径。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.yue_po",
+    "scope": "月破真假",
+    "notes": "结构化识别投影：引文含真假破标准；本表只实现用神爻口径。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.fei_fu",
+    "scope": "飞伏神",
+    "notes": "用神不现时从本宫首卦取伏神的投影。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.jin_tui",
+    "scope": "进神退神",
+    "notes": "动爻同类地支顺逆变化的投影。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.chong_he",
+    "scope": "卦体冲合",
+    "notes": "卦逢六合与八宫首卦六冲的识别投影。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.fan_yin",
+    "scope": "反吟",
+    "notes": "动变地支六冲的识别投影。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.fu_yin",
+    "scope": "伏吟",
+    "notes": "动变地支同支的识别投影。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.sui_gui_ru_mu",
+    "scope": "随鬼入墓",
+    "notes": "只投影用神日墓/动墓/化墓；不宣称覆盖世身、卦身、本命古法全口径。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "canonical",
+    "fact_family": "liuyao.patterns.du_fa_du_jing",
+    "scope": "独发独静",
+    "notes": "五静一动与五动一静的直接原文口径。"
+  },
+  {
+    "domain": "liuyao",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
+    "fact_family": "liuyao.patterns.liang_xian",
+    "scope": "用神两现识别",
+    "notes": "只识别两现；取舍规则归 liuyao.yong_shen_selection。"
   },
   {
     "domain": "liuyao",
@@ -273,19 +337,11 @@
   },
   {
     "domain": "liuyao",
-    "fact_family": "liuyao.patterns",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "卦局识别",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
-  },
-  {
-    "domain": "liuyao",
     "fact_family": "liuyao.timing_candidates",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
     "scope": "应期候选",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "各门类应期总注章已核对；只输出候选，不断定应期。"
   },
   {
     "domain": "liuyao",
@@ -298,10 +354,10 @@
   {
     "domain": "liuyao",
     "fact_family": "liuyao.yong_shen_selection",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《增删卜易》",
+    "status": "sourced_projection",
     "scope": "用神取舍",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "两现章古法取舍已核对；本实现取古法优先序，不采用作者另验空破法。"
   },
   {
     "domain": "liuyao",
@@ -315,41 +371,41 @@
     "domain": "qimen",
     "fact_family": "qimen.gan_interaction",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "天地盘干关系",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "关系表为产品语境事实；典籍格局在 patterns 行级另行溯源。"
   },
   {
     "domain": "qimen",
     "fact_family": "qimen.gong_facts",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《烟波钓叟歌》",
+    "status": "sourced_projection",
     "scope": "九宫事实",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "已核对掌上排九宫、八卦分八节、九星八门行宫总纲。"
   },
   {
     "domain": "qimen",
     "fact_family": "qimen.ju_shu",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《烟波钓叟歌》",
+    "status": "sourced_projection",
     "scope": "阴阳遁定局",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "已核对“阴阳二遁分顺逆，一气三元”“一气统三”；逐节气局表为通行投影。"
   },
   {
     "domain": "qimen",
     "fact_family": "qimen.men_interaction",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "八门关系",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "primary_source": "《烟波钓叟歌》",
+    "status": "sourced_projection",
+    "scope": "八门吉凶与宜事",
+    "notes": "已核对八门吉凶和伤杜景惊开死宜事总纲；逐门逐宫断语为产品语境事实。"
   },
   {
     "domain": "qimen",
     "fact_family": "qimen.method_catalog",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "排盘方法目录",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "API scope/school/dingju 合法性契约，不是命理事实。"
   },
   {
     "domain": "qimen",
@@ -363,65 +419,65 @@
     "domain": "qimen",
     "fact_family": "qimen.quarter_method",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "时家刻家定局",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "刻家/十分钟周期为产品扩展，不并入《烟波钓叟歌》时家口径。"
   },
   {
     "domain": "qimen",
     "fact_family": "qimen.xing_interaction",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
-    "scope": "九星关系",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "primary_source": "《烟波钓叟歌》",
+    "status": "sourced_projection",
+    "scope": "九星吉凶与五行",
+    "notes": "已核对九星阴阳吉凶与坎蓬离英等五行条文；逐星逐宫断语为产品语境事实。"
   },
   {
     "domain": "qimen",
     "fact_family": "qimen.zhi_run",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《烟波钓叟歌》",
+    "status": "sourced_projection",
     "scope": "符头置闰",
-    "notes": "未取得可核对原文；阈值与投影为工程口径"
+    "notes": "已核对“五日都来接一元，接气超神为准则”。"
   },
   {
     "domain": "xuankong",
     "fact_family": "xuankong.four_situations",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《青囊序》",
+    "status": "sourced_projection",
     "scope": "四大格局判定",
-    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+    "notes": "已核对“山管山兮水管水”“山上龙神不下水，水里龙神不上山”。"
   },
   {
     "domain": "xuankong",
     "fact_family": "xuankong.fu_yin_fan_yin",
     "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "status": "product_projection",
     "scope": "伏吟反吟",
-    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+    "notes": "运/山/向三盘全同或全反是产品判定口径，不并入单源古籍。"
   },
   {
     "domain": "xuankong",
     "fact_family": "xuankong.lower_plate_forward",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《沈氏玄空学》",
+    "status": "sourced_projection",
     "scope": "下卦正向飞星",
-    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+    "notes": "下卦正向与三元龙阴阳顺逆为沈氏挨星体系投影。"
   },
   {
     "domain": "xuankong",
     "fact_family": "xuankong.shou_shan_chu_sha",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《青囊序》",
+    "status": "sourced_projection",
     "scope": "收山出煞",
-    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+    "notes": "已核对山上龙神与水里龙神的位置宜忌总纲。"
   },
   {
     "domain": "xuankong",
     "fact_family": "xuankong.star_combinations",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《玄空秘旨》；《紫白诀》",
+    "status": "sourced_projection",
     "scope": "双星加会断语",
-    "notes": "未取得《沈氏玄空学》逐条原文；显式工程口径"
+    "notes": "行级组合表逐条括注古籍短语；无出处组合已改为事实披露。"
   },
   {
     "domain": "ziwei",
@@ -506,10 +562,10 @@
   {
     "domain": "ziwei",
     "fact_family": "ziwei.zhou_yi_borrowing",
-    "primary_source": "MingliGo",
-    "status": "disclosed_engine_model",
+    "primary_source": "《紫微斗数全书》",
+    "status": "sourced_projection",
     "scope": "空宫借星",
-    "notes": "无逐条经典原文核对；显式工程口径"
+    "notes": "已核对卷三“若命宫无正曜者，财官二宫有吉星拱照”；对宫唯一承载为结构化投影。"
   },
   {
     "domain": "ziwei",
@@ -518,5 +574,269 @@
     "status": "sourced_projection",
     "scope": "五行局起紫微",
     "notes": ""
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.shensha.classic_core",
+    "primary_source": "《三命通会》；《五行精纪》",
+    "status": "canonical",
+    "scope": "直接条文神煞",
+    "notes": "逐条出处见 shensha_provenance；row kind=classic_core。"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.shensha.classic_projection",
+    "primary_source": "《三命通会》；《三车一览》；《五行精纪》引《林开五命》；《命理探源》；《果老星宗》；《钦定协纪辨方书》",
+    "status": "sourced_projection",
+    "scope": "投影神煞",
+    "notes": "逐条出处见 shensha_provenance；row kind=classic_projection。"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.tiaohou.classic_core",
+    "primary_source": "《穷通宝鉴》",
+    "status": "canonical",
+    "scope": "调候宜忌直接条文",
+    "notes": "十干月令总表 row kind=classic_core。"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.tiaohou.classic_projection",
+    "primary_source": "《穷通宝鉴》",
+    "status": "sourced_projection",
+    "scope": "调候宜忌投影",
+    "notes": "十干月令总表 row kind=classic_projection。"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.tiaohou_conditions.classic_core",
+    "primary_source": "《穷通宝鉴》",
+    "status": "canonical",
+    "scope": "调候条件直接条文",
+    "notes": "结构化条件 row kind=classic_core。"
+  },
+  {
+    "domain": "bazi",
+    "fact_family": "bazi.tiaohou_conditions.classic_projection",
+    "primary_source": "《穷通宝鉴》",
+    "status": "sourced_projection",
+    "scope": "调候条件投影",
+    "notes": "结构化条件 row kind=classic_projection。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.stem_he",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "天干五合",
+    "notes": "已核对卷二·论十干化气五组原文。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.nayin",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "六十甲子纳音",
+    "notes": "已核对卷一纳音总论与六十甲子象义。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.triple_he",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "地支三合",
+    "notes": "已核对卷二·论支元三合。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.branch_he_pairs",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "地支六合配对",
+    "notes": "配对依据卷二·论支元六合；配对不等于化气。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.branch_he_wuxing_projection",
+    "primary_source": "《命理探源》",
+    "status": "sourced_projection",
+    "scope": "地支六合五行化气投影",
+    "notes": "仅子丑、寅亥、卯戌、辰酉、巳申五组映射五行；午未不并入。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.branch_he_sun_moon",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "canonical",
+    "scope": "午未日月口径",
+    "notes": "已核对卷一·支五行：午为日、未为月。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.triple_hui",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "canonical",
+    "scope": "地支三会",
+    "notes": "已核对卷一·本原一·支五行。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.chong",
+    "primary_source": "《命理探源》",
+    "status": "sourced_projection",
+    "scope": "地支六冲",
+    "notes": "卷一列完整六组，并引万育吾七位为冲。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.xing",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "地支相刑",
+    "notes": "已核对卷二·论三刑完整组。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.hai",
+    "primary_source": "《三命通会》",
+    "status": "canonical",
+    "scope": "地支六害",
+    "notes": "已核对卷二·论六害完整六组。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.gan_chong",
+    "primary_source": "《五行大义》",
+    "status": "sourced_projection",
+    "scope": "天干相冲主四组",
+    "notes": "卷二·论冲破列甲庚、乙辛、丙壬、丁癸；原文另载扩展冲破组合不并入本族。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.hidden_stems",
+    "primary_source": "《渊海子平》",
+    "status": "canonical",
+    "scope": "地支藏干",
+    "notes": "已核对又地支藏遁歌成员表。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.hidden_stem_order",
+    "primary_source": "《子平真诠评注》",
+    "status": "sourced_projection",
+    "scope": "藏干主中余气顺序",
+    "notes": "以本主/当旺优先、长生得气次之为结构化投影。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.ren_yuan_si_ling",
+    "primary_source": "《子平真诠评注》",
+    "status": "canonical",
+    "scope": "人元司令分野",
+    "notes": "已核对论阴阳生死十二月令人元司令分野表；申月戊己土十日保留复合司事名，不拆成无源7/3。"
+  },
+  {
+    "domain": "ganzhi",
+    "fact_family": "ganzhi.chang_sheng",
+    "primary_source": "《三命通会》",
+    "status": "sourced_projection",
+    "scope": "十二长生",
+    "notes": "已核对卷二阴阳生死关键位；完整十二阶段为同源结构化投影。"
+  },
+  {
+    "domain": "luoshu",
+    "fact_family": "luoshu.structure",
+    "primary_source": "《御定星历考原》",
+    "status": "canonical",
+    "scope": "洛书数阵",
+    "notes": "已核对卷二九宫引文。"
+  },
+  {
+    "domain": "luoshu",
+    "fact_family": "luoshu.palace_sequence",
+    "primary_source": "《御定星历考原》",
+    "status": "canonical",
+    "scope": "九宫卦序",
+    "notes": "一白居坎至九紫居离已核对。"
+  },
+  {
+    "domain": "luoshu",
+    "fact_family": "luoshu.palace_yinyang",
+    "primary_source": "《钦定协纪辨方书》",
+    "status": "canonical",
+    "scope": "后天八卦阴阳",
+    "notes": "乾坎艮震为阳，巽离坤兑为阴。"
+  },
+  {
+    "domain": "luoshu",
+    "fact_family": "luoshu.palace_attributes",
+    "primary_source": "《五行大义》",
+    "status": "sourced_projection",
+    "scope": "九宫卦方位与五行",
+    "notes": "卷四论八卦八风列八方、节气与卦五行。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.mountains24_sequence",
+    "primary_source": "《天玉经》",
+    "status": "canonical",
+    "scope": "二十四山次序",
+    "notes": "内传上列出子癸丑艮寅至戌乾亥壬。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.mountains24_gua_groups",
+    "primary_source": "《入地眼全书》",
+    "status": "canonical",
+    "scope": "一卦管三山",
+    "notes": "阳宅卷十列出八卦二十四山归属。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.mountains24_yin_yang",
+    "primary_source": "《沈氏玄空学》",
+    "status": "sourced_projection",
+    "scope": "二十四山阴阳分组",
+    "notes": "卷一列阳出脉与阴出脉各十二山。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.mountains24_yuan_long",
+    "primary_source": "《沈氏玄空学》",
+    "status": "sourced_projection",
+    "scope": "天地人三元龙",
+    "notes": "沈氏卷五列二十四山三元分组；《地理辨正》宝照经古歌仅作互证，不作为主源。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.mountains24_angles",
+    "primary_source": "Lunisolar Direction24 API 文档",
+    "status": "sourced_projection",
+    "scope": "罗盘等分角度",
+    "notes": "360度均分24份，子山0度顺时针每山15度。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.purple_white_stars",
+    "primary_source": "《御定星历考原》",
+    "status": "sourced_projection",
+    "scope": "紫白星名与九宫归属",
+    "notes": "九色配九宫；九星次序为贪狼至右弼。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.purple_white_flight_order",
+    "primary_source": "《御定星历考原》",
+    "status": "sourced_projection",
+    "scope": "洛书飞泊顺序",
+    "notes": "康熙二十三年一白入中例确认二黑乾至九紫巽。"
+  },
+  {
+    "domain": "fengshui",
+    "fact_family": "fengshui.annual_purple_white",
+    "primary_source": "MingliGo",
+    "status": "product_projection",
+    "scope": "流年紫白飞星",
+    "notes": "Direct annual-board entry uses the disclosed structured projection; consumers retain their own domain evidence contracts."
   }
 ]

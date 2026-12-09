@@ -97,14 +97,14 @@ func TestZiweiSeriesMatchesAtomicStepOperators(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if liunian[0].LiuMingZhi != ComputeLiuNianForYear(ctx, resolvedNian.LunarYear).LiuMingZhi {
+	if liunian[0].LiuMingZhi != computeLiuNianForYear(ctx, resolvedNian.LunarYear).LiuMingZhi {
 		t.Fatal("liunian first item drifted")
 	}
 	nextNian, err := nextLiuNianTimeWith(p, resolvedNian)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if liunian[1].LiuMingZhi != ComputeLiuNianForYear(ctx, nextNian.LunarYear).LiuMingZhi {
+	if liunian[1].LiuMingZhi != computeLiuNianForYear(ctx, nextNian.LunarYear).LiuMingZhi {
 		t.Fatal("liunian second item drifted")
 	}
 

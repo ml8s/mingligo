@@ -24,6 +24,9 @@ func TestComputeChartErrorContract(t *testing.T) {
 	if _, err := ComputeChart(valid, math.NaN(), ganzhi.Male); !errors.Is(err, tianwen.ErrInvalidLongitude) {
 		t.Fatalf("longitude NaN: err = %v, want ErrInvalidLongitude", err)
 	}
+	if _, err := ComputeChart(valid, 116.4, ""); !errors.Is(err, ganzhi.ErrUnknownSymbol) {
+		t.Fatalf("empty gender: err = %v, want ErrUnknownSymbol", err)
+	}
 	if _, err := ComputeCore(valid, -999, ganzhi.Female); !errors.Is(err, tianwen.ErrInvalidLongitude) {
 		t.Fatalf("ComputeCore longitude -999: err = %v, want ErrInvalidLongitude", err)
 	}

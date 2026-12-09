@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ganzhi.stem_he",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论十干化气",
+      "basis_quote": "东壬子，至丁巳六数。故丁与壬合，丁壬化木。南戊子，至癸巳六数。故戊与癸合，戊癸化火。西庚子，至乙巳六数。故乙与庚合，乙庚化金。中甲子，至己巳六数。故甲与己合，甲己化土。北丙子，至辛巳六数。故丙与辛合，丙辛化水。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.nayin",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷一·总论纳音；释六十甲子性质吉凶",
+      "basis_quote": "甲子乙丑海中金，丙寅丁卯炉中火，戊辰己巳大林木，庚午辛未路旁土，壬申癸酉剑锋金，甲戌乙亥山头火，丙子丁丑涧下水，戊寅己卯城头土，庚辰辛巳白蜡金，壬午癸未杨柳木，甲申乙酉泉中水，丙戌丁亥屋上土，戊子己丑霹雳火，庚寅辛卯松柏木，壬辰癸巳长流水，甲午乙未沙中金，丙申丁酉山下火，戊戌己亥平地木，庚子辛丑壁上土，壬寅癸卯金箔金，甲辰乙巳覆灯火，丙午丁未天河水，戊申己酉大驿土，庚戌辛亥钗钏金，壬子癸丑桑柘木，甲寅乙卯大溪水，丙辰丁巳沙中土，戊午己未天上火，庚申辛酉石榴木，壬戌癸亥大海水。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.triple_he",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论支元三合",
+      "basis_quote": "如申子辰，申乃子之母，辰乃子之子，申乃水生，子乃水旺，辰乃水气……故申子辰为水局。若三字缺一则化不成局……巳酉丑寅午戌亥卯未皆然。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.branch_he_pairs",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论支元六合",
+      "basis_quote": "子寅辰午申戌六者为阳，丑卯巳未酉亥六者为阴，是以一阴一阳和而谓之合。子合丑，寅合亥……二月建卯……故卯与戌合；三月建辰……故辰与酉合；四月建巳……此巳与申合之数；五月建午……此午与未合之数。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.branch_he_wuxing_projection",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《命理探源》",
+      "basis_chapter": "卷一·本原·六合五行",
+      "basis_quote": "子与丑合，属土。寅与亥合，属木。卯与戌合，属火。辰与酉合属金。巳与申合，属水。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.branch_he_sun_moon",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷一·本原一·支五行",
+      "basis_quote": "五星家又以寅亥属木，卯戌属火，辰酉属金，子丑属土。而午则为日，未则为月。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.triple_hui",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷一·本原一·支五行",
+      "basis_quote": "地支，则寅卯辰属木，配东方也；巳午未属火，配南方也；申酉戌属金，配西方也；亥子丑属水，配北方也。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.chong",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《命理探源》",
+      "basis_chapter": "卷一·本原·六冲",
+      "basis_quote": "子午相冲，丑未相冲，寅申相冲，卯酉相冲，辰戌相冲，巳亥相冲。万育吾曰：地支取七位为冲……如子午对冲。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.xing",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论三刑",
+      "basis_quote": "如申子辰三合加寅卯辰三位，则申刑寅，子刑卯，辰见辰自刑。寅午戌加巳午未，则寅刑巳，午见午自刑，戌刑未。巳酉丑加申酉戌，则巳刑申，酉见酉自刑，丑刑戌。亥卯未加亥子丑，则亥见亥自刑，卯刑子，未刑丑。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.hai",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论六害",
+      "basis_quote": "子未相害……丑午相害……寅巳相害……卯辰相害……申亥相害……酉戌相害。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.gan_chong",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《五行大义》",
+      "basis_chapter": "卷二·论冲破",
+      "basis_quote": "干冲破者。甲庚冲破。乙辛冲破。丙壬冲破。丁癸冲破。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.hidden_stems",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《渊海子平》",
+      "basis_chapter": "基础·又地支藏遁歌",
+      "basis_quote": "子宫癸水在其中，丑癸辛金己土同；寅宫甲木兼丙戊，卯宫乙木独相逢。辰藏乙戊三分癸，巳中庚金丙戊丛；午宫丁火并己土，未宫乙己丁共宗。申位庚金壬水戊，酉宫辛金独丰隆；戌宫辛金及丁戊，亥藏壬甲是真踪。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.hidden_stem_order",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《子平真诠评注》",
+      "basis_chapter": "卷一·论用神变化",
+      "basis_quote": "即以寅论，甲为本主……丙其长生……戊亦长生……盖寅中甲木当旺，而丙戊得气，先用当旺之神，次及得气之神，乃一定之次序。辰为木之余，水之墓，而土为其本气，故所藏为戊乙癸也。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.ren_yuan_si_ling",
+    "evidence": {
+      "basis_kind": "classic_core",
+      "basis_source": "《子平真诠评注》",
+      "basis_chapter": "卷一·论阴阳生死·十二月令人元司令分野表",
+      "basis_quote": "寅月 立春后戊土七日，丙火七日，甲木十六日；卯月 惊蛰后甲木十日，乙木二十日；辰月 清明后乙木九日，癸水三日，戊土十八日；巳月 立夏后戊土五日，庚金九日，丙火十六日；午月 芒种后丙火十日，己土九日，丁火十一日；未月 小暑后丁火九日，乙木三日，己土十八日；申月 立秋后戊己土十日，壬水三日，庚金十七日；酉月 白露后庚金十日，辛金二十日；戌月 寒露后辛金九日，丁火三日，戊土十八日；亥月 冬后戊土七日，甲木五日，壬水十八日；子月 大雪后壬水十日，癸水二十日；丑月 水寒后癸水九日，辛金三日，己土十八日。",
+      "review_status": "verified"
+    }
+  },
+  {
+    "id": "ganzhi.chang_sheng",
+    "evidence": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论天干阴阳生死",
+      "basis_quote": "甲木生亥……至寅临官归禄……至午则死；丙火生寅……至巳临官归禄……至酉则死；庚金生巳……壬水生申……戊土生于寅。",
+      "review_status": "verified"
+    }
+  }
+]

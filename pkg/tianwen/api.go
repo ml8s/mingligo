@@ -31,5 +31,6 @@
 //	SolarTermTime(year, targetLon) → time.Time
 //	SolarTermIndex(year, month, day) → int
 //	JianYue(gt time.Time) → ganzhi.Zhi
-//	JieQiLongitudes — [24]float64
+//	JieQiLongitudes() → [24]float64
+//	JieQiNames() → [24]string
 package tianwen

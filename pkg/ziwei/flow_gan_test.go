@@ -73,7 +73,7 @@ func TestFlowP4LegacyVsNew(t *testing.T) {
 	loc, _ := time.LoadLocation("Asia/Shanghai")
 	ctx := flowP4Context(t)
 	got := map[string]any{
-		"ln": ComputeLiuNianForYear(ctx, 2026),
+		"ln": computeLiuNianForYear(ctx, 2026),
 		"ly": mustLiuYue(t, ctx, standard, loc),
 		"lr": mustLiuRi(t, ctx, standard, loc),
 		"ls": mustLiuShi(t, ctx, standard, loc, 116.4),
@@ -216,7 +216,7 @@ func TestAllFlowLayersMingGongConsistent(t *testing.T) {
 		mingGong GongIndex
 		liuMing  Zhi
 	}{
-		{"year", ComputeLiuNianForYear(ctx, 2026).MingGong, ComputeLiuNianForYear(ctx, 2026).LiuMingZhi},
+		{"year", computeLiuNianForYear(ctx, 2026).MingGong, computeLiuNianForYear(ctx, 2026).LiuMingZhi},
 		{"month", mustLiuYue(t, ctx, standard, loc).MingGong, mustLiuYue(t, ctx, standard, loc).LiuMingZhi},
 		{"day", mustLiuRi(t, ctx, standard, loc).MingGong, mustLiuRi(t, ctx, standard, loc).LiuMingZhi},
 		{"hour", mustLiuShi(t, ctx, standard, loc, 116.4).MingGong, mustLiuShi(t, ctx, standard, loc, 116.4).LiuMingZhi},
@@ -246,7 +246,7 @@ func TestFlowP5LegacyVsNew(t *testing.T) {
 	standard, _ := time.Parse(time.RFC3339, "2026-06-15T12:00:00+08:00")
 	loc, _ := time.LoadLocation("Asia/Shanghai")
 	gotRaw, _ := json.Marshal(map[string]any{
-		"ln": ComputeLiuNianForYear(ctx, 2026),
+		"ln": computeLiuNianForYear(ctx, 2026),
 		"ly": mustLiuYue(t, ctx, standard, loc),
 		"lr": mustLiuRi(t, ctx, standard, loc),
 		"ls": mustLiuShi(t, ctx, standard, loc, 116.4),
@@ -296,7 +296,7 @@ func TestFlowP5PeriodGanOracle(t *testing.T) {
 		gan  Gan
 		zhi  Zhi
 	}{
-		{"year", ComputeLiuNianForYear(ctx, 2026).Gan, ComputeLiuNianForYear(ctx, 2026).Zhi},
+		{"year", computeLiuNianForYear(ctx, 2026).Gan, computeLiuNianForYear(ctx, 2026).Zhi},
 		{"month", mustLiuYue(t, ctx, standard, loc).Gan, mustLiuYue(t, ctx, standard, loc).Zhi},
 		{"day", mustLiuRi(t, ctx, standard, loc).Gan, mustLiuRi(t, ctx, standard, loc).Zhi},
 		{"hour", mustLiuShi(t, ctx, standard, loc, 116.4).Gan, mustLiuShi(t, ctx, standard, loc, 116.4).Zhi},

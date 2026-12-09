@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/fengshui"
 	"github.com/ml8s/mingligo/pkg/tianwen"
 )
@@ -38,7 +39,10 @@ func liuNianAt(standard time.Time, loc *time.Location, chart *Chart) (LiuNianRes
 	if err != nil {
 		return LiuNianResult{}, time.Time{}, fmt.Errorf("computeLiuNian: lichun: %w", err)
 	}
-	result := ComputeLiuNianForYear(ly.Year, chart)
+	result, err := computeLiuNianForYear(ly.Year, chart)
+	if err != nil {
+		return LiuNianResult{}, time.Time{}, fmt.Errorf("computeLiuNian: annual: %w", err)
+	}
 	if chart == nil {
 		return result, time.Time{}, nil
 	}
@@ -75,6 +79,7 @@ type LiuNianResult struct {
 	GongWei      []fengshui.AnnualFlyingStar `json:"gong_wei"`
 	HouseOverlay []HouseOverlay              `json:"liu_nian_xing_lin_gong,omitempty"`
 	NianJie      LiuNianJie                  `json:"nian_jie"`
+	Provenance   []evidence.Fact             `json:"evidence"`
 }
 
 // HouseOverlay highlights a 流年凶星落宫 and the 宅盘 stars in that palace.
@@ -87,17 +92,26 @@ type HouseOverlay struct {
 // computeLiuNian computes the annual flying-star board for a year.
 // chart 可选：nil 时只返回流年飞星盘；非 nil 时叠加宅盘全量流年星落宫对照。
 
-// ComputeLiuNianForYear computes the annual flying-star board for a year.
-func ComputeLiuNianForYear(year int, chart *Chart) LiuNianResult {
-	board := fengshui.ComputeAnnualFlyingStars(year)
+// computeLiuNianForYear computes the annual flying-star board for a year.
+// The public boundary is ComputeLiuNianSeries; single-year access remains
+// internal to avoid a second exported stream entry.
+func computeLiuNianForYear(year int, chart *Chart) (LiuNianResult, error) {
+	board, err := fengshui.ComputeAnnualFlyingStars(year)
+	if err != nil {
+		return LiuNianResult{}, err
+	}
 	res := LiuNianResult{
-		Year:    board.Year,
-		RuZhong: board.RuZhong,
-		GongWei: board.GongWei,
+		Year:       board.Year,
+		RuZhong:    board.RuZhong,
+		GongWei:    board.GongWei,
+		Provenance: board.Provenance,
 	}
 
 	if chart == nil {
-		return res
+		return res, nil
+	}
+	if err := chart.Validate(); err != nil {
+		return LiuNianResult{}, err
 	}
 	for _, s := range board.GongWei {
 		if s.GongNum < 1 || s.GongNum > 9 {
@@ -110,5 +124,5 @@ func ComputeLiuNianForYear(year int, chart *Chart) LiuNianResult {
 			PalaceStars: fmt.Sprintf("%s/%s/%s", pal.PeriodStar.Name, pal.MountainStar.Name, pal.FacingStar.Name),
 		})
 	}
-	return res
+	return res, nil
 }

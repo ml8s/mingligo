@@ -10,8 +10,6 @@ import (
 // computeLiuNian computes the flow year directly from a standard time. It
 // builds the lunar projector and resolves the lunar-year boundary internally,
 // then fills the NianJie location facts from the same standard time.
-
-// computeLiuNian computes the flow year directly from a standard time. It
 func computeLiuNian(ctx FlowContext, standard time.Time, loc *time.Location) (LiuNian, error) {
 	if err := tianwen.CheckSupportedTime(standard); err != nil {
 		return LiuNian{}, err
@@ -25,7 +23,7 @@ func computeLiuNian(ctx FlowContext, standard time.Time, loc *time.Location) (Li
 	if err != nil {
 		return LiuNian{}, err
 	}
-	result := ComputeLiuNianForYear(ctx, resolved.LunarYear)
+	result := computeLiuNianForYear(ctx, resolved.LunarYear)
 	result.NianJie = LiuNianJie{
 		StandardTime:   standard.In(loc).Format(time.RFC3339Nano),
 		StartDate:      date.String(),
@@ -75,10 +73,10 @@ func liuNianMinors(yearZhu ganzhi.Zhu, _ Zhi) map[StarIndex]Zhi {
 	}
 }
 
-// computeLiuNian assembles the full annual analysis.
-
-// ComputeLiuNianForYear assembles the full annual analysis.
-func ComputeLiuNianForYear(ctx FlowContext, liuNian int) LiuNian {
+// computeLiuNianForYear assembles the full annual analysis. Public stream
+// access is owned by ComputeLiuNianSeries; single-year computation stays
+// internal to avoid a second flow entry point.
+func computeLiuNianForYear(ctx FlowContext, liuNian int) LiuNian {
 	siHua := liuNianSiHua(liuNian)
 	transformations := newFlowTransformations(siHua, ctx.SiHuaPalaces)
 	liuYearGan, liuYearZhi := yearGanZhi(liuNian)

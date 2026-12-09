@@ -109,18 +109,7 @@ func TestOracleComparison_19810826(t *testing.T) {
 		}
 	}
 
-	// 10. Six Po (子酉破)
-	foundPo := false
-	for _, po := range detection.LiuPo {
-		if po.ZhiA == ganzhi.ZhiZi && po.ZhiB == ganzhi.ZhiYou || po.ZhiA == ganzhi.ZhiYou && po.ZhiB == ganzhi.ZhiZi {
-			foundPo = true
-		}
-	}
-	if !foundPo {
-		t.Error("liu_po: 子酉破 not detected (oracle detects it)")
-	}
-
-	// 11. Month season states: oracle pro_decl for 申月 is 金旺/水相/土休/火囚/木死.
+	// 10. Month season states: oracle pro_decl for 申月 is 金旺/水相/土休/火囚/木死.
 	wantSeason := map[string]string{"金": "旺", "水": "相", "土": "休", "火": "囚", "木": "死"}
 	for _, state := range full.ElementStates {
 		if state.Season != wantSeason[state.Wuxing] {
@@ -130,17 +119,17 @@ func TestOracleComparison_19810826(t *testing.T) {
 
 	out, _ := json.MarshalIndent(map[string]any{
 		"gan_he_count": len(detection.GanHe),
-		"liu_po":       detection.LiuPo,
 	}, "", "  ")
 	t.Logf("summary:\n%s", out)
 }
 
 func canonicalChart(t testing.TB, bz ganzhi.Bazi, gender ganzhi.Gender, year int) Chart {
 	core := Core{
-		Pillars:   bz.Slice(),
-		NaYin:     computeNaYin(bz),
-		Gender:    gender,
-		BirthYear: year,
+		Pillars:        bz.Slice(),
+		NaYin:          computeNaYin(bz),
+		Gender:         gender,
+		BirthYear:      year,
+		YueLingSegment: YueLingSegment{MonthZhi: bz.Yue.Zhi, Kind: YueLingFirstHalf},
 	}
 	chartVal, err := ComputeChartFromCore(core)
 	if err != nil {

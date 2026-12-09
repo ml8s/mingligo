@@ -73,21 +73,21 @@ func TestDomainOracle_QimenSpecializedContext(t *testing.T) {
 			} `json:"ge_ju"`
 			Expected []ThiefFact `json:"expected"`
 		} `json:"thief_cases"`
-		Tianwang []struct {
+		TianWang []struct {
 			ID              string `json:"id"`
 			HourGong        string `json:"hour_gong"`
 			GanInteractions []struct {
 				Gong       string `json:"gong"`
 				TianPanGan string `json:"tian_pan_gan"`
 			} `json:"gan_interactions"`
-			Expected []TianwangFact `json:"expected"`
+			Expected []TianWangFact `json:"expected"`
 		} `json:"tianwang_cases"`
 	}
 	if err := json.Unmarshal(raw, &doc); err != nil {
 		t.Fatalf("decode oracle: %v", err)
 	}
-	if len(doc.GengGe) != 2 || len(doc.Lost) != 1 || len(doc.Thief) != 3 || len(doc.Tianwang) != 1 {
-		t.Fatalf("oracle coverage incomplete: geng=%d lost=%d thief=%d tianwang=%d", len(doc.GengGe), len(doc.Lost), len(doc.Thief), len(doc.Tianwang))
+	if len(doc.GengGe) != 2 || len(doc.Lost) != 1 || len(doc.Thief) != 3 || len(doc.TianWang) != 1 {
+		t.Fatalf("oracle coverage incomplete: geng=%d lost=%d thief=%d tianwang=%d", len(doc.GengGe), len(doc.Lost), len(doc.Thief), len(doc.TianWang))
 	}
 
 	for _, tc := range doc.GengGe {
@@ -131,7 +131,7 @@ func TestDomainOracle_QimenSpecializedContext(t *testing.T) {
 			chart.HourStemPalace.WangShuai.WangShuai = oracleWangShuai(t, tc.WangShuai)
 			chart.Board.GongWei[palace-1].DoorSet = true
 			chart.Board.GongWei[palace-1].Door = oracleDoor(t, tc.Door)
-			got := computeSpecializedContext(chart, ganzhi.Bazi{}).LostContext
+			got := computeSpecializedContext(chart, ganzhi.Bazi{}).ShiWu
 			if len(got) != 1 || decodeGongIndex(got[0].Gong) != tc.Expected[0].Gong ||
 				got[0].Door != tc.Expected[0].Door || got[0].WangShuai != tc.Expected[0].WangShuai {
 				t.Fatalf("lost = %#v, want %#v", got, tc.Expected)
@@ -161,14 +161,14 @@ func TestDomainOracle_QimenSpecializedContext(t *testing.T) {
 					GongWei: []GongIndex{gong},
 				})
 			}
-			got := computeSpecializedContext(chart, ganzhi.Bazi{}).Thief
+			got := computeSpecializedContext(chart, ganzhi.Bazi{}).LiuZei
 			if !reflect.DeepEqual(got, tc.Expected) {
 				t.Fatalf("thief = %#v, want %#v", got, tc.Expected)
 			}
 		})
 	}
 
-	for _, tc := range doc.Tianwang {
+	for _, tc := range doc.TianWang {
 		t.Run("tianwang/"+tc.ID, func(t *testing.T) {
 			chart := Chart{HourStemPalace: StemPalace{Palace: oracleGong(t, tc.HourGong)}}
 			for _, row := range tc.GanInteractions {
@@ -176,7 +176,7 @@ func TestDomainOracle_QimenSpecializedContext(t *testing.T) {
 					Gong: oracleGong(t, row.Gong), TianPanGan: oracleGan(t, row.TianPanGan),
 				})
 			}
-			got := computeSpecializedContext(chart, ganzhi.Bazi{}).Tianwang
+			got := computeSpecializedContext(chart, ganzhi.Bazi{}).TianWang
 			if len(got) != len(tc.Expected) {
 				t.Fatalf("tianwang rows = %d, want %d", len(got), len(tc.Expected))
 			}

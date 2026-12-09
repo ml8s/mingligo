@@ -75,10 +75,10 @@ type GeJuResult struct {
 	// 结构事实：月令格神与来源。当前模型未完整实现相神、成格、败格、
 	// 救应，因此 Pattern 是格局候选，不是子平真诠完整成格结论。
 
-	PatternGod       string        `json:"ge_ju_shen,omitempty"`
-	PatternGodTenGod string        `json:"ge_ju_shen_shi_shen,omitempty"`
-	PatternGodSource string        `json:"ge_ju_shen_source"`
-	Structure        GeJuStructure `json:"structure"`
+	PatternGod       string      `json:"ge_ju_shen,omitempty"`
+	PatternGodTenGod string      `json:"ge_ju_shen_shi_shen,omitempty"`
+	PatternGodSource string      `json:"ge_ju_shen_source"`
+	ShengKe          GeJuShengKe `json:"sheng_ke"`
 }
 
 // GuanSha is the officer/killing mixture conclusion.

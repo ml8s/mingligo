@@ -30,7 +30,7 @@
       {
         "name": "天乙贵人",
         "category": "吉",
-        "description": "主贵人相助，逢凶化吉",
+        "description": "天乙贵位命中；救应取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tian_yi",
         "basis": {
           "basis_kind": "classic_projection",
@@ -43,7 +43,7 @@
       {
         "name": "将星",
         "category": "吉",
-        "description": "主领导才能，有权威",
+        "description": "三合中位命中；权威取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.jiangxing",
         "basis": {
           "basis_kind": "classic_core",
@@ -96,7 +96,7 @@
       {
         "name": "禄神",
         "category": "吉",
-        "description": "日主临官之位，主福禄安康",
+        "description": "日干临官禄位命中；福禄取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.lu_shen",
         "basis": {
           "basis_kind": "classic_core",
@@ -109,7 +109,7 @@
       {
         "name": "桃花",
         "category": "中性",
-        "description": "主异性缘佳，浪漫多情",
+        "description": "三合沐浴位命中；婚恋取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.taohua",
         "basis": {
           "basis_kind": "classic_core",
@@ -122,7 +122,7 @@
       {
         "name": "灾煞",
         "category": "凶",
-        "description": "主灾祸、疾病、横事",
+        "description": "劫煞前一位命中；灾病取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.zaisha",
         "basis": {
           "basis_kind": "classic_core",
@@ -188,7 +188,7 @@
       {
         "name": "天乙贵人",
         "category": "吉",
-        "description": "主贵人相助，逢凶化吉",
+        "description": "天乙贵位命中；救应取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tian_yi",
         "basis": {
           "basis_kind": "classic_projection",
@@ -201,7 +201,7 @@
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学",
+        "description": "太极贵位命中；才智贵气取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tai_ji",
         "basis": {
           "basis_kind": "classic_core",
@@ -214,7 +214,7 @@
       {
         "name": "华盖",
         "category": "中性",
-        "description": "主孤独清高，聪明好学，有艺术天赋",
+        "description": "三合库位命中；孤高才艺取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.triad.huagai",
         "basis": {
           "basis_kind": "classic_core",
@@ -273,7 +273,7 @@
       {
         "name": "太极贵人",
         "category": "吉",
-        "description": "主聪慧好学，宜研哲理玄学",
+        "description": "太极贵位命中；才智贵气取象不作已完成判断",
         "rule_id": "bazi.shensha.natal.stem.tai_ji",
         "basis": {
           "basis_kind": "classic_core",
@@ -318,7 +318,7 @@
         "end_year": 2034,
         "name": "辛巳",
         "wuxing": "金",
-        "shi_shen": "食神运",
+        "shi_shen": "食神",
         "rooted": true,
         "root_refs": [
           {
@@ -344,7 +344,7 @@
         "end_year": 2044,
         "name": "庚辰",
         "wuxing": "金",
-        "shi_shen": "伤官运",
+        "shi_shen": "伤官",
         "rooted": true,
         "root_refs": [
           {
@@ -370,7 +370,7 @@
         "end_year": 2054,
         "name": "己卯",
         "wuxing": "土",
-        "shi_shen": "比肩运",
+        "shi_shen": "比肩",
         "rooted": true,
         "root_refs": [
           {
@@ -402,7 +402,7 @@
         "end_year": 2064,
         "name": "戊寅",
         "wuxing": "土",
-        "shi_shen": "劫财运",
+        "shi_shen": "劫财",
         "rooted": true,
         "root_refs": [
           {
@@ -434,7 +434,7 @@
         "end_year": 2074,
         "name": "丁丑",
         "wuxing": "火",
-        "shi_shen": "偏印运",
+        "shi_shen": "偏印",
         "rooted": true,
         "root_refs": [
           {
@@ -460,7 +460,7 @@
         "end_year": 2084,
         "name": "丙子",
         "wuxing": "火",
-        "shi_shen": "正印运",
+        "shi_shen": "正印",
         "rooted": true,
         "root_refs": [
           {
@@ -486,7 +486,7 @@
         "end_year": 2094,
         "name": "乙亥",
         "wuxing": "木",
-        "shi_shen": "七杀运",
+        "shi_shen": "七杀",
         "rooted": false
       },
       {
@@ -498,7 +498,7 @@
         "end_year": 2104,
         "name": "甲戌",
         "wuxing": "木",
-        "shi_shen": "正官运",
+        "shi_shen": "正官",
         "rooted": false
       },
       {
@@ -510,7 +510,7 @@
         "end_year": 2114,
         "name": "癸酉",
         "wuxing": "水",
-        "shi_shen": "偏财运",
+        "shi_shen": "偏财",
         "rooted": true,
         "root_refs": [
           {
@@ -554,7 +554,7 @@
     "xi": "水",
     "ji": "火",
     "qiang_ruo": "身强",
-    "fu_yi_model_id": "mingligo_fuyi_engine_model",
+    "fu_yi_model_id": "mingligo_fuyi_product_model",
     "basis": {
       "ri_gan_gen": "month_mid",
       "yin_bi_shu_liang": 0,
@@ -621,9 +621,11 @@
       ]
     },
     "rule_basis": {
-      "basis_kind": "engine_model",
-      "basis_source": "MingliGo engine_model：取《子平真诠》扶抑思想，非原文逐条；《子平真诠》扶抑：身强用官杀克身、财生官杀为喜、印生我为忌（防过旺）",
-      "review_status": "disclosed"
+      "basis_kind": "modern_projection",
+      "basis_source": "《千里命稿》",
+      "basis_chapter": "第05章·强弱篇",
+      "basis_quote": "身强喜抑，抑之构成原因有四：受克、被泄、被分、气衰。身弱喜扶，扶之构成见前论身强之喜忌。",
+      "review_status": "verified"
     }
   },
   "tiao_hou": {
@@ -685,7 +687,7 @@
     },
     "basis": {
       "basis_kind": "classic_projection",
-      "basis_source": "《窮通寶鑑》",
+      "basis_source": "《穷通宝鉴》",
       "basis_chapter": "三夏己土",
       "basis_quote": "三夏己土...取癸為要，次用丙火。",
       "review_status": "verified"
@@ -704,7 +706,7 @@
       "review_status": "verified"
     },
     "ge_ju_shen_source": "month_lu",
-    "structure": {
+    "sheng_ke": {
       "ge_ju_shen": {
         "wuxing": "土",
         "transparent_pillars": [
@@ -734,7 +736,7 @@
         "timely": true,
         "strength": "strong"
       },
-      "controller": {
+      "ke_shen": {
         "wuxing": "木",
         "transparent_pillars": [
           "shi"
@@ -744,7 +746,7 @@
         "timely": false,
         "strength": "neutral"
       },
-      "generator": {
+      "sheng_shen": {
         "wuxing": "火",
         "transparent_pillars": [],
         "roots": [
@@ -769,48 +771,48 @@
         {
           "id": "gan_chong_candidate:甲庚@nian:庚|shi:甲",
           "targets": [
-            "controller"
+            "ke_shen"
           ]
         },
         {
           "id": "gan_he:甲己@ri:己|shi:甲",
           "targets": [
-            "controller",
-            "pattern"
+            "ge_ju_shen",
+            "ke_shen"
           ]
         },
         {
           "id": "liu_chong:子午@nian:子|yue:午",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "liu_hai:丑午@yue:午|ri:丑",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "liu_xing:丑戌@ri:丑|shi:戌",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "san_he_partial:午戌@yue:午|shi:戌",
           "targets": [
-            "generator",
-            "pattern"
+            "ge_ju_shen",
+            "sheng_shen"
           ]
         },
         {
           "id": "zhi_liu_he:子丑@nian:子|ri:丑",
           "targets": [
-            "pattern"
+            "ge_ju_shen"
           ]
         }
       ]
@@ -958,9 +960,11 @@
       "count": 3,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -973,9 +977,11 @@
       "count": 1,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -988,8 +994,9 @@
       "count": 2,
       "strength": "neutral",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "十神强弱未命中显式规则的兜底判定",
         "review_status": "disclosed"
       }
     },
@@ -1003,9 +1010,11 @@
       "count": 1,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -1018,8 +1027,9 @@
       "count": 2,
       "strength": "neutral",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "十神强弱未命中显式规则的兜底判定",
         "review_status": "disclosed"
       }
     },
@@ -1033,9 +1043,11 @@
       "count": 1,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：透干且通根，失令亦强（得地得势）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     },
     {
@@ -1048,8 +1060,9 @@
       "count": 1,
       "strength": "neutral",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：十神强弱未命中显式规则的兜底判定",
+        "basis_kind": "product_projection",
+        "basis_source": "MingliGo 产品事件简表",
+        "basis_quote": "十神强弱未命中显式规则的兜底判定",
         "review_status": "disclosed"
       }
     },
@@ -1063,9 +1076,11 @@
       "count": 2,
       "strength": "strong",
       "rule_basis": {
-        "basis_kind": "engine_model",
-        "basis_source": "MingliGo engine_model：现代十神旺衰规则（取得时/党众思想，非《子平真诠》原文）：得令且通根为强（得地）",
-        "review_status": "disclosed"
+        "basis_kind": "modern_projection",
+        "basis_source": "《千里命稿》",
+        "basis_chapter": "第05章·强弱篇",
+        "basis_quote": "身强之构成：月令旺相；多帮扶；支得气。身强之区别：最强既当令，又多帮扶；中强仅多帮扶而失令，或仅得令而少帮扶；次强既不当令，又少帮扶，但年日时支得气。",
+        "review_status": "verified"
       }
     }
   ],

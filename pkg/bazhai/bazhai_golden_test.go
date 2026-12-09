@@ -12,7 +12,7 @@ import (
 var updateGolden = os.Getenv("UPDATE_GOLDEN") == "1"
 
 func TestGoldenComputeChart(t *testing.T) {
-	chart := computeChartForYear(ganzhi.Male, 1984)
+	chart := mustComputeChartForYear(t, ganzhi.Male, 1984)
 
 	// 命理锚点断言（独立于 golden 文件——UPDATE_GOLDEN=1 时同样执行，
 	// 防止错误输出被锁进 golden 后测试自证）。

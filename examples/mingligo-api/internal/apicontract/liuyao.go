@@ -13,16 +13,8 @@ import (
 
 // Shared Liuyao request contracts are defined by internal/apicontract/liuyao.
 type (
-	// LiuyaoCoinRoundsInput is the request input of liuyao coin casting.
-	LiuyaoCoinRoundsInput = liuyaocontract.CoinRounds
-	// LiuyaoYaoValuesInput is the request input of liuyao value casting.
-	LiuyaoYaoValuesInput = liuyaocontract.YaoValues
-	// LiuyaoQiguaOriginInput selects the 起卦 origin mode.
-	LiuyaoQiguaOriginInput = liuyaocontract.QiguaOrigin
 	// LiuyaoFocus is the 用神 focus of a liuyao request.
 	LiuyaoFocus = liuyaocontract.Focus
-	// LiuyaoQiguaContext records where/how a casting happened.
-	LiuyaoQiguaContext = liuyaocontract.QiguaContext
 	// LiuyaoQiguaInput is the request input of the liuyao_qigua capability.
 	LiuyaoQiguaInput = liuyaocontract.QiguaInput
 	// LiuyaoChartInput is the request input of the liuyao_chart capability.

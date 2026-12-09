@@ -268,7 +268,7 @@ func TestDaYun_Direction(t *testing.T) {
 					t.Errorf("zhu[%d] %s: end_date %s 应晚于 start_date %s",
 						i, z.Name, z.EndDate, z.StartDate)
 				}
-				if z.ShiShen == "" {
+				if z.ShiShen < 0 || z.ShiShen > ganzhi.ShiShenZhengYin {
 					t.Errorf("zhu[%d] %s: ShiShen is empty", i, z.Name)
 				}
 				if z.Name == "" {

@@ -18,12 +18,15 @@ type yearStarResult struct {
 
 // computeYearStars computes the annual purple-white flying star distribution
 // via the shared fengshui implementation (口诀：上元甲子一白/中元四绿/下元七赤，逐年逆行).
-func computeYearStars(year int) yearStarResult {
-	board := fengshui.ComputeAnnualFlyingStars(year)
+func computeYearStars(year int) (yearStarResult, error) {
+	board, err := fengshui.ComputeAnnualFlyingStars(year)
+	if err != nil {
+		return yearStarResult{}, err
+	}
 	return yearStarResult{
 		Year: board.Year, RuZhong: board.RuZhong,
 		YearBoundary: board.YearBoundary, Palaces: board.GongWei,
-	}
+	}, nil
 }
 
 // -- 八宅 四吉四凶 ------------------------------------------
@@ -33,9 +36,9 @@ type dirPattern struct {
 	huoHai, wuGui, liuSha, jueMing  int
 }
 
-// Standard 八宅大游年 patterns per gua number.
-// Four auspicious: 生气, 天医, 延年, 伏位
-// Four inauspicious: 祸害, 五鬼, 六煞, 绝命
+// eightMansionDirs returns the standard 八宅大游年 directions for a gua.
+// Four auspicious: 生气, 天医, 延年, 伏位.
+// Four inauspicious: 祸害, 五鬼, 六煞, 绝命.
 func eightMansionDirs(guaNum int) (auspicious [4]int, inauspicious [4]int) {
 	p, ok := eightMansionPatterns[guaNum]
 	if !ok {
@@ -60,7 +63,7 @@ type baZhaiDirections struct {
 
 func baZhaiDirectionsForGua(guaNum int) baZhaiDirections {
 	aus, inaus := eightMansionDirs(guaNum)
-	dir := func(n int) string { return luoshu.PalaceTable[n].Direction }
+	dir := func(n int) string { return luoshu.PalaceAt(n).Direction }
 	return baZhaiDirections{
 		ShengQi: []string{dir(aus[0])},
 		TianYi:  []string{dir(aus[1])},

@@ -21,7 +21,7 @@ func TestComputeChartAtUsesStandardAndLast(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := computeChartFromTimes(standard, last, YongShiYao, yaos)
+	want := mustComputeChartFromTimes(t, standard, last, YongShiYao, yaos)
 	if !reflect.DeepEqual(got, want) {
 		t.Fatal("liuyao standard/LAST composition differs from ComputeChart")
 	}

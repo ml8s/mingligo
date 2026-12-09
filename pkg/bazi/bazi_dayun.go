@@ -1,6 +1,7 @@
 package bazi
 
 import (
+	"fmt"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/ganzhi"
@@ -25,8 +26,8 @@ type DaYunStep struct {
 	StartYear int            `json:"start_year"` // 本步起始公历年（供流年窗口计算使用，免虚岁换算）
 	EndYear   int            `json:"end_year"`   // 本步结束公历年
 	Name      string         `json:"name"`
-	Element   string         `json:"wuxing"`
-	ShiShen   string         `json:"shi_shen"`
+	Element   ganzhi.Wuxing  `json:"wuxing"`
+	ShiShen   ganzhi.ShiShen `json:"shi_shen"`
 	Rooted    *bool          `json:"rooted,omitempty"`
 	RootRefs  []DaYunRootRef `json:"root_refs,omitempty"`
 }
@@ -48,6 +49,62 @@ type DaYun struct {
 	StartDayAfter   int         `json:"start_day_after"`   // 余日
 	Direction       string      `json:"direction"`
 	Steps           []DaYunStep `json:"steps"`
+}
+
+// Validate ensures a DaYun sequence is complete enough for deterministic flow
+// projections. Derived methods must fail closed rather than treating an empty
+// sequence as the absence of a current step.
+func (d *DaYun) Validate() error {
+	if d == nil {
+		return fmt.Errorf("nil DaYun")
+	}
+	switch d.Direction {
+	case DirShunPai, DirNiPai:
+	default:
+		return fmt.Errorf("invalid direction %q", d.Direction)
+	}
+	if len(d.Steps) == 0 {
+		return fmt.Errorf("steps are empty")
+	}
+	for i, step := range d.Steps {
+		if err := step.Gan.Validate(); err != nil {
+			return fmt.Errorf("step %d gan: %w", i, err)
+		}
+		if err := step.Zhi.Validate(); err != nil {
+			return fmt.Errorf("step %d zhi: %w", i, err)
+		}
+		if step.StartDate == "" || step.EndDate == "" || step.Name == "" ||
+			step.Element < ganzhi.WxMu || step.Element > ganzhi.WxShui ||
+			step.ShiShen < 0 || step.ShiShen > ganzhi.ShiShenZhengYin ||
+			step.StartYear <= 0 || step.EndYear <= 0 {
+			return fmt.Errorf("step %d has incomplete facts", i)
+		}
+	}
+	return nil
+}
+
+// Clone returns a deep copy of the 10-year sequence.
+func (d *DaYun) Clone() *DaYun {
+	if d == nil {
+		return nil
+	}
+	out := *d
+	out.Steps = append([]DaYunStep(nil), d.Steps...)
+	for i, step := range out.Steps {
+		out.Steps[i] = step.Clone()
+	}
+	return &out
+}
+
+// Clone returns a deep copy of one step.
+func (s DaYunStep) Clone() DaYunStep {
+	out := s
+	out.RootRefs = append([]DaYunRootRef(nil), s.RootRefs...)
+	if s.Rooted != nil {
+		rooted := *s.Rooted
+		out.Rooted = &rooted
+	}
+	return out
 }
 
 type daYunSteps struct {
@@ -77,23 +134,24 @@ func computeDaYunSteps(gt time.Time, month ganzhi.Zhu, nianGan ganzhi.Gan, gende
 	jieIdx := mi * 2
 	var targetJie time.Time
 	var dir string
+	longitudes := tianwen.JieQiLongitudes()
 	if forward {
 		nextIdx := ((mi + 1) % 12) * 2
-		targetJie = tianwen.SolarTermTime(birthYear, tianwen.JieQiLongitudes[nextIdx])
+		targetJie = tianwen.SolarTermTime(birthYear, longitudes[nextIdx])
 		if !targetJie.After(birthTime) {
-			targetJie = tianwen.SolarTermTime(birthYear+1, tianwen.JieQiLongitudes[nextIdx])
+			targetJie = tianwen.SolarTermTime(birthYear+1, longitudes[nextIdx])
 		}
 		dir = DirShunPai
 	} else {
 		// 逆排：目标节 = 出生时间之前最近的节（可能在前一年）
-		targetJie = tianwen.SolarTermTime(birthYear, tianwen.JieQiLongitudes[jieIdx])
+		targetJie = tianwen.SolarTermTime(birthYear, longitudes[jieIdx])
 		if targetJie.After(birthTime) {
 			// 当前年的节在出生后 → 取前一年的同名节
 			// 但若出生在年初（如立春前），前一节可能在上一年年末
-			targetJie = tianwen.SolarTermTime(birthYear-1, tianwen.JieQiLongitudes[jieIdx])
+			targetJie = tianwen.SolarTermTime(birthYear-1, longitudes[jieIdx])
 			if targetJie.After(birthTime) {
 				// 仍在其后（极端）：向前找更早的节
-				targetJie = tianwen.SolarTermTime(birthYear-1, tianwen.JieQiLongitudes[(jieIdx+22)%24])
+				targetJie = tianwen.SolarTermTime(birthYear-1, longitudes[(jieIdx+22)%24])
 			}
 		}
 		dir = DirNiPai
@@ -174,8 +232,8 @@ func computeDaYun(gt time.Time, bz ganzhi.Bazi, gender ganzhi.Gender) *DaYun {
 			StartYear: stepStart.Year(),
 			EndYear:   stepEnd.Year(),
 			Name:      ganzhi.GanName(step.Gan) + ganzhi.ZhiName(step.Zhi),
-			Element:   ganzhi.DecodeWuxing(ganzhi.GanWuxing(step.Gan)),
-			ShiShen:   daYunShiShenLabel(riGan, step.Gan),
+			Element:   ganzhi.GanWuxing(step.Gan),
+			ShiShen:   ganzhi.ShiShenFromGan(riGan, step.Gan),
 		})
 	}
 	return r
@@ -234,13 +292,6 @@ func daYunRootRefs(step ganzhi.Zhu, natalHidden [4]natalHiddenStemFact) []DaYunR
 		}
 	}
 	return refs
-}
-
-func daYunShiShenLabel(riYuan, other ganzhi.Gan) string {
-	if tg := ganzhi.DecodeShiShen(ganzhi.ShiShenFromGan(riYuan, other)); tg != "" {
-		return tg + "运"
-	}
-	return "未知运"
 }
 
 // hourZhiIndex 时辰地支索引（子=0..亥=11；23:00–24:00 为晚子时）。

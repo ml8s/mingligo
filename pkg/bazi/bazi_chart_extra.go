@@ -21,10 +21,17 @@ func withChartExtraFields(chart Chart, core Core) Chart {
 	bz := core.ToBazi()
 
 	stages := [12]ChangShengStage{}
-	zhi := ganzhi.ChangShengTable[bz.Ri.Gan]
+	zhi, err := ganzhi.ChangShengStages(bz.Ri.Gan)
+	if err != nil {
+		return chart
+	}
 	for i := 0; i < 12; i++ {
+		name, nameErr := ganzhi.LifeStageName(i)
+		if nameErr != nil {
+			return chart
+		}
 		stages[i] = ChangShengStage{
-			Name: ganzhi.StageNamesZH[i],
+			Name: name,
 			Zhi:  zhi[i],
 		}
 	}

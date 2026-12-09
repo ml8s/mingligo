@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"testing"
 
+	"github.com/ml8s/mingligo/pkg/evidence"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 	"github.com/ml8s/mingligo/pkg/luoshu"
 )
@@ -59,7 +60,7 @@ func TestDomainOracle_Mountains24(t *testing.T) {
 		t.Fatalf("mountains = %d, want 24", len(doc.Mountains))
 	}
 	for _, want := range doc.Mountains {
-		got := Mountains24Table[want.Index]
+		got := MountainAt(want.Index)
 		wantTrigram, _ := luoshu.EncodeTrigram(want.Trigram)
 		wantYuanLong, _ := encodeYuanLong(want.YuanLong)
 		wantYinYang, _ := ganzhi.EncodeYinYang(want.YinYang)
@@ -73,12 +74,18 @@ func TestDomainOracle_Mountains24(t *testing.T) {
 func TestDomainOracle_AnnualFlyingStars(t *testing.T) {
 	doc := loadFengshuiOracle(t)
 	for _, want := range doc.Annual {
-		got := ComputeAnnualFlyingStars(want.Year)
+		got, err := ComputeAnnualFlyingStars(want.Year)
+		if err != nil {
+			t.Fatalf("year %d: %v", want.Year, err)
+		}
 		if got.RuZhong != want.RuZhong {
 			t.Errorf("year %d ru_zhong = %s, want %s", want.Year, got.RuZhong, want.RuZhong)
 		}
 	}
-	board := ComputeAnnualFlyingStars(1984)
+	board, err := ComputeAnnualFlyingStars(1984)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if board.YearBoundary != "立春" {
 		t.Fatalf("year_boundary = %s, want explicit lichun", board.YearBoundary)
 	}
@@ -94,5 +101,30 @@ func TestDomainOracle_AnnualFlyingStars(t *testing.T) {
 		if got.Xing != want {
 			t.Errorf("palace %d star = %d, want %d", got.GongNum, got.Xing, want)
 		}
+	}
+}
+
+func TestAnnualEvidenceHasAuthorityContract(t *testing.T) {
+	if err := Load(); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	for _, fact := range evidenceBundle.Facts() {
+		authority, ok, err := evidence.AuthorityFor(fact.ID)
+		if err != nil {
+			t.Fatalf("AuthorityFor(%s): %v", fact.ID, err)
+		}
+		if !ok {
+			t.Fatalf("manifest fact %s is missing from authority registry", fact.ID)
+		}
+		if err := authority.CheckFact(fact); err != nil {
+			t.Fatalf("authority contract for %s: %v", fact.ID, err)
+		}
+	}
+	board, err := ComputeAnnualFlyingStars(1984)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(board.Provenance) != 1 || board.Provenance[0].ID != "fengshui.annual_purple_white" {
+		t.Fatalf("annual provenance=%+v", board.Provenance)
 	}
 }

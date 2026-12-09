@@ -21,11 +21,14 @@ import (
 	"time"
 
 	"github.com/google/jsonschema-go/jsonschema"
+	"github.com/ml8s/mingligo/pkg/bazi"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
+	"github.com/ml8s/mingligo/pkg/huangli"
 	"github.com/ml8s/mingligo/pkg/liuyao"
 	"github.com/ml8s/mingligo/pkg/qimen"
 	"github.com/ml8s/mingligo/pkg/tables"
 	"github.com/ml8s/mingligo/pkg/tianwen"
+	"github.com/ml8s/mingligo/pkg/ziwei"
 
 	"github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract"
 	"github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/shared"
@@ -285,7 +288,14 @@ func isClientInputError(err error) bool {
 		errors.Is(err, shared.ErrInvalidInput) ||
 		errors.Is(err, ganzhi.ErrUnknownSymbol) ||
 		errors.Is(err, liuyao.ErrInvalidCasting) ||
-		errors.Is(err, qimen.ErrUnknownMethod)
+		errors.Is(err, liuyao.ErrInvalidChart) ||
+		errors.Is(err, qimen.ErrUnknownMethod) ||
+		errors.Is(err, qimen.ErrInvalidYongShen) ||
+		errors.Is(err, huangli.ErrInvalidQuery) ||
+		errors.Is(err, bazi.ErrInvalidCore) ||
+		errors.Is(err, ziwei.ErrInvalidCore) ||
+		errors.Is(err, ziwei.ErrInvalidFlowContext) ||
+		errors.Is(err, ziwei.ErrInvalidBondSideFacts)
 }
 
 func requestID(req *http.Request) string {

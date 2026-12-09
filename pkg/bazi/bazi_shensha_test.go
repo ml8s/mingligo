@@ -12,6 +12,26 @@ import (
 // ── 神煞准确性测试 ──
 // 基于标准神煞口诀独立验证，不依赖代码实现。
 
+func TestShenShaDescriptionsStayAtFactBoundary(t *testing.T) {
+	for _, g := range goldenCharts {
+		t.Run(g.Name, func(t *testing.T) {
+			chart := computeChart(t, g)
+			pillars := [4][]ShenShaProjection{chart.Nian.ShenSha, chart.Yue.ShenSha, chart.Ri.ShenSha, chart.Shi.ShenSha}
+			for pillarIndex, hits := range pillars {
+				for _, hit := range hits {
+					if hit.RuleID == nil || hit.Basis == nil {
+						t.Fatalf("%s %s has no provenance", decodePillarIndex(PillarIndex(pillarIndex)), hit.Name)
+					}
+					if strings.HasPrefix(hit.Description, "主") || strings.Contains(hit.Description, "，主") {
+						t.Fatalf("%s %s description %q asserts a completed judgment",
+							decodePillarIndex(PillarIndex(pillarIndex)), hit.Name, hit.Description)
+					}
+				}
+			}
+		})
+	}
+}
+
 func makeChart(t testing.TB, year, month, day, hour, minute int, _ float64, tz float64, gender ganzhi.Gender) Chart {
 	// 公历直接排盘（对齐生产链路，不做真太阳时经度校正）
 	when := time.Date(year, time.Month(month), day, hour, minute, 0, 0, time.FixedZone("", int(tz*3600)))

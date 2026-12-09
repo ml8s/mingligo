@@ -368,14 +368,6 @@ func compoundMatches(query string, record geoRecord) bool {
 	return false
 }
 
-// resolveRecords 唯一记录直接返回；多条同名 fail-closed 并给出省/市限定示例。
-// recordLabel 输出“省(+市)+区县名”，供歧义候选展示。
-// compoundExample 从候选推导消歧示例：优先市名（“南京鼓楼区”），否则省名简称。
-// shortRegion 去掉省级后缀得到可查询前缀（北京市→北京、内蒙古自治区→内蒙古）。
-// searchCompound 解析“省/市 + 名称”复合查询（如“北京朝阳区”“杭州西湖区”）：
-// 取可识别的名称后缀，用前缀匹配候选的市/省限定；无法唯一确定时继续回退。
-// filterByPrefix 按省/市前缀过滤候选：市名前缀（南京→南京市）优先，其次省名前缀。
-// suffixCandidates 收集后缀回退候选（name+后缀 与 去后缀同名），按记录去重。
 // stripRegionSuffix removes trailing administrative-division suffixes.
 func stripRegionSuffix(s string) string {
 	for _, suf := range regionSuffixes {

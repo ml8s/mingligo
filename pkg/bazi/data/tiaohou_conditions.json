@@ -13,7 +13,7 @@
     "secondary": "丁",
     "secondary_condition": "支成金局，方可用丁；否则三月无用丁之法",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春甲木",
     "basis_quote": "或支成金局，方可用丁，不然，三月無用丁之法。惟有先庚後壬取用。",
     "review_status": "verified"
@@ -36,7 +36,7 @@
     "secondary": "丁",
     "secondary_condition": "支成木局，干透比劫，反取庚金为先，次用丁火",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋甲木",
     "basis_quote": "或支成木局，乾透比劫，反取庚金為先，次用丁火。",
     "review_status": "verified"
@@ -53,7 +53,7 @@
     "secondary": "癸",
     "secondary_condition": "下半月属阴，三伏生寒，丙癸齐用",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三夏乙木",
     "basis_quote": "下半月屬陰，三伏生寒，丙癸齊用。柱多金水，丙火為先，餘皆用癸水為先。",
     "review_status": "verified"
@@ -77,7 +77,7 @@
     "secondary": "丁",
     "secondary_condition": "支成金局，宜暗藏丁以制金",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋乙木",
     "basis_quote": "或支成金局，宜暗藏丁，無丁制金，恐木被金傷。",
     "review_status": "verified"
@@ -94,7 +94,7 @@
     "secondary": "癸",
     "secondary_condition": "秋分后向阳，丙先癸次",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋乙木",
     "basis_quote": "若秋分後，桂花已開，卻喜向陽，又宜用丙，癸水次之，丙癸兩透，科甲名臣。",
     "review_status": "verified"
@@ -119,7 +119,7 @@
     "secondary": "丙",
     "secondary_condition": "支成木局；癸出则取戊为尊，加以丙透",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬乙木",
     "basis_quote": "支成木局，時值小陽，此又如春木同旺，若有癸出，須取戊為尊，加以丙透，科甲之人。",
     "review_status": "verified"
@@ -142,7 +142,7 @@
     },
     "primary": "戊",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春丙火",
     "basis_quote": "或支成火局，耑取壬水為貴...無壬、癸亦姑用。若壬癸俱無，取戊以洩火氣",
     "review_status": "verified"
@@ -171,7 +171,7 @@
     "secondary": "戊",
     "secondary_condition": "壬多取戊制",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春丙火",
     "basis_quote": "或一派壬水，見一戊制，雖不科甲，亦有恩庇。",
     "review_status": "verified"
@@ -190,7 +190,7 @@
     },
     "primary": "己",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春丙火",
     "basis_quote": "二月丙火，陽氣舒升，耑用壬水。...或無壬水，己土姑用",
     "review_status": "verified"
@@ -219,7 +219,7 @@
     "secondary": "戊",
     "secondary_condition": "壬多取戊制",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋丙火",
     "basis_quote": "如壬多，取戊制方妙。",
     "review_status": "verified"
@@ -246,7 +246,7 @@
     },
     "primary": "庚",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春丁火",
     "basis_quote": "或支成木局，取庚為先。得庚透，丁癸不透，亦有異路功名。",
     "review_status": "verified"
@@ -273,7 +273,7 @@
     "secondary": "庚",
     "secondary_condition": "支成火局；日主外火透；庚壬两透",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三夏丁火",
     "basis_quote": "或支成火局，干見火出，得庚壬兩透者，科甲定然。",
     "review_status": "verified"
@@ -298,7 +298,7 @@
     "secondary": "庚",
     "secondary_condition": "无火局，有水透干，用甲木并以庚劈甲",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三夏丁火",
     "basis_quote": "若干支無火局，有水透干，須用甲木，又要庚劈甲方明。木火通明，主大富貴。",
     "review_status": "verified"
@@ -326,7 +326,7 @@
     "primary": "戊",
     "secondary_condition": "时月二壬争合，有戊破之",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬丁火",
     "basis_quote": "或時月二壬爭合，取戊破之。有戊稍有富貴。無戊常人。設戊藏得所，不失衣衿。",
     "review_status": "verified"
@@ -354,7 +354,7 @@
     "primary": "戊",
     "secondary_condition": "时月二壬争合，有戊破之",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬丁火",
     "basis_quote": "或時月二壬爭合，取戊破之。有戊稍有富貴。無戊常人。設戊藏得所，不失衣衿。",
     "review_status": "verified"
@@ -382,7 +382,7 @@
     "primary": "戊",
     "secondary_condition": "时月二壬争合，有戊破之",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬丁火",
     "basis_quote": "或時月二壬爭合，取戊破之。有戊稍有富貴。無戊常人。設戊藏得所，不失衣衿。",
     "review_status": "verified"
@@ -406,7 +406,7 @@
     "secondary": "癸",
     "secondary_condition": "支成木局，庚透",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春己土",
     "basis_quote": "或支成木局，庚透富貴",
     "review_status": "verified"
@@ -426,7 +426,7 @@
     "secondary": "甲",
     "secondary_condition": "九月土盛，宜甲木疏之",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋己土",
     "basis_quote": "總之，三秋己土，先癸後丙，取辛輔癸。九月土盛，宜甲木疏之",
     "review_status": "verified"
@@ -453,7 +453,7 @@
     "secondary": "甲",
     "secondary_condition": "支成火局，壬透有根",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春庚金",
     "basis_quote": "或支成火局，壬透、有根者，大富貴。",
     "review_status": "verified"
@@ -470,7 +470,7 @@
     },
     "primary": "丁",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三夏庚金",
     "basis_quote": "或支成金局，變弱為強，用丙無力，用丁方妙，故丁透者吉。無丁、無用之人。",
     "review_status": "verified"
@@ -490,7 +490,7 @@
     "secondary": "丁",
     "secondary_condition": "支會土局，甲先丁後",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三夏庚金",
     "basis_quote": "支會土局，甲先丁後。",
     "review_status": "verified"
@@ -509,7 +509,7 @@
     "primary": "甲",
     "secondary": "丁",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋庚金",
     "basis_quote": "或支成土局，先甲後丁。",
     "review_status": "verified"
@@ -531,7 +531,7 @@
     },
     "primary": "丙",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋庚金",
     "basis_quote": "或支成水局，乏丁用丙",
     "review_status": "verified"
@@ -558,7 +558,7 @@
     "secondary": "壬",
     "secondary_condition": "支成水局，丙透救之",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋庚金",
     "basis_quote": "或支成水局，丙透救之，此人才高邁眾，名重鄉閭，不見癸水，一榜可許。",
     "review_status": "verified"
@@ -583,7 +583,7 @@
     "primary": "丁",
     "secondary_condition": "支成金局，干見比肩，無壬淘洗，此宜用丁",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋辛金",
     "basis_quote": "或支成金局，干見比肩，無壬淘洗，此宜用丁，無丁必主凶頑無賴。",
     "review_status": "verified"
@@ -605,7 +605,7 @@
     },
     "primary": "庚",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春壬水",
     "basis_quote": "或支成木局，有庚透者，金榜題名。庚在支者，異途之仕。",
     "review_status": "verified"
@@ -631,7 +631,7 @@
     "primary": "戊",
     "secondary_condition": "天干壬，支见申亥，此非用甲，戊土作用",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋壬水",
     "basis_quote": "或天干有壬，支見申亥，此非用甲，戊土作用。",
     "review_status": "verified"
@@ -658,7 +658,7 @@
     "primary": "庚",
     "secondary_condition": "支成木局，甲乙出干，得庚透",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬壬水",
     "basis_quote": "或支成木局，有甲乙出干，得庚透者，富貴。",
     "review_status": "verified"
@@ -673,7 +673,7 @@
     },
     "primary": "丙",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬壬水",
     "basis_quote": "上半月癸辛主事，故旺，專用丙火。",
     "review_status": "verified"
@@ -689,7 +689,7 @@
     "primary": "丙",
     "secondary": "甲",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三冬壬水",
     "basis_quote": "下半月己土主事，故衰。亦用丙火，甲木佐之。",
     "review_status": "verified"
@@ -711,7 +711,7 @@
     },
     "primary": "壬",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春癸水",
     "basis_quote": "或支成火局，辛金受傷，有壬出救者、富貴。無壬者、貧窮。",
     "review_status": "verified"
@@ -726,7 +726,7 @@
     },
     "primary": "丙",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春癸水",
     "basis_quote": "清明後、火氣未熾，專用丙火，為陰陽合諧。",
     "review_status": "verified"
@@ -742,7 +742,7 @@
     "primary": "丙",
     "secondary": "辛",
     "basis_kind": "classic_projection",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三春癸水",
     "basis_quote": "穀雨後，雖用丙火，尚宜辛甲佐之。",
     "review_status": "verified"
@@ -757,7 +757,7 @@
     },
     "primary": "癸",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三夏癸水",
     "basis_quote": "上半月金神衰弱，火氣炎烈，宜比劫助身，可雲富貴。",
     "review_status": "verified"
@@ -779,7 +779,7 @@
     "secondary": "甲",
     "secondary_condition": "丁透有甲，名有焰之火",
     "basis_kind": "classic_core",
-    "basis_source": "《窮通寶鑑》",
+    "basis_source": "《穷通宝鉴》",
     "basis_chapter": "三秋癸水",
     "basis_quote": "必取丁火為用。或丁透有甲，名有燄之火，必主科甲。",
     "review_status": "verified"

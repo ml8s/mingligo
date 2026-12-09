@@ -22,7 +22,7 @@ func TestPalaceTableAnchors(t *testing.T) {
 		{9, "离", "南", "火"},
 	}
 	for _, a := range anchors {
-		p := PalaceTable[a.num]
+		p := PalaceAt(a.num)
 		if p.Number != a.num || p.Name != a.name || p.Direction != a.direction || p.Element.String() != a.wuxing {
 			t.Errorf("palace %d = %+v, want %s/%s/%s", a.num, p, a.name, a.direction, a.wuxing)
 		}
@@ -39,8 +39,16 @@ func TestTrigramRoundTrip(t *testing.T) {
 			t.Errorf("EncodeTrigram(%q) failed", name)
 			continue
 		}
-		if ok && TrigramNumber(trigram) != num {
-			t.Errorf("TrigramNumber(%q) = %d, want %d", name, TrigramNumber(trigram), num)
+		got, err := TrigramNumber(trigram)
+		if ok {
+			if err != nil {
+				t.Fatalf("TrigramNumber(%q): %v", name, err)
+			}
+			if got != num {
+				t.Errorf("TrigramNumber(%q) = %d, want %d", name, got, num)
+			}
+		} else if err == nil || got != 0 {
+			t.Errorf("TrigramNumber(%q)=(%d,%v), want error/0", name, got, err)
 		}
 	}
 }

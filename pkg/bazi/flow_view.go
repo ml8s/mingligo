@@ -6,19 +6,6 @@ func ganPtr(value ganzhi.Gan) *ganzhi.Gan { return &value }
 
 func zhiPtr(value ganzhi.Zhi) *ganzhi.Zhi { return &value }
 
-func encodeZhi(value string) ganzhi.Zhi {
-
-	// Domain-owned output views of the bazi flow series. Each flow layer is
-	// aggregated by命理子域 (流期干支/日主作用/神煞/伏吟反吟/干支关系/历法界),
-	// not a flat bag of fields. jsonschema tags are inert metadata.
-
-	zhi, err := ganzhi.EncodeZhi(value)
-	if err != nil {
-		return 0
-	}
-	return zhi
-}
-
 // LiuNianResolvedView locates the flow year in the observer's standard frame.
 type LiuNianResolvedView struct {
 	LiuNianStandardTime string `json:"standard_time" jsonschema:"流年选择器时区标准时间（无 DST）。"`
@@ -46,36 +33,6 @@ type LiuNianFuyinFanyinItemView struct {
 	Explanation *string `json:"relation_explanation" jsonschema:"关系解释。"`
 	NatalIndex  *int    `json:"natal_index" jsonschema:"命局四柱索引：0 年、1 月、2 日、3 时。"`
 	Kind        *string `json:"relation_kind" jsonschema:"类型。"`
-}
-
-// LiuNianDayunInteractionsItemView aggregates 流年↔大运 stem/branch interactions.
-type LiuNianDayunInteractionsItemView struct {
-	GanRels  []LiuNianDayunInteractionsItemGanRelsItemView `json:"gan_rels" jsonschema:"天干关系列表。"`
-	ZhuLabel *string                                       `json:"zhu_label" jsonschema:"参照柱（命局/大运）标签。"`
-	ZhiRels  []LiuNianDayunInteractionsItemZhiRelsItemView `json:"zhi_rels" jsonschema:"地支关系列表。"`
-}
-
-// LiuNianDayunInteractionsItemGanRelsItemView is one stem pair relation.
-type LiuNianDayunInteractionsItemGanRelsItemView struct {
-	GanA     *ganzhi.Gan `json:"gan_a" jsonschema:"甲干。"`
-	GanB     *ganzhi.Gan `json:"gan_b" jsonschema:"乙干。"`
-	Relation *string     `json:"relation" jsonschema:"关系。"`
-	Kind     *string     `json:"relation_kind" jsonschema:"类型。"`
-}
-
-// LiuNianDayunInteractionsItemZhiRelsItemView is one branch pair relation.
-type LiuNianDayunInteractionsItemZhiRelsItemView struct {
-	Explanation *string     `json:"relation_explanation" jsonschema:"关系解释。"`
-	Kind        *string     `json:"relation_kind" jsonschema:"类型。"`
-	ZhiA        *ganzhi.Zhi `json:"zhi_a" jsonschema:"甲支。"`
-	ZhiB        *ganzhi.Zhi `json:"zhi_b" jsonschema:"乙支。"`
-}
-
-// LiuNianNatalInteractionsItemView aggregates 流年↔命局 interactions.
-type LiuNianNatalInteractionsItemView struct {
-	GanRels  []SeriesGanRelationItemView `json:"gan_rels" jsonschema:"天干关系列表。"`
-	ZhuLabel *string                     `json:"zhu_label" jsonschema:"参照柱（命局/大运）标签。"`
-	ZhiRels  []SeriesZhiRelationItemView `json:"zhi_rels" jsonschema:"地支关系列表。"`
 }
 
 // SeriesGanRelationItemView is one stem relation against the natal chart.
@@ -220,18 +177,9 @@ type LiuShiOutputView struct {
 	JieXian      JieXianView      `json:"jie_xian" jsonschema:"命理边界。"`
 }
 
-func encodeShiShenName(name string) ganzhi.ShiShen {
-	for v := ganzhi.ShiShen(1); v <= 10; v++ {
-		if ganzhi.DecodeShiShen(v) == name {
-			return v
-		}
-	}
-	return 0
-}
-
-func liuQiView(gan ganzhi.Gan, zhi ganzhi.Zhi, wuxing, naYin string, shiShen ganzhi.ShiShen) LiuQiView {
+func liuQiView(gan ganzhi.Gan, zhi ganzhi.Zhi, wuxing ganzhi.Wuxing, naYin string, shiShen ganzhi.ShiShen) LiuQiView {
 	g, z := gan, zhi
-	w, n := wuxing, naYin
+	w, n := wuxing.String(), naYin
 	return LiuQiView{
 		Gan: &g, Zhi: &z,
 		GanWuxing: &w, NaYin: &n,
@@ -409,11 +357,10 @@ func riJieView(v LiuRiJie) *LiuRiJieView {
 }
 
 func shiChenView(v LiuShiChen) *LiuShiChenView {
-	shichen := encodeZhi(v.Shichen)
 	return &LiuShiChenView{
 		LiuShiStandardTime: v.StandardTime,
 		LiuShiStandardDate: v.StandardDate,
-		Shichen:            shichen,
+		Shichen:            v.Shichen,
 	}
 }
 
@@ -424,7 +371,7 @@ func zuoYongView(sheng, ke int) RiZhuZuoYongView {
 // View aggregates 流年 by命理子域.
 func (v LiuNian) View() LiuNianOutputView {
 	return LiuNianOutputView{
-		LiuQi:        liuQiView(v.NianGan, v.NianZhi, v.NianGanWuxing, v.LiuNianNaYin, encodeShiShenName(v.ShiShen)),
+		LiuQi:        liuQiView(v.NianGan, v.NianZhi, v.NianGanWuxing, v.LiuNianNaYin, v.ShiShen),
 		RiZhuZuoYong: zuoYongView(v.ShengRi, v.KeRi),
 		ShenSha:      shenShaView(v.ShenSha),
 		FuYinFanYin:  fuYinFanYinView(v.FuYinFanYin),
@@ -453,7 +400,7 @@ func (v LiuYue) View() LiuYueOutputView {
 		zhiRels = &out
 	}
 	return LiuYueOutputView{
-		LiuQi:        liuQiView(v.YueGan, v.YueZhi, v.YueGanWuxing, ganzhi.NayinLabel(v.YueGan, v.YueZhi), encodeShiShenName(v.ShiShen)),
+		LiuQi:        liuQiView(v.YueGan, v.YueZhi, v.YueGanWuxing, ganzhi.NayinLabel(v.YueGan, v.YueZhi), v.ShiShen),
 		RiZhuZuoYong: zuoYongView(v.ShengRi, v.KeRi),
 		ShenSha:      shenShaView(v.ShenSha),
 		GuanXi: FlowGuanXiView{
@@ -485,7 +432,7 @@ func (v LiuRi) View() LiuRiOutputView {
 		zhiRels = &out
 	}
 	return LiuRiOutputView{
-		LiuQi:        liuQiView(v.RiGan, v.RiZhi, ganzhi.DecodeWuxing(ganzhi.GanWuxing(v.RiGan)), v.DayNaYin, encodeShiShenName(v.ShiShen)),
+		LiuQi:        liuQiView(v.RiGan, v.RiZhi, ganzhi.GanWuxing(v.RiGan), v.DayNaYin, v.ShiShen),
 		RiZhuZuoYong: zuoYongView(v.ShengRi, v.KeRi),
 		ShenSha:      shenShaView(v.ShenSha),
 		GuanXi: FlowGuanXiView{
@@ -517,7 +464,7 @@ func (v LiuShi) View() LiuShiOutputView {
 		zhiRels = &out
 	}
 	return LiuShiOutputView{
-		LiuQi:        liuQiView(v.ShiGan, v.ShiZhi, ganzhi.DecodeWuxing(ganzhi.GanWuxing(v.ShiGan)), ganzhi.NayinLabel(v.ShiGan, v.ShiZhi), encodeShiShenName(v.ShiShen)),
+		LiuQi:        liuQiView(v.ShiGan, v.ShiZhi, ganzhi.GanWuxing(v.ShiGan), ganzhi.NayinLabel(v.ShiGan, v.ShiZhi), v.ShiShen),
 		RiZhuZuoYong: zuoYongView(v.ShengRi, v.KeRi),
 		GuanXi: FlowGuanXiView{
 			MingJuGuanXi:  natalGuanXi(ganRels, zhiRels),
@@ -537,7 +484,7 @@ func (v XiaoYunSet) View() XiaoYunItemView {
 		Zhus: make([]XiaoYunItemZhusItemView, 0, len(v.Zhus)),
 	}
 	for _, zhu := range v.Zhus {
-		shiShen := encodeShiShenName(zhu.ShiShen)
+		shiShen := zhu.ShiShen
 		view.Zhus = append(view.Zhus, XiaoYunItemZhusItemView{
 			Age: zhu.Age, Gan: zhu.Gan, Zhi: zhu.Zhi, Name: zhu.Name,
 			ShiShen: &shiShen,
