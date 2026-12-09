@@ -35,6 +35,7 @@
 | `bazi.shensha.natal.stem.guo_yin` | 国印 | engine_model | MingliGo 神煞工程口径披露 |
 | `bazi.shensha.natal.stem.fu_xing` | 福星贵人 | modern_projection | 《四柱预测学》福星贵人 |
 | `bazi.shensha.natal.day.yin_cha_yang_cuo` | 阴差阳错 | classic_core | 《三命通会》卷三·论阴阳差错煞 |
+| `bazi.shensha.natal.stem.xue_ren` | 血刃 | engine_model | MingliGo 神煞工程口径披露 |
 
 `classic_projection`、`modern_projection` 与 `engine_model` 的范围已写进对应实现注释：
 
@@ -55,6 +56,7 @@
 - 国印：现行逐干表按日干参照与固定偏移做存在性投影。未取得可逐字核对的古籍原表，因此不得标为 `classic_projection`；合同中显式标为 `engine_model`，掌印取象不作为已完成吉凶判断。
 - 福星贵人：采用《四柱预测学》逐干查法；实现按日干参照，原文还允许年干参照，因此标为 `modern_projection`。《渊海子平》《三命通会》另有异口径，不与现行表混并，福断语不作为已完成吉凶判断。
 - 阴差阳错：《三命通会》原作“阴阳差错煞”，十二日柱可直读原文；生产名保留通称“阴差阳错”。原文男女断语带性别条件，当前只输出日柱存在事实，不展开婚姻判断。
+- 血刃：现行逐干表按日干参照做存在性投影；未取得可靠古籍逐字直表，因此显式标为 `engine_model`，血光外伤断语不作为已完成吉凶判断。
 
 ## 下一批强证据候选
 
@@ -67,6 +69,6 @@
 
 ## 未证据化的 legacy 债务
 
-血刃、童子煞、词馆、孤辰寡宿、天赦、勾绞、元辰、四废仍可输出，
+童子煞、词馆、孤辰寡宿、天赦、勾绞、元辰、四废仍可输出，
 但故意不带 `rule_id/basis`。后续只能三选一：补真实出处、移出生产输出、或
 显式改成 `engine_model`。不得继续用注释、自由文本或现代网页口径伪装古籍依据。

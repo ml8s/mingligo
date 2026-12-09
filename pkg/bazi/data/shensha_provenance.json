@@ -196,6 +196,13 @@
       "basis_chapter": "卷三·论阴阳差错煞",
       "basis_quote": "阴阳差错煞。乃丙子、丁丑、戊寅、辛卯、壬辰、癸巳、丙午、丁未、戊申、辛酉、壬戌、癸亥十二日也。女子逢之，公姑寡合，妯娌不足，夫家冷退。男子逢之，主退外家，亦与妻家是非寡合。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.xue_ren": {
+      "basis_kind": "engine_model",
+      "basis_source": "MingliGo engine_model：现行血刃逐干表保留为通书/排盘兼容工程口径；未见可靠古籍逐字直表，不标为经典依据",
+      "basis_chapter": "神煞工程口径披露",
+      "basis_quote": "以日干为参照，按现行甲卯、乙辰、丙午、丁未、戊午、己未、庚酉、辛戌、壬子、癸丑十干血刃表，在四柱地支上做存在性命中；血光外伤断语不作为已完成命理判断。",
+      "review_status": "disclosed"
     }
   }
 }

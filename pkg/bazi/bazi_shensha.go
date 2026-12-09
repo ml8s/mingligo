@@ -810,7 +810,11 @@ func addXueRen(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	for pi, p := range zhus {
 		if xueRenLookup[riYuan] == p.Zhi {
 			out[pi] = append(out[pi], ShenShaProjection{
-				Name: "血刃", Category: ShenShaCategoryXiong, Description: "主意外血光，手术外伤",
+				Name:        "血刃",
+				Category:    ShenShaCategoryXiong,
+				Description: "现行血刃逐干表存在性命中；血光外伤断语不作为已完成判断",
+				RuleID:      ruleIDPtr("bazi.shensha.natal.stem.xue_ren"),
+				Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.xue_ren"),
 			})
 		}
 	}

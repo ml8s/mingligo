@@ -494,3 +494,26 @@ func TestAuditedBatchSevenYinChaYangCuoEvidence(t *testing.T) {
 		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.day.yin_cha_yang_cuo")
 	}
 }
+
+func TestAuditedBatchEightXueRenEvidence(t *testing.T) {
+	want := map[string]string{
+		"甲": "卯", "乙": "辰", "丙": "午", "丁": "未", "戊": "午",
+		"己": "未", "庚": "酉", "辛": "戌", "壬": "子", "癸": "丑",
+	}
+	for g := ganzhi.GanJia; g <= ganzhi.GanGui; g++ {
+		target, err := ganzhi.EncodeZhi(want[ganzhi.GanName(g)])
+		if err != nil {
+			t.Fatalf("encode zhi %q: %v", want[ganzhi.GanName(g)], err)
+		}
+		bz := ganzhi.Bazi{
+			Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: target},
+			Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYin},
+			Ri:   ganzhi.Zhu{Gan: g, Zhi: ganzhi.ZhiZi},
+		}
+		hits := addXueRen(bz, g)
+		assertShenShaRuleEvidence(t, hits, "bazi.shensha.natal.stem.xue_ren")
+		if len(hits[0]) != 1 {
+			t.Fatalf("%s xue-ren hit count=%d, want 1", ganzhi.GanName(g), len(hits[0]))
+		}
+	}
+}
