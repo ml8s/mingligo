@@ -275,19 +275,19 @@ func appendTianChu(bz ganzhi.Bazi, refGan ganzhi.Gan) [4][]ShenShaProjection {
 
 func addFuXing(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, fuXingLookup, "福星贵人", ShenShaCategoryJi, "主一生福气，平安顺遂"))
+	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, fuXingLookup, shenShaFuXing, ShenShaCategoryJi, "主一生福气，平安顺遂", ""))
 	return out
 }
 
 func addGuoYin(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, guoYinLookup, "国印", ShenShaCategoryJi, "主持印掌信，宜守正职守"))
+	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, guoYinLookup, shenShaGuoYin, ShenShaCategoryJi, "主持印掌信，宜守正职守", ""))
 	return out
 }
 
 func addWenChang(bz ganzhi.Bazi, riYuan ganzhi.Gan) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
-	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, wenChangLookup, "文昌", ShenShaCategoryJi, "主学业、文书、才华"))
+	out = mergeShenSha(out, appendShenShaByGanLookup(bz, riYuan, wenChangLookup, shenShaWenChang, ShenShaCategoryJi, "主学业、文书、才华", "bazi.shensha.natal.stem.wen_chang"))
 	return out
 }
 
@@ -847,7 +847,7 @@ func addShiEDaBai(bz ganzhi.Bazi) [4][]ShenShaProjection {
 	return out
 }
 
-func appendShenShaByGanLookup(bz ganzhi.Bazi, s ganzhi.Gan, lookup map[ganzhi.Gan][]ganzhi.Zhi, name ShenShaName, cat ShenShaCategory, desc string) [4][]ShenShaProjection {
+func appendShenShaByGanLookup(bz ganzhi.Bazi, s ganzhi.Gan, lookup map[ganzhi.Gan][]ganzhi.Zhi, name ShenShaName, cat ShenShaCategory, desc, ruleID string) [4][]ShenShaProjection {
 	var out [4][]ShenShaProjection
 	zhus := bz.Slice()
 	targets, ok := lookup[s]
@@ -857,7 +857,10 @@ func appendShenShaByGanLookup(bz ganzhi.Bazi, s ganzhi.Gan, lookup map[ganzhi.Ga
 	for pi, p := range zhus {
 		for _, t := range targets {
 			if p.Zhi == t {
-				out[pi] = append(out[pi], ShenShaProjection{Name: name, Category: cat, Description: desc})
+				out[pi] = append(out[pi], ShenShaProjection{
+					Name: name, Category: cat, Description: desc,
+					RuleID: ruleIDPtr(ruleID), Basis: shenshaEvidencePtr(ruleID),
+				})
 			}
 		}
 	}

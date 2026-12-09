@@ -168,6 +168,13 @@
       "basis_chapter": "卷三·论羊刃第五十二",
       "basis_quote": "卯者，甲之正位，为阳木之极；辰者，乙之正位，为阴木之极；……当其极处，其气刚烈暴戾不和，所以禄前一辰为羊刃，对冲为飞刃。既盛而未极，则温柔和畅，故刃后一辰为禄也。",
       "review_status": "verified"
+    },
+    "bazi.shensha.natal.stem.wen_chang": {
+      "basis_kind": "classic_core",
+      "basis_source": "《命理探源》",
+      "basis_chapter": "论文昌",
+      "basis_quote": "《紫微斗数》云：甲乙巳午报君知，丙戊申宫丁己鸡，庚猪辛鼠壬逢虎，癸人见卯入云梯。以日主为主，如甲见巳，乙见午是也。按：文昌者，乃食神之临官长生之所也。",
+      "review_status": "verified"
     }
   }
 }

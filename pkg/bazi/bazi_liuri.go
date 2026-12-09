@@ -70,7 +70,13 @@ func computeLiuRi(bz ganzhi.Bazi, t LiuRiTime, daYunZhu *ganzhi.Zhu, liuNianZhu 
 		for _, tb := range targets {
 			for _, np := range bazi {
 				if np.Zhi == tb {
-					shensha = append(shensha, ShenShaProjection{Name: "文昌", Category: ShenShaCategoryJi, Description: "流日文昌日，利学业文书"})
+					shensha = append(shensha, ShenShaProjection{
+						Name:        shenShaWenChang,
+						Category:    ShenShaCategoryJi,
+						Description: "流日文昌日，利学业文书",
+						RuleID:      ruleIDPtr("bazi.shensha.natal.stem.wen_chang"),
+						Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.wen_chang"),
+					})
 				}
 			}
 		}
