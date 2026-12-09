@@ -49,7 +49,8 @@ func TestLiuNian_ShenSha_Multi(t *testing.T) {
 	}
 }
 
-// T4: 值年病符临命（太岁后1辰）——1984 甲子命（月支寅），2021 辛丑太岁，病符=丑后1=寅（月支）→ 应返回病符
+// T4: 值年病符临命（太岁后一辰=旧岁之辰）——1984 甲子命，2021 辛丑太岁，
+// 病符=丑后一辰子；命局年/日支子临命 → 应返回病符并携带证据合同。
 func TestLiuNian_AnnualBingFu(t *testing.T) {
 	stgt := time.Time(time.Date(1984, 2, 15, 8, 0, 0, 0, time.FixedZone("CST", 8*3600)))
 	st := tianwen.ApparentSolarFromCivil(
@@ -74,8 +75,9 @@ func TestLiuNian_AnnualBingFu(t *testing.T) {
 		names[s.Name] = true
 	}
 	if !names["病符"] {
-		t.Errorf("2021 缺病符（太岁丑→病符寅，命局月支寅），got %v", ln.ShenSha)
+		t.Errorf("2021 缺病符（太岁丑→病符子，命局年/日支子），got %v", ln.ShenSha)
 	}
+	assertFlowShenShaRuleEvidence(t, ln.ShenSha, "bazi.shensha.flow.annual.branch.bing_fu")
 }
 
 // T5: 值年丧门、吊客同临命——2022 壬寅太岁，丧门=寅前2辰、吊客=寅后2辰。
@@ -106,6 +108,8 @@ func TestLiuNian_AnnualSangMen(t *testing.T) {
 	if !names["丧门"] || !names["吊客"] {
 		t.Errorf("2022 缺丧门/吊客（太岁寅→丧门辰、吊客子），got %v", ln.ShenSha)
 	}
+	assertFlowShenShaRuleEvidence(t, ln.ShenSha, "bazi.shensha.flow.annual.branch.sang_men")
+	assertFlowShenShaRuleEvidence(t, ln.ShenSha, "bazi.shensha.flow.annual.branch.diao_ke")
 }
 
 // T5b: 值年吊客方向反例——2006 丙戌太岁，吊客=戌后2辰申；命局无申，不应误取前2辰子。
@@ -164,6 +168,7 @@ func TestLiuNian_AnnualDaHao(t *testing.T) {
 	if !names["大耗"] {
 		t.Errorf("2026 缺大耗（太岁午→大耗子，命局有子），got %v", ln.ShenSha)
 	}
+	assertFlowShenShaRuleEvidence(t, ln.ShenSha, "bazi.shensha.flow.annual.branch.da_hao")
 }
 
 // T6: 值年煞不临命 → 不输出值年凶煞（构造：命局四柱无任何值年煞支）
@@ -353,6 +358,49 @@ func assertFlowShenShaRuleEvidence(t *testing.T, hits []ShenShaProjection, ruleI
 		return
 	}
 	t.Fatalf("rule %q did not hit: %+v", ruleID, hits)
+}
+
+func TestAnnualShenShaRuleEvidence(t *testing.T) {
+	uniform := func(zhi ganzhi.Zhi) ganzhi.Bazi {
+		gan := ganzhi.GanYi
+		if int(zhi)%2 == 1 {
+			gan = ganzhi.GanJia
+		}
+		pillar := ganzhi.Zhu{Gan: gan, Zhi: zhi}
+		return ganzhi.Bazi{Nian: pillar, Yue: pillar, Ri: pillar, Shi: pillar}
+	}
+	cases := []struct {
+		anchor ganzhi.Zhi
+		zhi    ganzhi.Zhi
+		ruleID string
+	}{
+		{ganzhi.ZhiChou, ganzhi.ZhiZi, "bazi.shensha.flow.annual.branch.bing_fu"},
+		{ganzhi.ZhiYin, ganzhi.ZhiChen, "bazi.shensha.flow.annual.branch.sang_men"},
+		{ganzhi.ZhiYin, ganzhi.ZhiZi, "bazi.shensha.flow.annual.branch.diao_ke"},
+		{ganzhi.ZhiWu, ganzhi.ZhiZi, "bazi.shensha.flow.annual.branch.da_hao"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.ruleID+"/hit", func(t *testing.T) {
+			assertFlowShenShaRuleEvidence(t, computeAnnualShenSha(tc.anchor, uniform(tc.zhi)), tc.ruleID)
+		})
+	}
+
+	t.Run("miss", func(t *testing.T) {
+		// 太岁子：病符亥、丧门寅、吊客戌、大耗午；四柱卯全不逢。
+		hits := computeAnnualShenSha(ganzhi.ZhiZi, uniform(ganzhi.ZhiMao))
+		for _, ruleID := range []string{
+			"bazi.shensha.flow.annual.branch.bing_fu",
+			"bazi.shensha.flow.annual.branch.sang_men",
+			"bazi.shensha.flow.annual.branch.diao_ke",
+			"bazi.shensha.flow.annual.branch.da_hao",
+		} {
+			for _, hit := range hits {
+				if hit.RuleID != nil && *hit.RuleID == ruleID {
+					t.Fatalf("miss case unexpectedly hit %q: %+v", ruleID, hits)
+				}
+			}
+		}
+	})
 }
 
 func TestFlowShenShaScopedRuleEvidence(t *testing.T) {

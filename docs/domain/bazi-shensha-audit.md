@@ -90,6 +90,10 @@
 | 流年 | `bazi.shensha.flow.annual.branch.hong_luan` / `tian_xi` | 《果老星宗》神煞总论·驾后神煞歌 |
 | 流年 | `bazi.shensha.flow.annual.stem.tian_yi` | 《三命通会》卷三·论天乙贵人第四十四 |
 | 流年 | `bazi.shensha.flow.annual.stem.yang_ren` | 《三命通会》卷三·论羊刃第五十二 |
+| 流年 | `bazi.shensha.flow.annual.branch.bing_fu` | 《钦定协纪辨方书》卷三·义例一·病符 |
+| 流年 | `bazi.shensha.flow.annual.branch.sang_men` | 《钦定协纪辨方书》卷三·义例一·丧门 |
+| 流年 | `bazi.shensha.flow.annual.branch.diao_ke` | 《钦定协纪辨方书》卷三·义例一·吊客 |
+| 流年 | `bazi.shensha.flow.annual.branch.da_hao` | 《钦定协纪辨方书》卷三·义例一·岁破·大耗 |
 | 流月 | `bazi.shensha.flow.month.triad.taohua` / `yima` / `huagai` / `jiesha` / `zaisha` | 同流年三合神煞各篇；按流月支重新命中 |
 | 流月 | `bazi.shensha.flow.month.branch.hong_luan` / `tian_xi` | 同红鸾/天喜依据；按流月支重新命中 |
 | 流月 | `bazi.shensha.flow.month.stem.tian_yi` | 同天乙依据；按流月支重新命中 |
@@ -99,6 +103,13 @@
 | 流日 | `bazi.shensha.flow.daily.triad.yima` / `taohua` / `huagai` | 《三命通会》对应驿马、咸池、将星华盖各篇 |
 
 流运描述只披露“流运支/干命中”的事实；吉凶和趋避断语不作为已完成判断。
+
+流年值年神煞的 projection 范围：
+
+- 病符：原文为择岁方位神煞，定义“常居岁后一辰”；实现投影为流年支后一位与四柱支的存在性命中，病灾断语不作为已完成判断。
+- 丧门：原文为择岁方位神煞，定义“常居岁前二辰”；实现投影为流年支前二位与四柱支的存在性命中，死丧断语不作为已完成判断。
+- 吊客：原文为择岁方位神煞，定义“常居岁后二辰”；实现投影为流年支后二位与四柱支的存在性命中，哀泣断语不作为已完成判断。
+- 大耗：原文与岁破同位，定义“太岁所冲之辰”并有破散虚耗之义；实现投影为流年支对冲位与四柱支的存在性命中，破财断语不作为已完成判断。
 
 ## 下一批强证据候选
 
@@ -111,5 +122,5 @@
 
 ## 未证据化 legacy 债务
 
-未清零。已知待治理：值年病符丧门吊客大耗。
-完成治理前，不得声称所有生产命理输出均有完整证据合同。
+已清零。生产 `ShenShaProjection` 的全部命中均携带 `rule_id` 与 `basis`；
+`engine_model` 规则只作显式工程口径披露，不伪装为古籍证据。

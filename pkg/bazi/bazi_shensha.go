@@ -1030,14 +1030,15 @@ func computeDynamicShenSha(scope ShenShaFlowScope, b ganzhi.Zhi, nianZhi, riBran
 
 func computeAnnualShenSha(b ganzhi.Zhi, bz ganzhi.Bazi) []ShenShaProjection {
 	annual := []struct {
-		name ShenShaName
-		zhi  ganzhi.Zhi
-		desc string
+		name   ShenShaName
+		zhi    ganzhi.Zhi
+		ruleID string
+		desc   string
 	}{
-		{"病符", zhiOffset(b, -1), "流运病符临命，主病灾"},
-		{"丧门", zhiOffset(b, +2), "流运丧门临命，主孝服/丧事"},
-		{"吊客", zhiOffset(b, -2), "流运吊客临命，主吊丧/孝服"},
-		{"大耗", zhiOffset(b, +6), "流运大耗临命，主破财大耗"},
+		{"病符", zhiOffset(b, -1), "bazi.shensha.flow.annual.branch.bing_fu", "流年支命中病符位；凶断不作为已完成判断"},
+		{"丧门", zhiOffset(b, +2), "bazi.shensha.flow.annual.branch.sang_men", "流年支命中丧门位；凶断不作为已完成判断"},
+		{"吊客", zhiOffset(b, -2), "bazi.shensha.flow.annual.branch.diao_ke", "流年支命中吊客位；凶断不作为已完成判断"},
+		{"大耗", zhiOffset(b, +6), "bazi.shensha.flow.annual.branch.da_hao", "流年支命中大耗位；凶断不作为已完成判断"},
 	}
 	var result []ShenShaProjection
 	seen := map[ShenShaName]bool{}
@@ -1045,7 +1046,13 @@ func computeAnnualShenSha(b ganzhi.Zhi, bz ganzhi.Bazi) []ShenShaProjection {
 		for _, p := range bz.Slice() {
 			if p.Zhi == a.zhi && !seen[a.name] {
 				seen[a.name] = true
-				result = append(result, ShenShaProjection{Name: a.name, Category: ShenShaCategoryXiong, Description: a.desc})
+				result = append(result, ShenShaProjection{
+					Name:        a.name,
+					Category:    ShenShaCategoryXiong,
+					Description: a.desc,
+					RuleID:      ruleIDPtr(a.ruleID),
+					Basis:       shenshaEvidencePtr(a.ruleID),
+				})
 				break
 			}
 		}

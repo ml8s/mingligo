@@ -351,6 +351,34 @@
       "basis_quote": "《三车》云：羊言刚也，刃者取宰割之义。禄过则刃生，功成当退不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。子平以甲丙戊庚壬五阳干有刃，乙丁己辛癸五阴干无刃。",
       "review_status": "verified"
     },
+    "bazi.shensha.flow.annual.branch.bing_fu": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷三·义例一·病符",
+      "basis_quote": "乾坤宝典曰：病符主灾病，常居岁后一辰。曹震圭曰：居岁后一辰是言旧岁也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.branch.sang_men": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷三·义例一·丧门",
+      "basis_quote": "纪岁历曰：丧门者，岁之凶神也。主死丧哭泣之事。常居岁前二辰。所理之地，不可兴举；犯之者，主盗贼遗亡、死丧之事。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.branch.diao_ke": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷三·义例一·吊客",
+      "basis_quote": "纪岁历曰：吊客者，岁之凶神也。主疾病哀泣之事。常居岁后二辰。所理之地，不可兴造及问病寻医吊孝送丧。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.branch.da_hao": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《钦定协纪辨方书》",
+      "basis_chapter": "卷三·义例一·岁破·大耗",
+      "basis_quote": "广圣历曰：岁破者，太岁所冲之辰也。历例曰：大耗者，岁中虚耗之神也。曹震圭曰：大耗者，太岁击冲破散之神也。物击则破，冲则散，破散则耗也。",
+      "review_status": "verified"
+    },
     "bazi.shensha.flow.month.triad.taohua": {
       "basis_kind": "classic_core",
       "basis_source": "《三命通会》",
