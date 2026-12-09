@@ -15,7 +15,7 @@ import (
 // T1: 日支神煞逢流年（年支不中、日支中）→ 应返回（原仅年支查不返回）
 func TestLiuNian_ShenSha_RiZhi(t *testing.T) {
 	// 年支=寅（寅午戌：桃花卯/驿马申/华盖戌/劫煞亥/灾煞子——均非午），日支=辰（申子辰灾煞午），流年=午 → 仅日支灾煞中
-	ss := computeDynamicShenSha(ganzhi.ZhiWu, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiWu, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJia)
 	if len(ss) != 1 || ss[0].Name != "灾煞" {
 		t.Errorf("日支灾煞逢流年：got %v, want [灾煞]", ss)
 	}
@@ -24,7 +24,7 @@ func TestLiuNian_ShenSha_RiZhi(t *testing.T) {
 // T2: 年支+日支命中同一神煞 → 去重只输出一条
 func TestLiuNian_ShenSha_Dedup(t *testing.T) {
 	// 年支=申（桃花酉）、日支=子（子桃花酉）、流年支=酉 → 年日都中桃花，只输出一条
-	ss := computeDynamicShenSha(ganzhi.ZhiYou, ganzhi.ZhiShen, ganzhi.ZhiZi, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiYou, ganzhi.ZhiShen, ganzhi.ZhiZi, ganzhi.GanJia)
 	count := 0
 	for _, s := range ss {
 		if s.Name == "桃花" {
@@ -39,11 +39,11 @@ func TestLiuNian_ShenSha_Dedup(t *testing.T) {
 // T3: 年支中桃花、日支中驿马（不同神煞）→ 都输出
 func TestLiuNian_ShenSha_Multi(t *testing.T) {
 	// 年支=申（桃花酉）、流年=酉 → 桃花（日支丑无命中）；日支=亥（亥卯未驿马巳）、流年=巳（年支巳无命中）→ 驿马
-	ss1 := computeDynamicShenSha(ganzhi.ZhiYou, ganzhi.ZhiShen, ganzhi.ZhiChou, ganzhi.GanJia)
+	ss1 := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiYou, ganzhi.ZhiShen, ganzhi.ZhiChou, ganzhi.GanJia)
 	if len(ss1) != 1 || ss1[0].Name != "桃花" {
 		t.Errorf("年支桃花逢流年：got %v, want [桃花]", ss1)
 	}
-	ss2 := computeDynamicShenSha(ganzhi.ZhiSi, ganzhi.ZhiSi, ganzhi.ZhiHai, ganzhi.GanJia)
+	ss2 := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiSi, ganzhi.ZhiSi, ganzhi.ZhiHai, ganzhi.GanJia)
 	if len(ss2) != 1 || ss2[0].Name != "驿马" {
 		t.Errorf("日支驿马逢流年：got %v, want [驿马]", ss2)
 	}
@@ -215,7 +215,7 @@ func TestLiuNian_AnnualAndDynamicCoexist(t *testing.T) {
 func TestLiuNian_ShenSha_HongLuanYearOnly(t *testing.T) {
 	// 年支=申（红鸾未，非卯）、日支=子（若误按日支查红鸾：hongluan[子]=卯=流年卯→会误报）、流年=卯
 	// 正确实现：红鸾仅年支查 → 年支申红鸾未≠卯 → 无红鸾
-	ss := computeDynamicShenSha(ganzhi.ZhiMao, ganzhi.ZhiShen, ganzhi.ZhiZi, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiMao, ganzhi.ZhiShen, ganzhi.ZhiZi, ganzhi.GanJia)
 	for _, s := range ss {
 		if s.Name == "红鸾" || s.Name == "天喜" {
 			t.Errorf("红鸾/天喜应仅年支查：日支子逢红鸾位卯不应触发，got %v", ss)
@@ -260,7 +260,7 @@ func TestLiuNian_ShenSha_DynamicEmpty(t *testing.T) {
 // E1.7: 年支=日支（同支双查）去重
 func TestLiuNian_ShenSha_SameZhiDedup(t *testing.T) {
 	// 年支=子、日支=子（同支）、流年=酉（子桃花酉）→ 年日都中桃花，去重只 1 条
-	ss := computeDynamicShenSha(ganzhi.ZhiYou, ganzhi.ZhiZi, ganzhi.ZhiZi, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiYou, ganzhi.ZhiZi, ganzhi.ZhiZi, ganzhi.GanJia)
 	count := 0
 	for _, s := range ss {
 		if s.Name == "桃花" {
@@ -275,7 +275,7 @@ func TestLiuNian_ShenSha_SameZhiDedup(t *testing.T) {
 // E1.1: 日支华盖逢流年（年支不中）
 func TestLiuNian_ShenSha_HuaGaiRiZhi(t *testing.T) {
 	// 年支=寅（寅午戌：桃花卯/驿马申/华盖戌/劫煞亥/灾煞子——均非辰），日支=辰（申子辰华盖辰），流年=辰 → 仅日支华盖
-	ss := computeDynamicShenSha(ganzhi.ZhiChen, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiChen, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJia)
 	if len(ss) != 1 || ss[0].Name != "华盖" {
 		t.Errorf("日支华盖逢流年：got %v, want [华盖]", ss)
 	}
@@ -284,7 +284,7 @@ func TestLiuNian_ShenSha_HuaGaiRiZhi(t *testing.T) {
 // E1.1: 日支劫煞逢流年（年支不中）
 func TestLiuNian_ShenSha_JieShaRiZhi(t *testing.T) {
 	// 年支=寅（寅午戌劫煞亥≠巳），日支=辰（申子辰劫煞巳），流年=巳 → 仅日支劫煞
-	ss := computeDynamicShenSha(ganzhi.ZhiSi, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiSi, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJia)
 	if len(ss) != 1 || ss[0].Name != "劫煞" {
 		t.Errorf("日支劫煞逢流年：got %v, want [劫煞]", ss)
 	}
@@ -294,7 +294,7 @@ func TestLiuNian_ShenSha_JieShaRiZhi(t *testing.T) {
 func TestLiuNian_ShenSha_TianXiYearOnly(t *testing.T) {
 	// 年支=申（天喜丑）、日支=子（若误按日支查天喜：天喜[子]=酉=流年酉→误报）、流年=酉
 	// 正确实现：天喜仅年支 → 年支申天喜丑≠酉 → 无天喜（桃花可能命中，不断言空）
-	ss := computeDynamicShenSha(ganzhi.ZhiYou, ganzhi.ZhiShen, ganzhi.ZhiZi, ganzhi.GanJia)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiYou, ganzhi.ZhiShen, ganzhi.ZhiZi, ganzhi.GanJia)
 	for _, s := range ss {
 		if s.Name == "天喜" || s.Name == "红鸾" {
 			t.Errorf("天喜/红鸾应仅年支查：日支子逢天喜位酉不应触发，got %v", ss)
@@ -305,7 +305,7 @@ func TestLiuNian_ShenSha_TianXiYearOnly(t *testing.T) {
 // E1.3: 流年天乙贵人（按日干查）
 func TestLiuNian_ShenSha_TianYi(t *testing.T) {
 	// 日干=己（己天乙=子/申），流年=申 → 天乙贵人中
-	ss := computeDynamicShenSha(ganzhi.ZhiShen, ganzhi.ZhiChou, ganzhi.ZhiChen, ganzhi.GanJi)
+	ss := computeDynamicShenSha(ShenShaFlowAnnual, ganzhi.ZhiShen, ganzhi.ZhiChou, ganzhi.ZhiChen, ganzhi.GanJi)
 	found := false
 	for _, s := range ss {
 		if s.Name == "天乙贵人" {
@@ -335,5 +335,98 @@ func TestLiuNian_Annual_SameZhiDedup(t *testing.T) {
 	}
 	if count != 1 {
 		t.Errorf("四柱重复支逢病符应去重：got %d 条病符, want 1（%v）", count, ss)
+	}
+}
+
+func assertFlowShenShaRuleEvidence(t *testing.T, hits []ShenShaProjection, ruleID string) {
+	t.Helper()
+	for _, hit := range hits {
+		if hit.RuleID == nil || *hit.RuleID != ruleID {
+			continue
+		}
+		if hit.Basis == nil {
+			t.Fatalf("rule %q has no basis", ruleID)
+		}
+		if err := validateClassicShenshaEvidence(ruleID, *hit.Basis); err != nil {
+			t.Fatalf("rule %q basis: %v", ruleID, err)
+		}
+		return
+	}
+	t.Fatalf("rule %q did not hit: %+v", ruleID, hits)
+}
+
+func TestFlowShenShaScopedRuleEvidence(t *testing.T) {
+	cases := []struct {
+		b       ganzhi.Zhi
+		nian    ganzhi.Zhi
+		ri      ganzhi.Zhi
+		gan     ganzhi.Gan
+		suffix  string
+		wantHit bool
+	}{
+		{ganzhi.ZhiYou, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "triad.taohua", true},
+		{ganzhi.ZhiYin, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "triad.yima", true},
+		{ganzhi.ZhiChen, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "triad.huagai", true},
+		{ganzhi.ZhiSi, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "triad.jiesha", true},
+		{ganzhi.ZhiWu, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "triad.zaisha", true},
+		{ganzhi.ZhiMao, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "branch.hong_luan", true},
+		{ganzhi.ZhiYou, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "branch.tian_xi", true},
+		{ganzhi.ZhiShen, ganzhi.ZhiYin, ganzhi.ZhiChen, ganzhi.GanJi, "stem.tian_yi", true},
+		{ganzhi.ZhiMao, ganzhi.ZhiZi, ganzhi.ZhiChou, ganzhi.GanJia, "stem.yang_ren", true},
+		{ganzhi.ZhiYou, ganzhi.ZhiChou, ganzhi.ZhiWu, ganzhi.GanJia, "triad.taohua", false},
+	}
+	for _, scope := range []ShenShaFlowScope{ShenShaFlowAnnual, ShenShaFlowMonth} {
+		for _, tc := range cases {
+			t.Run(string(scope)+"/"+tc.suffix, func(t *testing.T) {
+				hits := computeDynamicShenSha(scope, tc.b, tc.nian, tc.ri, tc.gan)
+				ruleID := flowShenShaRuleID(scope, tc.suffix)
+				if !tc.wantHit {
+					for _, hit := range hits {
+						if hit.RuleID != nil && *hit.RuleID == ruleID {
+							t.Fatalf("unexpected rule %q: %+v", ruleID, hits)
+						}
+					}
+					return
+				}
+				assertFlowShenShaRuleEvidence(t, hits, ruleID)
+			})
+		}
+	}
+}
+
+func TestDailyFlowShenShaScopedRuleEvidence(t *testing.T) {
+	cases := []struct {
+		name    string
+		gan     ganzhi.Gan
+		yearZhi ganzhi.Zhi
+		dayZhi  ganzhi.Zhi
+		suffix  string
+	}{
+		{"tian-yi", ganzhi.GanJi, ganzhi.ZhiYin, ganzhi.ZhiZi, "stem.tian_yi"},
+		{"wen-chang", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.ZhiSi, "stem.wen_chang"},
+		{"yi-ma", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.ZhiYin, "triad.yima"},
+		{"tao-hua", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.ZhiYou, "triad.taohua"},
+		{"hua-gai", ganzhi.GanJia, ganzhi.ZhiZi, ganzhi.ZhiChen, "triad.huagai"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			bazi := ganzhi.Bazi{
+				Nian: ganzhi.Zhu{Gan: ganzhi.GanJia, Zhi: tc.yearZhi},
+				Yue:  ganzhi.Zhu{Gan: ganzhi.GanBing, Zhi: ganzhi.ZhiYin},
+				Ri:   ganzhi.Zhu{Gan: ganzhi.GanGeng, Zhi: ganzhi.ZhiZi},
+				Shi:  ganzhi.Zhu{Gan: ganzhi.GanRen, Zhi: ganzhi.ZhiSi},
+			}
+			lt := LiuRiTime{
+				Date:         tianwen.NewDate(2026, 5, 20),
+				StandardDate: tianwen.NewDate(2026, 5, 20),
+				RiGan:        tc.gan,
+				RiZhi:        tc.dayZhi,
+			}
+			result, err := computeLiuRi(bazi, lt, nil, nil)
+			if err != nil {
+				t.Fatalf("computeLiuRi: %v", err)
+			}
+			assertFlowShenShaRuleEvidence(t, result.ShenSha, flowShenShaRuleID(ShenShaFlowDaily, tc.suffix))
+		})
 	}
 }

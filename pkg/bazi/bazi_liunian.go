@@ -75,7 +75,7 @@ func computeLiuNian(bz ganzhi.Bazi, t LiuNianTime, currentDaYun *DaYunStep) (*Li
 		r.DaYunInteractions = []zhuInteraction{}
 	}
 
-	r.ShenSha = computeDynamicShenSha(nianZhi, bz.Nian.Zhi, bz.Ri.Zhi, riYuan)
+	r.ShenSha = computeDynamicShenSha(ShenShaFlowAnnual, nianZhi, bz.Nian.Zhi, bz.Ri.Zhi, riYuan)
 	r.ShenSha = append(r.ShenSha, computeAnnualShenSha(nianZhi, bz)...)
 	r.FuYinFanYin = computeFuYinFanYin(liuNianZhu, bz)
 

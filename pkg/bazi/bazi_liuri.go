@@ -60,7 +60,14 @@ func computeLiuRi(bz ganzhi.Bazi, t LiuRiTime, daYunZhu *ganzhi.Zhu, liuNianZhu 
 		for _, tb := range targets {
 			for _, np := range bazi {
 				if np.Zhi == tb {
-					shensha = append(shensha, ShenShaProjection{Name: "天乙贵人", Category: ShenShaCategoryJi, Description: "流日天乙贵人日"})
+					ruleID := flowShenShaRuleID(ShenShaFlowDaily, "stem.tian_yi")
+					shensha = append(shensha, ShenShaProjection{
+						Name:        "天乙贵人",
+						Category:    ShenShaCategoryJi,
+						Description: "流日干命中天乙贵人；断语不作为已完成判断",
+						RuleID:      ruleIDPtr(ruleID),
+						Basis:       shenshaEvidencePtr(ruleID),
+					})
 				}
 			}
 		}
@@ -73,9 +80,9 @@ func computeLiuRi(bz ganzhi.Bazi, t LiuRiTime, daYunZhu *ganzhi.Zhu, liuNianZhu 
 					shensha = append(shensha, ShenShaProjection{
 						Name:        shenShaWenChang,
 						Category:    ShenShaCategoryJi,
-						Description: "流日文昌日，利学业文书",
-						RuleID:      ruleIDPtr("bazi.shensha.natal.stem.wen_chang"),
-						Basis:       shenshaEvidencePtr("bazi.shensha.natal.stem.wen_chang"),
+						Description: "流日干命中文昌；断语不作为已完成判断",
+						RuleID:      ruleIDPtr(flowShenShaRuleID(ShenShaFlowDaily, "stem.wen_chang")),
+						Basis:       shenshaEvidencePtr(flowShenShaRuleID(ShenShaFlowDaily, "stem.wen_chang")),
 					})
 				}
 			}
@@ -88,14 +95,22 @@ func computeLiuRi(bz ganzhi.Bazi, t LiuRiTime, daYunZhu *ganzhi.Zhu, liuNianZhu 
 		name ShenShaName
 		cat  ShenShaCategory
 		desc string
+		id   string
 	}{
-		{yimaZhiMap, "驿马", ShenShaCategoryZhongXing, "流日驿马，动象"},
-		{taohuaZhiMap, "桃花", ShenShaCategoryZhongXing, "流日桃花，异性缘佳"},
-		{huagaiZhiMap, "华盖", ShenShaCategoryZhongXing, "流日华盖，宜静思"},
+		{yimaZhiMap, "驿马", ShenShaCategoryZhongXing, "流日支命中驿马；断语不作为已完成判断", "triad.yima"},
+		{taohuaZhiMap, "桃花", ShenShaCategoryZhongXing, "流日支命中桃花；断语不作为已完成判断", "triad.taohua"},
+		{huagaiZhiMap, "华盖", ShenShaCategoryZhongXing, "流日支命中华盖；断语不作为已完成判断", "triad.huagai"},
 	}
 	for _, tm := range triadMaps {
 		if tb, ok := tm.m[yBranch]; ok && dp.Zhi == tb {
-			shensha = append(shensha, ShenShaProjection{Name: tm.name, Category: tm.cat, Description: tm.desc})
+			ruleID := flowShenShaRuleID(ShenShaFlowDaily, tm.id)
+			shensha = append(shensha, ShenShaProjection{
+				Name:        tm.name,
+				Category:    tm.cat,
+				Description: tm.desc,
+				RuleID:      ruleIDPtr(ruleID),
+				Basis:       shenshaEvidencePtr(ruleID),
+			})
 		}
 	}
 

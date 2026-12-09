@@ -52,7 +52,7 @@ func computeLiuYue(bz ganzhi.Bazi, t LiuYueTime, refs flowRefs) (*LiuYue, error)
 		liuNianRel = analyzeFlowAgainstRef(mp, *refs.liunian)
 	}
 
-	shensha := computeDynamicShenSha(mp.Zhi, bazi[0].Zhi, bazi[2].Zhi, riYuan)
+	shensha := computeDynamicShenSha(ShenShaFlowMonth, mp.Zhi, bazi[0].Zhi, bazi[2].Zhi, riYuan)
 
 	monthElemStr := ganzhi.DecodeWuxing(ganzhi.GanWuxing(mp.Gan))
 

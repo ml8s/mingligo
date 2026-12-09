@@ -79,6 +79,27 @@
 - 元辰：原文以年支对冲后按阳男阴女/阴男阳女取前、后一位；实现按冲位与性别偏移投影到四柱支，凶断只披露存在事实。
 - 童子煞：未取得可核对的书名、篇名与原文，因此不标 `classic_*` 或 `modern_*`；现行流传表显式降级为 `engine_model`，只作兼容性存在事实。
 
+## 流运证据合同
+
+流年、流月、流日不再复用 natal Rule ID。同一查表在运行层级做独立投影时，
+也建立独立 Rule ID；古籍引文按 ID 独立落合同，便于 loader 做精确消费校验。
+
+| Scope | Rule ID 组 | 命理依据 |
+|---|---|---|
+| 流年 | `bazi.shensha.flow.annual.triad.taohua` / `yima` / `huagai` / `jiesha` / `zaisha` | 《三命通会》对应桃花、驿马、将星华盖、劫煞亡神、灾煞各篇 |
+| 流年 | `bazi.shensha.flow.annual.branch.hong_luan` / `tian_xi` | 《果老星宗》神煞总论·驾后神煞歌 |
+| 流年 | `bazi.shensha.flow.annual.stem.tian_yi` | 《三命通会》卷三·论天乙贵人第四十四 |
+| 流年 | `bazi.shensha.flow.annual.stem.yang_ren` | 《三命通会》卷三·论羊刃第五十二 |
+| 流月 | `bazi.shensha.flow.month.triad.taohua` / `yima` / `huagai` / `jiesha` / `zaisha` | 同流年三合神煞各篇；按流月支重新命中 |
+| 流月 | `bazi.shensha.flow.month.branch.hong_luan` / `tian_xi` | 同红鸾/天喜依据；按流月支重新命中 |
+| 流月 | `bazi.shensha.flow.month.stem.tian_yi` | 同天乙依据；按流月支重新命中 |
+| 流月 | `bazi.shensha.flow.month.stem.yang_ren` | 同羊刃依据；按流月支重新命中 |
+| 流日 | `bazi.shensha.flow.daily.stem.tian_yi` | 《三命通会》卷三·论天乙贵人第四十四 |
+| 流日 | `bazi.shensha.flow.daily.stem.wen_chang` | 《命理探源》论文昌 |
+| 流日 | `bazi.shensha.flow.daily.triad.yima` / `taohua` / `huagai` | 《三命通会》对应驿马、咸池、将星华盖各篇 |
+
+流运描述只披露“流运支/干命中”的事实；吉凶和趋避断语不作为已完成判断。
+
 ## 下一批强证据候选
 
 1. 禄系扩展：原文中的生成禄、真禄、食神带禄等尚未实现；不得混入当前禄神存在性命中。
@@ -90,5 +111,5 @@
 
 ## 未证据化 legacy 债务
 
-未清零。已知待治理：流年/流月/流日复用或缺失规则合同、值年病符丧门吊客大耗。
+未清零。已知待治理：值年病符丧门吊客大耗。
 完成治理前，不得声称所有生产命理输出均有完整证据合同。

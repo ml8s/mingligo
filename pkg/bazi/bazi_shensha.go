@@ -23,6 +23,23 @@ type ganZhiPair struct {
 	zhi ganzhi.Zhi
 }
 
+// ShenShaFlowScope distinguishes flow-rule namespaces so the same classical
+// lookup is not reused as one natal rule across annual and monthly flows.
+type ShenShaFlowScope string
+
+const (
+	// ShenShaFlowAnnual marks a rule hit by the flow-year branch/stem.
+	ShenShaFlowAnnual ShenShaFlowScope = "annual"
+	// ShenShaFlowMonth marks a rule hit by the flow-month branch/stem.
+	ShenShaFlowMonth ShenShaFlowScope = "month"
+	// ShenShaFlowDaily marks a rule hit by the flow-day branch/stem.
+	ShenShaFlowDaily ShenShaFlowScope = "daily"
+)
+
+func flowShenShaRuleID(scope ShenShaFlowScope, suffix string) string {
+	return "bazi.shensha.flow." + string(scope) + "." + suffix
+}
+
 // ruleIDPtr returns a stable rule identity only when callers supply one.
 func ruleIDPtr(id string) *string {
 	if id == "" {
@@ -945,9 +962,11 @@ func voidPalaces(bz ganzhi.Bazi) []int {
 	return hits
 }
 
-// computeDynamicShenSha computes shensha triggered by an external zhi against the bazi chart.
+// computeDynamicShenSha computes flow shensha triggered by an external zhi
+// against the natal year and day branches. The scope is part of the rule ID,
+// because a flow-year hit and flow-month hit are separate production facts.
 
-func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ganzhi.Gan) []ShenShaProjection {
+func computeDynamicShenSha(scope ShenShaFlowScope, b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ganzhi.Gan) []ShenShaProjection {
 	var result []ShenShaProjection
 	seen := map[ShenShaName]bool{}
 	addRule := func(ruleID string, name ShenShaName, cat ShenShaCategory, desc string) {
@@ -959,48 +978,45 @@ func computeDynamicShenSha(b ganzhi.Zhi, nianZhi, riBranch ganzhi.Zhi, riYuan ga
 			})
 		}
 	}
-	add := func(name ShenShaName, cat ShenShaCategory, desc string) {
-		addRule("", name, cat, desc)
-	}
 	// 三合局系神煞（桃花/驿马/华盖/劫煞/灾煞）——年支+日支双查（《三命通会》年支/日支桃花驿马）
 
 	for _, rb := range []ganzhi.Zhi{nianZhi, riBranch} {
 		if tb, ok := taohuaZhiMap[rb]; ok && tb == b {
-			addRule("bazi.shensha.natal.triad.taohua", "桃花", ShenShaCategoryZhongXing, "流运桃花，异性缘佳")
+			addRule(flowShenShaRuleID(scope, "triad.taohua"), "桃花", ShenShaCategoryZhongXing, "流运支命中桃花；断语不作为已完成判断")
 		}
 		if tb, ok := yimaZhiMap[rb]; ok && tb == b {
-			addRule("bazi.shensha.natal.triad.yima", "驿马", ShenShaCategoryZhongXing, "流运驿马，动象奔波")
+			addRule(flowShenShaRuleID(scope, "triad.yima"), "驿马", ShenShaCategoryZhongXing, "流运支命中驿马；断语不作为已完成判断")
 		}
 		if tb, ok := huagaiZhiMap[rb]; ok && tb == b {
-			addRule("bazi.shensha.natal.triad.huagai", "华盖", ShenShaCategoryZhongXing, "流运华盖，宜静思")
+			addRule(flowShenShaRuleID(scope, "triad.huagai"), "华盖", ShenShaCategoryZhongXing, "流运支命中华盖；断语不作为已完成判断")
 		}
 		if js, ok := jieshaZhi[rb]; ok && js == b {
-			addRule("bazi.shensha.natal.triad.jiesha", "劫煞", ShenShaCategoryXiong, "流运劫煞，防破财是非")
+			addRule(flowShenShaRuleID(scope, "triad.jiesha"), "劫煞", ShenShaCategoryXiong, "流运支命中劫煞；断语不作为已完成判断")
 		}
 		if zs, ok := zaishaZhi[rb]; ok && zs == b {
-			addRule("bazi.shensha.natal.triad.zaisha", "灾煞", ShenShaCategoryXiong, "流运灾煞，防意外灾祸")
+			addRule(flowShenShaRuleID(scope, "triad.zaisha"), "灾煞", ShenShaCategoryXiong, "流运支命中灾煞；断语不作为已完成判断")
 		}
 	}
 	// 红鸾/天喜——仅年支查（红鸾属年支体系，日支不取）
 
 	if hl, ok := hongluanLookup[nianZhi]; ok && hl == b {
-		add("红鸾", ShenShaCategoryJi, "流运红鸾，主婚喜添丁")
+		addRule(flowShenShaRuleID(scope, "branch.hong_luan"), "红鸾", ShenShaCategoryJi, "流运支命中年支红鸾；断语不作为已完成判断")
 	}
 	if tx, ok := tianxiLookup[nianZhi]; ok && tx == b {
-		add("天喜", ShenShaCategoryJi, "流运天喜，喜庆之事")
+		addRule(flowShenShaRuleID(scope, "branch.tian_xi"), "天喜", ShenShaCategoryJi, "流运支命中年支天喜；断语不作为已完成判断")
 	}
 	// 天乙贵人/羊刃——按日干
 
 	if targets, ok := tianYiLookup[riYuan]; ok {
 		for _, t := range targets {
 			if t == b {
-				add("天乙贵人", ShenShaCategoryJi, "流运天乙贵人，有贵人相助")
+				addRule(flowShenShaRuleID(scope, "stem.tian_yi"), "天乙贵人", ShenShaCategoryJi, "流运支命中日干天乙贵人；断语不作为已完成判断")
 				break
 			}
 		}
 	}
 	if yr, ok := yangRenLookup[riYuan]; ok && yr == b {
-		add("羊刃", ShenShaCategoryXiong, "流运羊刃，防冲动冲突")
+		addRule(flowShenShaRuleID(scope, "stem.yang_ren"), "羊刃", ShenShaCategoryXiong, "流运支命中日干羊刃；断语不作为已完成判断")
 	}
 
 	if result == nil {

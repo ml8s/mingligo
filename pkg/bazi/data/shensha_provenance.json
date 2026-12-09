@@ -287,6 +287,167 @@
       "basis_chapter": "卷三·论天罗地网第六十",
       "basis_quote": "罗网之说，其义甚明。然何以戌亥为天罗，辰巳为地网，盖天倾西北，戌亥者，六阴之终也；地陷东南，辰巳者，六阳之终也。",
       "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.triad.taohua": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论咸池第三十六",
+      "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.triad.yima": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论驿马第四十二",
+      "basis_quote": "所谓驿马者，乃先天三合数也，先天寅七、午九、戌五，合数二十有一，故自子顺至申，凡二十有一而为火局之驿马。亥卯未之数，四、六与八合为十八，故自子顺至巳，凡十八而为木局之驿马。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.triad.huagai": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论将星华盖",
+      "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.triad.jiesha": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论劫煞亡神",
+      "basis_quote": "劫者，夺也，自外夺之之谓夺；亡者，失也，自内失之之谓亡。劫在五行绝处，亡在五行临官，俱属寅申巳亥。水绝在巳，申子辰以巳为劫煞，巳中戊土，劫水也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.triad.zaisha": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论灾煞",
+      "basis_quote": "灾煞者，其性勇猛，常居劫煞之前，冲破将星，谓之灾煞。如申子辰将星在子，午却去冲子；寅午戌在午，子却去冲；巳酉丑在酉，卯却去冲。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.branch.hong_luan": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《果老星宗》",
+      "basis_chapter": "神煞总论·驾后神煞歌",
+      "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.branch.tian_xi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《果老星宗》",
+      "basis_chapter": "神煞总论·驾后神煞歌",
+      "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.stem.tian_yi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天乙贵人第四十四",
+      "basis_quote": "《三车一览》则以甲阳木乘少阳之气生乎东方，至巳而用事毕矣，故退藏于未而为贵。庚阳金乘少阴之气而生乎西，至亥而用事毕矣，故退藏于丑而为贵。……乙乃阴木，己乃阴土……此二者喜见申子而为贵。丙丁之火当盛夏至酷而害万物，性熄于酉，藏于亥……壬癸之水至穷冬则其性严而杀万物，惟啬于卯，潜于巳……辛乃阴金，执方不能自化，须假寅午生旺之火锉刚革而成形为贵。《广录》云：甲阳木、戊阳土、庚阳金，皆喜土位。未者，土之正位；丑者，土安静之地，所以牛羊为贵。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.annual.stem.yang_ren": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论羊刃第五十二",
+      "basis_quote": "《三车》云：羊言刚也，刃者取宰割之义。禄过则刃生，功成当退不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。子平以甲丙戊庚壬五阳干有刃，乙丁己辛癸五阴干无刃。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.triad.taohua": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论咸池第三十六",
+      "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.triad.yima": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论驿马第四十二",
+      "basis_quote": "所谓驿马者，乃先天三合数也，先天寅七、午九、戌五，合数二十有一，故自子顺至申，凡二十有一而为火局之驿马。亥卯未之数，四、六与八合为十八，故自子顺至巳，凡十八而为木局之驿马。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.triad.huagai": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论将星华盖",
+      "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.triad.jiesha": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论劫煞亡神",
+      "basis_quote": "劫者，夺也，自外夺之之谓夺；亡者，失也，自内失之之谓亡。劫在五行绝处，亡在五行临官，俱属寅申巳亥。水绝在巳，申子辰以巳为劫煞，巳中戊土，劫水也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.triad.zaisha": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论灾煞",
+      "basis_quote": "灾煞者，其性勇猛，常居劫煞之前，冲破将星，谓之灾煞。如申子辰将星在子，午却去冲子；寅午戌在午，子却去冲；巳酉丑在酉，卯却去冲。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.branch.hong_luan": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《果老星宗》",
+      "basis_chapter": "神煞总论·驾后神煞歌",
+      "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.branch.tian_xi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《果老星宗》",
+      "basis_chapter": "神煞总论·驾后神煞歌",
+      "basis_quote": "子年红鸾卯为首，天喜对宫在于酉。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.stem.tian_yi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天乙贵人第四十四",
+      "basis_quote": "《三车一览》则以甲阳木乘少阳之气生乎东方，至巳而用事毕矣，故退藏于未而为贵。庚阳金乘少阴之气而生乎西，至亥而用事毕矣，故退藏于丑而为贵。……乙乃阴木，己乃阴土……此二者喜见申子而为贵。丙丁之火当盛夏至酷而害万物，性熄于酉，藏于亥……壬癸之水至穷冬则其性严而杀万物，惟啬于卯，潜于巳……辛乃阴金，执方不能自化，须假寅午生旺之火锉刚革而成形为贵。《广录》云：甲阳木、戊阳土、庚阳金，皆喜土位。未者，土之正位；丑者，土安静之地，所以牛羊为贵。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.month.stem.yang_ren": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论羊刃第五十二",
+      "basis_quote": "《三车》云：羊言刚也，刃者取宰割之义。禄过则刃生，功成当退不退则过越其分，如羊之在刃，言有伤也。故羊刃常居禄前一辰。子平以甲丙戊庚壬五阳干有刃，乙丁己辛癸五阴干无刃。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.daily.stem.tian_yi": {
+      "basis_kind": "classic_projection",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论天乙贵人第四十四",
+      "basis_quote": "《三车一览》则以甲阳木乘少阳之气生乎东方，至巳而用事毕矣，故退藏于未而为贵。庚阳金乘少阴之气而生乎西，至亥而用事毕矣，故退藏于丑而为贵。……乙乃阴木，己乃阴土……此二者喜见申子而为贵。丙丁之火当盛夏至酷而害万物，性熄于酉，藏于亥……壬癸之水至穷冬则其性严而杀万物，惟啬于卯，潜于巳……辛乃阴金，执方不能自化，须假寅午生旺之火锉刚革而成形为贵。《广录》云：甲阳木、戊阳土、庚阳金，皆喜土位。未者，土之正位；丑者，土安静之地，所以牛羊为贵。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.daily.stem.wen_chang": {
+      "basis_kind": "classic_core",
+      "basis_source": "《命理探源》",
+      "basis_chapter": "论文昌",
+      "basis_quote": "《紫微斗数》云：甲乙巳午报君知，丙戊申宫丁己鸡，庚猪辛鼠壬逢虎，癸人见卯入云梯。以日主为主，如甲见巳，乙见午是也。按：文昌者，乃食神之临官长生之所也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.daily.triad.yima": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷三·论驿马第四十二",
+      "basis_quote": "所谓驿马者，乃先天三合数也，先天寅七、午九、戌五，合数二十有一，故自子顺至申，凡二十有一而为火局之驿马。亥卯未之数，四、六与八合为十八，故自子顺至巳，凡十八而为木局之驿马。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.daily.triad.taohua": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论咸池第三十六",
+      "basis_quote": "《淮南子》曰：“日出扶桑，入于咸池。”故五行沐浴之地，名咸池。是取日人之义，万物暗昧之时。寅午戌卯、已酉丑午、申子辰酉、亥卯未子即长生第二位沐浴之宫是也。",
+      "review_status": "verified"
+    },
+    "bazi.shensha.flow.daily.triad.huagai": {
+      "basis_kind": "classic_core",
+      "basis_source": "《三命通会》",
+      "basis_chapter": "卷二·论将星华盖",
+      "basis_quote": "将星者，如将札中军也，故以三合中位谓之将星；化盖者，喻如宝盖，天有此星，其形如盖，常覆乎大帝之座，故以三合底处得库谓之华盖。",
+      "review_status": "verified"
     }
   }
 }
