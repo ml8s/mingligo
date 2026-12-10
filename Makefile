@@ -73,6 +73,7 @@ gate: check test build ## Full source gate: static checks, tests, and binary bui
 
 image-api: ## Build the mingligo-api image
 	docker build -f examples/mingligo-api/deploy/Dockerfile \
+		--build-arg GOPROXY=$(GOPROXY) \
 		--build-arg GIT_SHA=$(GIT_SHA) \
 		--build-arg COMMIT=$(GIT_COMMIT) \
 		--build-arg BUILD_TIME=$(BUILD_TIME) \
