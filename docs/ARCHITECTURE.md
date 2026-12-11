@@ -109,6 +109,7 @@ fail-closed 处理，绝不静默降级。
 - domain 输出**结构化 object**，字段该 string 就 string、该 int 就 int，**不产出 JSON**。
 - 每个领域提供 `XxxView`（Go struct，按命理子域聚合 + `json` 字段名 + `jsonschema` 描述惰性元数据）和 `Chart.View()` 方法：把计算形态（Chart）的碎片按领域语义归位到输出契约。View 是唯一的领域输出模型。
 - `examples/mingligo-api/internal/apicontract` 拥有 HTTP input/output schema；领域包只拥有原子命理方法与 View。适配器不得 patch、reshape、重命名或重复定义命理事实。
+- API contract 层不得手写领域事实 schema：普通 View 从类型反射生成，协议包装、series oneOf 和 runtime invariant 只在 schema 层显式收紧。
 - domain 是可独立组合的 Go 库；`mingligo-api` 是官方 HTTP 适配器。agent-facing MCP 属于 Counsel，可作为消费方聚合多个 atomic API capability，但 MingliGo 不为 MCP 保持 aggregate contract。
 - contract 只拥有 wire 类型、约束和 schema；不承载 series loop、用例编排或领域计算。泛型执行器不得放在 contract 包，领域序列推进由对应 domain 包提供确定性算子。
 - HTTP 等适配器**只透传领域 View**；常规 View schema 从 View 类型反射生成，序列/oneOf 等协议包装由 API contract 层显式定义。适配器**不新增命理事实、不改名领域键**，`MarshalJSON` 只负责边界 decode。

@@ -216,12 +216,22 @@ func CandidatesOutputSchema() (json.RawMessage, error) {
 	if err != nil {
 		return nil, fmt.Errorf("subject_candidates output schema: %w", err)
 	}
+	candidates, ok := schema.Properties["candidates"]
+	if !ok {
+		return nil, fmt.Errorf("subject_candidates output schema has no Candidates property")
+	}
+	candidates.Type = "array"
+	candidates.Types = nil
+	candidates.MinItems = intPtr(1)
+	schema.Properties["candidates"] = candidates
 	raw, err := schema.MarshalJSON()
 	if err != nil {
 		return nil, fmt.Errorf("marshal subject_candidates output schema: %w", err)
 	}
 	return raw, nil
 }
+
+func intPtr(value int) *int { return &value }
 
 var branchDescriptions = map[string]string{
 	"solar_wall_clock": "公历日期 + 当地壁钟精确时间。",
@@ -235,7 +245,7 @@ func subjectSchemaOptions() *jsonschema.ForOptions {
 		reflect.TypeFor[CalendarKind](): {
 			Type: "string", Enum: []any{"solar", "lunar"},
 		},
-		reflect.TypeFor[shared.StandardTime](): {Type: "string", Format: "date-time"},
+		reflect.TypeFor[shared.StandardTime](): shared.StandardTimeSchema(),
 		reflect.TypeFor[shared.Longitude](): {
 			Type:    "number",
 			Minimum: floatPtr(-180),

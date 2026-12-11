@@ -28,7 +28,8 @@ publishing.
 - Domain `View` JSON: field names and value encodings are stable within a
   minor version; new fields may appear (additive).
 - The reference HTTP adapter's generated `openapi.json`: the generated
-  contract is authoritative and is never handwritten.
+  contract is authoritative and is never handwritten. It is OpenAPI 3.1 with
+  JSON Schema 2020-12 as its dialect.
 - The kernel error contract: public entry points never panic; failure modes
   are the sentinel errors documented in
   [`ARCHITECTURE.md`](ARCHITECTURE.md) §6.

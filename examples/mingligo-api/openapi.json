@@ -3,8 +3,9 @@
   "info": {
     "description": "Generated from domain Views. The API layer only transports domain facts; no 命理 logic.",
     "title": "MingliGo Domain Facts API",
-    "version": "1.0.0"
+    "version": "0.1.0"
   },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "servers": [
     {
       "url": "https://liki.tokflux.com"
@@ -1732,6 +1733,7 @@
               "standard_time": {
                 "description": "出生年代表标准时间（无 DST），RFC3339 带 offset；用于立春年界。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -2286,6 +2288,7 @@
                   "standard_time": {
                     "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                     "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                     "type": "string"
                   }
                 },
@@ -2327,6 +2330,7 @@
                   "standard_time": {
                     "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                     "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                     "type": "string"
                   }
                 },
@@ -3532,6 +3536,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -6915,6 +6920,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -6938,6 +6944,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -8009,6 +8016,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -8032,6 +8040,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -9065,6 +9074,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -9088,6 +9098,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -10002,6 +10013,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -10025,6 +10037,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -11069,6 +11082,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -11324,10 +11338,8 @@
               ],
               "type": "object"
             },
-            "type": [
-              "null",
-              "array"
-            ]
+            "minItems": 1,
+            "type": "array"
           }
         },
         "required": [
@@ -11368,6 +11380,7 @@
           "standard_time": {
             "description": "查询起始日标准时间（无 DST），RFC3339 带 offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           }
         },
@@ -11727,10 +11740,8 @@
               ],
               "type": "object"
             },
-            "type": [
-              "null",
-              "array"
-            ]
+            "minItems": 1,
+            "type": "array"
           }
         },
         "required": [
@@ -17317,6 +17328,7 @@
                     "standard_time": {
                       "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                       "format": "date-time",
+                      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                       "type": "string"
                     }
                   },
@@ -17334,10 +17346,8 @@
               ],
               "type": "object"
             },
-            "type": [
-              "null",
-              "array"
-            ]
+            "minItems": 1,
+            "type": "array"
           }
         },
         "required": [
@@ -17362,7 +17372,9 @@
         "additionalProperties": false,
         "properties": {
           "local_standard_time": {
-            "description": "当前时区标准时间（无 DST），RFC3339。",
+            "description": "当前时区标准时间（无 DST），RFC3339 fixed offset。",
+            "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           }
         },
@@ -17377,6 +17389,7 @@
           "standard_time": {
             "description": "宅运起盘地标准日期时间（无 DST），RFC3339 带 offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "xiang_shan": {
@@ -17771,6 +17784,7 @@
           "standard_time": {
             "description": "流年选择地标准时间（无 DST），RFC3339 带 offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "xiang_shan": {
@@ -18007,6 +18021,7 @@
                   "standard_time": {
                     "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                     "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                     "type": "string"
                   }
                 },
@@ -18048,6 +18063,7 @@
                   "standard_time": {
                     "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                     "format": "date-time",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                     "type": "string"
                   }
                 },
@@ -19132,6 +19148,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -19756,6 +19773,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -19779,6 +19797,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -20138,6 +20157,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -20161,6 +20181,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -20536,6 +20557,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -20559,6 +20581,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -20948,6 +20971,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -20971,6 +20995,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },
@@ -21420,6 +21445,7 @@
           "standard_time": {
             "description": "序列选择起点：local standard time，RFC3339 fixed offset。",
             "format": "date-time",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
             "type": "string"
           },
           "subject": {
@@ -21443,6 +21469,7 @@
               "standard_time": {
                 "description": "当地标准时间（fixed offset，无 DST），RFC3339 带 offset；来自用户明确事实或 subject_candidates 候选，不得编造。",
                 "format": "date-time",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:[0-5]\\d(\\.\\d+)?(Z|\\+00:00|[+-]0[1-9]:[0-5]\\d|[+-]1\\d:[0-5]\\d|[+-]2[0-3]:[0-5]\\d)$",
                 "type": "string"
               }
             },

@@ -5,6 +5,7 @@ import (
 
 	"github.com/google/jsonschema-go/jsonschema"
 	bazicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/bazi"
+	citycontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/city"
 	huanglicontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/huangli"
 	qimencontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/qimen"
 	tianwencontract "github.com/ml8s/mingligo/examples/mingligo-api/internal/apicontract/tianwen"
@@ -41,8 +42,18 @@ var methodSchemaRegistry = []struct {
 		input:  func(*jsonschema.ForOptions) (json.RawMessage, error) { return tianwencontract.CandidatesInputSchema() },
 		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return tianwencontract.CandidatesOutputSchema() },
 	}},
-	{"city_info", schemaPair{inSchema[CityInfoInput], outSchema[CityInfoOutput]}},
-	{"huangli_days", schemaPair{inSchema[HuangliDaysInput], outSchema[huanglicontract.DaysOutput]}},
+	{"city_info", schemaPair{
+		input:  func(options *jsonschema.ForOptions) (json.RawMessage, error) { return inSchema[CityInfoInput](options) },
+		output: func(*jsonschema.ForOptions) (json.RawMessage, error) { return citycontract.OutputSchema() },
+	}},
+	{"huangli_days", schemaPair{
+		input: func(options *jsonschema.ForOptions) (json.RawMessage, error) {
+			return inSchema[HuangliDaysInput](options)
+		},
+		output: func(options *jsonschema.ForOptions) (json.RawMessage, error) {
+			return outputSchemaForWith[HuangliDaysOutput](options, huanglicontract.ConstrainDaysOutput)
+		},
+	}},
 	{"bazi_chart", schemaPair{inSchema[BaziChartInput], outSchema[bazi.ChartView]}},
 	{"bazi_bond", schemaPair{inSchema[BaziBondInput], outSchema[bazi.BondView]}},
 	{"bazi_liunian", schemaPair{

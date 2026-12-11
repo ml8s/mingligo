@@ -9,7 +9,7 @@ not copied into adapter-specific bags.
 | Field | Canonical type | Meaning | Constraint |
 | --- | --- | --- | --- |
 | `subject` | `contract.NatalSubject` | Calibrated natal subject | Required by natal operations |
-| `standard_time` | `contract.StandardTime` | Local standard time, no DST | RFC3339 with fixed offset |
+| `standard_time` | `contract.StandardTime` | Local standard time, no DST | RFC3339 with a known fixed offset; `-00:00` is rejected |
 | `longitude` | `contract.Longitude` | Decimal longitude for true solar time | `-180..180` |
 | `count` | `contract.SeriesCount` | Number of consecutive items | Optional; default `1`; domain maximum applies |
 | `timezone` | string | IANA timezone for current time | `time_now` only |
@@ -42,7 +42,12 @@ school.
 
 ## Contract rules
 
+- The generated document is OpenAPI 3.1 and declares JSON Schema 2020-12 as
+  its dialect.
 - Objects are closed: `additionalProperties` is false.
+- Closed top-level `oneOf` input unions have no root properties. Each branch
+  owns its own closed property set; a root-level `additionalProperties: false`
+  would incorrectly reject every documented branch field.
 - Required fields are exact per operation; adapters do not widen them.
 - The same semantic field has the same name, type, unit, format, and default.
 - Defaults are explicit in schema. `count` defaults to `1`; facts never default.
@@ -50,6 +55,9 @@ school.
   the atomic MingliGo operation being called.
 - Input schema and runtime validation are both authoritative: schema rejects
   invalid shapes early, and domain capability validation protects direct use.
+- Runtime invariants are published, not inferred. Successful `city_info`,
+  `subject_candidates`, and `huangli_days` responses have at least one item in
+  their primary array.
 
 ## Ownership
 

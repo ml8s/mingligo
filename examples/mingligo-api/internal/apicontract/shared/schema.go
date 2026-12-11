@@ -23,7 +23,7 @@ func Add[T any](options *jsonschema.ForOptions, value *jsonschema.Schema) {
 func SchemaOptions() *jsonschema.ForOptions {
 	options := NewOptions()
 	Add[json.RawMessage](options, &jsonschema.Schema{})
-	Add[StandardTime](options, &jsonschema.Schema{Type: "string", Format: "date-time"})
+	Add[StandardTime](options, StandardTimeSchema())
 	Add[Longitude](options, &jsonschema.Schema{
 		Type: "number", Minimum: Ptr(float64(-180)), Maximum: Ptr(float64(180)),
 	})
@@ -41,6 +41,17 @@ func Enum(values ...string) *jsonschema.Schema {
 		items = append(items, value)
 	}
 	return &jsonschema.Schema{Type: "string", Enum: items}
+}
+
+// StandardTimeSchema describes an RFC3339 value with an explicit fixed offset.
+// The adapter rejects the unknown-offset spelling `-00:00` at runtime.
+func StandardTimeSchema() *jsonschema.Schema {
+	return &jsonschema.Schema{
+		Type:   "string",
+		Format: "date-time",
+		Pattern: `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:[0-5]\d(\.\d+)?` +
+			`(Z|\+00:00|[+-]0[1-9]:[0-5]\d|[+-]1\d:[0-5]\d|[+-]2[0-3]:[0-5]\d)$`,
+	}
 }
 
 // SchemaFor derives a schema for an API wire type.

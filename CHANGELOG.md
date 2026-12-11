@@ -46,6 +46,11 @@ standardization passes complete.
 
 ### Changed
 
+- **Breaking (v0 policy):** generated OpenAPI now explicitly uses JSON Schema
+  2020-12, `standard_time` publishes a known-fixed-offset RFC3339 pattern that
+  rejects `-00:00`, and the `city_info`, `subject_candidates`, and
+  `huangli_days` primary arrays publish their non-empty runtime invariant with
+  `minItems: 1`.
 - **Breaking (v0 policy):** Bazi flow-core fields now stay in the symbol
   space. 流年/流月/流日/流时 十神, 大运 十神 and 五行, 小运 十神, and 流时时辰 use
   `ganzhi.ShiShen`, `ganzhi.Wuxing`, and `ganzhi.Zhi`. The boundary no longer

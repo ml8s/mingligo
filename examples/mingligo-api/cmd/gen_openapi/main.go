@@ -14,11 +14,12 @@ import (
 )
 
 type openAPIDoc struct {
-	OpenAPI    string                    `json:"openapi"`
-	Info       map[string]string         `json:"info"`
-	Servers    []map[string]string       `json:"servers"`
-	Paths      map[string]map[string]any `json:"paths"`
-	Components map[string]map[string]any `json:"components"`
+	OpenAPI           string                    `json:"openapi"`
+	Info              map[string]string         `json:"info"`
+	JSONSchemaDialect string                    `json:"jsonSchemaDialect"`
+	Servers           []map[string]string       `json:"servers"`
+	Paths             map[string]map[string]any `json:"paths"`
+	Components        map[string]map[string]any `json:"components"`
 }
 
 func main() {
@@ -27,10 +28,11 @@ func main() {
 		panic(err)
 	}
 	doc := openAPIDoc{
-		OpenAPI: "3.1.0",
+		OpenAPI:           "3.1.0",
+		JSONSchemaDialect: "https://json-schema.org/draft/2020-12/schema",
 		Info: map[string]string{
 			"title":       "MingliGo Domain Facts API",
-			"version":     "1.0.0",
+			"version":     "0.1.0",
 			"description": "Generated from domain Views. The API layer only transports domain facts; no 命理 logic.",
 		},
 		Servers: []map[string]string{{"url": "https://liki.tokflux.com"}},

@@ -34,6 +34,8 @@ func TimeNow(ctx context.Context, input TimeNowInput) (TimeNowOutput, error) {
 	}
 	now := time.Now().Round(0).UTC()
 	return TimeNowOutput{
-		LocalStandardTime: tianwen.StandardLocalTime(now, zone).Format(time.RFC3339Nano),
+		LocalStandardTime: shared.StandardTime(
+			tianwen.StandardLocalTime(now, zone).Format(time.RFC3339Nano),
+		),
 	}, nil
 }
