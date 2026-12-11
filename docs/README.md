@@ -16,6 +16,7 @@ MingliGo documentation has three layers:
 | [`domain/README.zh-CN.md`](domain/README.zh-CN.md) | Chinese domain-package overview for wiki writing |
 | [`VALIDATION.md`](VALIDATION.md) | Golden fixtures, reference projects, licenses, known limits |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Domain symbol space, pure-function operators, Encode/Decode boundary, thin adapters |
+| [`domain-registry.json`](domain-registry.json) | Canonical wire names and semantic IDs for registered domain facts |
 | [`COMPATIBILITY.md`](COMPATIBILITY.md) | Versioning policy, compatibility promises, supported calendar range |
 
 ## Domain documents

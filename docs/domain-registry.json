@@ -1,0 +1,47 @@
+{
+  "kind": "mingligo-domain-registry",
+  "version": 1,
+  "owner": "mingligo",
+  "definitions": [
+    {
+      "semantic_id": "liki.domain.liuyao.chart",
+      "entity": "LiuyaoChart",
+      "concept": "六爻排盘领域视图",
+      "canonical_key": "chart",
+      "json_type": "object",
+      "description": "LiuYao domain context 中的唯一排盘事实视图。",
+      "forbidden_aliases": [
+        "liuyao_chart"
+      ]
+    },
+    {
+      "semantic_id": "liki.domain.liuyao.conflict_signal.container",
+      "entity": "LiuyaoConflictSignal",
+      "concept": "矛盾信号集合",
+      "canonical_key": "signals",
+      "json_type": "array<object>",
+      "description": "引擎判定、必须显式解释的矛盾信号集合。",
+      "forbidden_aliases": []
+    },
+    {
+      "semantic_id": "liki.domain.liuyao.conflict_signal.facts",
+      "entity": "LiuyaoConflictSignal",
+      "concept": "矛盾信号包含的关系事实",
+      "canonical_key": "facts",
+      "json_type": "array<string>",
+      "description": "构成矛盾信号的关系谓词，例如克用、冲用、生用。",
+      "forbidden_aliases": [
+        "guan_xi"
+      ]
+    },
+    {
+      "semantic_id": "liki.domain.liuyao.dong_yao_relation.container",
+      "entity": "LiuyaoDongYaoRelation",
+      "concept": "动爻关系集合",
+      "canonical_key": "relations",
+      "json_type": "array<object>",
+      "description": "动爻对用神、原神、忌神等角色的结构关系。",
+      "forbidden_aliases": []
+    }
+  ]
+}

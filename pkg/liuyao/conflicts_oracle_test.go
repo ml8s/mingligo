@@ -51,8 +51,8 @@ func TestDomainOracle_LiuyaoConflicts(t *testing.T) {
 			got := make([]string, 0)
 			for _, conflict := range computeConflicts(chart) {
 				got = append(got, conflict.ID)
-				if strings.HasSuffix(conflict.ID, "opposition") && len(conflict.Relations) != len(tc.Relations) {
-					t.Errorf("%s guan_xi = %v, want %v", conflict.ID, conflict.Relations, tc.Relations)
+				if strings.HasSuffix(conflict.ID, "opposition") && len(conflict.Facts) != len(tc.Relations) {
+					t.Errorf("%s facts = %v, want %v", conflict.ID, conflict.Facts, tc.Relations)
 				}
 			}
 			if !reflect.DeepEqual(got, tc.ExpectedIDs) {

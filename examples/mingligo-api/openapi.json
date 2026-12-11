@@ -12706,7 +12706,7 @@
                     "items": {
                       "additionalProperties": false,
                       "properties": {
-                        "guan_xi": {
+                        "facts": {
                           "items": {
                             "type": "string"
                           },

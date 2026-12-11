@@ -5,9 +5,9 @@ import "github.com/ml8s/mingligo/pkg/ganzhi"
 // Conflict is an engine-owned contradictory signal that interpretation must
 // resolve instead of silently choosing one side.
 type Conflict struct {
-	ID        string   `json:"id"`
-	Reason    string   `json:"reason"`
-	Relations []string `json:"guan_xi,omitempty"`
+	ID     string   `json:"id"`
+	Reason string   `json:"reason"`
+	Facts  []string `json:"facts,omitempty"`
 }
 
 func computeConflicts(chart Chart) []Conflict {
@@ -23,16 +23,16 @@ func computeConflicts(chart Chart) []Conflict {
 	var conflicts []Conflict
 	if has[RelationShengYong] && has[RelationKeYong] {
 		conflicts = append(conflicts, Conflict{
-			ID:        "moving-support-opposition",
-			Reason:    "动爻同时存在生用与克用信号",
-			Relations: append([]string(nil), relations...),
+			ID:     "moving-support-opposition",
+			Reason: "动爻同时存在生用与克用信号",
+			Facts:  append([]string(nil), relations...),
 		})
 	}
 	if has[RelationShengYuan] && has[RelationKeYuan] {
 		conflicts = append(conflicts, Conflict{
-			ID:        "yuanshen-support-opposition",
-			Reason:    "原神同时受到生扶与克制信号",
-			Relations: append([]string(nil), relations...),
+			ID:     "yuanshen-support-opposition",
+			Reason: "原神同时受到生扶与克制信号",
+			Facts:  append([]string(nil), relations...),
 		})
 	}
 	strong := chart.YongShen.WangShuai == ganzhi.WSWang || chart.YongShen.WangShuai == ganzhi.WSXiang

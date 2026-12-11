@@ -179,6 +179,9 @@ MingliGo 只做**确定性排盘计算**：领域输出是符号空间上的**�
 ## 9. 验证
 
 - 每个工具保留 domain 输出与 wire 的等价测试，`json.Marshal` 输出字节由 golden/schema 守护。
+- Wire names for domain entities and facts are registered in
+  [`domain-registry.json`](domain-registry.json). A semantic definition has one
+  canonical key; aliases are forbidden rather than silently supported.
 - 改动符号或算子后跑 `make gate`（gofmt/lint/vet/test/build）。
 - 主测试历法范围 1900–2100；范围外不保证历法、时区与符号表兼容。
 
