@@ -9,7 +9,7 @@ cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 docker run -d --name "$NAME" -p "$PORT:18082" -e BASE_PATH=/mingligo/api "$IMAGE"
 for _ in $(seq 1 30); do
-  curl -fsS "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1 && break
+  curl -fsS "http://127.0.0.1:$PORT/livez" >/dev/null 2>&1 && break
   sleep 1
 done
 curl -fsS "http://127.0.0.1:$PORT/mingligo/api/openapi.json" >/dev/null

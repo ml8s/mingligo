@@ -35,7 +35,8 @@ func TestAPIContractErrors(t *testing.T) {
 		wantResponse string
 	}{
 		{name: "openapi", method: "GET", path: "/mingligo/api/openapi.json", wantStatus: 200},
-		{name: "health is operational only", method: "GET", path: "/healthz", wantStatus: 200},
+		{name: "livez is operational only", method: "GET", path: "/livez", wantStatus: 200},
+		{name: "readyz is operational only", method: "GET", path: "/readyz", wantStatus: 200},
 		{name: "unknown method", method: "POST", path: "/mingligo/api/not_a_method", contentType: "application/json", body: "{}", wantStatus: 404, wantType: "urn:mingligo:problem:method-not-found"},
 		{name: "wrong method", method: "GET", path: "/mingligo/api/time_now", wantStatus: 405, wantType: "urn:mingligo:problem:method-not-allowed"},
 		{name: "wrong content type", method: "POST", path: "/mingligo/api/time_now", contentType: "text/plain", body: "{}", wantStatus: 415, wantType: "urn:mingligo:problem:unsupported-media-type"},
@@ -128,7 +129,7 @@ func TestSuccessfulResponseContract(t *testing.T) {
 func TestSecurityHeaders(t *testing.T) {
 	handler := newTestHandler(t)
 
-	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
+	req := httptest.NewRequest(http.MethodGet, "/livez", nil)
 	rec := httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
 	resp := rec.Result()

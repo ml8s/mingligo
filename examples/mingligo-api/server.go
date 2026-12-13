@@ -245,9 +245,13 @@ func newServer(openapi []byte) (http.Handler, string, error) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		_, _ = w.Write(openapi)
 	})
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("GET /livez", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		_, _ = w.Write([]byte(`{"status":"ok"}`))
+		_, _ = w.Write([]byte(`{"status":"live"}`))
+	})
+	mux.HandleFunc("GET /readyz", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+		_, _ = w.Write([]byte(`{"status":"ready"}`))
 	})
 	// Exact routes above win over this fallback. Here we turn protocol misses
 	// into the public Problem Details contract instead of ServeMux's plain text.
@@ -387,8 +391,11 @@ func main() {
 // run executes the server lifecycle and returns the failure the process exits
 // with, keeping os.Exit out of defer scope.
 func run() error {
-	if len(os.Args) == 2 && os.Args[1] == "-healthcheck" {
-		return runHealthcheck()
+	switch {
+	case len(os.Args) == 2 && os.Args[1] == "-livez":
+		return runOpsProbe("/livez")
+	case len(os.Args) == 2 && os.Args[1] == "-readyz":
+		return runOpsProbe("/readyz")
 	}
 	openapi, err := loadOpenAPI()
 	if err != nil {
@@ -448,23 +455,23 @@ func run() error {
 	return nil
 }
 
-// runHealthcheck performs the container health probe against the local listener.
-func runHealthcheck() error {
+// runOpsProbe performs a container ops probe against the local listener.
+func runOpsProbe(endpoint string) error {
 	addr := os.Getenv("ADDR")
 	if addr == "" {
 		addr = ":18082"
 	}
-	url := "http://127.0.0.1:" + strings.TrimPrefix(addr, ":") + "/healthz"
+	url := "http://127.0.0.1:" + strings.TrimPrefix(addr, ":") + endpoint
 	resp, err := http.Get(url)
 	if err != nil {
-		slog.Error("health check failed", "error", err)
+		slog.Error("ops probe failed", "endpoint", endpoint, "error", err)
 		return err
 	}
 	status := resp.StatusCode
 	_ = resp.Body.Close()
 	if status != http.StatusOK {
-		slog.Error("health check failed", "status", resp.Status)
-		return fmt.Errorf("health check failed with status %s", resp.Status)
+		slog.Error("ops probe failed", "endpoint", endpoint, "status", resp.Status)
+		return fmt.Errorf("%s failed with status %s", endpoint, resp.Status)
 	}
 	return nil
 }
