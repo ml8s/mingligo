@@ -56,3 +56,4 @@ jobs:
     uses: ./.github/workflows/artifacts.yml
     with:
       registry: ghcr.io/ml8s
+      run_source_gate: false

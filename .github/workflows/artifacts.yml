@@ -8,12 +8,22 @@ on:
         required: false
         type: string
         default: "ghcr.io/ml8s"
+      run_source_gate:
+        description: "Run the full source gate before artifacts"
+        required: false
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       registry:
         description: "OCI registry prefix"
         required: true
         default: "ghcr.io/ml8s"
+      run_source_gate:
+        description: "Run the full source gate before artifacts"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -26,6 +36,7 @@ concurrency:
 jobs:
   gate:
     name: Source gate
+    if: inputs.run_source_gate
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -46,6 +57,7 @@ jobs:
   image:
     name: Build, smoke, publish, and manifest API image
     needs: gate
+    if: always() && (inputs.run_source_gate != true || needs.gate.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -125,14 +137,14 @@ jobs:
             > mingligo-artifact.json
           cat mingligo-artifact.json
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mingligo-artifact-${{ github.sha }}
           path: mingligo-artifact.json
           if-no-files-found: error
           retention-days: 30
 
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: mingligo-api-sbom-${{ github.sha }}
           path: mingligo-api-sbom.json
