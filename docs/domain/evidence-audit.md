@@ -42,6 +42,26 @@ fact-family ID cannot silently produce an output without evidence.
 | Liuyao | Good | Palace/世应, 纳甲, 生旺墓绝, timing, and 用神 selection use checked 《增删卜易》 passages; casting is an explicit product contract. Ten pattern families have row-level `basis`: 独发/独静 is canonical `classic_core`; the other nine are scoped `classic_projection`. |
 | Huangli | Good | 建除, 黄黑道, 彭祖, and 二十八宿配日 use verified 《钦定协纪辨方书》 citations. 喜神/财神/福神方位 are split into separate disclosed product contracts because extant almanac traditions disagree. |
 
+## Subject relation contract
+
+`evidence.Fact` answers "which rule is this provenance for?" It does not tell a
+transport consumer where a chart-level fact belongs in the UI. For aggregate
+outputs, use `evidence.SubjectEvidence` with a stable `subject` key from
+`pkg/evidence/data/subjects.json`.
+
+Rules:
+
+- A subject key is a stable machine key, never display copy.
+- A subject must belong to its declared domain.
+- One evidence fact may support multiple subjects when a product decision
+  intentionally renders it in more than one place.
+- Domain tests must reject both duplicate subjects and aggregate output facts
+  without a subject binding.
+
+Current output subjects cover Bazhai, Huangli, Liuyao, Qimen, Xuankong, and
+Ziwei aggregate/chart evidence. Conclusion-level `basis` fields do not need this
+wrapper.
+
 The shared `pkg/evidence` contract rejects:
 
 - classic evidence without a book, chapter, quote, and verified review;
