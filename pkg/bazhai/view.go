@@ -1,6 +1,10 @@
 package bazhai
 
-import "github.com/ml8s/mingligo/pkg/evidence"
+import (
+	"fmt"
+
+	"github.com/ml8s/mingligo/pkg/evidence"
+)
 
 // This file defines the domain-owned, domain-aggregated output views of the
 // Bazhai tools. The views mirror the domain fields into output contracts with
@@ -52,24 +56,24 @@ type ChuShengNianBaiXingView struct {
 
 // MingGuaPanView is the domain-aggregated output of a Bazhai chart.
 type MingGuaPanView struct {
-	MingGua         MingGuaXiangView        `json:"ming_gua" jsonschema:"命卦。"`
-	SiJiSiXiongFang SiJiSiXiongFangView     `json:"si_ji_si_xiong_fang" jsonschema:"四吉四凶方向。"`
-	YearStars       ChuShengNianBaiXingView `json:"chu_sheng_nian_xing" jsonschema:"出生年紫白飞星。"`
-	Provenance      []evidence.Fact         `json:"evidence" jsonschema:"命卦、大游年、紫白飞星规则出处或工程口径。"`
+	MingGua         MingGuaXiangView           `json:"ming_gua" jsonschema:"命卦。"`
+	SiJiSiXiongFang SiJiSiXiongFangView        `json:"si_ji_si_xiong_fang" jsonschema:"四吉四凶方向。"`
+	YearStars       ChuShengNianBaiXingView    `json:"chu_sheng_nian_xing" jsonschema:"出生年紫白飞星。"`
+	Evidence        []evidence.SubjectEvidence `json:"evidence" jsonschema:"命卦、方向分组与年度飞星的主体化依据。"`
 }
 
 // MenZhuZaoView groups the门主灶 assessment (bazhai_layout tool output).
 type MenZhuZaoView struct {
-	DongXiSiMing LifeGroup       `json:"dong_xi_si_ming" jsonschema:"东四命或西四命。"`
-	MingGua      string          `json:"ming_gua" jsonschema:"命卦。"`
-	Door         DoorStoveInfo   `json:"men" jsonschema:"门位判断。"`
-	Master       DoorStoveInfo   `json:"zhu" jsonschema:"主卧判断。"`
-	Stove        DoorStoveInfo   `json:"zao" jsonschema:"灶位判断。"`
-	Provenance   []evidence.Fact `json:"evidence" jsonschema:"门主灶规则出处或工程口径。"`
+	DongXiSiMing LifeGroup                  `json:"dong_xi_si_ming" jsonschema:"东四命或西四命。"`
+	MingGua      string                     `json:"ming_gua" jsonschema:"命卦。"`
+	Door         DoorStoveInfo              `json:"men" jsonschema:"门位判断。"`
+	Master       DoorStoveInfo              `json:"zhu" jsonschema:"主卧判断。"`
+	Stove        DoorStoveInfo              `json:"zao" jsonschema:"灶位判断。"`
+	Evidence     []evidence.SubjectEvidence `json:"evidence" jsonschema:"东西四命、方向分组与门主灶的主体化依据。"`
 }
 
 // View produces the domain-aggregated output from the computed chart.
-func (c Chart) View() MingGuaPanView {
+func (c Chart) View() (MingGuaPanView, error) {
 	stars := ChuShengNianBaiXingView{
 		Year: c.YearStars.Year, RuZhong: c.YearStars.RuZhong,
 	}
@@ -79,6 +83,16 @@ func (c Chart) View() MingGuaPanView {
 			GongNum: p.GongNum, Xing: p.Xing, XingName: p.XingName,
 			Wuxing: p.Wuxing, RuZhong: p.RuZhong,
 		})
+	}
+	evidence, err := subjectEvidence(c.Provenance, map[string][]string{
+		"bazhai.ming_gua_formula":    {"bazhai.ming_gua"},
+		"bazhai.east_west_groups":    {"bazhai.ming_gua"},
+		"bazhai.you_xing_patterns":   {"bazhai.direction_groups"},
+		"bazhai.you_xing_ratings":    {"bazhai.direction_groups"},
+		"bazhai.annual_purple_white": {"bazhai.year_stars"},
+	})
+	if err != nil {
+		return MingGuaPanView{}, err
 	}
 	return MingGuaPanView{
 		MingGua: MingGuaXiangView{
@@ -94,19 +108,52 @@ func (c Chart) View() MingGuaPanView {
 			HuoHai: c.BaZhaiDirs.HuoHai, WuGui: c.BaZhaiDirs.WuGui,
 			LiuSha: c.BaZhaiDirs.LiuSha, JueMing: c.BaZhaiDirs.JueMing,
 		},
-		YearStars:  stars,
-		Provenance: c.Provenance,
+		YearStars: stars,
+		Evidence:  evidence,
+	}, nil
+}
+
+// subjectEvidence converts selected provenance facts into explicit output
+// subjects. A fact may support more than one conclusion.
+func subjectEvidence(facts []evidence.Fact, subjectsByFact map[string][]string) ([]evidence.SubjectEvidence, error) {
+	output := make([]evidence.SubjectEvidence, 0, len(facts))
+	for _, fact := range facts {
+		subjects := subjectsByFact[fact.ID]
+		if len(subjects) == 0 {
+			return nil, fmt.Errorf("provenance fact %q has no output subject", fact.ID)
+		}
+		for _, subject := range subjects {
+			item, err := evidence.NewSubjectEvidence(subject, fact)
+			if err != nil {
+				return nil, err
+			}
+			output = append(output, item)
+		}
 	}
+	return output, nil
 }
 
 // View produces the domain-aggregated layout assessment output.
-func (r LayoutResult) View() MenZhuZaoView {
+func (r LayoutResult) View() (MenZhuZaoView, error) {
+	evidence, err := subjectEvidence(r.Provenance, map[string][]string{
+		"bazhai.east_west_groups":  {"bazhai.layout.dong_xi_si_ming"},
+		"bazhai.you_xing_patterns": {"bazhai.layout.direction_groups"},
+		"bazhai.you_xing_ratings":  {"bazhai.layout.direction_groups"},
+		"bazhai.door_master_stove": {
+			"bazhai.layout.door",
+			"bazhai.layout.master",
+			"bazhai.layout.stove",
+		},
+	})
+	if err != nil {
+		return MenZhuZaoView{}, err
+	}
 	return MenZhuZaoView{
+		Evidence:     evidence,
 		DongXiSiMing: r.Group,
 		MingGua:      r.MingGua,
 		Door:         r.Door,
 		Master:       r.Master,
 		Stove:        r.Stove,
-		Provenance:   r.Provenance,
-	}
+	}, nil
 }

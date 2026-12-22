@@ -1813,7 +1813,7 @@
             "type": "object"
           },
           "evidence": {
-            "description": "命卦、大游年、紫白飞星规则出处或工程口径。",
+            "description": "命卦、方向分组与年度飞星的主体化依据。",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -1843,12 +1843,12 @@
                   ],
                   "type": "object"
                 },
-                "id": {
+                "subject": {
                   "type": "string"
                 }
               },
               "required": [
-                "id",
+                "subject",
                 "evidence"
               ],
               "type": "object"
@@ -2089,7 +2089,7 @@
             "type": "string"
           },
           "evidence": {
-            "description": "门主灶规则出处或工程口径。",
+            "description": "东西四命、方向分组与门主灶的主体化依据。",
             "items": {
               "additionalProperties": false,
               "properties": {
@@ -2119,12 +2119,12 @@
                   ],
                   "type": "object"
                 },
-                "id": {
+                "subject": {
                   "type": "string"
                 }
               },
               "required": [
-                "id",
+                "subject",
                 "evidence"
               ],
               "type": "object"

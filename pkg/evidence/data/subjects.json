@@ -477,6 +477,15 @@
       "evidence_ids": [
         "ziwei.zhou_yi_borrowing"
       ]
+    },
+    {
+      "subject": "bazhai.layout.direction_groups",
+      "domain": "bazhai",
+      "concept": "门主灶布局的大游年方向与产品评级",
+      "evidence_ids": [
+        "bazhai.you_xing_patterns",
+        "bazhai.you_xing_ratings"
+      ]
     }
   ]
 }

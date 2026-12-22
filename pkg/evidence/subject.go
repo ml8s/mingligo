@@ -147,6 +147,16 @@ func LoadSubjectRegistry(facts []Fact) (SubjectRegistry, error) {
 	return subjectRegistry, subjectRegistryErr
 }
 
+// NewSubjectEvidence binds one fact to an explicit output subject. The caller
+// owns the subject choice; this constructor only enforces the relation contract.
+func NewSubjectEvidence(subject string, fact Fact) (SubjectEvidence, error) {
+	item := SubjectEvidence{Subject: subject, Evidence: fact.Evidence}
+	if err := item.Validate(); err != nil {
+		return SubjectEvidence{}, err
+	}
+	return item, nil
+}
+
 // SubjectEvidenceFor converts facts into the output subject relation.
 func SubjectEvidenceFor(facts []Fact) ([]SubjectEvidence, error) {
 	output := make([]SubjectEvidence, 0, len(facts))

@@ -35,7 +35,7 @@ func BazhaiChart(_ context.Context, input BazhaiChartInput) (bazhai.MingGuaPanVi
 	if err != nil {
 		return bazhai.MingGuaPanView{}, fmt.Errorf("bazhai.chart: %w", err)
 	}
-	return chart.View(), nil
+	return chart.View()
 }
 
 // BazhaiLayout returns the 门主灶 judgment view for one dwelling.
@@ -51,5 +51,5 @@ func BazhaiLayout(_ context.Context, input BazhaiLayoutInput) (bazhai.MenZhuZaoV
 	if err != nil {
 		return bazhai.MenZhuZaoView{}, err
 	}
-	return layout.View(), nil
+	return layout.View()
 }
