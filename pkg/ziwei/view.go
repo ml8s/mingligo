@@ -40,20 +40,20 @@ type MingZhuShenZhuView struct {
 
 // ChartView is the domain-aggregated output of a Ziwei chart.
 type ChartView struct {
-	LiFaKouJing     LiFaKouJingView     `json:"li_fa_kou_jing" jsonschema:"历法事实。"`
-	PaiPanKouJing   PaiPanKouJingView   `json:"pai_pan_kou_jing" jsonschema:"排盘口径与局数。"`
-	GongWei         [12]Gong            `json:"shi_er_gong" jsonschema:"十二宫；星曜由各宫唯一承载。"`
-	KongGongSanFang KongGongSanFangView `json:"kong_gong_san_fang" jsonschema:"宫位引用事实。"`
-	GeJu            []Pattern           `json:"ge_ju" jsonschema:"格局候选。"`
-	DaXian          [12]DaXianStep      `json:"da_xian" jsonschema:"时间轴序列。"`
-	MingZhuShenZhu  MingZhuShenZhuView  `json:"ming_zhu_shen_zhu" jsonschema:"命主身主定星。"`
-	Provenance      []evidence.Fact     `json:"evidence" jsonschema:"排盘、亮度、四化、大小限等规则出处或工程口径。"`
+	LiFaKouJing     LiFaKouJingView            `json:"li_fa_kou_jing" jsonschema:"历法事实。"`
+	PaiPanKouJing   PaiPanKouJingView          `json:"pai_pan_kou_jing" jsonschema:"排盘口径与局数。"`
+	GongWei         [12]Gong                   `json:"shi_er_gong" jsonschema:"十二宫；星曜由各宫唯一承载。"`
+	KongGongSanFang KongGongSanFangView        `json:"kong_gong_san_fang" jsonschema:"宫位引用事实。"`
+	GeJu            []Pattern                  `json:"ge_ju" jsonschema:"格局候选。"`
+	DaXian          [12]DaXianStep             `json:"da_xian" jsonschema:"时间轴序列。"`
+	MingZhuShenZhu  MingZhuShenZhuView         `json:"ming_zhu_shen_zhu" jsonschema:"命主身主定星。"`
+	Evidence        []evidence.SubjectEvidence `json:"evidence" jsonschema:"排盘、亮度、四化、大小限等规则出处或工程口径。"`
 }
 
 // View produces the domain-aggregated output from the computed chart. Filling
 // order is free; each fact is placed into its owning术数子域.
-func (c Chart) View() ChartView {
-	return ChartView{
+func (c Chart) View() (ChartView, error) {
+	view := ChartView{
 		LiFaKouJing: LiFaKouJingView{
 			NianGan: c.NianGan, NianZhi: c.NianZhi, ShiZhi: c.ShiZhi,
 			BirthYear: c.BirthYear, LunarMonth: c.LunarMonth, LunarDay: c.LunarDay,
@@ -67,6 +67,11 @@ func (c Chart) View() ChartView {
 		GeJu:           c.Patterns,
 		DaXian:         c.DaXian,
 		MingZhuShenZhu: MingZhuShenZhuView{MingZhu: c.MingZhu, ShenZhu: c.ShenZhu},
-		Provenance:     c.Provenance,
 	}
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance)
+	if err != nil {
+		return ChartView{}, err
+	}
+	view.Evidence = evidence
+	return view, nil
 }

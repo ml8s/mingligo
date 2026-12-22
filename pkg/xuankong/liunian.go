@@ -26,7 +26,11 @@ func ComputeLiuNianSeries(standard time.Time, loc *time.Location, chart *Chart, 
 		if err != nil {
 			return nil, err
 		}
-		items = append(items, result.View())
+		itemView, err := result.View()
+		if err != nil {
+			return nil, err
+		}
+		items = append(items, itemView)
 		current = next
 	}
 	return items, nil

@@ -76,21 +76,21 @@ type YiJiView struct {
 
 // DayView is the domain-aggregated output of a Huangli day.
 type DayView struct {
-	LiFa            LiFaView             `json:"li_fa" jsonschema:"历法与节气。"`
-	RenYuan         RenYuanView          `json:"ren_yuan" jsonschema:"人元司令（命理域）。"`
-	RiZhu           RiZhuView            `json:"ri_zhu" jsonschema:"日柱。"`
-	FangWeiShenSha  FangWeiShenShaView   `json:"fang_wei_shen_sha" jsonschema:"方位神煞。"`
-	PengZuBaiJi     PengZuBaiJiView      `json:"peng_zu_bai_ji" jsonschema:"彭祖百忌。"`
-	JianChuHuangDao JianChuHuangDaoView  `json:"jian_chu_huang_dao" jsonschema:"建除黄道。"`
-	Xiu             XiuView              `json:"xiu" jsonschema:"二十八宿。"`
-	ShiChen         []ShiChenFortune     `json:"shi_chen,omitempty" jsonschema:"十二时辰宜忌。"`
-	YiJi            YiJiView             `json:"yi_ji" jsonschema:"事项宜忌。"`
-	Provenance      []foundevidence.Fact `json:"evidence" jsonschema:"建除、黄黑道、方位神煞、彭祖、二十八宿与时辰口径证据。"`
+	LiFa            LiFaView                        `json:"li_fa" jsonschema:"历法与节气。"`
+	RenYuan         RenYuanView                     `json:"ren_yuan" jsonschema:"人元司令（命理域）。"`
+	RiZhu           RiZhuView                       `json:"ri_zhu" jsonschema:"日柱。"`
+	FangWeiShenSha  FangWeiShenShaView              `json:"fang_wei_shen_sha" jsonschema:"方位神煞。"`
+	PengZuBaiJi     PengZuBaiJiView                 `json:"peng_zu_bai_ji" jsonschema:"彭祖百忌。"`
+	JianChuHuangDao JianChuHuangDaoView             `json:"jian_chu_huang_dao" jsonschema:"建除黄道。"`
+	Xiu             XiuView                         `json:"xiu" jsonschema:"二十八宿。"`
+	ShiChen         []ShiChenFortune                `json:"shi_chen,omitempty" jsonschema:"十二时辰宜忌。"`
+	YiJi            YiJiView                        `json:"yi_ji" jsonschema:"事项宜忌。"`
+	Evidence        []foundevidence.SubjectEvidence `json:"evidence" jsonschema:"建除、黄黑道、方位神煞、彭祖、二十八宿与时辰口径证据。"`
 }
 
 // View produces the domain-aggregated output from the computed day.
-func (d Day) View() DayView {
-	return DayView{
+func (d Day) View() (DayView, error) {
+	view := DayView{
 		LiFa: LiFaView{
 			Date: d.Date, JieQi: d.JieQi, JieQiDays: d.JieQiDays,
 		},
@@ -118,6 +118,11 @@ func (d Day) View() DayView {
 			ShiXiang: d.Event, ShiXiangMing: d.EventLabel,
 			ShiYi: d.Suitability, YiJu: d.EventReason,
 		},
-		Provenance: d.Provenance,
 	}
+	evidence, err := foundevidence.SubjectEvidenceFor(d.Provenance)
+	if err != nil {
+		return DayView{}, err
+	}
+	view.Evidence = evidence
+	return view, nil
 }

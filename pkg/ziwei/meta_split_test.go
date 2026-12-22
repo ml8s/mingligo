@@ -27,7 +27,14 @@ func TestMetaSplitRelocation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	gotRaw, _ := json.Marshal(chart.View())
+	view, err := chart.View()
+	if err != nil {
+		t.Fatal(err)
+	}
+	gotRaw, err := json.Marshal(view)
+	if err != nil {
+		t.Fatal(err)
+	}
 	var got map[string]any
 	if err := json.Unmarshal(gotRaw, &got); err != nil {
 		t.Fatal(err)

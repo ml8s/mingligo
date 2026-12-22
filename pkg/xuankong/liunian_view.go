@@ -32,16 +32,16 @@ type HouseOverlayView struct {
 
 // LiuNianOutputView is the wire output of the xuankong flow-year capability.
 type LiuNianOutputView struct {
-	Year               int                `json:"nian" jsonschema:"立春年份。"`
-	RuZhong            string             `json:"ru_zhong" jsonschema:"入中紫白星。"`
-	GongWei            [9]AnnualStarView  `json:"gong_wei" jsonschema:"九宫流年紫白星。"`
-	LiuNianXingLinGong []HouseOverlayView `json:"liu_nian_xing_lin_gong,omitempty" jsonschema:"全部流年星落宫对照宅盘该宫三星；不预设星曜固有吉凶。"`
-	NianJie            LiuNianJieView     `json:"nian_jie" jsonschema:"玄空流年立春年界。"`
-	Provenance         []evidence.Fact    `json:"evidence" jsonschema:"流年紫白规则出处或工程口径。"`
+	Year               int                        `json:"nian" jsonschema:"立春年份。"`
+	RuZhong            string                     `json:"ru_zhong" jsonschema:"入中紫白星。"`
+	GongWei            [9]AnnualStarView          `json:"gong_wei" jsonschema:"九宫流年紫白星。"`
+	LiuNianXingLinGong []HouseOverlayView         `json:"liu_nian_xing_lin_gong,omitempty" jsonschema:"全部流年星落宫对照宅盘该宫三星；不预设星曜固有吉凶。"`
+	NianJie            LiuNianJieView             `json:"nian_jie" jsonschema:"玄空流年立春年界。"`
+	Evidence           []evidence.SubjectEvidence `json:"evidence" jsonschema:"流年紫白规则出处或工程口径。"`
 }
 
 // View projects the LiuNianResult onto the domain output view.
-func (v LiuNianResult) View() LiuNianOutputView {
+func (v LiuNianResult) View() (LiuNianOutputView, error) {
 	view := LiuNianOutputView{
 		Year: v.Year, RuZhong: v.RuZhong,
 		GongWei: [9]AnnualStarView{},
@@ -50,7 +50,6 @@ func (v LiuNianResult) View() LiuNianOutputView {
 			LichunStart: v.NianJie.LichunStart, LichunEnd: v.NianJie.LichunEnd,
 			BoundaryDay: v.NianJie.BoundaryDay,
 		},
-		Provenance: v.Provenance,
 	}
 	for i, star := range v.GongWei {
 		if i >= 9 {
@@ -64,5 +63,10 @@ func (v LiuNianResult) View() LiuNianOutputView {
 	for _, overlay := range v.HouseOverlay {
 		view.LiuNianXingLinGong = append(view.LiuNianXingLinGong, HouseOverlayView(overlay))
 	}
-	return view
+	evidence, err := evidence.SubjectEvidenceFor(v.Provenance)
+	if err != nil {
+		return LiuNianOutputView{}, err
+	}
+	view.Evidence = evidence
+	return view, nil
 }

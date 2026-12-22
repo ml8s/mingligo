@@ -158,20 +158,20 @@ type GuaCiView struct {
 // ChartView is the domain-aggregated, readable chart view. Every direct child
 // is one命理域 and every fact appears exactly once.
 type ChartView struct {
-	BenGua        BenGuaView        `json:"ben_gua" jsonschema:"本卦。"`
-	LiuYao        []LineView        `json:"liu_yao" jsonschema:"本卦六爻。"`
-	BianYao       []LineView        `json:"bian_yao" jsonschema:"变卦六爻（仅动变事实）。"`
-	RiChenYueJian RiChenYueJianView `json:"ri_chen_yue_jian" jsonschema:"日辰月建与旬空。"`
-	YongShen      YongShenView      `json:"yong_shen" jsonschema:"用神（唯一事实源）。"`
-	GeJu          GeJuView          `json:"ge_ju" jsonschema:"格局结构。"`
-	FuShen        FuShenView        `json:"fu_shen" jsonschema:"伏神。"`
-	ShiQi         ShiQiView         `json:"shi_qi" jsonschema:"应期。"`
-	DongYaoGuanXi DongYaoGuanXiView `json:"dong_yao_guan_xi" jsonschema:"动爻关系。"`
-	ZhiGuanXi     ZhiGuanXiView     `json:"zhi_guan_xi" jsonschema:"地支关系。"`
-	MaoDunXinHao  MaoDunXinHaoView  `json:"mao_dun_xin_hao" jsonschema:"矛盾信号。"`
-	GuaCi         *GuaCiView        `json:"gua_ci,omitempty" jsonschema:"卦辞。"`
-	FangFaKouJing FangFaKouJingView `json:"fang_fa_kou_jing" jsonschema:"方法口径。"`
-	Provenance    []evidence.Fact   `json:"evidence" jsonschema:"起卦、纳甲、周易文本、墓库、应期与用神取舍规则出处或工程口径；格局依据随格局明细输出。"`
+	BenGua        BenGuaView                 `json:"ben_gua" jsonschema:"本卦。"`
+	LiuYao        []LineView                 `json:"liu_yao" jsonschema:"本卦六爻。"`
+	BianYao       []LineView                 `json:"bian_yao" jsonschema:"变卦六爻（仅动变事实）。"`
+	RiChenYueJian RiChenYueJianView          `json:"ri_chen_yue_jian" jsonschema:"日辰月建与旬空。"`
+	YongShen      YongShenView               `json:"yong_shen" jsonschema:"用神（唯一事实源）。"`
+	GeJu          GeJuView                   `json:"ge_ju" jsonschema:"格局结构。"`
+	FuShen        FuShenView                 `json:"fu_shen" jsonschema:"伏神。"`
+	ShiQi         ShiQiView                  `json:"shi_qi" jsonschema:"应期。"`
+	DongYaoGuanXi DongYaoGuanXiView          `json:"dong_yao_guan_xi" jsonschema:"动爻关系。"`
+	ZhiGuanXi     ZhiGuanXiView              `json:"zhi_guan_xi" jsonschema:"地支关系。"`
+	MaoDunXinHao  MaoDunXinHaoView           `json:"mao_dun_xin_hao" jsonschema:"矛盾信号。"`
+	GuaCi         *GuaCiView                 `json:"gua_ci,omitempty" jsonschema:"卦辞。"`
+	FangFaKouJing FangFaKouJingView          `json:"fang_fa_kou_jing" jsonschema:"方法口径。"`
+	Evidence      []evidence.SubjectEvidence `json:"evidence" jsonschema:"起卦、纳甲、周易文本、墓库、应期与用神取舍规则出处或工程口径；格局依据随格局明细输出。"`
 }
 
 func (c Chart) lineView(line Line, rel DayRelation, wangShuai ganzhi.WangShuai) LineView {
@@ -235,7 +235,7 @@ func yongShenView(v YongShenResult, c Chart) YongShenView {
 }
 
 // View returns the domain-aggregated, readable chart view.
-func (c Chart) View() ChartView {
+func (c Chart) View() (ChartView, error) {
 	view := ChartView{
 		BenGua: BenGuaView{
 			GuaMing: c.BenGua.Name(), Gong: c.Palace, GongWuxing: ganzhi.DecodeWuxing(c.PalaceWuxing),
@@ -256,7 +256,6 @@ func (c Chart) View() ChartView {
 		ZhiGuanXi:     ZhiGuanXiView{Relations: c.BranchRelationFacts, DayClashes: c.DayClashFacts},
 		MaoDunXinHao:  MaoDunXinHaoView{Signals: c.Conflicts},
 		FangFaKouJing: FangFaKouJingView{MuKuLiuPai: c.TombSchool},
-		Provenance:    c.Provenance,
 	}
 	if int(c.BianGua) != 0 {
 		name := c.BianGua.Name()
@@ -282,7 +281,12 @@ func (c Chart) View() ChartView {
 			YaoCi: append([]string(nil), c.GuaCi.YaoCi[:]...),
 		}
 	}
-	return view
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance)
+	if err != nil {
+		return ChartView{}, err
+	}
+	view.Evidence = evidence
+	return view, nil
 }
 
 // SanHeCandidateView maps the conclusion-scope code at the View boundary.

@@ -30,7 +30,7 @@ func XuankongChartCompute(_ context.Context, input XuankongChartInput) (xuankong
 	if err != nil {
 		return xuankong.ChartView{}, fmt.Errorf("xuankong.chart: %w", err)
 	}
-	return chart.View(), nil
+	return chart.View()
 }
 
 // XuankongLiunian returns the 玄空 flow-year output view.

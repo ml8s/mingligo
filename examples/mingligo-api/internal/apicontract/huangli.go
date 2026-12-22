@@ -36,7 +36,11 @@ func HuangliDays(_ context.Context, input HuangliDaysInput) (HuangliDaysOutput, 
 		if err != nil {
 			return HuangliDaysOutput{}, fmt.Errorf("huangli.days: %w", err)
 		}
-		days = append(days, entry.View())
+		dayView, err := entry.View()
+		if err != nil {
+			return HuangliDaysOutput{}, fmt.Errorf("huangli.days: %w", err)
+		}
+		days = append(days, dayView)
 	}
 	return HuangliDaysOutput{Days: days}, nil
 }

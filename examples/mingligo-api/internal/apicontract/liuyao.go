@@ -162,8 +162,12 @@ func LiuyaoChart(_ context.Context, input LiuyaoChartInput) (ChartResult, error)
 	if err != nil {
 		return ChartResult{}, fmt.Errorf("liuyao.chart: %w", err)
 	}
+	view, err := chart.View()
+	if err != nil {
+		return ChartResult{}, fmt.Errorf("liuyao.chart: %w", err)
+	}
 	return ChartResult{
 		Event: *input.Event,
-		Chart: chart.View(),
+		Chart: view,
 	}, nil
 }

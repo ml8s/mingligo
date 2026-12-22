@@ -29,7 +29,11 @@ func ZiweiChart(_ context.Context, input ZiweiChartInput) (ziwei.ChartView, erro
 	if err != nil {
 		return ziwei.ChartView{}, fmt.Errorf("ziwei.chart: %w", err)
 	}
-	return chart.View(), nil
+	view, err := chart.View()
+	if err != nil {
+		return ziwei.ChartView{}, fmt.Errorf("ziwei.chart: %w", err)
+	}
+	return view, nil
 }
 
 // ZiweiLiunian is the atomic liu-nian domain capability.

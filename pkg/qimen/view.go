@@ -101,25 +101,25 @@ type GeJuView struct {
 
 // ChartView is the domain-aggregated output of a Qimen chart, grouped by命理域.
 type ChartView struct {
-	PaiPanFangFa  PaiPanFangFaView       `json:"pai_pan_fang_fa" jsonschema:"排盘方法元数据。"`
-	Pan           Board                  `json:"jiu_gong_pan" jsonschema:"盘面。"`
-	KeYing        KeYingView             `json:"ke_ying" jsonschema:"克应事实。"`
-	JiuGongGuYou  JiuGongGuYouView       `json:"jiu_gong_gu_you" jsonschema:"九宫固有象义。"`
-	JiuGongBenPan JiuGongBenPanView      `json:"jiu_gong_ben_pan" jsonschema:"九宫本盘状态。"`
-	GanLuoGong    GanLuoGongView         `json:"gan_luo_gong" jsonschema:"干落宫事实。"`
-	FuShi         FuShiView              `json:"fu_shi" jsonschema:"值符值使落宫。"`
-	ShenSha       ShenShaView            `json:"shen_sha" jsonschema:"神煞。"`
-	GeJu          GeJuView               `json:"ge_ju" jsonschema:"格局。"`
-	YingQi        YingQiView             `json:"ying_qi" jsonschema:"应期候选。"`
-	YongShen      *YongShenResultView    `json:"yong_shen,omitempty" jsonschema:"用神落宫事实。"`
-	ZhuanZhan     SpecializedContextView `json:"zhuan_zhan" jsonschema:"专占领域原子事实。"`
-	Provenance    []evidence.Fact        `json:"evidence" jsonschema:"方法目录、定局、交互表和格局合同证据。"`
+	PaiPanFangFa  PaiPanFangFaView           `json:"pai_pan_fang_fa" jsonschema:"排盘方法元数据。"`
+	Pan           Board                      `json:"jiu_gong_pan" jsonschema:"盘面。"`
+	KeYing        KeYingView                 `json:"ke_ying" jsonschema:"克应事实。"`
+	JiuGongGuYou  JiuGongGuYouView           `json:"jiu_gong_gu_you" jsonschema:"九宫固有象义。"`
+	JiuGongBenPan JiuGongBenPanView          `json:"jiu_gong_ben_pan" jsonschema:"九宫本盘状态。"`
+	GanLuoGong    GanLuoGongView             `json:"gan_luo_gong" jsonschema:"干落宫事实。"`
+	FuShi         FuShiView                  `json:"fu_shi" jsonschema:"值符值使落宫。"`
+	ShenSha       ShenShaView                `json:"shen_sha" jsonschema:"神煞。"`
+	GeJu          GeJuView                   `json:"ge_ju" jsonschema:"格局。"`
+	YingQi        YingQiView                 `json:"ying_qi" jsonschema:"应期候选。"`
+	YongShen      *YongShenResultView        `json:"yong_shen,omitempty" jsonschema:"用神落宫事实。"`
+	ZhuanZhan     SpecializedContextView     `json:"zhuan_zhan" jsonschema:"专占领域原子事实。"`
+	Evidence      []evidence.SubjectEvidence `json:"evidence" jsonschema:"方法目录、定局、交互表和格局合同证据。"`
 }
 
 // View produces the domain-aggregated output from the computed chart. Filling
 // order is free; each fact is placed into its owning术数子域.
-func (c Chart) View() ChartView {
-	return ChartView{
+func (c Chart) View() (ChartView, error) {
+	view := ChartView{
 		PaiPanFangFa: paiPanFangFaView(c.Method),
 		Pan:          c.Board,
 		KeYing: KeYingView{
@@ -141,6 +141,11 @@ func (c Chart) View() ChartView {
 		ShenSha: ShenShaView{KongWangAffected: affectedSymbolViews(c.KongWangAffected), MaXingAffected: affectedSymbolViews(c.MaXingAffected)},
 		GeJu:    GeJuView{Patterns: patternViews(c.Patterns)},
 		YingQi:  yingQiView(c.YingQi), YongShen: yongShenResultView(c.YongShen), ZhuanZhan: specializedContextView(c.ZhuanZhan),
-		Provenance: c.Provenance,
 	}
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance)
+	if err != nil {
+		return ChartView{}, err
+	}
+	view.Evidence = evidence
+	return view, nil
 }

@@ -40,19 +40,19 @@ type ShouShanChuShaView struct {
 
 // ChartView is the domain-aggregated output of an XuanKong chart.
 type ChartView struct {
-	Yun            SanYuanYun         `json:"yun" jsonschema:"三元九运。"`
-	SitMountain    MountainView       `json:"zuo_shan" jsonschema:"坐山。"`
-	FaceMountain   MountainView       `json:"xiang_shan" jsonschema:"向首。"`
-	GongWei        [9]GongWeiView     `json:"gong_wei" jsonschema:"九宫运星山星向星。"`
-	SiDaJu         FourSituation      `json:"si_da_ju" jsonschema:"四大局。"`
-	FuYinLayers    []RecitationLayer  `json:"fu_yin_ceng" jsonschema:"伏吟层。"`
-	FanYinLayers   []RecitationLayer  `json:"fan_yin_ceng" jsonschema:"反吟层。"`
-	ShouShanChuSha ShouShanChuShaView `json:"shou_shan_chu_sha" jsonschema:"收山出煞判断。"`
-	Provenance     []evidence.Fact    `json:"evidence" jsonschema:"排盘、四大局、伏反吟、双星加会规则出处或工程口径。"`
+	Yun            SanYuanYun                 `json:"yun" jsonschema:"三元九运。"`
+	SitMountain    MountainView               `json:"zuo_shan" jsonschema:"坐山。"`
+	FaceMountain   MountainView               `json:"xiang_shan" jsonschema:"向首。"`
+	GongWei        [9]GongWeiView             `json:"gong_wei" jsonschema:"九宫运星山星向星。"`
+	SiDaJu         FourSituation              `json:"si_da_ju" jsonschema:"四大局。"`
+	FuYinLayers    []RecitationLayer          `json:"fu_yin_ceng" jsonschema:"伏吟层。"`
+	FanYinLayers   []RecitationLayer          `json:"fan_yin_ceng" jsonschema:"反吟层。"`
+	ShouShanChuSha ShouShanChuShaView         `json:"shou_shan_chu_sha" jsonschema:"收山出煞判断。"`
+	Evidence       []evidence.SubjectEvidence `json:"evidence" jsonschema:"排盘、四大局、伏反吟、双星加会规则出处或工程口径。"`
 }
 
 // View produces the domain-aggregated output from the computed chart.
-func (c Chart) View() ChartView {
+func (c Chart) View() (ChartView, error) {
 	var gong [9]GongWeiView
 	for i, p := range c.Palaces {
 		gong[i] = GongWeiView{
@@ -61,7 +61,7 @@ func (c Chart) View() ChartView {
 			JiaHui: JiaHuiView{Ming: p.JiaHui.Name, YiJu: p.JiaHui.Meaning},
 		}
 	}
-	return ChartView{
+	view := ChartView{
 		Yun:          c.Yun,
 		SitMountain:  MountainView{Index: c.SitMountain, Name: c.ZuoShanName},
 		FaceMountain: MountainView{Index: c.FaceMountain, Name: c.XiangShanName},
@@ -73,6 +73,11 @@ func (c Chart) View() ChartView {
 			ShouShanOK: c.ShouShanChuSha.ShouShanOK, ChuShaOK: c.ShouShanChuSha.ChuShaOK,
 			PingYu: c.ShouShanChuSha.Assessment,
 		},
-		Provenance: c.Provenance,
 	}
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance)
+	if err != nil {
+		return ChartView{}, err
+	}
+	view.Evidence = evidence
+	return view, nil
 }
