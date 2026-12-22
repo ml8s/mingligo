@@ -53,13 +53,16 @@ Rules:
 
 - A subject key is a stable machine key, never display copy.
 - A subject must belong to its declared domain.
+- Every subject declares the aggregate outputs that deliberately render it;
+  one domain fact is not broadcast to unrelated outputs.
 - One evidence fact may support multiple subjects when a product decision
   intentionally renders it in more than one place.
-- Domain tests must reject both duplicate subjects and aggregate output facts
-  without a subject binding.
+- The shared registry rejects duplicate subjects and aggregate output facts
+  without a subject binding for the requested output.
 
 Current output subjects cover Bazhai, Huangli, Liuyao, Qimen, Xuankong, and
-Ziwei aggregate/chart evidence. Conclusion-level `basis` fields do not need this
+Ziwei aggregate/chart evidence, plus the Fengshui annual-star fact consumed by
+Xuankong flow-year output. Conclusion-level `basis` fields do not need this
 wrapper.
 
 The shared `pkg/evidence` contract rejects:

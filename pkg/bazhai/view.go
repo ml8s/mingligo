@@ -1,8 +1,6 @@
 package bazhai
 
 import (
-	"fmt"
-
 	"github.com/ml8s/mingligo/pkg/evidence"
 )
 
@@ -84,13 +82,7 @@ func (c Chart) View() (MingGuaPanView, error) {
 			Wuxing: p.Wuxing, RuZhong: p.RuZhong,
 		})
 	}
-	evidence, err := subjectEvidence(c.Provenance, map[string][]string{
-		"bazhai.ming_gua_formula":    {"bazhai.ming_gua"},
-		"bazhai.east_west_groups":    {"bazhai.ming_gua"},
-		"bazhai.you_xing_patterns":   {"bazhai.direction_groups"},
-		"bazhai.you_xing_ratings":    {"bazhai.direction_groups"},
-		"bazhai.annual_purple_white": {"bazhai.year_stars"},
-	})
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, "bazhai.chart")
 	if err != nil {
 		return MingGuaPanView{}, err
 	}
@@ -113,38 +105,9 @@ func (c Chart) View() (MingGuaPanView, error) {
 	}, nil
 }
 
-// subjectEvidence converts selected provenance facts into explicit output
-// subjects. A fact may support more than one conclusion.
-func subjectEvidence(facts []evidence.Fact, subjectsByFact map[string][]string) ([]evidence.SubjectEvidence, error) {
-	output := make([]evidence.SubjectEvidence, 0, len(facts))
-	for _, fact := range facts {
-		subjects := subjectsByFact[fact.ID]
-		if len(subjects) == 0 {
-			return nil, fmt.Errorf("provenance fact %q has no output subject", fact.ID)
-		}
-		for _, subject := range subjects {
-			item, err := evidence.NewSubjectEvidence(subject, fact)
-			if err != nil {
-				return nil, err
-			}
-			output = append(output, item)
-		}
-	}
-	return output, nil
-}
-
 // View produces the domain-aggregated layout assessment output.
 func (r LayoutResult) View() (MenZhuZaoView, error) {
-	evidence, err := subjectEvidence(r.Provenance, map[string][]string{
-		"bazhai.east_west_groups":  {"bazhai.layout.dong_xi_si_ming"},
-		"bazhai.you_xing_patterns": {"bazhai.layout.direction_groups"},
-		"bazhai.you_xing_ratings":  {"bazhai.layout.direction_groups"},
-		"bazhai.door_master_stove": {
-			"bazhai.layout.door",
-			"bazhai.layout.master",
-			"bazhai.layout.stove",
-		},
-	})
+	evidence, err := evidence.SubjectEvidenceFor(r.Provenance, "bazhai.layout")
 	if err != nil {
 		return MenZhuZaoView{}, err
 	}

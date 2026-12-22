@@ -142,7 +142,7 @@ func (c Chart) View() (ChartView, error) {
 		GeJu:    GeJuView{Patterns: patternViews(c.Patterns)},
 		YingQi:  yingQiView(c.YingQi), YongShen: yongShenResultView(c.YongShen), ZhuanZhan: specializedContextView(c.ZhuanZhan),
 	}
-	evidence, err := evidence.SubjectEvidenceFor(c.Provenance)
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, "qimen.chart")
 	if err != nil {
 		return ChartView{}, err
 	}

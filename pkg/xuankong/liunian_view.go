@@ -63,7 +63,7 @@ func (v LiuNianResult) View() (LiuNianOutputView, error) {
 	for _, overlay := range v.HouseOverlay {
 		view.LiuNianXingLinGong = append(view.LiuNianXingLinGong, HouseOverlayView(overlay))
 	}
-	evidence, err := evidence.SubjectEvidenceFor(v.Provenance)
+	evidence, err := evidence.SubjectEvidenceFor(v.Provenance, "xuankong.liunian")
 	if err != nil {
 		return LiuNianOutputView{}, err
 	}

@@ -74,7 +74,7 @@ func (c Chart) View() (ChartView, error) {
 			PingYu: c.ShouShanChuSha.Assessment,
 		},
 	}
-	evidence, err := evidence.SubjectEvidenceFor(c.Provenance)
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, "xuankong.chart")
 	if err != nil {
 		return ChartView{}, err
 	}

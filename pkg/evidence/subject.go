@@ -21,18 +21,22 @@ type SubjectEvidence struct {
 
 // SubjectBinding maps one stable subject key to the evidence fact IDs that can
 // support it. One fact may support multiple subjects.
-type SubjectBinding struct {
+type subjectBinding struct {
 	Subject     string   `json:"subject"`
 	Domain      string   `json:"domain"`
 	Concept     string   `json:"concept"`
 	EvidenceIDs []string `json:"evidence_ids"`
+	// Outputs names the aggregate relations that deliberately render this
+	// subject. A subject is never leaked into every output merely because its
+	// fact exists in the domain.
+	Outputs []string `json:"outputs"`
 }
 
 // SubjectRegistry is a reviewable relation contract between domain conclusions
 // and audited evidence facts.
-type SubjectRegistry struct {
+type subjectRegistry struct {
 	Version  int              `json:"version"`
-	Subjects []SubjectBinding `json:"subjects"`
+	Subjects []subjectBinding `json:"subjects"`
 }
 
 var subjectPattern = regexp.MustCompile(
@@ -51,61 +55,83 @@ func (s SubjectEvidence) Validate() error {
 	return s.Evidence.Validate()
 }
 
-func parseSubjectRegistry(data []byte, facts []Fact) (SubjectRegistry, error) {
-	var registry SubjectRegistry
+func (b subjectBinding) supportsOutput(output string) bool {
+	for _, candidate := range b.Outputs {
+		if candidate == output {
+			return true
+		}
+	}
+	return false
+}
+
+func parseSubjectRegistry(data []byte) (subjectRegistry, error) {
+	var registry subjectRegistry
 	if err := json.Unmarshal(data, &registry); err != nil {
-		return SubjectRegistry{}, fmt.Errorf("decode subject registry: %w", err)
+		return subjectRegistry{}, fmt.Errorf("decode subject registry: %w", err)
 	}
 	if registry.Version != 1 {
-		return SubjectRegistry{}, fmt.Errorf("unsupported subject registry version %d", registry.Version)
+		return subjectRegistry{}, fmt.Errorf("unsupported subject registry version %d", registry.Version)
 	}
 	if len(registry.Subjects) == 0 {
-		return SubjectRegistry{}, fmt.Errorf("subject registry is empty")
+		return subjectRegistry{}, fmt.Errorf("subject registry is empty")
 	}
 
-	factsByID := make(map[string]Fact, len(facts))
-	for _, fact := range facts {
-		factsByID[fact.ID] = fact
-	}
 	subjects := make(map[string]bool, len(registry.Subjects))
 	for index, binding := range registry.Subjects {
 		position := fmt.Sprintf("subjects[%d]", index)
 		if !validSubject(binding.Subject) {
-			return SubjectRegistry{}, fmt.Errorf("%s: invalid subject %q", position, binding.Subject)
+			return subjectRegistry{}, fmt.Errorf("%s: invalid subject %q", position, binding.Subject)
 		}
 		if subjects[binding.Subject] {
-			return SubjectRegistry{}, fmt.Errorf("%s: duplicate subject %q", position, binding.Subject)
+			return subjectRegistry{}, fmt.Errorf("%s: duplicate subject %q", position, binding.Subject)
 		}
 		subjects[binding.Subject] = true
 		if binding.Domain == "" {
-			return SubjectRegistry{}, fmt.Errorf("%s: domain is empty", position)
+			return subjectRegistry{}, fmt.Errorf("%s: domain is empty", position)
 		}
 		if !strings.HasPrefix(binding.Subject, binding.Domain+".") {
-			return SubjectRegistry{}, fmt.Errorf(
+			return subjectRegistry{}, fmt.Errorf(
 				"%s: subject %q does not belong to domain %q",
 				position, binding.Subject, binding.Domain,
 			)
 		}
 		if len([]rune(binding.Concept)) < 2 {
-			return SubjectRegistry{}, fmt.Errorf("%s: concept is too short", position)
+			return subjectRegistry{}, fmt.Errorf("%s: concept is too short", position)
 		}
 		if len(binding.EvidenceIDs) == 0 {
-			return SubjectRegistry{}, fmt.Errorf("%s: evidence_ids is empty", position)
+			return subjectRegistry{}, fmt.Errorf("%s: evidence_ids is empty", position)
+		}
+		if len(binding.Outputs) == 0 {
+			return subjectRegistry{}, fmt.Errorf("%s: outputs is empty", position)
+		}
+		seenOutputs := make(map[string]bool, len(binding.Outputs))
+		for _, output := range binding.Outputs {
+			outputPosition := fmt.Sprintf("%s.outputs", position)
+			if !validSubject(output) {
+				return subjectRegistry{}, fmt.Errorf("%s: invalid output %q", outputPosition, output)
+			}
+			if seenOutputs[output] {
+				return subjectRegistry{}, fmt.Errorf(
+					"%s: duplicate output %q", outputPosition, output,
+				)
+			}
+			seenOutputs[output] = true
 		}
 		seenEvidence := make(map[string]bool, len(binding.EvidenceIDs))
 		for _, evidenceID := range binding.EvidenceIDs {
 			if evidenceID == "" {
-				return SubjectRegistry{}, fmt.Errorf("%s: evidence id is empty", position)
+				return subjectRegistry{}, fmt.Errorf("%s: evidence id is empty", position)
 			}
 			if seenEvidence[evidenceID] {
-				return SubjectRegistry{}, fmt.Errorf(
+				return subjectRegistry{}, fmt.Errorf(
 					"%s: duplicate evidence id %q", position, evidenceID,
 				)
 			}
 			seenEvidence[evidenceID] = true
-			if _, ok := factsByID[evidenceID]; !ok {
-				return SubjectRegistry{}, fmt.Errorf(
-					"%s: unknown evidence id %q", position, evidenceID,
+			if !strings.HasPrefix(evidenceID, binding.Domain+".") {
+				return subjectRegistry{}, fmt.Errorf(
+					"%s: evidence id %q does not belong to domain %q",
+					position, evidenceID, binding.Domain,
 				)
 			}
 		}
@@ -113,59 +139,61 @@ func parseSubjectRegistry(data []byte, facts []Fact) (SubjectRegistry, error) {
 	return registry, nil
 }
 
-// CheckCoverage rejects an output evidence fact that has no subject binding.
-func (r SubjectRegistry) CheckCoverage(facts []Fact) error {
-	covered := make(map[string]bool)
-	for _, binding := range r.Subjects {
-		for _, evidenceID := range binding.EvidenceIDs {
-			covered[evidenceID] = true
-		}
-	}
-	for _, fact := range facts {
-		if !covered[fact.ID] {
-			return fmt.Errorf("evidence fact %q has no subject binding", fact.ID)
-		}
-	}
-	return nil
-}
-
 //go:embed data/subjects.json
 var subjectsJSON []byte
 
 var (
-	subjectOnce        sync.Once
-	subjectRegistry    SubjectRegistry
-	subjectRegistryErr error
+	subjectOnce             sync.Once
+	embeddedSubjectRegistry subjectRegistry
+	subjectRegistryErr      error
 )
 
-// LoadSubjectRegistry parses the embedded registry and validates every
-// referenced fact against the supplied domain manifests.
-func LoadSubjectRegistry(facts []Fact) (SubjectRegistry, error) {
+func loadSubjectRegistry() (subjectRegistry, error) {
 	subjectOnce.Do(func() {
-		subjectRegistry, subjectRegistryErr = parseSubjectRegistry(subjectsJSON, facts)
+		embeddedSubjectRegistry, subjectRegistryErr = parseSubjectRegistry(subjectsJSON)
 	})
-	return subjectRegistry, subjectRegistryErr
+	return embeddedSubjectRegistry, subjectRegistryErr
 }
 
-// NewSubjectEvidence binds one fact to an explicit output subject. The caller
-// owns the subject choice; this constructor only enforces the relation contract.
-func NewSubjectEvidence(subject string, fact Fact) (SubjectEvidence, error) {
-	item := SubjectEvidence{Subject: subject, Evidence: fact.Evidence}
-	if err := item.Validate(); err != nil {
-		return SubjectEvidence{}, err
+// SubjectEvidenceFor converts output facts into the registry-owned relation for
+// one aggregate output. A fact bound to multiple subjects produces one item per
+// supported subject, preserving registry order.
+func SubjectEvidenceFor(facts []Fact, aggregateOutput string) ([]SubjectEvidence, error) {
+	registry, err := loadSubjectRegistry()
+	if err != nil {
+		return nil, err
 	}
-	return item, nil
-}
+	subjectsByEvidence := make(map[string][]subjectBinding, len(registry.Subjects))
+	for _, binding := range registry.Subjects {
+		if !binding.supportsOutput(aggregateOutput) {
+			continue
+		}
+		for _, evidenceID := range binding.EvidenceIDs {
+			subjectsByEvidence[evidenceID] = append(
+				subjectsByEvidence[evidenceID], binding,
+			)
+		}
+	}
 
-// SubjectEvidenceFor converts facts into the output subject relation.
-func SubjectEvidenceFor(facts []Fact) ([]SubjectEvidence, error) {
 	output := make([]SubjectEvidence, 0, len(facts))
 	for _, fact := range facts {
-		item := SubjectEvidence{Subject: fact.ID, Evidence: fact.Evidence}
-		if err := item.Validate(); err != nil {
-			return nil, err
+		if err := fact.Validate(); err != nil {
+			return nil, fmt.Errorf("evidence fact %q: %w", fact.ID, err)
 		}
-		output = append(output, item)
+		bindings := subjectsByEvidence[fact.ID]
+		if len(bindings) == 0 {
+			return nil, fmt.Errorf("evidence fact %q has no subject binding", fact.ID)
+		}
+		for _, binding := range bindings {
+			item := SubjectEvidence{
+				Subject:  binding.Subject,
+				Evidence: fact.Evidence,
+			}
+			if err := item.Validate(); err != nil {
+				return nil, fmt.Errorf("evidence fact %q: %w", fact.ID, err)
+			}
+			output = append(output, item)
+		}
 	}
 	return output, nil
 }

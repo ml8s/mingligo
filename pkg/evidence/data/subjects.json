@@ -3,479 +3,15 @@
   "version": 1,
   "subjects": [
     {
-      "subject": "bazhai.ming_gua",
-      "domain": "bazhai",
-      "concept": "命卦与东西四命",
-      "evidence_ids": [
-        "bazhai.ming_gua_formula",
-        "bazhai.east_west_groups"
-      ]
-    },
-    {
       "subject": "bazhai.direction_groups",
       "domain": "bazhai",
       "concept": "大游年四吉四凶方向与产品评级",
       "evidence_ids": [
         "bazhai.you_xing_patterns",
         "bazhai.you_xing_ratings"
-      ]
-    },
-    {
-      "subject": "bazhai.layout.dong_xi_si_ming",
-      "domain": "bazhai",
-      "concept": "门主灶布局的东西四命前提",
-      "evidence_ids": [
-        "bazhai.east_west_groups"
-      ]
-    },
-    {
-      "subject": "bazhai.layout.ming_gua",
-      "domain": "bazhai",
-      "concept": "门主灶布局的命卦前提",
-      "evidence_ids": [
-        "bazhai.ming_gua_formula"
-      ]
-    },
-    {
-      "subject": "bazhai.layout.door",
-      "domain": "bazhai",
-      "concept": "门位判断",
-      "evidence_ids": [
-        "bazhai.door_master_stove"
-      ]
-    },
-    {
-      "subject": "bazhai.layout.master",
-      "domain": "bazhai",
-      "concept": "主卧位判断",
-      "evidence_ids": [
-        "bazhai.door_master_stove"
-      ]
-    },
-    {
-      "subject": "bazhai.layout.stove",
-      "domain": "bazhai",
-      "concept": "灶位判断",
-      "evidence_ids": [
-        "bazhai.door_master_stove"
-      ]
-    },
-    {
-      "subject": "bazhai.year_stars",
-      "domain": "bazhai",
-      "concept": "出生年紫白飞星",
-      "evidence_ids": [
-        "bazhai.annual_purple_white"
-      ]
-    },
-    {
-      "subject": "huangli.jianchu",
-      "domain": "huangli",
-      "concept": "建除序列与事件映射",
-      "evidence_ids": [
-        "huangli.jianchu_sequence",
-        "huangli.jianchu_events"
-      ]
-    },
-    {
-      "subject": "huangli.huangdao",
-      "domain": "huangli",
-      "concept": "黄黑道星与起点",
-      "evidence_ids": [
-        "huangli.huangdao_stars",
-        "huangli.huangdao_start"
-      ]
-    },
-    {
-      "subject": "huangli.xi_shen",
-      "domain": "huangli",
-      "concept": "喜神方位",
-      "evidence_ids": [
-        "huangli.xi_shen_direction"
-      ]
-    },
-    {
-      "subject": "huangli.cai_shen",
-      "domain": "huangli",
-      "concept": "财神方位",
-      "evidence_ids": [
-        "huangli.cai_shen_direction"
-      ]
-    },
-    {
-      "subject": "huangli.fu_shen",
-      "domain": "huangli",
-      "concept": "福神方位",
-      "evidence_ids": [
-        "huangli.fu_shen_direction"
-      ]
-    },
-    {
-      "subject": "huangli.peng_zu",
-      "domain": "huangli",
-      "concept": "彭祖百忌",
-      "evidence_ids": [
-        "huangli.peng_zu"
-      ]
-    },
-    {
-      "subject": "huangli.mansions",
-      "domain": "huangli",
-      "concept": "二十八宿配日",
-      "evidence_ids": [
-        "huangli.mansions"
-      ]
-    },
-    {
-      "subject": "huangli.shi_chen",
-      "domain": "huangli",
-      "concept": "时辰口径",
-      "evidence_ids": [
-        "huangli.shi_chen"
-      ]
-    },
-    {
-      "subject": "liuyao.casting_contract",
-      "domain": "liuyao",
-      "concept": "起卦产品契约",
-      "evidence_ids": [
-        "liuyao.casting_contract"
-      ]
-    },
-    {
-      "subject": "liuyao.palace_and_world",
-      "domain": "liuyao",
-      "concept": "宫位与世应",
-      "evidence_ids": [
-        "liuyao.palace_and_world"
-      ]
-    },
-    {
-      "subject": "liuyao.najia",
-      "domain": "liuyao",
-      "concept": "纳甲",
-      "evidence_ids": [
-        "liuyao.najia"
-      ]
-    },
-    {
-      "subject": "liuyao.zhou_yi_text",
-      "domain": "liuyao",
-      "concept": "周易卦爻辞",
-      "evidence_ids": [
-        "liuyao.zhou_yi_text"
-      ]
-    },
-    {
-      "subject": "liuyao.tomb_school",
-      "domain": "liuyao",
-      "concept": "墓库流派",
-      "evidence_ids": [
-        "liuyao.tomb_school"
-      ]
-    },
-    {
-      "subject": "liuyao.timing_candidates",
-      "domain": "liuyao",
-      "concept": "应期候选",
-      "evidence_ids": [
-        "liuyao.timing_candidates"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.xun_kong",
-      "domain": "liuyao",
-      "concept": "六爻格局：xun_kong",
-      "evidence_ids": [
-        "liuyao.patterns.xun_kong"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.yue_po",
-      "domain": "liuyao",
-      "concept": "六爻格局：yue_po",
-      "evidence_ids": [
-        "liuyao.patterns.yue_po"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.fei_fu",
-      "domain": "liuyao",
-      "concept": "六爻格局：fei_fu",
-      "evidence_ids": [
-        "liuyao.patterns.fei_fu"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.jin_tui",
-      "domain": "liuyao",
-      "concept": "六爻格局：jin_tui",
-      "evidence_ids": [
-        "liuyao.patterns.jin_tui"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.chong_he",
-      "domain": "liuyao",
-      "concept": "六爻格局：chong_he",
-      "evidence_ids": [
-        "liuyao.patterns.chong_he"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.fan_yin",
-      "domain": "liuyao",
-      "concept": "六爻格局：fan_yin",
-      "evidence_ids": [
-        "liuyao.patterns.fan_yin"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.fu_yin",
-      "domain": "liuyao",
-      "concept": "六爻格局：fu_yin",
-      "evidence_ids": [
-        "liuyao.patterns.fu_yin"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.sui_gui_ru_mu",
-      "domain": "liuyao",
-      "concept": "六爻格局：sui_gui_ru_mu",
-      "evidence_ids": [
-        "liuyao.patterns.sui_gui_ru_mu"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.du_fa_du_jing",
-      "domain": "liuyao",
-      "concept": "六爻格局：du_fa_du_jing",
-      "evidence_ids": [
-        "liuyao.patterns.du_fa_du_jing"
-      ]
-    },
-    {
-      "subject": "liuyao.patterns.liang_xian",
-      "domain": "liuyao",
-      "concept": "六爻格局：liang_xian",
-      "evidence_ids": [
-        "liuyao.patterns.liang_xian"
-      ]
-    },
-    {
-      "subject": "liuyao.yong_shen_selection",
-      "domain": "liuyao",
-      "concept": "用神取舍",
-      "evidence_ids": [
-        "liuyao.yong_shen_selection"
-      ]
-    },
-    {
-      "subject": "qimen.method_catalog",
-      "domain": "qimen",
-      "concept": "排盘方法目录",
-      "evidence_ids": [
-        "qimen.method_catalog"
-      ]
-    },
-    {
-      "subject": "qimen.ju_shu",
-      "domain": "qimen",
-      "concept": "定局数",
-      "evidence_ids": [
-        "qimen.ju_shu"
-      ]
-    },
-    {
-      "subject": "qimen.zhi_run",
-      "domain": "qimen",
-      "concept": "置闰规则",
-      "evidence_ids": [
-        "qimen.zhi_run"
-      ]
-    },
-    {
-      "subject": "qimen.quarter_method",
-      "domain": "qimen",
-      "concept": "分季方法",
-      "evidence_ids": [
-        "qimen.quarter_method"
-      ]
-    },
-    {
-      "subject": "qimen.gan_interaction",
-      "domain": "qimen",
-      "concept": "十干克应",
-      "evidence_ids": [
-        "qimen.gan_interaction"
-      ]
-    },
-    {
-      "subject": "qimen.men_interaction",
-      "domain": "qimen",
-      "concept": "八门克应",
-      "evidence_ids": [
-        "qimen.men_interaction"
-      ]
-    },
-    {
-      "subject": "qimen.xing_interaction",
-      "domain": "qimen",
-      "concept": "九星克应",
-      "evidence_ids": [
-        "qimen.xing_interaction"
-      ]
-    },
-    {
-      "subject": "qimen.gong_facts",
-      "domain": "qimen",
-      "concept": "宫位事实",
-      "evidence_ids": [
-        "qimen.gong_facts"
-      ]
-    },
-    {
-      "subject": "qimen.patterns_contract",
-      "domain": "qimen",
-      "concept": "格局契约",
-      "evidence_ids": [
-        "qimen.patterns_contract"
-      ]
-    },
-    {
-      "subject": "xuankong.lower_plate_forward",
-      "domain": "xuankong",
-      "concept": "下盘顺飞",
-      "evidence_ids": [
-        "xuankong.lower_plate_forward"
-      ]
-    },
-    {
-      "subject": "xuankong.four_situations",
-      "domain": "xuankong",
-      "concept": "四大结构",
-      "evidence_ids": [
-        "xuankong.four_situations"
-      ]
-    },
-    {
-      "subject": "xuankong.fu_yin_fan_yin",
-      "domain": "xuankong",
-      "concept": "伏吟反吟",
-      "evidence_ids": [
-        "xuankong.fu_yin_fan_yin"
-      ]
-    },
-    {
-      "subject": "xuankong.star_combinations",
-      "domain": "xuankong",
-      "concept": "星曜组合",
-      "evidence_ids": [
-        "xuankong.star_combinations"
-      ]
-    },
-    {
-      "subject": "xuankong.shou_shan_chu_sha",
-      "domain": "xuankong",
-      "concept": "收山出煞",
-      "evidence_ids": [
-        "xuankong.shou_shan_chu_sha"
-      ]
-    },
-    {
-      "subject": "ziwei.si_hua",
-      "domain": "ziwei",
-      "concept": "四化",
-      "evidence_ids": [
-        "ziwei.si_hua"
-      ]
-    },
-    {
-      "subject": "ziwei.ziwei_start",
-      "domain": "ziwei",
-      "concept": "五行局起紫微",
-      "evidence_ids": [
-        "ziwei.ziwei_start"
-      ]
-    },
-    {
-      "subject": "ziwei.lu_cun",
-      "domain": "ziwei",
-      "concept": "禄存",
-      "evidence_ids": [
-        "ziwei.lu_cun"
-      ]
-    },
-    {
-      "subject": "ziwei.tian_kui_tian_yue",
-      "domain": "ziwei",
-      "concept": "天魁天钺",
-      "evidence_ids": [
-        "ziwei.tian_kui_tian_yue"
-      ]
-    },
-    {
-      "subject": "ziwei.tian_ma",
-      "domain": "ziwei",
-      "concept": "天马",
-      "evidence_ids": [
-        "ziwei.tian_ma"
-      ]
-    },
-    {
-      "subject": "ziwei.main_brightness",
-      "domain": "ziwei",
-      "concept": "主星亮度",
-      "evidence_ids": [
-        "ziwei.main_brightness"
-      ]
-    },
-    {
-      "subject": "ziwei.minor_brightness",
-      "domain": "ziwei",
-      "concept": "辅星亮度",
-      "evidence_ids": [
-        "ziwei.minor_brightness"
-      ]
-    },
-    {
-      "subject": "ziwei.natal_placement",
-      "domain": "ziwei",
-      "concept": "本命安星",
-      "evidence_ids": [
-        "ziwei.natal_placement"
-      ]
-    },
-    {
-      "subject": "ziwei.xiaoxian_start",
-      "domain": "ziwei",
-      "concept": "小限起点",
-      "evidence_ids": [
-        "ziwei.xiaoxian_start"
-      ]
-    },
-    {
-      "subject": "ziwei.da_xian_direction",
-      "domain": "ziwei",
-      "concept": "大限方向",
-      "evidence_ids": [
-        "ziwei.da_xian_direction"
-      ]
-    },
-    {
-      "subject": "ziwei.ming_shen_zhu",
-      "domain": "ziwei",
-      "concept": "命主身主",
-      "evidence_ids": [
-        "ziwei.ming_shen_zhu"
-      ]
-    },
-    {
-      "subject": "ziwei.zhou_yi_borrowing",
-      "domain": "ziwei",
-      "concept": "周易借宫",
-      "evidence_ids": [
-        "ziwei.zhou_yi_borrowing"
+      ],
+      "outputs": [
+        "bazhai.chart"
       ]
     },
     {
@@ -485,6 +21,540 @@
       "evidence_ids": [
         "bazhai.you_xing_patterns",
         "bazhai.you_xing_ratings"
+      ],
+      "outputs": [
+        "bazhai.layout"
+      ]
+    },
+    {
+      "subject": "bazhai.layout.dong_xi_si_ming",
+      "domain": "bazhai",
+      "concept": "门主灶布局的东西四命前提",
+      "evidence_ids": [
+        "bazhai.east_west_groups"
+      ],
+      "outputs": [
+        "bazhai.layout"
+      ]
+    },
+    {
+      "subject": "bazhai.layout.door",
+      "domain": "bazhai",
+      "concept": "门位判断",
+      "evidence_ids": [
+        "bazhai.door_master_stove"
+      ],
+      "outputs": [
+        "bazhai.layout"
+      ]
+    },
+    {
+      "subject": "bazhai.layout.master",
+      "domain": "bazhai",
+      "concept": "主卧位判断",
+      "evidence_ids": [
+        "bazhai.door_master_stove"
+      ],
+      "outputs": [
+        "bazhai.layout"
+      ]
+    },
+    {
+      "subject": "bazhai.layout.stove",
+      "domain": "bazhai",
+      "concept": "灶位判断",
+      "evidence_ids": [
+        "bazhai.door_master_stove"
+      ],
+      "outputs": [
+        "bazhai.layout"
+      ]
+    },
+    {
+      "subject": "bazhai.ming_gua",
+      "domain": "bazhai",
+      "concept": "命卦与东西四命",
+      "evidence_ids": [
+        "bazhai.ming_gua_formula",
+        "bazhai.east_west_groups"
+      ],
+      "outputs": [
+        "bazhai.chart"
+      ]
+    },
+    {
+      "subject": "bazhai.year_stars",
+      "domain": "bazhai",
+      "concept": "出生年紫白飞星",
+      "evidence_ids": [
+        "bazhai.annual_purple_white"
+      ],
+      "outputs": [
+        "bazhai.chart"
+      ]
+    },
+    {
+      "subject": "fengshui.annual_purple_white",
+      "domain": "fengshui",
+      "concept": "流年紫白飞星",
+      "evidence_ids": [
+        "fengshui.annual_purple_white"
+      ],
+      "outputs": [
+        "xuankong.liunian"
+      ]
+    },
+    {
+      "subject": "huangli.cai_shen",
+      "domain": "huangli",
+      "concept": "财神方位",
+      "evidence_ids": [
+        "huangli.cai_shen_direction"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.fu_shen",
+      "domain": "huangli",
+      "concept": "福神方位",
+      "evidence_ids": [
+        "huangli.fu_shen_direction"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.huangdao",
+      "domain": "huangli",
+      "concept": "黄黑道星与起点",
+      "evidence_ids": [
+        "huangli.huangdao_stars",
+        "huangli.huangdao_start"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.jianchu",
+      "domain": "huangli",
+      "concept": "建除序列与事件映射",
+      "evidence_ids": [
+        "huangli.jianchu_sequence",
+        "huangli.jianchu_events"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.mansions",
+      "domain": "huangli",
+      "concept": "二十八宿配日",
+      "evidence_ids": [
+        "huangli.mansions"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.peng_zu",
+      "domain": "huangli",
+      "concept": "彭祖百忌",
+      "evidence_ids": [
+        "huangli.peng_zu"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.shi_chen",
+      "domain": "huangli",
+      "concept": "时辰口径",
+      "evidence_ids": [
+        "huangli.shi_chen"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "huangli.xi_shen",
+      "domain": "huangli",
+      "concept": "喜神方位",
+      "evidence_ids": [
+        "huangli.xi_shen_direction"
+      ],
+      "outputs": [
+        "huangli.days"
+      ]
+    },
+    {
+      "subject": "liuyao.casting_contract",
+      "domain": "liuyao",
+      "concept": "起卦产品契约",
+      "evidence_ids": [
+        "liuyao.casting_contract"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "liuyao.najia",
+      "domain": "liuyao",
+      "concept": "纳甲",
+      "evidence_ids": [
+        "liuyao.najia"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "liuyao.palace_and_world",
+      "domain": "liuyao",
+      "concept": "宫位与世应",
+      "evidence_ids": [
+        "liuyao.palace_and_world"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "liuyao.timing_candidates",
+      "domain": "liuyao",
+      "concept": "应期候选",
+      "evidence_ids": [
+        "liuyao.timing_candidates"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "liuyao.tomb_school",
+      "domain": "liuyao",
+      "concept": "墓库流派",
+      "evidence_ids": [
+        "liuyao.tomb_school"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "liuyao.yong_shen_selection",
+      "domain": "liuyao",
+      "concept": "用神取舍",
+      "evidence_ids": [
+        "liuyao.yong_shen_selection"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "liuyao.zhou_yi_text",
+      "domain": "liuyao",
+      "concept": "周易卦爻辞",
+      "evidence_ids": [
+        "liuyao.zhou_yi_text"
+      ],
+      "outputs": [
+        "liuyao.chart"
+      ]
+    },
+    {
+      "subject": "qimen.gan_interaction",
+      "domain": "qimen",
+      "concept": "十干克应",
+      "evidence_ids": [
+        "qimen.gan_interaction"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.gong_facts",
+      "domain": "qimen",
+      "concept": "宫位事实",
+      "evidence_ids": [
+        "qimen.gong_facts"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.ju_shu",
+      "domain": "qimen",
+      "concept": "定局数",
+      "evidence_ids": [
+        "qimen.ju_shu"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.men_interaction",
+      "domain": "qimen",
+      "concept": "八门克应",
+      "evidence_ids": [
+        "qimen.men_interaction"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.method_catalog",
+      "domain": "qimen",
+      "concept": "排盘方法目录",
+      "evidence_ids": [
+        "qimen.method_catalog"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.patterns_contract",
+      "domain": "qimen",
+      "concept": "格局契约",
+      "evidence_ids": [
+        "qimen.patterns_contract"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.quarter_method",
+      "domain": "qimen",
+      "concept": "分季方法",
+      "evidence_ids": [
+        "qimen.quarter_method"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.xing_interaction",
+      "domain": "qimen",
+      "concept": "九星克应",
+      "evidence_ids": [
+        "qimen.xing_interaction"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "qimen.zhi_run",
+      "domain": "qimen",
+      "concept": "置闰规则",
+      "evidence_ids": [
+        "qimen.zhi_run"
+      ],
+      "outputs": [
+        "qimen.chart"
+      ]
+    },
+    {
+      "subject": "xuankong.four_situations",
+      "domain": "xuankong",
+      "concept": "四大结构",
+      "evidence_ids": [
+        "xuankong.four_situations"
+      ],
+      "outputs": [
+        "xuankong.chart"
+      ]
+    },
+    {
+      "subject": "xuankong.fu_yin_fan_yin",
+      "domain": "xuankong",
+      "concept": "伏吟反吟",
+      "evidence_ids": [
+        "xuankong.fu_yin_fan_yin"
+      ],
+      "outputs": [
+        "xuankong.chart"
+      ]
+    },
+    {
+      "subject": "xuankong.lower_plate_forward",
+      "domain": "xuankong",
+      "concept": "下盘顺飞",
+      "evidence_ids": [
+        "xuankong.lower_plate_forward"
+      ],
+      "outputs": [
+        "xuankong.chart"
+      ]
+    },
+    {
+      "subject": "xuankong.shou_shan_chu_sha",
+      "domain": "xuankong",
+      "concept": "收山出煞",
+      "evidence_ids": [
+        "xuankong.shou_shan_chu_sha"
+      ],
+      "outputs": [
+        "xuankong.chart"
+      ]
+    },
+    {
+      "subject": "xuankong.star_combinations",
+      "domain": "xuankong",
+      "concept": "星曜组合",
+      "evidence_ids": [
+        "xuankong.star_combinations"
+      ],
+      "outputs": [
+        "xuankong.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.da_xian_direction",
+      "domain": "ziwei",
+      "concept": "大限方向",
+      "evidence_ids": [
+        "ziwei.da_xian_direction"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.lu_cun",
+      "domain": "ziwei",
+      "concept": "禄存",
+      "evidence_ids": [
+        "ziwei.lu_cun"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.main_brightness",
+      "domain": "ziwei",
+      "concept": "主星亮度",
+      "evidence_ids": [
+        "ziwei.main_brightness"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.ming_shen_zhu",
+      "domain": "ziwei",
+      "concept": "命主身主",
+      "evidence_ids": [
+        "ziwei.ming_shen_zhu"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.minor_brightness",
+      "domain": "ziwei",
+      "concept": "辅星亮度",
+      "evidence_ids": [
+        "ziwei.minor_brightness"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.natal_placement",
+      "domain": "ziwei",
+      "concept": "本命安星",
+      "evidence_ids": [
+        "ziwei.natal_placement"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.si_hua",
+      "domain": "ziwei",
+      "concept": "四化",
+      "evidence_ids": [
+        "ziwei.si_hua"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.tian_kui_tian_yue",
+      "domain": "ziwei",
+      "concept": "天魁天钺",
+      "evidence_ids": [
+        "ziwei.tian_kui_tian_yue"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.tian_ma",
+      "domain": "ziwei",
+      "concept": "天马",
+      "evidence_ids": [
+        "ziwei.tian_ma"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.xiaoxian_start",
+      "domain": "ziwei",
+      "concept": "小限起点",
+      "evidence_ids": [
+        "ziwei.xiaoxian_start"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.zhou_yi_borrowing",
+      "domain": "ziwei",
+      "concept": "周易借宫",
+      "evidence_ids": [
+        "ziwei.zhou_yi_borrowing"
+      ],
+      "outputs": [
+        "ziwei.chart"
+      ]
+    },
+    {
+      "subject": "ziwei.ziwei_start",
+      "domain": "ziwei",
+      "concept": "五行局起紫微",
+      "evidence_ids": [
+        "ziwei.ziwei_start"
+      ],
+      "outputs": [
+        "ziwei.chart"
       ]
     }
   ]
