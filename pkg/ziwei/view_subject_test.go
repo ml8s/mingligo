@@ -1,11 +1,11 @@
 package ziwei
 
 import (
-	"reflect"
 	"testing"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/evidence/evidencetest"
 	"github.com/ml8s/mingligo/pkg/ganzhi"
 )
 
@@ -20,14 +20,7 @@ func TestZiweiChartViewUsesRegisteredSubjects(t *testing.T) {
 	if err != nil {
 		t.Fatalf("View: %v", err)
 	}
-	seen := map[string]bool{}
-	subjects := make([]string, 0, len(view.Evidence))
-	for _, item := range view.Evidence {
-		if !seen[item.Subject] {
-			subjects = append(subjects, item.Subject)
-			seen[item.Subject] = true
-		}
-	}
+	subjects := evidencetest.Subjects(view.Evidence)
 	want := []string{
 		"ziwei.natal_placement", "ziwei.si_hua", "ziwei.ziwei_start",
 		"ziwei.lu_cun", "ziwei.tian_kui_tian_yue", "ziwei.tian_ma",
@@ -35,10 +28,8 @@ func TestZiweiChartViewUsesRegisteredSubjects(t *testing.T) {
 		"ziwei.xiaoxian_start", "ziwei.da_xian_direction",
 		"ziwei.ming_shen_zhu", "ziwei.zhou_yi_borrowing",
 	}
-	if !reflect.DeepEqual(subjects, want) {
-		t.Fatalf("subjects=%v, want %v", subjects, want)
-	}
-	if _, err := evidence.SubjectKeysForOutput(evidence.SubjectOutputZiweiChart); err != nil {
-		t.Fatalf("registry output: %v", err)
-	}
+	evidencetest.RequireSubjects(t, subjects, want)
+	evidencetest.RequireRegistrySubjects(
+		t, evidence.SubjectOutputZiweiChart, subjects,
+	)
 }

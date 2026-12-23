@@ -1,11 +1,11 @@
 package xuankong
 
 import (
-	"reflect"
 	"testing"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/evidence/evidencetest"
 )
 
 func TestXuankongViewsUseRegisteredSubjects(t *testing.T) {
@@ -19,22 +19,16 @@ func TestXuankongViewsUseRegisteredSubjects(t *testing.T) {
 	if err != nil {
 		t.Fatalf("chart View: %v", err)
 	}
-	seen := map[string]bool{}
-	subjects := make([]string, 0, len(chartView.Evidence))
-	for _, item := range chartView.Evidence {
-		if !seen[item.Subject] {
-			subjects = append(subjects, item.Subject)
-			seen[item.Subject] = true
-		}
-	}
+	subjects := evidencetest.Subjects(chartView.Evidence)
 	want := []string{
 		"xuankong.lower_plate_forward", "xuankong.four_situations",
 		"xuankong.fu_yin_fan_yin", "xuankong.star_combinations",
 		"xuankong.shou_shan_chu_sha",
 	}
-	if !reflect.DeepEqual(subjects, want) {
-		t.Fatalf("chart subjects=%v, want %v", subjects, want)
-	}
+	evidencetest.RequireSubjects(t, subjects, want)
+	evidencetest.RequireRegistrySubjects(
+		t, evidence.SubjectOutputXuankongChart, subjects,
+	)
 
 	years, err := ComputeLiuNianSeries(
 		time.Date(2026, 6, 28, 12, 0, 0, 0, time.FixedZone("CST", 8*3600)),
@@ -47,7 +41,9 @@ func TestXuankongViewsUseRegisteredSubjects(t *testing.T) {
 		years[0].Evidence[0].Subject != "fengshui.annual_purple_white" {
 		t.Fatalf("year evidence=%+v, want fengshui.annual_purple_white", years[0].Evidence)
 	}
-	if _, err := evidence.SubjectKeysForOutput(evidence.SubjectOutputXuankongYear); err != nil {
-		t.Fatalf("registry output: %v", err)
-	}
+	evidencetest.RequireRegistrySubjects(
+		t,
+		evidence.SubjectOutputXuankongYear,
+		evidencetest.Subjects(years[0].Evidence),
+	)
 }

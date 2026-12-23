@@ -291,5 +291,13 @@ func SubjectEvidenceFor(facts []Fact, aggregateOutput SubjectOutput) ([]SubjectE
 			output = append(output, item)
 		}
 	}
+	for evidenceID := range subjectsByEvidence {
+		if !seenFacts[evidenceID] {
+			return nil, fmt.Errorf(
+				"subject binding references missing evidence fact %q for output %q",
+				evidenceID, aggregateOutput,
+			)
+		}
+	}
 	return output, nil
 }

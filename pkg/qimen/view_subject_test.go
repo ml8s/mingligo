@@ -1,11 +1,11 @@
 package qimen
 
 import (
-	"reflect"
 	"testing"
 	"time"
 
 	"github.com/ml8s/mingligo/pkg/evidence"
+	"github.com/ml8s/mingligo/pkg/evidence/evidencetest"
 )
 
 func TestQimenChartViewUsesRegisteredSubjects(t *testing.T) {
@@ -23,24 +23,15 @@ func TestQimenChartViewUsesRegisteredSubjects(t *testing.T) {
 	if err != nil {
 		t.Fatalf("View: %v", err)
 	}
-	seen := map[string]bool{}
-	subjects := make([]string, 0, len(view.Evidence))
-	for _, item := range view.Evidence {
-		if !seen[item.Subject] {
-			subjects = append(subjects, item.Subject)
-			seen[item.Subject] = true
-		}
-	}
+	subjects := evidencetest.Subjects(view.Evidence)
 	want := []string{
 		"qimen.method_catalog", "qimen.ju_shu", "qimen.zhi_run",
 		"qimen.quarter_method", "qimen.gan_interaction",
 		"qimen.men_interaction", "qimen.xing_interaction",
 		"qimen.gong_facts", "qimen.patterns_contract",
 	}
-	if !reflect.DeepEqual(subjects, want) {
-		t.Fatalf("subjects=%v, want %v", subjects, want)
-	}
-	if _, err := evidence.SubjectKeysForOutput(evidence.SubjectOutputQimenChart); err != nil {
-		t.Fatalf("registry output: %v", err)
-	}
+	evidencetest.RequireSubjects(t, subjects, want)
+	evidencetest.RequireRegistrySubjects(
+		t, evidence.SubjectOutputQimenChart, subjects,
+	)
 }

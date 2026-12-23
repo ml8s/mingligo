@@ -1,6 +1,9 @@
 package evidence
 
-import "testing"
+import (
+	"reflect"
+	"testing"
+)
 
 func TestSubjectEvidenceValidation(t *testing.T) {
 	valid := SubjectEvidence{
@@ -120,9 +123,9 @@ func TestSubjectKeysForOutput(t *testing.T) {
 
 func TestSubjectEvidenceForUsesRegistry(t *testing.T) {
 	facts := []Fact{
-		{ID: "huangli.xi_shen_direction", Evidence: Product("喜神方位")},
+		{ID: "fengshui.annual_purple_white", Evidence: Product("流年紫白")},
 	}
-	items, err := SubjectEvidenceFor(facts, SubjectOutputHuangliDays)
+	items, err := SubjectEvidenceFor(facts, SubjectOutputXuankongYear)
 	if err != nil {
 		t.Fatalf("subject evidence: %v", err)
 	}
@@ -134,7 +137,7 @@ func TestSubjectEvidenceForUsesRegistry(t *testing.T) {
 		got[item.Subject] = append(got[item.Subject], item.Evidence.Quote)
 	}
 	want := map[string][]string{
-		"huangli.xi_shen": {"喜神方位"},
+		"fengshui.annual_purple_white": {"流年紫白"},
 	}
 	if len(items) != len(want) {
 		t.Fatalf("output count = %d, want %d (%v)", len(items), len(want), got)
@@ -165,25 +168,49 @@ func TestSubjectEvidenceForRejectsInvalidContract(t *testing.T) {
 	}
 }
 
-func TestSubjectEvidenceForKeepsOutputScope(t *testing.T) {
-	fact := Fact{ID: "bazhai.door_master_stove", Evidence: Product("门主灶")}
+func TestSubjectEvidenceForRejectsUnusedBinding(t *testing.T) {
+	_, err := SubjectEvidenceFor(
+		[]Fact{{ID: "huangli.xi_shen_direction", Evidence: Product("喜神方位")}},
+		SubjectOutputHuangliDays,
+	)
+	if err == nil {
+		t.Fatal("registry binding without a view fact must fail")
+	}
+}
 
-	layoutItems, err := SubjectEvidenceFor([]Fact{fact}, SubjectOutputBazhaiLayout)
+func TestSubjectEvidenceForKeepsOutputScope(t *testing.T) {
+	facts := []Fact{
+		{ID: "bazhai.east_west_groups", Evidence: Product("东西四命")},
+		{ID: "bazhai.you_xing_patterns", Evidence: Product("大游年方向")},
+		{ID: "bazhai.you_xing_ratings", Evidence: Product("方向评级")},
+		{ID: "bazhai.door_master_stove", Evidence: Product("门主灶")},
+	}
+
+	layoutItems, err := SubjectEvidenceFor(facts, SubjectOutputBazhaiLayout)
 	if err != nil {
 		t.Fatalf("layout subject evidence: %v", err)
 	}
-	layoutSubjects := []string{}
-	for _, item := range layoutItems {
-		layoutSubjects = append(layoutSubjects, item.Subject)
-	}
 	wantLayout := []string{
-		"bazhai.layout.door", "bazhai.layout.master", "bazhai.layout.stove",
+		"bazhai.layout.dong_xi_si_ming",
+		"bazhai.layout.direction_groups",
+		"bazhai.layout.door",
+		"bazhai.layout.master",
+		"bazhai.layout.stove",
 	}
-	if len(layoutItems) != len(wantLayout) {
+	layoutSubjects := make([]string, 0, len(layoutItems))
+	seen := make(map[string]bool, len(layoutItems))
+	for _, item := range layoutItems {
+		if seen[item.Subject] {
+			continue
+		}
+		layoutSubjects = append(layoutSubjects, item.Subject)
+		seen[item.Subject] = true
+	}
+	if !reflect.DeepEqual(layoutSubjects, wantLayout) {
 		t.Fatalf("layout subjects = %v, want %v", layoutSubjects, wantLayout)
 	}
 
-	if _, err := SubjectEvidenceFor([]Fact{fact}, SubjectOutputBazhaiChart); err == nil {
+	if _, err := SubjectEvidenceFor(facts, SubjectOutputBazhaiChart); err == nil {
 		t.Fatal("layout-only fact must fail in chart output")
 	}
 }

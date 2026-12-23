@@ -61,6 +61,8 @@ Rules:
   intentionally renders it in more than one place.
 - The shared registry rejects duplicate subjects and aggregate output facts
   without a subject binding for the requested output.
+- `SubjectEvidenceFor` performs the reverse check too: every evidence fact
+  declared for an output must be produced by that output's provenance.
 - Registry JSON is strict: unknown fields, unknown output IDs, duplicate
   subjects, duplicate facts in one binding, and trailing JSON fail at load.
 - `SubjectEvidenceFor` rejects an unknown output, duplicate input facts, and
