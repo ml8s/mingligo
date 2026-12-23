@@ -119,7 +119,7 @@ func (d Day) View() (DayView, error) {
 			ShiYi: d.Suitability, YiJu: d.EventReason,
 		},
 	}
-	evidence, err := foundevidence.SubjectEvidenceFor(d.Provenance, "huangli.days")
+	evidence, err := foundevidence.SubjectEvidenceFor(d.Provenance, foundevidence.SubjectOutputHuangliDays)
 	if err != nil {
 		return DayView{}, err
 	}

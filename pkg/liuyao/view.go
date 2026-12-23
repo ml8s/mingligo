@@ -281,7 +281,7 @@ func (c Chart) View() (ChartView, error) {
 			YaoCi: append([]string(nil), c.GuaCi.YaoCi[:]...),
 		}
 	}
-	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, "liuyao.chart")
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, evidence.SubjectOutputLiuyaoChart)
 	if err != nil {
 		return ChartView{}, err
 	}

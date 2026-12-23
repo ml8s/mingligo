@@ -48,6 +48,8 @@ fact-family ID cannot silently produce an output without evidence.
 transport consumer where a chart-level fact belongs in the UI. For aggregate
 outputs, use `evidence.SubjectEvidence` with a stable `subject` key from
 `pkg/evidence/data/subjects.json`.
+The typed `SubjectOutput` constants are the only caller-facing aggregate scopes,
+and the API layer publishes each output's subject keys as a closed enum.
 
 Rules:
 
@@ -59,6 +61,10 @@ Rules:
   intentionally renders it in more than one place.
 - The shared registry rejects duplicate subjects and aggregate output facts
   without a subject binding for the requested output.
+- Registry JSON is strict: unknown fields, unknown output IDs, duplicate
+  subjects, duplicate facts in one binding, and trailing JSON fail at load.
+- `SubjectEvidenceFor` rejects an unknown output, duplicate input facts, and
+  output facts with no binding.
 
 Current output subjects cover Bazhai, Huangli, Liuyao, Qimen, Xuankong, and
 Ziwei aggregate/chart evidence, plus the Fengshui annual-star fact consumed by

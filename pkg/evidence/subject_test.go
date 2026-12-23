@@ -21,11 +21,12 @@ func TestSubjectEvidenceValidation(t *testing.T) {
 
 func TestParseSubjectRegistry(t *testing.T) {
 	raw := []byte(`{
+		"kind":"mingligo-evidence-subject-registry",
 		"version":1,
 		"subjects":[
-			{"subject":"test.layout.door","domain":"test","concept":"door","evidence_ids":["test.door"],"outputs":["test.output"]},
-			{"subject":"test.layout.master","domain":"test","concept":"master","evidence_ids":["test.master"],"outputs":["test.output"]},
-			{"subject":"test.layout.door_repeat","domain":"test","concept":"door again","evidence_ids":["test.door"],"outputs":["test.output"]}
+			{"subject":"test.layout.door","domain":"test","concept":"door","evidence_ids":["test.door"],"outputs":["bazhai.chart"]},
+			{"subject":"test.layout.master","domain":"test","concept":"master","evidence_ids":["test.master"],"outputs":["bazhai.chart"]},
+			{"subject":"test.layout.door_repeat","domain":"test","concept":"door again","evidence_ids":["test.door"],"outputs":["bazhai.chart"]}
 		]
 	}`)
 	if _, err := parseSubjectRegistry(raw); err != nil {
@@ -33,10 +34,11 @@ func TestParseSubjectRegistry(t *testing.T) {
 	}
 
 	duplicate := []byte(`{
+		"kind":"mingligo-evidence-subject-registry",
 		"version":1,
 		"subjects":[
-			{"subject":"test.a","domain":"test","concept":"a","evidence_ids":["test.door"],"outputs":["test.output"]},
-			{"subject":"test.a","domain":"test","concept":"duplicate","evidence_ids":["test.master"],"outputs":["test.output"]}
+			{"subject":"test.a","domain":"test","concept":"a","evidence_ids":["test.door"],"outputs":["bazhai.chart"]},
+			{"subject":"test.a","domain":"test","concept":"duplicate","evidence_ids":["test.master"],"outputs":["bazhai.chart"]}
 		]
 	}`)
 	if _, err := parseSubjectRegistry(duplicate); err == nil {
@@ -44,13 +46,40 @@ func TestParseSubjectRegistry(t *testing.T) {
 	}
 
 	orphan := []byte(`{
+		"kind":"mingligo-evidence-subject-registry",
 		"version":1,
 		"subjects":[
-			{"subject":"test.door","domain":"test","concept":"door","evidence_ids":["test.door"],"outputs":["test.output"]}
+			{"subject":"test.door","domain":"test","concept":"door","evidence_ids":["test.door"],"outputs":["bazhai.chart"]}
 		]
 	}`)
 	if _, err := parseSubjectRegistry(orphan); err != nil {
 		t.Fatalf("parse subset registry: %v", err)
+	}
+}
+
+func TestParseSubjectRegistryStrictness(t *testing.T) {
+	unknownField := []byte(`{
+		"kind":"mingligo-evidence-subject-registry","version":1,"subjects":[],
+		"unknown":true
+	}`)
+	if _, err := parseSubjectRegistry(unknownField); err == nil {
+		t.Fatal("unknown registry field must fail")
+	}
+
+	wrongKind := []byte(`{"kind":"other","version":1,"subjects":[]}`)
+	if _, err := parseSubjectRegistry(wrongKind); err == nil {
+		t.Fatal("wrong registry kind must fail")
+	}
+
+	unknownOutput := []byte(`{
+		"kind":"mingligo-evidence-subject-registry","version":1,
+		"subjects":[{
+			"subject":"test.layout.door","domain":"test","concept":"door",
+			"evidence_ids":["test.door"],"outputs":["test.unknown"]
+		}]
+	}`)
+	if _, err := parseSubjectRegistry(unknownOutput); err == nil {
+		t.Fatal("unknown output must fail")
 	}
 }
 
@@ -64,11 +93,36 @@ func TestEmbeddedSubjectRegistry(t *testing.T) {
 	}
 }
 
+func TestSubjectKeysForOutput(t *testing.T) {
+	keys, err := SubjectKeysForOutput(SubjectOutputBazhaiLayout)
+	if err != nil {
+		t.Fatalf("subject keys: %v", err)
+	}
+	want := []string{
+		"bazhai.layout.direction_groups",
+		"bazhai.layout.dong_xi_si_ming",
+		"bazhai.layout.door",
+		"bazhai.layout.master",
+		"bazhai.layout.stove",
+	}
+	if len(keys) != len(want) {
+		t.Fatalf("keys = %v, want %v", keys, want)
+	}
+	for index, key := range want {
+		if keys[index] != key {
+			t.Fatalf("keys[%d] = %q, want %q", index, keys[index], key)
+		}
+	}
+	if _, err := SubjectKeysForOutput("test.unknown"); err == nil {
+		t.Fatal("unknown output must fail")
+	}
+}
+
 func TestSubjectEvidenceForUsesRegistry(t *testing.T) {
 	facts := []Fact{
 		{ID: "huangli.xi_shen_direction", Evidence: Product("喜神方位")},
 	}
-	items, err := SubjectEvidenceFor(facts, "huangli.days")
+	items, err := SubjectEvidenceFor(facts, SubjectOutputHuangliDays)
 	if err != nil {
 		t.Fatalf("subject evidence: %v", err)
 	}
@@ -101,10 +155,20 @@ func TestSubjectEvidenceForRejectsMissingBinding(t *testing.T) {
 	}
 }
 
+func TestSubjectEvidenceForRejectsInvalidContract(t *testing.T) {
+	fact := Fact{ID: "huangli.xi_shen_direction", Evidence: Product("喜神方位")}
+	if _, err := SubjectEvidenceFor([]Fact{fact}, "test.unknown"); err == nil {
+		t.Fatal("unknown output must fail")
+	}
+	if _, err := SubjectEvidenceFor([]Fact{fact, fact}, SubjectOutputHuangliDays); err == nil {
+		t.Fatal("duplicate fact must fail")
+	}
+}
+
 func TestSubjectEvidenceForKeepsOutputScope(t *testing.T) {
 	fact := Fact{ID: "bazhai.door_master_stove", Evidence: Product("门主灶")}
 
-	layoutItems, err := SubjectEvidenceFor([]Fact{fact}, "bazhai.layout")
+	layoutItems, err := SubjectEvidenceFor([]Fact{fact}, SubjectOutputBazhaiLayout)
 	if err != nil {
 		t.Fatalf("layout subject evidence: %v", err)
 	}
@@ -119,7 +183,7 @@ func TestSubjectEvidenceForKeepsOutputScope(t *testing.T) {
 		t.Fatalf("layout subjects = %v, want %v", layoutSubjects, wantLayout)
 	}
 
-	if _, err := SubjectEvidenceFor([]Fact{fact}, "bazhai.chart"); err == nil {
+	if _, err := SubjectEvidenceFor([]Fact{fact}, SubjectOutputBazhaiChart); err == nil {
 		t.Fatal("layout-only fact must fail in chart output")
 	}
 }
@@ -127,7 +191,7 @@ func TestSubjectEvidenceForKeepsOutputScope(t *testing.T) {
 func TestSubjectEvidenceForCoversFlowYear(t *testing.T) {
 	items, err := SubjectEvidenceFor(
 		[]Fact{{ID: "fengshui.annual_purple_white", Evidence: Product("流年紫白")}},
-		"xuankong.liunian",
+		SubjectOutputXuankongYear,
 	)
 	if err != nil {
 		t.Fatalf("flow-year subject evidence: %v", err)

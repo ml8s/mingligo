@@ -4,9 +4,11 @@
 package evidence
 
 import (
+	"bytes"
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"io"
 	"regexp"
 	"strings"
 	"sync"
@@ -17,6 +19,34 @@ import (
 type SubjectEvidence struct {
 	Subject  string   `json:"subject"`
 	Evidence Evidence `json:"evidence"`
+}
+
+// SubjectOutput names one aggregate output relation. It is stable wire
+// vocabulary, not a UI route or product label.
+type SubjectOutput string
+
+// Stable aggregate-output IDs shared by domain views, the embedded registry,
+// and API schema constraints.
+const (
+	SubjectOutputBazhaiChart   SubjectOutput = "bazhai.chart"
+	SubjectOutputBazhaiLayout  SubjectOutput = "bazhai.layout"
+	SubjectOutputHuangliDays   SubjectOutput = "huangli.days"
+	SubjectOutputLiuyaoChart   SubjectOutput = "liuyao.chart"
+	SubjectOutputQimenChart    SubjectOutput = "qimen.chart"
+	SubjectOutputXuankongChart SubjectOutput = "xuankong.chart"
+	SubjectOutputXuankongYear  SubjectOutput = "xuankong.liunian"
+	SubjectOutputZiweiChart    SubjectOutput = "ziwei.chart"
+)
+
+var subjectOutputs = map[SubjectOutput]bool{
+	SubjectOutputBazhaiChart:   true,
+	SubjectOutputBazhaiLayout:  true,
+	SubjectOutputHuangliDays:   true,
+	SubjectOutputLiuyaoChart:   true,
+	SubjectOutputQimenChart:    true,
+	SubjectOutputXuankongChart: true,
+	SubjectOutputXuankongYear:  true,
+	SubjectOutputZiweiChart:    true,
 }
 
 // SubjectBinding maps one stable subject key to the evidence fact IDs that can
@@ -35,6 +65,7 @@ type subjectBinding struct {
 // SubjectRegistry is a reviewable relation contract between domain conclusions
 // and audited evidence facts.
 type subjectRegistry struct {
+	Kind     string           `json:"kind"`
 	Version  int              `json:"version"`
 	Subjects []subjectBinding `json:"subjects"`
 }
@@ -55,19 +86,31 @@ func (s SubjectEvidence) Validate() error {
 	return s.Evidence.Validate()
 }
 
-func (b subjectBinding) supportsOutput(output string) bool {
+func (b subjectBinding) supportsOutput(output SubjectOutput) bool {
 	for _, candidate := range b.Outputs {
-		if candidate == output {
+		if SubjectOutput(candidate) == output {
 			return true
 		}
 	}
 	return false
 }
 
+func validSubjectOutput(output SubjectOutput) bool {
+	return subjectOutputs[output]
+}
+
 func parseSubjectRegistry(data []byte) (subjectRegistry, error) {
 	var registry subjectRegistry
-	if err := json.Unmarshal(data, &registry); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&registry); err != nil {
 		return subjectRegistry{}, fmt.Errorf("decode subject registry: %w", err)
+	}
+	if err := decoder.Decode(&struct{}{}); err != io.EOF {
+		return subjectRegistry{}, fmt.Errorf("decode subject registry: trailing JSON data")
+	}
+	if registry.Kind != "mingligo-evidence-subject-registry" {
+		return subjectRegistry{}, fmt.Errorf("unexpected subject registry kind %q", registry.Kind)
 	}
 	if registry.Version != 1 {
 		return subjectRegistry{}, fmt.Errorf("unsupported subject registry version %d", registry.Version)
@@ -106,6 +149,7 @@ func parseSubjectRegistry(data []byte) (subjectRegistry, error) {
 		}
 		seenOutputs := make(map[string]bool, len(binding.Outputs))
 		for _, output := range binding.Outputs {
+			subjectOutput := SubjectOutput(output)
 			outputPosition := fmt.Sprintf("%s.outputs", position)
 			if !validSubject(output) {
 				return subjectRegistry{}, fmt.Errorf("%s: invalid output %q", outputPosition, output)
@@ -116,6 +160,9 @@ func parseSubjectRegistry(data []byte) (subjectRegistry, error) {
 				)
 			}
 			seenOutputs[output] = true
+			if !validSubjectOutput(subjectOutput) {
+				return subjectRegistry{}, fmt.Errorf("%s: unknown output %q", outputPosition, output)
+			}
 		}
 		seenEvidence := make(map[string]bool, len(binding.EvidenceIDs))
 		for _, evidenceID := range binding.EvidenceIDs {
@@ -139,6 +186,21 @@ func parseSubjectRegistry(data []byte) (subjectRegistry, error) {
 	return registry, nil
 }
 
+func (r subjectRegistry) checkOutputCoverage() error {
+	covered := make(map[SubjectOutput]bool, len(subjectOutputs))
+	for _, binding := range r.Subjects {
+		for _, output := range binding.Outputs {
+			covered[SubjectOutput(output)] = true
+		}
+	}
+	for output := range subjectOutputs {
+		if !covered[output] {
+			return fmt.Errorf("subject registry has no bindings for output %q", output)
+		}
+	}
+	return nil
+}
+
 //go:embed data/subjects.json
 var subjectsJSON []byte
 
@@ -151,17 +213,46 @@ var (
 func loadSubjectRegistry() (subjectRegistry, error) {
 	subjectOnce.Do(func() {
 		embeddedSubjectRegistry, subjectRegistryErr = parseSubjectRegistry(subjectsJSON)
+		if subjectRegistryErr == nil {
+			subjectRegistryErr = embeddedSubjectRegistry.checkOutputCoverage()
+		}
 	})
 	return embeddedSubjectRegistry, subjectRegistryErr
 }
 
-// SubjectEvidenceFor converts output facts into the registry-owned relation for
-// one aggregate output. A fact bound to multiple subjects produces one item per
-// supported subject, preserving registry order.
-func SubjectEvidenceFor(facts []Fact, aggregateOutput string) ([]SubjectEvidence, error) {
+// SubjectKeysForOutput exposes the registry-owned closed subject vocabulary
+// for one aggregate output. Transport can publish this as a JSON Schema enum;
+// it never exposes registry concepts or product labels.
+func SubjectKeysForOutput(output SubjectOutput) ([]string, error) {
 	registry, err := loadSubjectRegistry()
 	if err != nil {
 		return nil, err
+	}
+	if !validSubjectOutput(output) {
+		return nil, fmt.Errorf("unknown aggregate output %q", output)
+	}
+	keys := make([]string, 0)
+	for _, binding := range registry.Subjects {
+		if binding.supportsOutput(output) {
+			keys = append(keys, binding.Subject)
+		}
+	}
+	if len(keys) == 0 {
+		return nil, fmt.Errorf("aggregate output %q has no subject keys", output)
+	}
+	return keys, nil
+}
+
+// SubjectEvidenceFor converts output facts into the registry-owned relation for
+// one aggregate output. A fact bound to multiple subjects produces one item per
+// supported subject; domain fact order is preserved and duplicate facts fail.
+func SubjectEvidenceFor(facts []Fact, aggregateOutput SubjectOutput) ([]SubjectEvidence, error) {
+	registry, err := loadSubjectRegistry()
+	if err != nil {
+		return nil, err
+	}
+	if !validSubjectOutput(aggregateOutput) {
+		return nil, fmt.Errorf("unknown aggregate output %q", aggregateOutput)
 	}
 	subjectsByEvidence := make(map[string][]subjectBinding, len(registry.Subjects))
 	for _, binding := range registry.Subjects {
@@ -176,10 +267,15 @@ func SubjectEvidenceFor(facts []Fact, aggregateOutput string) ([]SubjectEvidence
 	}
 
 	output := make([]SubjectEvidence, 0, len(facts))
+	seenFacts := make(map[string]bool, len(facts))
 	for _, fact := range facts {
 		if err := fact.Validate(); err != nil {
 			return nil, fmt.Errorf("evidence fact %q: %w", fact.ID, err)
 		}
+		if seenFacts[fact.ID] {
+			return nil, fmt.Errorf("duplicate evidence fact %q", fact.ID)
+		}
+		seenFacts[fact.ID] = true
 		bindings := subjectsByEvidence[fact.ID]
 		if len(bindings) == 0 {
 			return nil, fmt.Errorf("evidence fact %q has no subject binding", fact.ID)

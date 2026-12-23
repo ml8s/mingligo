@@ -82,7 +82,7 @@ func (c Chart) View() (MingGuaPanView, error) {
 			Wuxing: p.Wuxing, RuZhong: p.RuZhong,
 		})
 	}
-	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, "bazhai.chart")
+	evidence, err := evidence.SubjectEvidenceFor(c.Provenance, evidence.SubjectOutputBazhaiChart)
 	if err != nil {
 		return MingGuaPanView{}, err
 	}
@@ -107,7 +107,7 @@ func (c Chart) View() (MingGuaPanView, error) {
 
 // View produces the domain-aggregated layout assessment output.
 func (r LayoutResult) View() (MenZhuZaoView, error) {
-	evidence, err := evidence.SubjectEvidenceFor(r.Provenance, "bazhai.layout")
+	evidence, err := evidence.SubjectEvidenceFor(r.Provenance, evidence.SubjectOutputBazhaiLayout)
 	if err != nil {
 		return MenZhuZaoView{}, err
 	}
